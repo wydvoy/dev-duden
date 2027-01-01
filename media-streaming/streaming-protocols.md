@@ -769,3 +769,241 @@
 **Related:** packager, CMAF, CENC, FFmpeg
 **Plain:** A tool that slices finished videos into pieces for streaming and can lock them. It does not change the picture.
 **Simple:** A worker who cuts, wraps and labels cheese but never makes any.
+
+### MP4 box (atom)
+**Meaning:** The basic unit of the ISO base media file format: a size, a four-character type and a payload that may contain further boxes. Readers skip types they don't know. "Atom" is the older QuickTime name.
+**Usage:** "Dump the MP4 boxes and check that moov comes before mdat."
+**Related:** ftyp box (major brand), mdat and sidx boxes (MP4 boxes), sample table (stbl), Bento4 and GPAC (MP4Box)
+**Plain:** A labeled block inside a video file. The file is built from many of these, some nested inside others.
+**Simple:** Moving boxes with a label and a size written on each, and smaller boxes packed inside.
+
+### ftyp box (major brand)
+**Meaning:** The box near the start of an MP4-family file that names a major brand and compatible brands, telling readers which specifications the file follows. An unexpected brand can make a strict device refuse an otherwise normal file.
+**Usage:** "The TV rejects it because of the major brand in the ftyp box, remux it."
+**Related:** MP4 box (atom), mfra and styp boxes, container (media container)
+**Plain:** A small tag at the front of a video file saying which flavor of the format it is.
+**Simple:** The cover line saying which edition of a manual you're holding, before you read on.
+
+### sample table (stbl)
+**Meaning:** The set of boxes inside an MP4 track that lists, for every sample, its duration, size, position in the file, composition offset and whether it is a sync sample. Players use it to play and seek non-fragmented files.
+**Usage:** "Seeking lands wrong because the sync entries in the sample table are missing."
+**Related:** moov atom not found, MP4 box (atom), edit list (elst), timestamp
+**Plain:** The detailed index of a video file: where every picture is and when it should appear.
+**Simple:** A book's table of contents that lists every single paragraph with its page and reading order.
+
+### edit list (elst)
+**Meaning:** An MP4 box that maps the movie timeline onto a track's media, used to skip encoder priming samples, offset a track's start or remove frames without rewriting data. Players and tools that ignore it show sync offsets.
+**Usage:** "Audio is a few frames late in one player only, it's ignoring the edit list."
+**Related:** sample table (stbl), audio out of sync (audio desync), fast seek vs accurate seek (-ss position)
+**Plain:** A note in a video file saying "start playing from here" or "begin this track a bit later".
+**Simple:** Stage directions: skip the first line, and the violins come in two beats after the drums.
+
+### mfra and styp boxes
+**Meaning:** Helper boxes in fragmented MP4. The mfra box, at the end of a file, indexes random access points so players can find fragments. The styp box starts a media segment and declares its brands, as ftyp does for a whole file.
+**Usage:** "The packager validator complains that our segments lack a styp box."
+**Related:** ftyp box (major brand), MP4 box (atom), CMAF chunk
+**Plain:** Two small helper parts in some video files: one is a finding aid, the other a label on each piece.
+**Simple:** An index at the back of a book, and a title slip on each loose chapter.
+
+### MIME type for streaming (application/vnd.apple.mpegurl)
+**Meaning:** The Content-Type a server sends so clients know what they got: application/vnd.apple.mpegurl for HLS playlists, application/dash+xml for DASH manifests, video/mp4 for MP4 and fMP4, video/mp2t for transport stream segments. Wrong values can block playback.
+**Usage:** "The bucket serves the m3u8 as text/plain, set the MIME type."
+**Related:** CORS for video (cross-origin segments), source element and type attribute, HLS support in browsers (native HLS)
+**Plain:** A label the server attaches to each file saying what kind of thing it is. MIME began as an email standard for the same purpose.
+**Simple:** A sticker on a parcel reading "glass" or "food" so the receiver handles it correctly.
+
+### EXT-X-STREAM-INF
+**Meaning:** The HLS multivariant playlist tag that describes one variant stream with attributes such as BANDWIDTH, RESOLUTION, CODECS and FRAME-RATE, followed by the URI of its media playlist. Players use it to choose and switch quality.
+**Usage:** "Add CODECS to each EXT-X-STREAM-INF line or some players pick blind."
+**Related:** EXT-X-MEDIA, bandwidth attribute (BANDWIDTH, AVERAGE-BANDWIDTH), EXTINF
+**Plain:** A line in a video's playlist file that describes one quality version and where to find it.
+**Simple:** One row of a menu: portion size, ingredients and where to order it.
+
+### EXT-X-MEDIA
+**Meaning:** The HLS tag declaring alternative renditions, such as audio languages, subtitles, closed captions or video angles, grouped by GROUP-ID and referenced from variant streams. NAME, LANGUAGE, DEFAULT and AUTOSELECT shape what the player's menu offers.
+**Usage:** "The German track is missing because its EXT-X-MEDIA group ID doesn't match the variants."
+**Related:** EXT-X-STREAM-INF, subtitle and audio menu, audio ladder
+**Plain:** A playlist line announcing an extra choice, such as another language or subtitles.
+**Simple:** The program note saying headsets with French commentary are available for this show.
+
+### EXTINF
+**Meaning:** The HLS media playlist tag placed before each segment URI, giving that segment's duration in seconds, usually with decimals. Players add these up for the timeline and seeking, so values that don't match the real media cause drift.
+**Usage:** "Every EXTINF says 6.000 but the segments run 6.4 seconds, fix the keyframe interval."
+**Related:** EXT-X-ENDLIST, duration (media duration), EXT-X-MAP
+**Plain:** A playlist line telling how long the next piece of video lasts.
+**Simple:** The running time printed beside each track on an album sleeve.
+
+### EXT-X-KEY
+**Meaning:** The HLS tag saying how following segments are encrypted: the METHOD, such as NONE, AES-128 or SAMPLE-AES, the key URI and optionally an initialization vector and key format for DRM systems. It applies until another one changes it.
+**Usage:** "The player fetches the EXT-X-KEY URI without auth and gets a 401."
+**Related:** EXT-X-MAP, media key errors (EME key status), token (playback token)
+**Plain:** A playlist line telling the player the following pieces are locked, and where to get the key.
+**Simple:** A note on a row of lockers: these are locked, collect the key at the front desk.
+
+### EXT-X-MAP
+**Meaning:** The HLS tag giving the URI of the initialization section, which holds the codec and track setup that following segments need. It is required for fragmented MP4 segments, and a missing or wrong one leaves them undecodable.
+**Usage:** "The fMP4 segments won't play, the playlist has no EXT-X-MAP."
+**Related:** MP4 box (atom), EXTINF, MIME type for streaming (application/vnd.apple.mpegurl)
+**Plain:** A playlist line pointing to the small setup file the player needs before it can read the video pieces.
+**Simple:** The instruction leaflet you read once before any of the parts make sense.
+
+### EXT-X-ENDLIST
+**Meaning:** The HLS tag stating that the media playlist is complete and no segments will be added. With it a player treats the content as finished and seekable to the end. Without it the player keeps reloading, as for live.
+**Usage:** "The recording still shows a LIVE badge, append EXT-X-ENDLIST when the stream stops."
+**Related:** stale playlist (playlist not updating), duration (media duration), EXTINF
+**Plain:** The "the end" line in a video playlist, telling the player to stop looking for more.
+**Simple:** The words "last episode" so nobody sits waiting for next week's.
+
+### SegmentTemplate ($Number$ and $Time$)
+**Meaning:** The DASH manifest element that gives a URL pattern for segments, filled in with placeholders such as $RepresentationID$, $Number$ or $Time$. Players compute addresses instead of reading a list, so timing values must match what the packager writes.
+**Usage:** "The 404s are from SegmentTemplate, startNumber is off by one."
+**Related:** dash.js, 404 on live segments, clock drift (media clock drift)
+**Plain:** A fill-in-the-blank web address the player uses to work out where each next video piece is.
+**Simple:** "House number __ on Oak Street": count up and you find each one without a printed list.
+
+### bandwidth attribute (BANDWIDTH, AVERAGE-BANDWIDTH)
+**Meaning:** Values in bits per second that a manifest declares for each quality. In HLS, BANDWIDTH is the peak segment bitrate and AVERAGE-BANDWIDTH the average, audio and container overhead included. Understated peaks make players choose a level they can't sustain.
+**Usage:** "Set BANDWIDTH from the measured peak, not the encoder target, or players will stall."
+**Related:** EXT-X-STREAM-INF, throughput, content-aware encoding (CAE)
+**Plain:** A number telling the player how much internet speed each quality version needs.
+**Simple:** A suitcase tag giving the weight, so you know before lifting whether you can manage it.
+
+### stale playlist (playlist not updating)
+**Meaning:** A live media playlist that no longer gains new segments, because the encoder or packager stopped or a cache keeps serving an old copy. Players reach the last segment and stall. Compare the sequence number at the origin and at the edge.
+**Usage:** "Origin is fine, the edge has a stale playlist cached."
+**Related:** cache (media cache), 404 on live segments, failover (stream failover)
+**Plain:** The list of video pieces for a live show has stopped growing, so the player runs out and waits.
+**Simple:** A departure board frozen an hour ago: trains may be running, but you're reading old news.
+
+### live latency drift
+**Meaning:** A viewer's distance behind the live edge slowly growing, usually because each stall or pause adds delay that isn't recovered, or clocks differ. Players counter it by speeding up slightly or skipping ahead once it passes a limit.
+**Usage:** "After two hours some viewers are thirty seconds behind, that's live latency drift."
+**Related:** latency catch-up (live speed-up), latency (stream latency), buffer (media buffer)
+**Plain:** The longer you watch a live show, the further behind real time you can slip.
+**Simple:** Pause a football match for the doorbell twice and you're now minutes behind the neighbors.
+
+### latency catch-up (live speed-up)
+**Meaning:** A player technique that raises playback speed slightly, often a few percent with pitch preserved, to return toward the target distance from the live edge. Larger gaps are closed by seeking. It needs enough buffer to speed through.
+**Usage:** "Enable latency catch-up but cap it, people notice music running fast."
+**Related:** live latency drift, latency (stream latency), dash.js
+**Plain:** The player runs a tiny bit faster than normal until it's close to the live moment again.
+**Simple:** A walker who fell behind the group steps a little quicker instead of sprinting.
+
+### RTP payload type
+**Meaning:** A seven-bit field in each RTP packet identifying the format of its contents. A few numbers are fixed by standard, while codecs such as Opus or H.264 get dynamic numbers agreed in SDP for that session.
+**Usage:** "The receiver drops everything because the payload type doesn't match what the SDP offered."
+**Related:** RTP sequence number, SSRC (synchronization source), packetization
+**Plain:** A small number on each packet saying how its sound or picture was compressed. RTP is the Real-time Transport Protocol.
+**Simple:** A colored sticker on parcels, where both sides agreed beforehand that blue means audio.
+
+### SSRC (synchronization source)
+**Meaning:** A 32-bit identifier, chosen randomly, that marks which source an RTP packet belongs to, so audio, video and several senders sharing a connection can be told apart. Statistics and media servers are keyed on it.
+**Usage:** "The SFU rewrites the SSRC when switching layers, so the receiver sees one continuous track."
+**Related:** RTP payload type, RTP sequence number, webrtc-internals
+**Plain:** A random ID number showing which microphone or camera stream a packet came from.
+**Simple:** Each runner's bib number lets officials sort the crowd crossing the line.
+
+### RTP sequence number
+**Meaning:** A 16-bit counter that increases by one with each packet from a source. Receivers use it to detect loss, put reordered packets back in order and request retransmission. It wraps around to zero, which code must handle.
+**Usage:** "Gaps in the RTP sequence numbers show the loss happens before the media server."
+**Related:** RTP timestamp, SSRC (synchronization source), robotic voice (choppy audio)
+**Plain:** Each packet of a live call is numbered, so the other side can spot missing or shuffled ones.
+**Simple:** Numbered pages sent one at a time: if 7 never arrives, you know exactly what to ask for.
+
+### RTP timestamp
+**Meaning:** The field giving the sampling instant of a packet's content in units of the codec's clock, such as 90 kHz for video. Packets of one frame share it. RTCP sender reports map it to wall-clock time to align audio with video.
+**Usage:** "Lip sync is off because nobody uses the sender reports to line up the RTP timestamps."
+**Related:** RTP sequence number, timestamp, audio out of sync (audio desync), clock drift (media clock drift)
+**Plain:** A time mark on each packet saying when its sound or picture was captured.
+**Simple:** The time stamped on holiday photos, which lets you match them with a recording from the same day.
+
+### packetization
+**Meaning:** Splitting or grouping coded media into packets that fit the network, following the codec's payload format. A large video frame is fragmented across many packets, and losing one can spoil the whole frame unless it is resent or protected.
+**Usage:** "The H.264 packetization mode differs between the two ends."
+**Related:** compressed bitstream, RTP payload type, RTP sequence number
+**Plain:** Cutting sound and video data into small parcels that can travel over a network.
+**Simple:** Shipping a large wardrobe as several flat boxes: lose one and you can't finish building it.
+
+### RTMP handshake
+**Meaning:** The opening exchange on an RTMP connection, in which client and server swap fixed-format blocks, named C0 to C2 and S0 to S2, before any commands. Only after it can the encoder connect and publish. Failures often mean a wrong port or a TLS mismatch.
+**Usage:** "The RTMP handshake times out, check whether the server expects rtmps."
+**Related:** RTMP chunk stream, NGINX RTMP module, going live (start streaming)
+**Plain:** The greeting two computers exchange before a live video can be sent with RTMP, the Real-Time Messaging Protocol.
+**Simple:** Saying hello and hearing hello back on the phone before you start talking.
+
+### RTMP chunk stream
+**Meaning:** The layer of RTMP that cuts audio, video and command messages into small chunks with compact headers and interleaves them on one TCP connection, so a large video frame doesn't block audio. The chunk size can be renegotiated.
+**Usage:** "The parser breaks because it ignores the new chunk size on the RTMP chunk stream."
+**Related:** RTMP handshake, packetization, CMAF chunk
+**Plain:** RTMP slices its messages into little pieces and mixes them, so sound keeps flowing while a big picture is sent.
+**Simple:** A checkout where the clerk lets a customer with one item slip in between a huge cart's batches.
+
+### SRT caller, listener and rendezvous
+**Meaning:** The three ways to set up an SRT connection. A caller initiates, a listener waits on a port, and in rendezvous mode both sides connect to each other at once to cross firewalls. This is independent of which side sends the video.
+**Usage:** "Make the cloud side the listener and the venue the caller, then no port forwarding on site."
+**Related:** SRT latency setting, gateway (media gateway), media server (streaming media server)
+**Plain:** Rules for who makes the first contact when setting up an SRT video link. SRT means Secure Reliable Transport.
+**Simple:** One person phones, the other waits by the phone, or both dial each other at an agreed moment.
+
+### SRT latency setting
+**Meaning:** The delay buffer in milliseconds that SRT keeps so lost packets can be resent before they are needed. It is usually set to several times the round-trip time, more on lossy links, and the higher of the two sides' values applies.
+**Usage:** "Raise the SRT latency setting to 800 ms, the link from the venue keeps losing packets."
+**Related:** SRT caller, listener and rendezvous, latency budget, packetization
+**Plain:** A waiting window that gives missing bits time to be sent again. Longer is safer but adds delay.
+**Simple:** Holding dinner a few minutes so a late guest can still join before it's served.
+
+### Zixi
+**Meaning:** A commercial protocol and software platform for moving live video reliably over the public internet or other lossy networks, using retransmission, error correction and bonding, with tools to manage and monitor broadcast contribution and distribution.
+**Usage:** "The partner only hands off over Zixi, so we need a gateway that speaks it."
+**Related:** SRT latency setting, gateway (media gateway), redundancy (stream redundancy)
+**Plain:** A paid product that helps broadcasters send live video over the internet without it breaking up.
+**Simple:** A courier firm that tracks every parcel and resends lost ones, hired for valuable deliveries.
+
+### Smooth Streaming (Microsoft Smooth Streaming)
+**Meaning:** Microsoft's adaptive streaming over HTTP, using fragmented MP4 and an XML client manifest, once common with Silverlight and on some TVs. It has largely been replaced by HLS and DASH and survives mainly in legacy services.
+**Usage:** "One old set-top model only takes Smooth Streaming, so the packager still produces it."
+**Related:** HDS (HTTP Dynamic Streaming), set-top box (streaming stick), container (media container)
+**Plain:** An older Microsoft way of sending video that changes quality to suit your connection.
+**Simple:** An old cassette format: a few machines still play it, but new ones use something else.
+
+### HDS (HTTP Dynamic Streaming)
+**Meaning:** Adobe's adaptive streaming format for Flash Player, using F4M manifests and fragmented files over HTTP. It went out of use along with Flash, and remaining HDS outputs are usually migrated to HLS or DASH.
+**Usage:** "Remove the HDS output from the packager, nothing has played it in years."
+**Related:** Smooth Streaming (Microsoft Smooth Streaming), LHLS (community low-latency HLS), MIME type for streaming (application/vnd.apple.mpegurl)
+**Plain:** A retired method Adobe used for streaming video to its Flash plugin.
+**Simple:** A key for a lock that has since been removed from the door.
+
+### LHLS (community low-latency HLS)
+**Meaning:** A community approach to lower HLS delay that advertises upcoming segments early and delivers them with chunked transfer while they are produced. It preceded Apple's official Low-Latency HLS, which works differently with partial segments, and is rarely used now.
+**Usage:** "That player option is for old LHLS, our packager does Apple's low-latency version."
+**Related:** CMAF chunk, latency (stream latency), HLS support in browsers (native HLS)
+**Plain:** An early, unofficial trick for making live video arrive sooner, before an official version existed.
+**Simple:** A homemade shortcut across a field that people used until a proper path was built.
+
+### NGINX RTMP module
+**Meaning:** A third-party module for the NGINX web server that accepts RTMP publishing and can relay it, record it or package it as HLS or DASH, often calling FFmpeg for transcoding. It is a popular simple self-hosted ingest, though it sees limited maintenance.
+**Usage:** "Stand up the NGINX RTMP module to test OBS locally before paying for a service."
+**Related:** RTMP handshake, SRS (Simple Realtime Server), Wowza Streaming Engine, relay
+**Plain:** An add-on that lets a common free web server receive live video.
+**Simple:** Adding a loading dock to a shop so it can also take deliveries of a new kind.
+
+### Wowza Streaming Engine
+**Meaning:** A commercial, self-hosted media server that ingests protocols such as RTMP, SRT and WebRTC, can transcode and repackage to formats such as HLS and DASH, and is extended with Java modules and a REST API.
+**Usage:** "Write the auth check as a Wowza module so bad stream keys are rejected at ingest."
+**Related:** SRS (Simple Realtime Server), NGINX RTMP module, gateway (media gateway)
+**Plain:** Paid software you run yourself that receives live video and prepares it for viewers.
+**Simple:** A ready-fitted broadcast control room in a box that you install in your own building.
+
+### SRS (Simple Realtime Server)
+**Meaning:** An open-source media server written in C++ that handles RTMP, WebRTC, HLS, HTTP-FLV and SRT, converting between several of them. It is used for self-hosted live streaming and low-latency setups.
+**Usage:** "SRS can take the OBS RTMP feed and hand it to browsers over WebRTC."
+**Related:** NGINX RTMP module, Wowza Streaming Engine, Pion
+**Plain:** A free server program that receives live video in one way and can pass it on in others.
+**Simple:** A switchboard operator who takes a call on one line and connects it through on another.
+
+### Bento4 and GPAC (MP4Box)
+**Meaning:** Two open-source toolkits for MP4 and streaming packaging. Bento4 offers command line tools such as mp4dump and mp4dash, and GPAC provides MP4Box for muxing, fragmenting, inspecting boxes and producing DASH and HLS.
+**Usage:** "Run mp4dump from Bento4 to see why the init segment looks wrong."
+**Related:** MP4 box (atom), EXT-X-MAP, sample table (stbl)
+**Plain:** Free tools for looking inside video files and cutting them up for streaming.
+**Simple:** A watchmaker's kit: open the case, see each part and reassemble it in a new arrangement.

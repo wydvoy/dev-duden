@@ -522,3 +522,164 @@
 **Related:** blockchain analytics, address clustering, NFT marketplace, Sybil attack
 **Plain:** Someone buys from themselves again and again so that an item looks popular.
 **Simple:** A busker's friends walking past in circles, dropping the same coin into the hat.
+
+### BEP-20 and TRC-20
+**Meaning:** Fungible token standards on BNB Smart Chain (BEP-20) and Tron (TRC-20) that closely follow the ERC-20 interface. The same asset on these chains is a different contract, and funds don't move between them by themselves.
+**Usage:** "The user withdrew USDT as BEP-20 but the service only credits Ethereum deposits, check which network they picked."
+**Related:** ERC-20 (Fungible Token), EVM-compatible chain (EVM chain), bridging, deposit address
+**Plain:** These are the token rulebooks of two other blockchains, modeled on Ethereum's. A coin's network matters when you send it.
+**Simple:** Two railway systems run similar trains, but a ticket and track from one won't take you onto the other.
+
+### burn address (dead address)
+**Meaning:** An address for which no one is believed to hold a private key, such as 0x000000000000000000000000000000000000dEaD. Tokens sent there are out of use for good, though some contracts still count them in total supply.
+**Usage:** "They sent the LP tokens to the burn address, so that liquidity can't be pulled."
+**Related:** burning (token burn), buyback and burn, circulating supply, Proof of Burn
+**Plain:** It is an account nobody can open. Anything sent there stays there forever.
+**Simple:** Dropping money into a mailbox that has no door: everyone can see it went in, and nobody can take it out.
+
+### safeTransfer (SafeERC20)
+**Meaning:** A helper in OpenZeppelin's SafeERC20 library that calls a token's transfer and reverts if the call fails or returns false, while accepting tokens that return nothing. It also exists for transferFrom.
+**Usage:** "Use safeTransfer everywhere, some of these tokens don't return a bool."
+**Related:** missing return value tokens (USDT quirk), ERC-20 (Fungible Token), OpenZeppelin Contracts, unchecked external call (unchecked return value)
+**Plain:** It is a careful way to move tokens that notices failures, even with tokens that report results oddly.
+**Simple:** A delivery check that accepts a signature or a silent nod, but raises the alarm at a clear "no".
+
+### missing return value tokens (USDT quirk)
+**Meaning:** Older tokens, USDT on Ethereum being the best known, whose transfer or approve returns no boolean although ERC-20 specifies one. Contracts that expect the value revert when decoding, so wrapper libraries are used.
+**Usage:** "The integration reverts only with USDT, it's the missing return value again."
+**Related:** safeTransfer (SafeERC20), ABI decoding (abi.decode), ERC-20 (Fungible Token), fee-on-transfer token (tax token)
+**Plain:** Some popular tokens don't answer "done" after a payment, which confuses programs waiting for that answer.
+**Simple:** A clerk who stamps your form but never says "done", while your script won't move on until hearing it.
+
+### NFT collection
+**Meaning:** A set of NFTs issued under one contract or, on some chains, one collection account, sharing a name and usually an art style or purpose. Marketplaces group listings, floor price and volume by collection.
+**Usage:** "Filter by collection contract address, there are copycats with the same name."
+**Related:** token ID (tokenId), floor price, generative NFT collection (PFP collection), ERC-721 (Non-Fungible Token)
+**Plain:** An NFT is a unique digital item on a blockchain. A collection is a family of them released together.
+**Simple:** A series of trading cards: each card is its own, but they all belong to the same set.
+
+### token ID (tokenId)
+**Meaning:** The number that identifies a specific token within an ERC-721 or ERC-1155 contract. The contract address plus token ID points to one asset, and in ERC-721 each ID has a single owner.
+**Usage:** "Store the contract address together with the tokenId, the number alone isn't unique."
+**Related:** ERC-721 (Non-Fungible Token), ERC-1155 (Semi-Fungible/Multi-Token), TokenURI (ERC-721 metadata pointer), NFT collection
+**Plain:** It is the serial number of one digital item within its set.
+**Simple:** Seat 14 exists in many theaters, so you need the theater and the seat number to know which chair is meant.
+
+### NFT traits (attributes)
+**Meaning:** Named properties listed in an NFT's metadata, such as background or headwear, that describe what sets an item apart. Marketplaces use them for filtering and rarity, and they are only as permanent as the metadata storage.
+**Usage:** "The traits don't show up because the metadata uses the wrong field name for attributes."
+**Related:** rarity (NFT rarity), NFT metadata, generative NFT collection (PFP collection), on-chain vs off-chain metadata (NFT metadata storage)
+**Plain:** These are the listed features of a digital collectible, like hair color or hat.
+**Simple:** A character card listing eye color, weapon and outfit, so you can search for all archers in green.
+
+### NFT reveal
+**Meaning:** The later step where placeholder metadata is replaced with each token's real image and traits. Teams delay it so buyers cannot pick rare items at mint, and the token-to-art assignment should be provably unmanipulated.
+**Usage:** "Reveal is Friday, we'll swap the base URI once the random offset is on chain."
+**Related:** TokenURI (ERC-721 metadata pointer), Chainlink VRF, rarity (NFT rarity), allowlist mint (presale mint)
+**Plain:** Buyers first get a blank cover and find out later which artwork they actually received.
+**Simple:** A sealed sticker pack: you pay first and see which stickers you got when it is opened.
+
+### generative NFT collection (PFP collection)
+**Meaning:** A collection whose images are assembled by a script from layered traits, producing many unique variations, often meant as profile pictures. Trait weights set how common each feature is.
+**Usage:** "The generator needs a rule so the helmet and the long hair layers never combine."
+**Related:** NFT traits (attributes), rarity (NFT rarity), NFT collection, NFT reveal
+**Plain:** A program mixes hairstyles, clothes and backgrounds to make thousands of different avatars. PFP means profile picture.
+**Simple:** A dress-up doll set where a computer puts together every outfit, and no two dolls look exactly alike.
+
+### fractional NFT (fractionalization)
+**Meaning:** Locking an NFT in a contract and issuing fungible tokens that represent shares of it, so several people can hold part of the value. Buyout rules decide how the original can be redeemed, and shares may be treated as securities.
+**Usage:** "Fractionalizing it gives liquidity, but who can trigger the buyout?"
+**Related:** ERC-20 (Fungible Token), ERC-721 (Non-Fungible Token), Security Token (Tokenized Security), vault (yield vault)
+**Plain:** One unique digital item is split into many small shares that can be bought and sold.
+**Simple:** Several friends co-own one painting, each holding a ticket for a slice of its sale price.
+
+### open edition
+**Meaning:** An NFT release with no fixed supply cap, where anyone can mint during a set window. The final count depends on demand, so scarcity comes only from the window closing.
+**Usage:** "We're doing a 24-hour open edition, so the supply is whatever people mint."
+**Related:** Minting (Token Mint), supply cap (max supply), lazy minting, NFT collection
+**Plain:** Everyone who wants a copy can get one until the deadline, with no limit on how many are made.
+**Simple:** A poster sold only on festival weekend: as many as people buy, then never again.
+
+### token launch allocation (token distribution)
+**Meaning:** The planned split of a token's supply among groups such as team, investors, treasury and community, with their lockups and vesting. It shapes who has voting power and when large amounts may reach the market.
+**Usage:** "Look at the allocation, insiders hold over half and their cliff ends in spring."
+**Related:** tokenomics, vesting, token unlock, airdrop (token airdrop)
+**Plain:** It is the plan for who gets how much of a new coin and when they can use it.
+**Simple:** Cutting a cake before the party: how big each group's slice is, and which slices stay in the fridge for later.
+
+### token sink
+**Meaning:** A mechanism that takes tokens out of circulation, permanently by burning or temporarily by locking or spending into a treasury. Projects and game economies use it to offset new issuance.
+**Usage:** "Rewards mint faster than the crafting fee burns, we need a bigger token sink."
+**Related:** burning (token burn), emissions, Inflationary vs Deflationary Token, GameFi (play-to-earn, P2E)
+**Plain:** It is any use that removes coins from the market, so they don't just keep piling up.
+**Simple:** A bathtub drain: if the tap keeps running and nothing drains, the water overflows.
+
+### buyback and burn
+**Meaning:** A policy where a protocol uses revenue or treasury funds to buy its own token on the market and destroy it, reducing supply. It does not guarantee a price rise, especially if new emissions outpace the burn.
+**Usage:** "Governance is voting on a buyback and burn funded from swap fees."
+**Related:** burn (token burn), DAO treasury, token sink, circulating supply
+**Plain:** The project buys back some of its own coins and destroys them, so fewer remain.
+**Simple:** A club buys back some of its own raffle tickets and tears them up, so each remaining ticket is a larger share.
+
+### snapshot (token holder snapshot)
+**Meaning:** A record of token balances or ownership as of a specific block, used to decide who may vote or claim an airdrop. Taking it at a past or unannounced block limits buying in just to qualify.
+**Usage:** "The snapshot was taken at last week's block, buying now won't get you the airdrop."
+**Related:** airdrop (token airdrop), Merkle airdrop (Merkle distributor), governance snapshot attack (flash governance), snapshot voting
+**Plain:** It notes who owned what at one exact moment, and rewards or votes are based on that.
+**Simple:** A teacher takes attendance at nine sharp: arriving later doesn't put you on that day's list.
+
+### delegation (vote delegation)
+**Meaning:** Assigning your token voting power to another address, which then votes with it while you keep the tokens. In some governor contracts, holders must delegate even to themselves before their balance counts.
+**Usage:** "Delegate to yourself before the snapshot block or your tokens won't count."
+**Related:** governance token, governance power / voting power, Governor contract (OpenZeppelin Governor, on-chain voting), governance quorum (proposal quorum)
+**Plain:** You let someone else vote on your behalf without giving them your coins. You can change your choice later.
+**Simple:** Asking a neighbor who follows local politics to vote for you at the residents' meeting, while your flat stays yours.
+
+### governance quorum (proposal quorum)
+**Meaning:** The minimum voting power that must take part, or vote in favor, depending on the protocol, for a proposal to be valid. A proposal with a majority still fails if the quorum is not reached.
+**Usage:** "It had 90 percent yes but missed quorum, so we have to resubmit."
+**Related:** governance proposal (on-chain proposal), Governor contract (OpenZeppelin Governor, on-chain voting), delegation (vote delegation), DAO (decentralized autonomous organization)
+**Plain:** Enough votes must be cast, or the result doesn't count. This stops a handful of people deciding alone.
+**Simple:** Three members can't repaint a whole clubhouse just because the other fifty stayed home.
+
+### governance forum (temperature check)
+**Meaning:** The off-chain place where a DAO discusses ideas before a formal vote. A temperature check is a quick, non-binding poll that shows whether a proposal has enough support to draft in detail.
+**Usage:** "Post it on the forum and run a temperature check before spending gas on an on-chain proposal."
+**Related:** governance proposal (on-chain proposal), snapshot voting, DAO (decentralized autonomous organization), governance quorum (proposal quorum)
+**Plain:** Members talk an idea through and take an informal poll before holding the official vote.
+**Simple:** Asking the group chat who'd be up for a trip before booking anything.
+
+### mint authority and freeze authority (Solana)
+**Meaning:** Keys recorded on a Solana token mint: the mint authority can create more supply, and the freeze authority can freeze holders' token accounts. Revoking an authority removes that power permanently.
+**Usage:** "The mint authority isn't revoked, so they can print more supply whenever they like."
+**Related:** SPL token (Solana Program Library token), Token-2022 (Token Extensions Program), associated token account (ATA), freeze function
+**Plain:** These are special powers over a token: making more of it, or locking someone's holdings. Buyers check who still has them.
+**Simple:** Whoever has the printing press can make more tickets, and whoever has the stamp can void yours.
+
+### Metaplex
+**Meaning:** A set of Solana programs and tools for digital assets, including token metadata, NFT standards such as Metaplex Core, compressed NFTs and minting utilities. Many Solana NFT apps build on it.
+**Usage:** "The name and image come from the Metaplex metadata, not from the SPL mint itself."
+**Related:** SPL token (Solana Program Library token), compressed NFT (cNFT, state compression), NFT metadata, Solana program (on-chain program)
+**Plain:** It is a common toolkit on the Solana blockchain for creating digital collectibles and giving them names and pictures.
+**Simple:** A standard label printer that a whole market uses, so every stall's items are described the same way.
+
+### ERC-404 (hybrid token)
+**Meaning:** An experimental, unofficial token design that links fungible balances with NFTs, minting or burning NFTs as holders cross whole-token amounts. It is not a finalized ERC and may behave unexpectedly in apps built for ERC-20 or ERC-721.
+**Usage:** "Test that ERC-404 token in the pool first, transfers can mint NFTs and the gas gets ugly."
+**Related:** ERC-20 (Fungible Token), ERC-721 (Non-Fungible Token), fractional NFT (fractionalization)
+**Plain:** It is a token that acts partly like money and partly like a collectible. It is not an official standard.
+**Simple:** Collect enough puzzle pieces and you get a picture. Give one piece away and the picture is gone.
+
+### ERC-777
+**Meaning:** A fungible token standard with operators and send and receive hooks that notify accounts during transfers. Those hooks hand control to external code, which enabled reentrancy attacks, so it is rarely chosen for new tokens.
+**Usage:** "The pool assumed plain ERC-20 behavior, but this is ERC-777 and the hook can reenter."
+**Related:** ERC-20 (Fungible Token), reentrancy attack, receive hook (onERC721Received), checks-effects-interactions (CEI)
+**Plain:** An older kind of token that could run code while being moved. That convenience opened the door to theft.
+**Simple:** A courier who lets the recipient place new orders mid-handover, before the sender has updated the records.
+
+### POAP (Proof of Attendance Protocol)
+**Meaning:** An NFT badge recording that someone took part in an event, named after the platform that popularized the idea and has since shut down. Claim links or codes controlled who got one, so a badge shows a claim rather than proving presence.
+**Usage:** "Old conference POAPs can still gate the holder channel, but remember claim links got shared."
+**Related:** NFT (non-fungible token), Soulbound Token (SBT / ERC-5192), allowlist mint (presale mint)
+**Plain:** It is a digital souvenir showing you were at an event, like a collectible wristband.
+**Simple:** A stamp in a hiking booklet from each summit hut, kept as a record of where you've been.

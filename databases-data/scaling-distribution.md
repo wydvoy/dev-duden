@@ -549,3 +549,402 @@ Vocabulary for growing a database beyond one node: copying data, splitting it, r
 **Related:** multi-tenancy, row-level security, noisy neighbor, schema migration
 **Plain:** Each customer gets their own set of tables instead of sharing.
 **Simple:** Detached houses versus flats: more privacy, but far more roofs to repair.
+
+### high availability (HA)
+**Meaning:** Designing a database setup so it keeps serving when a server fails, typically with standby copies, failure detection and automatic failover. It is measured by how much downtime and data loss are acceptable.
+**Usage:** "One primary and no standby isn't high availability, a dead disk takes us down."
+**Related:** failover, replication, recovery time objective, quorum
+**Plain:** The system stays usable even when one machine breaks, because another is ready to take over.
+**Simple:** A hospital has a backup generator that starts when the power cuts out, so the machines keep running.
+
+### cluster node (database node)
+**Meaning:** One database server instance that belongs to a cluster. Depending on the design it may hold a full copy, one shard of the data, or only process queries, and it has a role such as primary or replica.
+**Usage:** "Node three is lagging, take it out of the read pool until it catches up."
+**Related:** cluster, primary, replica, coordinator node
+**Plain:** One of the computers that together make up a larger database.
+**Simple:** One rower in a boat crew. The boat moves as a team, but each seat can be pointed at and replaced.
+
+### cluster
+**Meaning:** A group of database servers managed together so they act as one service, for availability, more read capacity or spreading data across machines. In PostgreSQL the word also means the set of databases run by one server instance.
+**Usage:** "The cluster has one primary and two replicas, and clients connect through a single address."
+**Related:** cluster node, replication, sharding, failover
+**Plain:** Several database computers working together so that, from outside, they look like one.
+**Simple:** A taxi company has many cars but one phone number, and you don't care which car picks you up.
+
+### availability zone (multi-AZ)
+**Meaning:** An isolated data center location within a cloud region, with its own power and networking. A multi-AZ database keeps a standby or replicas in another zone, so one zone's outage doesn't take the data down.
+**Usage:** "Turn on multi-AZ, otherwise the standby sits in the same building as the primary."
+**Related:** region, standby, synchronous replication, failover
+**Plain:** A separate building or group of buildings of a cloud provider. Keeping a copy in a second one protects against a local outage.
+**Simple:** You keep a spare house key with a friend across town, not under your own doormat.
+
+### single point of failure (SPOF)
+**Meaning:** Any one component whose loss stops the database service, such as the only primary without a standby, a lone connection proxy or one storage volume. It is removed by adding redundancy and testing that takeover works.
+**Usage:** "We replicated the database, but the single pooler in front of it is still a SPOF."
+**Related:** high availability, redundancy, failover, connection pooler
+**Plain:** One part that everything depends on. If it breaks, the whole thing stops.
+**Simple:** A house with one bridge to the mainland: if the bridge closes, nobody gets in or out.
+
+### consensus
+**Meaning:** How database replicas agree on a single order of changes, and on who leads, even when some nodes fail or messages are delayed. A change counts as committed once enough members have durably accepted it.
+**Usage:** "Writes go through consensus, so losing one of three nodes doesn't lose committed data."
+**Related:** Raft, Paxos, quorum, leader election
+**Plain:** The copies of the data agree among themselves what happened and in which order, so they don't end up telling different stories.
+**Simple:** Club members keep their own minutes, and a decision only counts once most of them have written down the same thing.
+
+### Raft
+**Meaning:** A consensus algorithm in which the members elect a leader that appends changes to a replicated log. An entry is committed once a majority has stored it. Several distributed databases and coordination stores use it.
+**Usage:** "Each range is its own Raft group, so a node failure only triggers elections for the ranges it led."
+**Related:** consensus, leader election, replication log, quorum
+**Plain:** A set of rules by which several computers pick one boss and keep identical records, even if some of them fail.
+**Simple:** A group chooses one note taker. Everyone copies their notes, and if the note taker leaves, they vote for a new one.
+
+### majority vote (odd number of nodes)
+**Meaning:** The rule that more than half of the voting members must agree before a leader is chosen or a write is committed. Clusters usually have an odd number of voters, since an extra even member adds no fault tolerance.
+**Usage:** "Four nodes still only survive one failure, so run three or five for the majority vote."
+**Related:** quorum, split brain, consensus, witness
+**Plain:** More than half must say yes. This stops two separate halves from both thinking they are in charge.
+**Simple:** Three friends pick a film. Any two can decide, and there can never be two winning choices at once.
+
+### witness (arbiter)
+**Meaning:** A cluster member that votes in elections or quorum decisions but holds no full copy of the data and serves no queries. It breaks ties cheaply, though it adds no extra copy to recover from.
+**Usage:** "Put a witness in a third zone so the two data nodes can tell who is cut off."
+**Related:** quorum, split brain, failover, majority vote
+**Plain:** A small extra server that only helps decide who is in charge. It keeps none of the actual data.
+**Simple:** A referee plays for neither team but settles who has the ball.
+
+### network partition
+**Meaning:** A network fault that splits a database cluster into groups that cannot reach each other although the nodes may still be running. The system must then refuse some requests or risk copies that disagree.
+**Usage:** "During the network partition the minority side stopped accepting writes, which is exactly what we want."
+**Related:** split brain, CAP theorem, quorum, fencing
+**Plain:** The connection between servers breaks, so some can no longer hear the others even though all are still on.
+**Simple:** Two shop branches lose their phone line and both keep selling the same last item.
+
+### heartbeat (failure detector)
+**Meaning:** A small message sent at regular intervals between database nodes or to a monitor. If none arrives within a timeout, the node is suspected dead, which may start a failover. Silence can also mean it is only slow or unreachable.
+**Usage:** "The heartbeat timeout is too short, a long pause on the primary already triggers failover."
+**Related:** failover, timeout, false failover, health check
+**Plain:** A regular "I'm still here" signal. When it stops, the others assume something is wrong.
+**Simple:** A night guard radios in every ten minutes, and a missed call sends someone to check.
+
+### false failover (flapping)
+**Meaning:** A failover started although the primary was healthy, for example because of a network blip or a long stall. Flapping is when roles switch back and forth repeatedly, causing dropped connections and a risk of data loss.
+**Usage:** "The cluster is flapping between the two nodes, raise the detection timeout."
+**Related:** heartbeat, failover, split brain, fencing
+**Plain:** The system wrongly decides the main server died and hands its job to another, sometimes again and again.
+**Simple:** A smoke alarm that goes off for toast, and everyone keeps running outside and back in.
+
+### switchover (planned failover)
+**Meaning:** A deliberate exchange of roles between primary and standby, usually for maintenance. Writes are paused, the standby catches up completely and is promoted, so no committed data should be lost.
+**Usage:** "We'll do a switchover to the standby, patch the old primary and switch back next week."
+**Related:** failover, failback, rolling upgrade, replication lag
+**Plain:** The team moves the main job to the backup server on purpose and in order, for example to update the first one.
+**Simple:** A shift change at work: the outgoing person briefs the next one before leaving.
+
+### failback
+**Meaning:** Moving the primary role back to the original server or site after a failover. The old primary must first be resynchronized or rebuilt, because it may be missing new changes or hold ones the others never received.
+**Usage:** "Don't rush the failback, the old primary has to be rewound and caught up first."
+**Related:** failover, switchover, pg_rewind, replica rebuild
+**Plain:** Going back to the usual main server once it has been repaired and brought up to date.
+**Simple:** After the road works end, traffic returns from the detour, but only once the old road is finished.
+
+### data loss on failover
+**Meaning:** Committed changes that had not yet reached the promoted replica and therefore vanish when it takes over. It is a risk with asynchronous replication. Synchronous replication reduces it at the price of slower commits.
+**Usage:** "We lost the last two seconds of orders in the failover because replication was asynchronous."
+**Related:** asynchronous replication, synchronous replication, recovery point objective, replication lag
+**Plain:** The backup takes over but hadn't received the newest changes yet, so those are gone.
+**Simple:** You photocopy your notebook every evening. If it gets lost at noon, the morning's notes are missing from the copy.
+
+### replication topology
+**Meaning:** The arrangement of which database servers send changes to which, such as one primary with several replicas, a cascading chain or multiple primaries. It affects lag, failover options and whether write conflicts can happen.
+**Usage:** "Draw the replication topology before failover day, half of us think replica two feeds replica three."
+**Related:** cascading replication, multi-primary, primary, replica
+**Plain:** The map of which copy of the database gets its updates from which.
+**Simple:** A phone tree shows who calls whom, so news reaches everyone without one person calling them all.
+
+### statement-based vs row-based replication
+**Meaning:** Statement-based replication sends the SQL that ran, and the replica runs it again. Row-based replication sends the changed rows. Statements can be compact but give different results with nondeterministic functions, while row changes are predictable and often larger.
+**Usage:** "Switch the binlog to row format, UUID() in that insert isn't safe with statement-based replication."
+**Related:** binary log, logical replication, deterministic function, replication lag
+**Plain:** A copy can be kept up to date by repeating the commands or by sending over what actually changed.
+**Simple:** You can tell a friend "roll the dice" or "I got a five". Only the second gives them your result.
+
+### replication broken (replication stopped)
+**Meaning:** A state in which a replica no longer receives or applies changes, for example after an apply error, a lost connection or missing log files. Its data goes stale while it may still answer reads.
+**Usage:** "Replication is broken on the reporting replica, it stopped on a duplicate key last night."
+**Related:** replication lag, replica rebuild, replication slot, monitoring
+**Plain:** The copy stopped getting updates. It still looks fine but shows more and more outdated information.
+**Simple:** A station clock that has frozen still shows a time, just not the right one.
+
+### replica rebuild (reseeding)
+**Meaning:** Replacing a replica's data with a fresh copy from the primary or a backup and then resuming replication. It is used when the replica has diverged, is corrupted or needs log files that no longer exist.
+**Usage:** "The logs it needs are already deleted, so we have to reseed the replica."
+**Related:** base backup, replication, WAL archive, pg_basebackup
+**Plain:** Throwing away a broken copy and making a new one from a good source, then letting it follow changes again.
+**Simple:** Your copy of the recipe book is full of mistakes, so you photocopy the original again instead of fixing each page.
+
+### replication conflict (canceling statement due to conflict with recovery)
+**Meaning:** On a PostgreSQL standby, incoming changes can remove row versions or take locks that a running read query still needs. After a configurable delay the standby cancels the query so replication can continue.
+**Usage:** "The long report keeps dying on the replica with a recovery conflict, raise max_standby_streaming_delay or turn on hot_standby_feedback."
+**Related:** hot_standby_feedback, vacuum, replication lag, MVCC
+**Plain:** A slow search on a copy gets stopped because the copy needs to apply newer changes.
+**Simple:** You're still reading the old poster when the staff must put up the new one, and eventually they take it down.
+
+### Group Replication and Galera (InnoDB Cluster)
+**Meaning:** Two systems that keep several MySQL-family servers in step, checking transactions for conflicts across members at commit. MySQL's InnoDB Cluster is built on Group Replication, while Galera is used by MariaDB and Percona XtraDB Cluster.
+**Usage:** "With Galera a commit can fail on conflict, so the app has to retry it."
+**Related:** multi-primary, quorum, certification, MySQL Router
+**Plain:** Add-ons that let several MySQL servers work as one team and agree on changes, so one can fail without stopping the service.
+**Simple:** A few clerks share one booking list and check each new entry with each other before it counts.
+
+### Always On availability groups
+**Meaning:** A SQL Server feature that replicates a chosen set of databases from a primary replica to secondary replicas and fails them over together. Secondaries can be synchronous or asynchronous and may serve reads.
+**Usage:** "Add the new database to the availability group, or it stays behind after a failover."
+**Related:** listener, synchronous commit, failover cluster, log shipping
+**Plain:** SQL Server's way of keeping live copies of several databases on other machines, which can take over as one package.
+**Simple:** When a family moves to the spare apartment, everyone moves together, so no child is left behind.
+
+### Oracle RAC and Data Guard
+**Meaning:** RAC (Real Application Clusters) runs several Oracle instances on different servers against one shared database, covering server failure. Data Guard keeps separate standby databases up to date, covering loss of storage or a whole site.
+**Usage:** "RAC won't save us if the storage dies, that's what the Data Guard standby is for."
+**Related:** shared-disk architecture, standby database, redo log, failover
+**Plain:** Two Oracle safety tools. One lets several computers serve the same data, the other keeps a second copy elsewhere.
+**Simple:** RAC is two cashiers sharing one cash register drawer. Data Guard is a second drawer kept up to date in another shop.
+
+### pgpool-II
+**Meaning:** Middleware that sits between applications and PostgreSQL servers. It can pool connections, send read queries to replicas, and detect a failed server and run failover scripts.
+**Usage:** "Pgpool-II sent the SELECT to a lagging replica, so the user didn't see their own change."
+**Related:** PgBouncer, connection pooling, load balancing, replication
+**Plain:** A go-between in front of Postgres that shares connections and spreads the reading work over copies.
+**Simple:** A receptionist who sends callers with questions to whichever colleague is free, but change requests always to the manager.
+
+### active-active vs active-passive
+**Meaning:** In active-passive, one server or site takes the writes and another waits to take over. In active-active, several serve traffic at once, which uses the hardware better but requires a way to prevent or resolve conflicting writes.
+**Usage:** "We stayed active-passive, nobody wanted to write conflict resolution for the order table."
+**Related:** multi-primary, failover, conflict resolution, standby
+**Plain:** Either one server works while a spare waits, or several work at the same time and must stay in agreement.
+**Simple:** One driver with a sleeping co-driver, compared with two delivery vans that must not deliver the same parcel twice.
+
+### region failover
+**Meaning:** Switching the database service to a copy in another geographic region after a major outage. Cross-region replication is usually asynchronous, so recent writes may be lost, and applications, secrets and addresses have to move too.
+**Usage:** "The region failover promoted the database in minutes, but the app still pointed at the old address."
+**Related:** disaster recovery, availability zone, asynchronous replication, recovery point objective
+**Plain:** If a whole area of a cloud provider goes down, a copy in a far-away location takes over.
+**Simple:** A company whose city office floods moves work to its office in another country, where the files were copied.
+
+### data locality (co-location)
+**Meaning:** Placing rows that are used together on the same node, typically by sharding related tables on the same key. Joins and transactions can then run on one node without moving data over the network.
+**Usage:** "Shard orders and order items by customer ID so they're co-located."
+**Related:** shard key, distributed join, reference table, sharding
+**Plain:** Keeping pieces of information that belong together on the same computer, so nothing has to be fetched from elsewhere.
+**Simple:** You store the teapot, cups and tea in one cupboard instead of three rooms.
+
+### reference table (broadcast table)
+**Meaning:** A small, rarely changing table that a distributed database copies in full to every node, such as countries or product types. Any shard can join against it locally.
+**Usage:** "Make currencies a reference table, then the join doesn't need a shuffle."
+**Related:** data locality, distributed join, sharding, lookup table
+**Plain:** A small list that every server keeps its own copy of, because they all need to look things up in it.
+**Simple:** Every classroom hangs up the same times table poster instead of sending pupils to one shared room.
+
+### tenant ID as shard key
+**Meaning:** Using the customer organization's ID to decide which shard its rows live on. Queries for one customer stay on one node, but a very large customer can overload its shard and reports across customers must visit all shards.
+**Usage:** "Tenant ID as shard key works until one tenant is half of our traffic."
+**Related:** multitenancy, shard key, hot shard, data locality
+**Plain:** All data of one client company is kept together on one server.
+**Simple:** A storage firm gives each family's boxes one room, which is tidy until one family owns half the boxes.
+
+### global unique ID (Snowflake ID, ULID)
+**Meaning:** An identifier that many machines can create without asking a central counter and without clashing, such as a UUID, ULID or Snowflake ID. The last two start with a timestamp, so new keys sort roughly by creation time.
+**Usage:** "Auto increment won't work across shards, use ULIDs."
+**Related:** UUID, auto increment, sequence, sharding
+**Plain:** An ID that any server can make up on its own and still be practically sure no other one uses it.
+**Simple:** A ticket number made of the date, the counter's number and a running count can't match one from another counter.
+
+### clock skew
+**Meaning:** The difference between the clocks of database servers. It can make later writes look older, upset last-write-wins conflict resolution and expire leases at the wrong time, so time synchronization is monitored.
+**Usage:** "The newer update got overwritten because of clock skew between the two primaries."
+**Related:** NTP, last write wins, hybrid logical clock, logical clock
+**Plain:** Computers don't agree exactly on what time it is, which can mix up the order of events.
+**Simple:** Two friends date their notes with watches a few minutes apart, so the reply can appear older than the question.
+
+### hybrid logical clock (HLC)
+**Meaning:** A timestamp that combines the server's physical time with a logical counter. It stays close to real time while still ordering causally related events correctly despite moderate clock differences. Some distributed databases use it to order transactions.
+**Usage:** "HLC timestamps keep cause before effect even when one node's clock runs slow."
+**Related:** clock skew, Lamport timestamp, happens-before, MVCC
+**Plain:** A time stamp with an extra counter, so events that depend on each other keep the right order.
+**Simple:** If a letter you receive is dated later than your own clock, you date your reply just after it, not before.
+
+### happens-before
+**Meaning:** The ordering that says one operation could have influenced another, for example a write that a client saw before writing again. Operations with no such link are concurrent, and replicas may need a rule to merge them.
+**Usage:** "Neither update happens-before the other, so the database reports both versions as a conflict."
+**Related:** causal consistency, vector clock, Lamport timestamp, conflict resolution
+**Plain:** A way to say which change came first because the later one knew about it.
+**Simple:** An answer must come after its question, but two people talking in separate rooms have no clear order.
+
+### CRDT (conflict-free replicated data type)
+**Meaning:** A data structure whose concurrent updates can be merged so that all replicas that have seen the same updates end in the same state, without coordination. Some multi-region and key-value databases offer them for counters, sets and maps.
+**Usage:** "Use a CRDT counter for likes, then both regions can increment and still agree."
+**Related:** eventual consistency, multi-primary, conflict resolution, vector clock
+**Plain:** Data designed so copies changed in different places can always be combined into one agreed result.
+**Simple:** Two helpers each keep their own tally of visitors, and the total is both tallies added, whoever reports first.
+
+### quorum write failure (not enough replicas)
+**Meaning:** A write rejected or reported as uncertain because fewer copies than required confirmed it. Some copies may still have stored it, so the client should treat the outcome as unknown and retry safely.
+**Usage:** "Two replicas were down and writes failed with not enough replicas, so check the consistency level."
+**Related:** quorum, replication factor, idempotency, consistency level
+**Plain:** The save is refused because too few of the copies answered. It might still have reached some of them.
+**Simple:** A contract needs two of three signatures. With only one available, it doesn't count, though that one signature is on the paper.
+
+### session consistency
+**Meaning:** A guarantee scoped to one client's session: it reads its own writes and doesn't see data go backward between reads. Other clients may still see older values for a while.
+**Usage:** "Session consistency is enough here, users only need to see their own changes right away."
+**Related:** read-your-writes, monotonic reads, eventual consistency, session token
+**Plain:** You always see your own latest changes, even if others see them a bit later.
+**Simple:** After you rearrange your desk you see it instantly, while a colleague's photo of it is still from this morning.
+
+### consistency boundary
+**Meaning:** The set of data that must change together and obey its rules at every commit, usually what one transaction covers. Data outside the boundary can be updated later and is allowed to lag.
+**Usage:** "Order and order lines are inside one consistency boundary, the search index isn't."
+**Related:** transaction, aggregate, eventual consistency, transactional outbox
+**Plain:** The line around the pieces of data that must always match each other at once.
+**Simple:** Your bank moves money out and in as one step, but the printed statement can arrive next week.
+
+### split shard vs merge shard (range split)
+**Meaning:** Splitting divides a shard or key range into smaller ones when it grows too large or busy. Merging combines small or quiet neighbors to cut overhead. Both move ownership of data while the system keeps serving.
+**Usage:** "The range split itself automatically once that customer's data grew past the size limit."
+**Related:** sharding, rebalancing, hot shard, range partitioning
+**Plain:** Cutting an overfull part of the data in two, or joining two half-empty parts.
+**Simple:** A phone book volume that gets too thick becomes two, A to K and L to Z.
+
+### distributed join (data shuffle)
+**Meaning:** A join whose matching rows sit on different nodes, so rows are repartitioned by the join key or one side is sent to all nodes. The network transfer often dominates the query's cost.
+**Usage:** "The plan shows a shuffle of both big tables, co-locate them on customer ID."
+**Related:** data locality, reference table, broadcast join, shard key
+**Plain:** Combining two lists that are spread over several computers, which means sending data back and forth.
+**Simple:** To match socks split between two houses, someone has to carry socks across town first.
+
+### coordinator node
+**Meaning:** The node that receives a distributed query, decides which nodes hold the needed data, sends them parts of the work and combines the results. Depending on the system it is a dedicated server or whichever node the client contacted.
+**Usage:** "The coordinator ran out of memory sorting the rows every shard sent back."
+**Related:** scatter-gather, sharding, cluster node, query planner
+**Plain:** The server that takes your question, asks the others for their parts and puts the answer together.
+**Simple:** A quiz team captain hands out questions to teammates and writes down the final sheet.
+
+### shared-nothing architecture
+**Meaning:** A design where every node has its own processors, memory and disks and owns part of the data, communicating only over the network. It scales out by adding nodes, but cross-node queries and rebalancing cost extra.
+**Usage:** "It's shared-nothing, so adding nodes means moving data around."
+**Related:** sharding, shared-disk architecture, MPP, rebalancing
+**Plain:** Each computer in the group keeps and handles its own share of the data and borrows nothing from the others.
+**Simple:** Market stalls each with their own stock and cash box: more stalls serve more people, but no stall has everything.
+
+### shared-disk architecture
+**Meaning:** A design where several database servers with separate memory access the same storage. Any node can read any data, but the nodes must coordinate locks and cached pages.
+**Usage:** "With shared-disk you can add a compute node without moving data, but watch the cache coordination."
+**Related:** Oracle RAC, shared-nothing architecture, cache coherence, distributed lock
+**Plain:** Several computers work on one common set of stored data and have to avoid stepping on each other.
+**Simple:** Roommates with separate rooms but one fridge: anyone can reach everything, so they leave notes on what's being used.
+
+### separation of storage and compute
+**Meaning:** An architecture where query processing runs on machines that are separate from a shared storage service. Each side can be resized on its own, and compute can be stopped while the data stays.
+**Usage:** "Storage and compute are separate here, so pause the cluster at night and pay only for the data."
+**Related:** serverless database, object storage, autoscaling, cloud data warehouse
+**Plain:** The part that stores information and the part that works on it are rented and sized separately.
+**Simple:** Your photos stay in online storage while you use a small or powerful computer depending on the editing job.
+
+### MPP (massively parallel processing)
+**Meaning:** A way of running analytical queries in which many nodes each work on their own slice of the data at the same time and the partial results are combined. Many data warehouses work this way.
+**Usage:** "The warehouse is MPP, so a skewed distribution key leaves one node doing all the work."
+**Related:** data warehouse, distributed join, data skew, column store
+**Plain:** A huge question is split among many computers that work side by side and then pool their answers.
+**Simple:** A hundred people each count the ballots from one box, then add up their numbers.
+
+### change data capture (CDC)
+**Meaning:** Reading the inserts, updates and deletes made in a database, often from its transaction log, and passing them to other systems. It keeps warehouses, caches and search indexes current without repeated full exports.
+**Usage:** "We use CDC to feed the warehouse, so there's no nightly dump anymore."
+**Related:** Debezium, logical decoding, event stream, transaction log
+**Plain:** Noticing every change in a database and forwarding it to other places that need to know.
+**Simple:** Instead of recopying the whole address book, you send around only the entries that changed today.
+
+### Debezium
+**Meaning:** An open source change data capture platform that reads database transaction logs and emits row changes as events. It is commonly run with Apache Kafka and has connectors for several databases.
+**Usage:** "Debezium picks up the outbox rows and publishes them to Kafka."
+**Related:** change data capture, Apache Kafka, Kafka Connect, transactional outbox
+**Plain:** A free tool that watches a database and announces each change to other programs.
+**Simple:** A news ticker for your data: whenever a record is added or altered, a short message goes out.
+
+### message queue
+**Meaning:** A service between producers and consumers that holds messages until they are processed. Next to a database it takes slow or bursty work off the request path so writes happen at a steady rate.
+**Usage:** "Put the exports on a message queue so they don't hammer the database all at once."
+**Related:** queue table, transactional outbox, backpressure, consumer
+**Plain:** A waiting line for tasks or notes, worked through one by one when there is time.
+**Simple:** Orders clipped to a rail in a café wait there until the barista gets to them.
+
+### backpressure
+**Meaning:** Signaling writers to slow down when the database cannot keep up, for example by bounding queues, limiting connections or stalling writes while compaction catches up. Without it, backlogs and timeouts pile up.
+**Usage:** "The import has no backpressure, it just keeps opening connections until the database falls over."
+**Related:** write stall, connection pooling, rate limiting, message queue
+**Plain:** When the receiver is too busy, the sender is made to wait instead of piling on more.
+**Simple:** A highway on-ramp light lets cars in one at a time so the road doesn't jam.
+
+### autoscaling
+**Meaning:** Automatically adding or removing database compute capacity or read replicas based on load. It handles changing demand, but new nodes take time to start and warm up, and write capacity is usually harder to scale.
+**Usage:** "Autoscaling added two readers, but the writer is still the bottleneck."
+**Related:** read replica, serverless database, horizontal scaling, connection routing
+**Plain:** The system gives itself more computing power when busy and less when quiet.
+**Simple:** A supermarket opens extra checkouts when lines grow and closes them later.
+
+### connection routing (reader endpoint)
+**Meaning:** Directing each database connection to a suitable server, for example through a writer address for the primary and a reader endpoint that spreads connections over replicas. Reads sent to replicas may be slightly stale.
+**Usage:** "Point the reporting job at the reader endpoint, not at the primary."
+**Related:** read/write splitting, proxy, load balancing, replication lag
+**Plain:** One address for changing data and another for just reading, so the work is spread over several servers.
+**Simple:** A bank has one window for paying in money and several others for checking balances.
+
+### rolling upgrade (node by node update)
+**Meaning:** Updating a database cluster one member at a time while the others keep serving. Replicas go first, then the primary after a switchover, and old and new versions must be able to work together during the process.
+**Usage:** "Do a rolling upgrade, replicas first, then switch over and patch the old primary."
+**Related:** switchover, high availability, logical replication, maintenance window
+**Plain:** Updating servers one after another so the service never has to close completely.
+**Simple:** Repainting a parking garage one floor at a time while cars keep using the others.
+
+### capacity planning
+**Meaning:** Estimating how data volume, memory needs, connections and query load will grow, and providing hardware or cloud capacity before limits are hit. It rests on measured trends and on load tests.
+**Usage:** "Capacity planning says the disk is full in five months at this growth rate."
+**Related:** monitoring, load testing, scaling, storage growth
+**Plain:** Working out ahead of time how big and fast the database needs to be, so it doesn't run out of room.
+**Simple:** Parents buy a coat one size up because they can see how fast the child is growing.
+
+### vertical partitioning
+**Meaning:** Splitting data by columns or tables instead of rows, for example moving large or rarely read columns into a separate table, or giving a group of tables its own database. It keeps hot rows small or spreads load.
+**Usage:** "Move the bio and avatar blob into a side table, that's vertical partitioning and the hot rows get much smaller."
+**Related:** horizontal partitioning, sharding, normalization, TOAST
+**Plain:** Cutting a table lengthwise, so often used fields are kept apart from bulky or rarely used ones.
+**Simple:** You keep your everyday cards in your wallet and the passport in a drawer.
+
+### multi-region latency
+**Meaning:** The delay added when database nodes in distant regions must communicate. A write that waits for confirmation from another region takes at least one network round trip, which no tuning can remove.
+**Usage:** "Synchronous commit across continents means multi-region latency on every single write."
+**Related:** round-trip time, synchronous replication, quorum, data locality
+**Plain:** Servers far apart take longer to agree, so saving something can feel slower.
+**Simple:** Agreeing on a date by postcard with a friend overseas takes far longer than asking your neighbor.
+
+### CQRS (command query responsibility segregation)
+**Meaning:** A design that uses one model for changes and a separate one for reads, often with its own tables or database shaped for the queries. The read side is typically updated afterward and can lag.
+**Usage:** "With CQRS the dashboard reads from its own denormalized table and doesn't touch the order schema."
+**Related:** event sourcing, materialized view, read model, eventual consistency
+**Plain:** Writing data and looking it up are handled by two separate arrangements, each built for its job.
+**Simple:** A shop records sales in the register but shows customers a separate price board made from that data.
+
+### event sourcing
+**Meaning:** Storing every state change as an immutable event and computing current state by replaying them, often with snapshots to save time. The database keeps full history, but queries usually need separately built read tables.
+**Usage:** "We use event sourcing for accounts, so we can rebuild the balance as of any date."
+**Related:** event table, CQRS, snapshot, projection
+**Plain:** Instead of saving only how things are now, you save every step that led there.
+**Simple:** A chess score sheet lists each move, and replaying them gives you the board at any point.
+
+### chaos testing (fault injection)
+**Meaning:** Deliberately causing failures, such as killing a database node, delaying the network or filling a disk, to check that failover and recovery behave as expected. It is done with a limited blast radius and a way to stop.
+**Usage:** "We killed the primary in staging and found the app never reconnects, that's why we do fault injection."
+**Related:** failover, resilience, high availability, staging environment
+**Plain:** Breaking things on purpose, in a controlled way, to see whether the system recovers.
+**Simple:** A fire drill: you rehearse the emergency on a calm day to find the stuck door.

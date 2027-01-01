@@ -580,3 +580,164 @@
 **Related:** double extortion, ransomware-as-a-service (RaaS), Dark-web monitoring, ransomware negotiation
 **Plain:** A criminal web page that lists victims and threatens to publish their stolen files.
 **Simple:** A blackmailer's shop window, with one sample photo and a ticking clock.
+
+### observable
+**Meaning:** Any item seen in data, such as an IP address, domain, hash, file name or email address, whether or not it is bad. It becomes an indicator only once there is a reason to tie it to malicious activity.
+**Usage:** "Add all the addresses as observables, but don't mark them as IOCs until we've checked."
+**Related:** IOC, artifact extraction (observable extraction), enrichment, sighting (STIX sighting)
+**Plain:** Any detail you noticed, which may or may not turn out to matter.
+**Simple:** Every license plate a witness wrote down is an observation. Only the getaway car's plate points to the crime.
+
+### threat hunting vs threat intelligence
+**Meaning:** Threat hunting searches your own systems for signs of attackers. Threat intelligence studies adversaries, their goals and methods, mostly from outside sources. Intelligence suggests what to hunt for, and hunt findings feed back into intelligence.
+**Usage:** "Intel says the group abuses scheduled tasks, so hunting checks whether that's happening here."
+**Related:** threat hunting, threat intelligence, hunting hypothesis, TTPs
+**Plain:** Intelligence is learning about the attackers. Hunting is searching your own computers for them.
+**Simple:** One person reads about how local pickpockets work. The other checks pockets and watches the crowd at your own event.
+
+### threat bulletin (flash alert, CISA advisory)
+**Meaning:** A short, time-sensitive notice about attacks happening now, with affected products, indicators and mitigations. The usual response is to check exposure, search logs for past signs, apply mitigations and record what was done.
+**Usage:** "A flash alert just came in about our VPN model, check the version and search back thirty days."
+**Related:** security advisory, KEV catalog (Known Exploited Vulnerabilities, CISA KEV), IOC, CERT
+**Plain:** An urgent warning that attacks are under way, saying what to check and do.
+**Simple:** A text alert about a storm heading your way: look at your windows now, not next week.
+
+### exploited in the wild
+**Meaning:** Said of a vulnerability that attackers are already using against real targets, not just in research. It raises patching priority sharply and means teams should also check whether they were hit before the patch.
+**Usage:** "It's exploited in the wild, so patching isn't enough, look for signs of compromise too."
+**Related:** KEV catalog (Known Exploited Vulnerabilities, CISA KEV), zero-day, proof-of-concept exploit (PoC), virtual patching
+**Plain:** Real attackers are using this weak spot right now.
+**Simple:** Not "this lock could be picked" but "burglars are picking this lock on your street this week".
+
+### proof-of-concept exploit (PoC)
+**Meaning:** Code or a description showing that a vulnerability can really be exploited. Once it is public, attempts usually become more likely, so defenders speed up patching and study it to learn what traces an attack would leave.
+**Usage:** "A public PoC dropped this morning, expect scanning and move the patch window up."
+**Related:** exploit, exploited in the wild, vulnerability, EPSS (Exploit Prediction Scoring System)
+**Plain:** A demonstration that a weak spot can actually be used, which others may copy.
+**Simple:** A video showing how to open a certain bike lock: you replace yours sooner, and you know what a thief would be doing.
+
+### cybercriminal (financially motivated actor)
+**Meaning:** An attacker or group after money, through ransomware, data extortion, fraud or selling access and stolen data. They tend to go for whatever pays with the least effort, which tells defenders which paths to harden and monitor first.
+**Usage:** "This looks financially motivated, so expect them to go after backups and payment systems."
+**Related:** ransomware affiliate, threat actor, business email compromise, MaaS (malware-as-a-service)
+**Plain:** Someone who breaks into computers to make money.
+**Simple:** A thief who takes the cash and the jewelry, not your diary, and picks the house with the easiest door.
+
+### script kiddie
+**Meaning:** A dismissive term for an unskilled attacker who runs ready-made tools without understanding them. Their activity is often noisy and easy to spot, but it can still cause real damage on unpatched or poorly configured systems.
+**Usage:** "The scan is loud script kiddie stuff, but check that none of it actually landed."
+**Related:** threat actor, exploit kit, vulnerability scanner (Nessus, Qualys, OpenVAS), reconnaissance
+**Plain:** A slang name for a beginner who attacks using tools made by others.
+**Simple:** Someone throwing rocks at windows isn't a master burglar, but a broken window is still broken.
+
+### ransomware affiliate
+**Meaning:** A criminal who uses a ransomware group's tools and infrastructure to break into victims and shares the ransom with the operators. Affiliates differ in how they get in and move around, so the same ransomware can follow different attack paths.
+**Usage:** "Same encryptor as last time, but a different affiliate, the intrusion steps don't match."
+**Related:** MaaS (malware-as-a-service), ransomware, initial access broker, double extortion
+**Plain:** A partner in a ransomware business: one side supplies the locking software, the other breaks in and uses it.
+**Simple:** Like a franchise: headquarters supplies the product and brand, and each local operator runs things their own way.
+
+### underground forum (Telegram channel)
+**Meaning:** Online places, including closed forums and messaging channels, where criminals trade network access, stolen credentials, tools and leaked data. Intelligence teams monitor them, usually through a vendor, for mentions of their organization and treat claims with caution.
+**Usage:** "Our monitoring vendor saw someone selling VPN access that sounds like us, verify before we panic."
+**Related:** initial access broker, credential leak monitoring (Have I Been Pwned), infostealer, combo list
+**Plain:** Hidden or invite-only online places where criminals buy and sell stolen things.
+**Simple:** A back-alley market: sellers boast and sometimes lie, but if your house key is on the table, you change the lock.
+
+### credential leak monitoring (Have I Been Pwned)
+**Meaning:** Checking whether an organization's accounts or passwords appear in breach data or stealer logs, then forcing resets and revoking sessions. Have I Been Pwned offers email and domain search and a way to check passwords without sending them.
+**Usage:** "Three staff addresses showed up in a new leak, reset them and check their sign-ins."
+**Related:** infostealer, credential stuffing, combo list, MFA (multi-factor authentication)
+**Plain:** Watching for your company's logins turning up in stolen data, so you can change them first.
+**Simple:** Checking a list of found keys to see whether one fits your door, then changing that lock.
+
+### combo list
+**Meaning:** A compiled file of username or email and password pairs from many leaks and stealer logs, used for credential stuffing. Defenders expect bursts of logins across many accounts and answer with MFA, rate limits and resets for exposed users.
+**Usage:** "Those failed logins are a combo list run, one attempt per account from rotating addresses."
+**Related:** credential stuffing, password spraying, credential leak monitoring (Have I Been Pwned), rate limiting
+**Plain:** A big list of stolen usernames with passwords that attackers try on other websites.
+**Simple:** A thief with a bucket of old keys trying each on many doors, hoping people never changed their locks.
+
+### threat group naming (Storm, Bear, Panda)
+**Meaning:** Vendors name attacker groups with their own schemes, such as animals for country links or weather terms like Storm for groups under study. Names from different vendors may overlap only partly, so analysts don't treat them as exact equivalents.
+**Usage:** "That Bear and this Blizzard probably overlap, but don't merge them in the case without evidence."
+**Related:** attribution, MITRE ATT&CK group (G-number), threat actor, activity cluster
+**Plain:** Security companies give attacker groups nicknames, and each company uses its own system.
+**Simple:** One newspaper calls a burglar "the Night Cat", another "the Roof Man". It may or may not be the same person.
+
+### MITRE ATT&CK group (G-number)
+**Meaning:** An ATT&CK entry for a tracked adversary, with an ID such as G0016, associated names, and techniques and software reported in public sources. Teams use these pages to prioritize detections, knowing they reflect only what has been published.
+**Usage:** "Pull the techniques from that G-number page and compare them with our detection coverage."
+**Related:** MITRE ATT&CK, TTPs, threat group naming (Storm, Bear, Panda), detection coverage
+**Plain:** A public profile of a known attacker group, listing the methods it has been seen using.
+**Simple:** A sports scouting card: the team's usual moves, based on matches people have watched, not everything they can do.
+
+### victimology
+**Meaning:** The study of whom an attacker targets, by sector, region, size or role, and why. It helps judge motive, supports attribution and tells a team whether a campaign is likely to come their way.
+**Usage:** "The victimology is all logistics firms, so this one is worth a hunt for us."
+**Related:** attribution, threat actor, threat model, cybercriminal (financially motivated actor)
+**Plain:** Looking at who gets attacked to understand the attacker and guess who might be next.
+**Simple:** If only bakeries on one street are being robbed and you own a bakery there, you pay attention.
+
+### Shodan (Censys)
+**Meaning:** Search engines that scan the internet and index exposed services, banners and certificates. Defenders use them to see what their own organization exposes and to find related attacker servers that share a certificate or configuration.
+**Usage:** "Search Censys for that certificate and see if other servers present it."
+**Related:** external attack surface management (EASM), certificate transparency (crt.sh), attack surface, banner grabbing
+**Plain:** Search engines for devices and servers on the internet rather than web pages.
+**Simple:** A list of which buildings on every street have open doors and what sign hangs on each. You look up your own first.
+
+### certificate transparency (crt.sh)
+**Meaning:** Public append-only logs of issued TLS certificates, searchable through sites such as crt.sh. Defenders watch them for lookalike domains prepared for phishing and pivot on names to uncover related attacker infrastructure.
+**Usage:** "crt.sh shows a certificate for a domain that looks like our login page, issued an hour ago."
+**Related:** TLS, typosquatting, brand protection (impersonation monitoring), Shodan (Censys)
+**Plain:** A public record of website security certificates. It can reveal a fake copycat site as it is being set up.
+**Simple:** If every new shop sign had to be registered publicly, you'd spot one copying your name before it opens.
+
+### urlscan.io
+**Meaning:** A web service that visits a submitted URL in a controlled browser and records screenshots, requests, domains and scripts, with a searchable history. Public scans are visible to others, so links containing tokens or personal data need a private option or none.
+**Usage:** "Don't scan that reset link publicly, it has the user's token in it."
+**Related:** URL analysis (link inspection), phishing, observable, Hybrid Analysis (public sandbox)
+**Plain:** A website that opens a suspicious link for you and shows what happened, without your computer visiting it.
+**Simple:** Sending a scout with a camera into a dubious shop and looking at the photos from outside.
+
+### AlienVault OTX
+**Meaning:** Open Threat Exchange, a community platform now run by LevelBlue, where users publish and subscribe to collections of indicators called pulses. Entries vary in quality and age, so teams vet them before alerting or blocking on them.
+**Usage:** "That domain is in an OTX pulse, but check when it was added and by whom."
+**Related:** IOC, threat intelligence feed, AbuseIPDB, MISP
+**Plain:** A free sharing site where people post signs of attacks they have seen.
+**Simple:** A community board of "watch out for this" notes: useful, but some are old or mistaken.
+
+### AbuseIPDB
+**Meaning:** A community database where people report IP addresses seen attacking or spamming, with categories and a confidence score, searchable by web and API. Shared and reassigned addresses mean a report is a clue, not proof.
+**Usage:** "AbuseIPDB shows many SSH brute force reports for that source, block it at the edge."
+**Related:** IP address (source and destination IP), enrichment, indicator false positive (shared hosting IP), AlienVault OTX
+**Plain:** A public list of internet addresses that others have complained about.
+**Simple:** Looking up a phone number that keeps calling and finding hundreds of people marked it as a scam.
+
+### Maltego
+**Meaning:** A graphical link analysis tool that maps relationships between domains, addresses, accounts, organizations and people, using transforms that query data sources. Investigators use it to expand infrastructure and show connections, within legal and privacy limits.
+**Usage:** "Put the phishing domain in Maltego and pivot on the registrar details and shared hosting."
+**Related:** pivoting, OSINT, certificate transparency (crt.sh), threat intelligence
+**Plain:** A program that draws a web of how online things are connected.
+**Simple:** The detective's wall with photos and string, except each click can go and fetch new pieces.
+
+### brand protection (impersonation monitoring)
+**Meaning:** Watching for lookalike domains, fake websites, social accounts and apps that misuse an organization's name, then blocking them internally, warning users and requesting takedowns. It catches phishing setups aimed at staff and customers.
+**Usage:** "Impersonation monitoring found a fake support account, file the takedown and block the link."
+**Related:** typosquatting, takedown, certificate transparency (crt.sh), phishing
+**Plain:** Looking out for impostors pretending to be your company online and getting them shut down.
+**Simple:** Spotting someone selling fake tickets with your theater's logo outside the door, and having them moved along.
+
+### indicator false positive (shared hosting IP)
+**Meaning:** A match on an indicator that also belongs to harmless activity, such as an IP address shared by many websites or a cloud service attackers briefly used. Blocking it breaks legitimate access, so indicators need context and expiry.
+**Usage:** "That IP is shared hosting, block the domain instead or we'll take out unrelated sites."
+**Related:** IOC, false positive, indicator expiry, allowlist
+**Plain:** An alarm or block that hits something innocent because it shares an address with something bad.
+**Simple:** One tenant in an apartment block is a scammer. Returning all mail to that street address punishes every neighbor.
+
+### sighting (STIX sighting)
+**Meaning:** A record that an indicator or other threat object was actually observed, with when, where and how often. In STIX, the standard format for sharing threat information, it is its own relationship object and helps show whether intelligence is still relevant.
+**Usage:** "Add a sighting in the platform, we saw that hash on two hosts this morning."
+**Related:** STIX, IOC, observable, threat intelligence platform
+**Plain:** A note saying "we really did see this", with the time and place.
+**Simple:** A wanted poster is a description. "Seen at the station on Tuesday at 5" is a sighting.

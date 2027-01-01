@@ -685,3 +685,381 @@
 **Related:** benchmarking methodology, performance portability, HPL / HPCG benchmarks, stencil computation
 **Plain:** A small stand-in for a huge program that behaves similarly. Experiments with it are quick and cheap.
 **Simple:** A test kitchen tries the new oven with one tray before the whole bakery switches.
+
+### thread
+**Meaning:** An independent path of execution inside one process, sharing that process's memory with other threads. Numerical codes start about one thread per core and give each a share of a loop or array.
+**Usage:** "Give every thread its own slice of the grid so they don't write to the same cells."
+**Related:** process, core (CPU core), OpenMP, thread pool (thread team)
+**Plain:** A thread is one worker inside a running program. Several of them can work on the same data at once.
+**Simple:** Several people filling in different rows of one shared wall chart.
+
+### process
+**Meaning:** A running program with its own private memory. In MPI codes each rank is usually a process, possibly on another node, and it can only get another rank's data through messages or explicit shared windows.
+**Usage:** "We launch 128 processes, and each one holds only its own part of the mesh."
+**Related:** rank, thread, distributed memory, process vs thread
+**Plain:** A process is a program in action with its own private notebook that others can't read directly.
+**Simple:** Neighbors in separate flats who have to ring the bell to pass anything over.
+
+### process vs thread
+**Meaning:** Processes have separate memory and exchange data by messages, so they can span nodes. Threads share one process's memory, which makes sharing cheap but risks race conditions and keeps them within one node. Many codes combine both.
+**Usage:** "Process vs thread matters for memory here, each process would load its own copy of the table."
+**Related:** hybrid parallelism (MPI + OpenMP), distributed memory, shared memory, race condition
+**Plain:** Two kinds of parallel workers: ones with private memory and ones that share it.
+**Simple:** Cooks in separate kitchens must send ingredients back and forth, while cooks in one kitchen share a counter and bump elbows.
+
+### parallelism vs concurrency
+**Meaning:** Parallelism means computations actually run at the same instant on different hardware, which shortens number crunching. Concurrency means several tasks are in progress over the same period, possibly taking turns on one core.
+**Usage:** "Fifty threads on eight cores gives you concurrency, not fifty-way parallelism."
+**Related:** multithreading, oversubscription, asynchronous I/O, core (CPU core)
+**Plain:** Doing things truly at the same time is different from juggling several unfinished things.
+**Simple:** One person switching between two pans is juggling. Two people with one pan each are working side by side.
+
+### core (CPU core)
+**Meaning:** A processing unit on a chip that executes its own instruction stream, with private fast caches and shared memory channels. Compute-heavy codes usually run one thread or rank per physical core.
+**Usage:** "The node has 64 cores, but memory bandwidth runs out long before we use them all."
+**Related:** thread, hyper-threading (SMT), node / socket / core, thread pinning
+**Plain:** A core is one of the brains inside a processor. More cores can do more things at once.
+**Simple:** A checkout hall with several tills, all fed from the same single stockroom.
+
+### hyper-threading (SMT)
+**Meaning:** Simultaneous multithreading, where one physical core presents two or more hardware threads that share its execution units. Dense numerical kernels often gain little or slow down, while memory-latency-bound code may benefit.
+**Usage:** "Bind one thread per physical core, hyper-threading only made the solver slower."
+**Related:** core (CPU core), oversubscription, thread pinning, memory-bound vs compute-bound
+**Plain:** One processor core acts like two, but the two share the same equipment.
+**Simple:** Two writers sharing one pen: fine while one is thinking, no faster when both want to write.
+
+### thread pool (thread team)
+**Meaning:** A set of worker threads created once and reused for many pieces of work, avoiding the cost of starting new ones each time. An OpenMP parallel region runs on such a team.
+**Usage:** "Keep one thread team alive across the time loop instead of forking in every step."
+**Related:** parallel region, fork-join parallelism, worksharing, parallel overhead
+**Plain:** A standing crew of workers that waits for the next task instead of being hired again each time.
+**Simple:** A restaurant keeps its waiters for the whole evening rather than recruiting one per table.
+
+### parallel region
+**Meaning:** A block of code that every thread of a team executes, opened in OpenMP with the parallel directive. Work is only divided if you add worksharing or branch on the thread number, and threads synchronize at the end.
+**Usage:** "You forgot the for directive, so every thread in the parallel region runs the whole loop."
+**Related:** OpenMP, worksharing, thread pool (thread team), fork-join parallelism
+**Plain:** The part of a program where several workers are active at once.
+**Simple:** A whistle starts everyone cleaning, and nobody goes home until all are done.
+
+### worksharing
+**Meaning:** OpenMP constructs that divide work among the threads of a team, such as splitting loop iterations or assigning separate sections, so each piece is done once. By default there is a barrier at the end.
+**Usage:** "Add a worksharing directive on the outer loop so the threads split the rows."
+**Related:** parallel region, thread scheduling, chunk size (loop chunk), loop parallelization
+**Plain:** Splitting one pile of work so each helper does a different part.
+**Simple:** Four people deliver a stack of leaflets, each taking their own streets.
+
+### chunk size (loop chunk)
+**Meaning:** The number of consecutive loop iterations handed to a thread at a time by the loop schedule. Small chunks balance uneven work but add scheduling overhead and can cause false sharing.
+**Usage:** "With dynamic scheduling, a chunk size of one drowns us in overhead, try 64."
+**Related:** thread scheduling, granularity, load imbalance, false sharing
+**Plain:** How big a batch of repeated tasks each worker takes in one go.
+**Simple:** Picking up one plate per trip wastes walking, while taking the whole stack leaves helpers idle.
+
+### loop collapse (collapse clause)
+**Meaning:** An OpenMP clause that merges perfectly nested loops into one iteration space before dividing it among threads. It helps when the outer loop has too few iterations to keep all threads busy.
+**Usage:** "There are only six outer iterations for 32 threads, add collapse(2)."
+**Related:** worksharing, loop parallelization, load imbalance, loop interchange / fusion / fission
+**Plain:** Treating a loop inside a loop as one long list, so more workers can help.
+**Simple:** Six shelves for twenty helpers is awkward, so hand out individual books instead of whole shelves.
+
+### firstprivate and lastprivate
+**Meaning:** OpenMP data clauses for per-thread copies of variables. firstprivate initializes each copy from the original value, and lastprivate copies the value from the logically last iteration back after the construct.
+**Usage:** "The private offset starts as garbage, make it firstprivate."
+**Related:** shared / private variables, reduction clause, worksharing, race condition
+**Plain:** Rules for giving each worker its own copy of a value at the start, or keeping the final one at the end.
+**Simple:** Every player gets a copy of the scoresheet as it stands, and the last round's sheet is the one filed.
+
+### lock (mutex)
+**Meaning:** A synchronization object that only one thread can hold at a time, used to protect shared data such as a results list or histogram. In numerical loops frequent locking serializes work, so reductions or per-thread buffers are preferred.
+**Usage:** "Don't take a lock inside the inner loop, sum per thread and combine once."
+**Related:** critical section, atomic update, lock contention, reduction clause
+**Plain:** A guard that lets only one worker at a time change a shared item.
+**Simple:** A single talking stick: only the person holding it may write on the shared board.
+
+### lock contention
+**Meaning:** Time lost because threads queue for the same lock or critical section. It can make a code slower with more threads and is reduced by shorter locked sections, finer locks or per-thread data.
+**Usage:** "The profiler shows half the time is lock contention on the global counter."
+**Related:** lock (mutex), critical section, false sharing, parallel overhead
+**Plain:** Workers spend their time waiting in line instead of working.
+**Simple:** Twenty painters sharing one paint tray spend the day queuing for it.
+
+### memory model (relaxed ordering)
+**Meaning:** The rules for when one thread's writes become visible to others and in what order. Relaxed atomic operations keep each update indivisible but give no ordering of other data, so they suit counters rather than signaling that results are ready.
+**Usage:** "A relaxed flag won't publish the array, use release and acquire."
+**Related:** atomic update, std::thread and std::execution, race condition, synchronisation
+**Plain:** The promises a computer makes about when one worker sees what another wrote.
+**Simple:** Two letters posted in order may arrive swapped unless you ask for them to be delivered in sequence.
+
+### global interpreter lock (GIL)
+**Meaning:** A lock in standard CPython that lets only one thread run Python bytecode at a time, so threads don't speed up pure Python math. Many NumPy operations release it, and newer free-threaded builds can run without it.
+**Usage:** "Threads won't help that pure Python loop because of the GIL, use processes or Numba."
+**Related:** multiprocessing (process pool), Numba / Cython, NumPy threading (BLAS threads), multithreading
+**Plain:** A rule in the usual version of Python that lets only one worker run Python code at a time.
+**Simple:** Several cooks but only one knife for chopping, although they can all watch their own pots.
+
+### multiprocessing (process pool)
+**Meaning:** Python's standard module for running work in separate processes, each with its own interpreter, to use several cores. Arguments and results are copied between processes, so it suits large independent tasks.
+**Usage:** "Map the parameter list over a process pool, each case is independent."
+**Related:** global interpreter lock (GIL), joblib, embarrassingly parallel, parallel overhead
+**Plain:** Starting several copies of Python so different cases are computed at once.
+**Simple:** Opening several shops of the same chain, each serving its own queue.
+
+### mpi4py
+**Meaning:** A Python package providing bindings to MPI, so Python programs can exchange messages across nodes. Lowercase methods such as send handle general objects, and uppercase ones such as Send move array buffers efficiently.
+**Usage:** "Use the uppercase Send in mpi4py for the NumPy arrays, pickling them is slow."
+**Related:** MPI, MPI_Send and MPI_Recv, MPI_COMM_WORLD, Python
+**Plain:** An add-on that lets Python programs on many computers talk to each other while solving one problem.
+**Simple:** A walkie-talkie set handed to Python so its copies can coordinate across buildings.
+
+### joblib
+**Meaning:** A Python library with a short syntax for running loops in parallel and for caching function results to disk. It is used by scikit-learn and suits independent tasks on one machine.
+**Usage:** "Wrap the loop in joblib Parallel and cache the slow preprocessing."
+**Related:** multiprocessing (process pool), embarrassingly parallel, statsmodels and scikit-learn, Python
+**Plain:** A handy tool that spreads repeated Python work over several cores and remembers past results.
+**Simple:** A helper who splits your chores among friends and keeps finished ones so nobody redoes them.
+
+### MPI_Send and MPI_Recv
+**Meaning:** The basic MPI calls for sending a buffer to one rank and receiving it there. Both are blocking, and MPI_Send may wait for the matching receive with large messages, so two ranks sending first can deadlock.
+**Usage:** "Both neighbors call MPI_Send first, use MPI_Sendrecv so the exchange can't hang."
+**Related:** point-to-point communication, deadlock, eager and rendezvous protocol, tag (MPI tag)
+**Plain:** The two commands one part of a program uses to hand data to another and to take it in.
+**Simple:** Passing a parcel by hand needs one person offering and the other reaching out to take it.
+
+### tag (MPI tag)
+**Meaning:** An integer attached to an MPI message so the receiver can tell messages apart. A receive matches on source, tag and communicator, and wildcards can accept any source or tag.
+**Usage:** "Use different tags for the left and right halos, or they'll get swapped."
+**Related:** MPI_Send and MPI_Recv, communicator, point-to-point communication, rank
+**Plain:** A label on a message that tells the receiver what it is about.
+**Simple:** Colored stickers on parcels from the same sender show which one goes to the kitchen.
+
+### MPI_Wait and MPI_Test
+**Meaning:** Calls that complete non-blocking operations. MPI_Wait blocks until the request is finished, MPI_Test checks and returns at once, and the buffer must not be reused before completion.
+**Usage:** "Post the receives, compute the interior, then call MPI_Wait before touching the halo."
+**Related:** non-blocking communication, overlap (communication-computation overlap), asynchronous progress, MPI_Send and MPI_Recv
+**Plain:** Ways to wait for, or check on, a message you started earlier.
+**Simple:** You can stand at the door until the delivery comes, or peek now and go back to what you were doing.
+
+### MPI_COMM_WORLD
+**Meaning:** The predefined MPI communicator that contains all processes started together. Ranks are numbered from 0 within it, and libraries often duplicate it so their messages don't collide with the application's.
+**Usage:** "Duplicate MPI_COMM_WORLD for the solver so its messages stay separate."
+**Related:** communicator, rank, communicator splitting, root rank (rank 0)
+**Plain:** The built-in group that includes every participant of a parallel program.
+**Simple:** The all-staff chat that everyone joins on their first day.
+
+### MPI_Abort
+**Meaning:** An MPI call that tries to terminate all processes of a communicator, in practice usually the whole job, after an unrecoverable error. It avoids other ranks hanging while waiting for one that has quit.
+**Usage:** "If the input file is missing, call MPI_Abort instead of just exiting on rank 0."
+**Related:** MPI_COMM_WORLD, deadlock, fault tolerance, root rank (rank 0)
+**Plain:** An emergency stop that shuts down all parts of a parallel program together.
+**Simple:** One person pulls the fire alarm and the whole building leaves, not just their room.
+
+### root rank (rank 0)
+**Meaning:** The rank that a collective operation treats as source or destination, by convention often rank 0. Codes commonly let it read input, print messages and gather results, which can become a bottleneck at scale.
+**Usage:** "Only the root rank prints, otherwise we get a thousand copies of the banner."
+**Related:** rank, broadcast (Bcast), scatter / gather, MPI_COMM_WORLD
+**Plain:** The one participant chosen to handle jobs that should only happen once.
+**Simple:** The group member who holds the map and reads it out to everyone else.
+
+### serial fraction
+**Meaning:** The share of a program's run time that cannot be parallelized. By Amdahl's law it caps speedup: with a tenth of the work serial, no number of cores gives more than ten times.
+**Usage:** "The serial fraction is file reading, fix that before asking for more nodes."
+**Related:** Amdahl's law, speedup, serial code (sequential code), strong scaling
+**Plain:** The part of the job only one worker can do, which limits how much helpers speed things up.
+**Simple:** Ten helpers can load a truck quickly, but there is still only one driver and one road.
+
+### scaling test (scaling study)
+**Meaning:** Timing the same code on increasing numbers of cores, nodes or GPUs, with fixed or proportionally growing problem size, to find where added resources stop paying off.
+**Usage:** "Do a scaling test before requesting 2,000 cores for production."
+**Related:** strong scaling, weak scaling, parallel efficiency, core hour (CPU hour, node hour)
+**Plain:** An experiment that shows how much faster a program gets with more processors.
+**Simple:** Try the move with two, four and eight helpers to see when they start getting in each other's way.
+
+### parallel overhead
+**Meaning:** Extra time a parallel version spends that the serial one doesn't: creating threads, synchronizing, communicating, scheduling and duplicated work. It can outweigh the gain for small problems.
+**Usage:** "This loop is too short to thread, the parallel overhead is bigger than the work."
+**Related:** communication overhead, granularity, parallel efficiency, barrier
+**Plain:** The time lost just organizing the workers.
+**Simple:** A five minute task takes longer if you first call a meeting to split it up.
+
+### granularity
+**Meaning:** The amount of computation done between synchronizations or communications. Coarse-grained work has little overhead but may balance poorly, and fine-grained work balances well but costs more coordination.
+**Usage:** "The tasks are too fine in granularity, each one finishes before it's worth scheduling."
+**Related:** parallel overhead, chunk size (loop chunk), load imbalance, task parallelism
+**Plain:** How big each piece of work is when a job is split up.
+**Simple:** Handing out a puzzle piece by piece takes constant talking, while giving each person a corner takes almost none.
+
+### work stealing
+**Meaning:** A scheduling strategy where each thread has its own task queue and an idle thread takes tasks from another's queue. It balances irregular work without a single central queue.
+**Usage:** "The runtime uses work stealing, so uneven tree branches even out on their own."
+**Related:** OpenMP tasks, task-based runtime system, dynamic load balancing, load imbalance
+**Plain:** A worker who runs out of things to do takes some from a busier one.
+**Simple:** A checker with an empty line calls over customers from the back of another queue.
+
+### master-worker pattern (manager-worker)
+**Meaning:** One process or thread hands out tasks and collects results while the others compute and ask for more. It balances uneven tasks well, but the manager can become a bottleneck with many workers.
+**Usage:** "Run times vary a lot, so use a manager-worker setup instead of splitting cases evenly."
+**Related:** dynamic load balancing, job array, embarrassingly parallel, root rank (rank 0)
+**Plain:** One coordinator gives out jobs, and helpers come back for another when they finish.
+**Simple:** A taxi dispatcher sends the next ride to whichever driver is free.
+
+### pipeline parallelism
+**Meaning:** Splitting processing into stages that run at the same time on successive items, such as reading, computing and writing. Throughput is set by the slowest stage, and buffers between stages absorb variation.
+**Usage:** "Read the next frame while the current one is processed and the last one is written."
+**Related:** task parallelism, asynchronous I/O, throughput, bottleneck
+**Plain:** Different workers each handle one step, so several items are in progress at once.
+**Simple:** While one load of laundry dries, the next washes and another gets folded.
+
+### heisenbug
+**Meaning:** A bug that changes or vanishes when you try to observe it. In parallel codes, adding prints or a debugger shifts the timing and hides race conditions, and optimization settings can do the same.
+**Usage:** "It's a heisenbug, the crash disappears as soon as I add a print."
+**Related:** race condition, ThreadSanitizer, debug build, deadlock
+**Plain:** A mistake that hides whenever you look for it.
+**Simple:** A rattle in the car that stops the moment the mechanic rides along.
+
+### ThreadSanitizer
+**Meaning:** A runtime detector for data races in C, C++ and other compiled code, enabled in GCC or Clang with -fsanitize=thread. It slows execution considerably and only finds races on code paths that actually run.
+**Usage:** "Build the test case with ThreadSanitizer and see which two lines touch that array."
+**Related:** race condition, heisenbug, debug build, OpenMP
+**Plain:** A tool that watches a program run and reports when two workers clash over the same data.
+**Simple:** A referee watching every play for two players reaching for the ball unfairly, which slows the match.
+
+### parallel debugger (DDT, TotalView)
+**Meaning:** A debugger that controls many MPI ranks and threads at once, letting you pause them, compare variables across processes and see where each one is stuck. DDT and TotalView are commercial examples.
+**Usage:** "Attach the parallel debugger and find which rank never reaches the barrier."
+**Related:** deadlock, debug build, heisenbug, rank
+**Plain:** A tool for finding mistakes in a program that runs in hundreds of copies at once.
+**Simple:** A security room with screens for every floor, so you can spot the one stuck elevator.
+
+### GPU computing (GPGPU)
+**Meaning:** Using graphics processors for general numerical work by running thousands of lightweight threads on data in parallel. It pays off for large, regular computations and needs care with host-device transfers.
+**Usage:** "The stencil update maps well to GPU computing, the mesh setup can stay on the CPU."
+**Related:** CUDA, GPU offloading, host-device transfer, data parallelism
+**Plain:** Using a graphics card, built to draw pictures, to do science calculations very fast.
+**Simple:** A thousand schoolchildren each doing one simple sum finish a long sheet sooner than a few professors.
+
+### CUDA stream
+**Meaning:** An ordered queue of GPU operations, such as kernels and copies. Work within one stream runs in order, while work in different streams may overlap, so transfers can proceed during computation.
+**Usage:** "Put the copy in a second stream so it overlaps with the kernel."
+**Related:** CUDA, kernel launch, host-device transfer, pinned memory (page-locked memory)
+**Plain:** A to-do line for the graphics card. Separate lines can be worked on at the same time.
+**Simple:** Two conveyor belts: items on one stay in order, while both belts keep moving.
+
+### shared vs global GPU memory
+**Meaning:** Global memory is the large GPU memory all threads can access, with high latency. Shared memory is a small fast on-chip area private to a thread block, used to stage data that its threads reuse.
+**Usage:** "Copy the tile into shared memory once instead of hitting global memory nine times per point."
+**Related:** thread block / warp, CUDA, cache blocking, memory coalescing
+**Plain:** A graphics card has a big slow store and small fast scratch spaces for teams of workers.
+**Simple:** A warehouse down the road versus the few parts kept on your own workbench.
+
+### pinned memory (page-locked memory)
+**Meaning:** Host memory that the operating system is not allowed to page out, which lets a GPU transfer it directly and asynchronously. It speeds up copies, but allocating too much starves the rest of the system.
+**Usage:** "Allocate the staging buffer as pinned memory so the copies can run asynchronously."
+**Related:** host-device transfer, CUDA stream, unified memory (managed memory), page faults / first-touch costs
+**Plain:** A reserved patch of computer memory that stays put, so data can move to the graphics card faster.
+**Simple:** A reserved loading bay where the truck can always pull up without asking who moved the boxes.
+
+### multi-GPU programming
+**Meaning:** Splitting a problem across several GPUs, each with its own memory, and exchanging boundary or partial data over NVLink, PCIe or the network, often with MPI or a collective library.
+**Usage:** "With multi-GPU programming we need a halo exchange between cards every step."
+**Related:** domain decomposition, halo exchange, GPU-aware MPI, NVLink
+**Plain:** Getting several graphics cards to work together on one problem.
+**Simple:** Four mural painters each take a panel and check with neighbors so the lines meet.
+
+### collective communication library (NCCL)
+**Meaning:** A library of optimized group operations such as all-reduce, broadcast and all-gather between GPUs. NCCL, NVIDIA's Collective Communications Library, chooses paths over NVLink, PCIe and network links.
+**Usage:** "Use an NCCL all-reduce for the gradients instead of copying them through the host."
+**Related:** collective operation, reduction, multi-GPU programming, NVLink
+**Plain:** Ready-made routines that let many graphics cards share and combine data quickly.
+**Simple:** A well-rehearsed way for a whole team to add up their tallies without everyone visiting one desk.
+
+### GPU out of memory
+**Meaning:** An error when an allocation exceeds the free memory on the graphics card, which is usually much smaller than host memory. Smaller batches or blocks, lower precision, freeing unused arrays or splitting across GPUs can help.
+**Usage:** "The card runs out of memory on the fine grid, process it in slabs."
+**Related:** memory limit (out of memory), footprint (memory footprint), half precision, multi-GPU programming
+**Plain:** The data is too big to fit on the graphics card.
+**Simple:** A small kitchen counter can't hold all the ingredients for a wedding cake at once.
+
+### speed of light in networks (latency floor)
+**Meaning:** Signals cannot travel faster than light, and in cable or fiber they are slower, about 5 nanoseconds per meter in fiber. This sets a minimum latency that no software or bandwidth upgrade removes.
+**Usage:** "The two sites are 1,000 kilometers apart, no tuning beats that latency floor for a tightly coupled solver."
+**Related:** latency (network latency), bisection bandwidth, communication overhead, topology-aware scheduling
+**Plain:** Messages take some time to travel however good the equipment is, and far away means slower.
+**Simple:** Calling across the world has a slight delay that a more expensive phone can't remove.
+
+### loop parallelization
+**Meaning:** Running iterations of a loop at the same time on several threads or processors. It is safe only when iterations don't depend on each other's results, except through handled patterns such as reductions.
+**Usage:** "This loop can't be parallelized as written, each step reads the previous value."
+**Related:** loop-carried dependency, worksharing, reduction clause, auto-parallelization
+**Plain:** Doing the repeated steps of a program side by side instead of one by one.
+**Simple:** Stamping a pile of envelopes can be shared out, while climbing a ladder rung by rung cannot.
+
+### auto-parallelization
+**Meaning:** A compiler feature that tries to turn loops into threaded code without directives. It succeeds mainly on simple loops where it can prove independence, so explicit OpenMP is usually more dependable.
+**Usage:** "Check the compiler report, auto-parallelization gave up because the arrays might overlap."
+**Related:** loop parallelization, auto-vectorization, compiler flag (optimization flag), OpenMP
+**Plain:** The compiler tries on its own to spread the work over several cores.
+**Simple:** A cautious assistant only splits a task when certain the parts can't interfere.
+
+### auto-vectorization
+**Meaning:** A compiler transformation that rewrites a loop to process several elements per instruction using SIMD registers. Dependencies, possible pointer overlap, branches or irregular access can prevent it, and compiler reports say why.
+**Usage:** "Add restrict to the pointers and auto-vectorization should kick in."
+**Related:** SIMD, vector units / SIMD width, loop-carried dependency, SIMD intrinsics
+**Plain:** The compiler makes the processor handle several numbers in one go without you rewriting the code.
+**Simple:** A baker switches from cutting one cookie at a time to a cutter that stamps eight.
+
+### SIMD intrinsics
+**Meaning:** Functions in C or C++ that map closely to particular vector instructions, giving direct control over SIMD registers. They can beat the compiler in hot kernels but are tied to an instruction set and harder to read.
+**Usage:** "We wrote the inner kernel with AVX intrinsics and kept a plain C version for other chips."
+**Related:** SIMD, auto-vectorization, vector units / SIMD width, performance portability
+**Plain:** Hand-written commands that tell the processor exactly how to work on several numbers at once.
+**Simple:** Driving a manual gearbox built for one particular car: precise and fast, useless in another.
+
+### fault tolerance
+**Meaning:** The ability of a long or large computation to survive failures of nodes, memory or storage. In HPC this mostly means periodic checkpoints and restart, balancing writing cost against lost work.
+**Usage:** "A week-long run needs fault tolerance, checkpoint every few hours."
+**Related:** checkpoint cost / restart cost, restart files, requeue, MapReduce
+**Plain:** Being able to carry on after something breaks instead of starting over.
+**Simple:** A mountaineer clips into anchors on the way up, so a slip costs only the last stretch.
+
+### MapReduce
+**Meaning:** A programming model for large datasets: a map step processes pieces independently into key-value pairs, the system groups them by key, and a reduce step combines each group. Failed pieces can simply be rerun.
+**Usage:** "Counting events per detector is a plain MapReduce job."
+**Related:** Apache Spark, reduction, data parallelism, fault tolerance
+**Plain:** Split a huge job into small pieces, work on each separately and then combine the results.
+**Simple:** Volunteers each count one box of ballots, then the totals for each candidate are added up.
+
+### Apache Spark
+**Meaning:** An open-source engine for processing large datasets across a cluster, with APIs in Python, Scala, Java, R and SQL. It keeps data in memory where possible and recomputes lost parts after failures.
+**Usage:** "The event table is too big for pandas, run the aggregation in Spark."
+**Related:** MapReduce, Dask / Ray, data lake, data parallelism
+**Plain:** A system that spreads the work on very large tables over many computers.
+**Simple:** A huge guest list split among many clerks, each filtering their own pages.
+
+### NumPy threading (BLAS threads)
+**Meaning:** Many NumPy linear algebra calls run on multithreaded BLAS libraries that start their own threads. Combined with multiprocessing or MPI this can oversubscribe cores, so limit them with settings such as OPENBLAS_NUM_THREADS or MKL_NUM_THREADS.
+**Usage:** "Set the BLAS threads to one in each worker, we have 256 threads on 16 cores."
+**Related:** oversubscription, OpenBLAS, environment variable (OMP_NUM_THREADS), multiprocessing (process pool)
+**Plain:** A math library may quietly use many cores, which causes a traffic jam if you also split the work yourself.
+**Simple:** You send eight friends to shop, and each secretly brings eight more into the same small store.
+
+### std::thread and std::execution
+**Meaning:** std::thread starts and joins threads by hand in standard C++. The std::execution policies, such as par, ask standard algorithms to run in parallel, and C++26 adds a sender-based execution framework under the same namespace.
+**Usage:** "Just pass std::execution::par to the transform instead of managing std::thread objects."
+**Related:** C and C++, multithreading, data parallelism, thread pool (thread team)
+**Plain:** Two built-in C++ ways to run work at the same time: hiring workers yourself, or asking a ready-made task to use several.
+**Simple:** Either hire each mover yourself or book a moving company and let it decide the crew.
+
+### do concurrent
+**Meaning:** A Fortran loop construct in which the programmer asserts that iterations have no dependencies and may run in any order. Some compilers can run it on threads or GPUs, but parallel execution is not guaranteed.
+**Usage:** "We rewrote the loop as do concurrent and let the compiler offload it."
+**Related:** Fortran, loop parallelization, auto-parallelization, OpenACC
+**Plain:** A way of telling the Fortran compiler that the repeated steps can be done in any order.
+**Simple:** A teacher says the worksheet questions may be answered in any order, so a group could split them.
+
+### multithreading
+**Meaning:** Splitting a calculation across several threads that run on the cores of one machine and share its memory, typically with OpenMP or a threaded library. Speedup is limited by serial parts, memory bandwidth and synchronization.
+**Usage:** "The solver is multithreaded, set the thread count to the physical cores on the node."
+**Related:** OpenMP, shared memory, race condition, hybrid parallelism (MPI + OpenMP)
+**Plain:** One program uses several workers in the same computer to get a big calculation done sooner.
+**Simple:** Several people add up different columns of one large ledger at the same time, then total their sums.

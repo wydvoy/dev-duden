@@ -344,3 +344,458 @@ Terms for how games are planned, built and shipped as a team.
 **Related:** publisher and developer, outsourcing, milestone payment, intellectual property
 **Plain:** Making a game for someone else for a fixed payment, while they keep the rights.
 **Simple:** Like painting a house for money: you get paid, but you don't get to live in it.
+
+### production phase (full production)
+**Meaning:** The main stage of a project, after pre-production has proven the design, when the full team builds levels, assets and features to plan. It is usually the longest and most expensive stage, so late changes of direction cost the most here.
+**Usage:** "We can't still be debating the combat system, we're in full production."
+**Related:** pre-production phase (game pre-production), post-production, vertical slice
+**Plain:** The long middle stretch where most of the game actually gets built.
+**Simple:** Building a house after the plans are approved: now the walls go up, and moving a room is expensive.
+
+### post-production
+**Meaning:** The stage after content and features are essentially in, spent on fixing bugs, balancing, optimizing, certification and release preparation. New features are meant to stop, because each one adds risk close to shipping.
+**Usage:** "That idea is great, but we're in post-production, put it on the update list."
+**Related:** production phase (full production), code freeze (feature freeze), release candidate (RC)
+**Plain:** The finishing stage, when the game is built and the team polishes it and fixes problems before release.
+**Simple:** Proofreading a finished book: you correct mistakes, but you don't add a new chapter.
+
+### milestone
+**Meaning:** A dated checkpoint with a defined state of the game, such as a playable level or all features in. Publishers often review milestones before releasing payment, so what counts as met is written down in advance.
+**Usage:** "The milestone is Friday and the publisher expects the second biome to be playable end to end."
+**Related:** alpha, beta and gold (game milestones), acceptance criteria (definition of done), roadmap
+**Plain:** An agreed date by which certain parts of the game must be working.
+**Simple:** On a long hike, agreeing to reach the lake by noon tells everyone whether you're on track.
+
+### vertical slice
+**Meaning:** A short, polished section of the game that includes all the main systems and art at intended final quality. It shows that the team can build the whole thing, and gives a basis for estimates and funding decisions.
+**Usage:** "The publisher won't sign until they've played a vertical slice."
+**Related:** horizontal slice, prototype (gameplay prototype, paper prototype), pre-production phase (game pre-production)
+**Plain:** One small piece of the game made to finished quality, to show what the full game will be like.
+**Simple:** Baking one complete slice of a layer cake, with every layer and the icing, before ordering the whole wedding cake.
+
+### minimum viable product (MVP game)
+**Meaning:** The smallest version of a game that real players can meaningfully play and judge: the core loop with only what it needs. It is used to learn whether the idea holds attention before building more content.
+**Usage:** "MVP is one arena, three enemies and a score, no shop yet."
+**Related:** core loop, prototype (gameplay prototype, paper prototype), proof of concept
+**Plain:** The simplest playable version that is enough to find out whether people like the game.
+**Simple:** Selling just one flavor of lemonade first to see if anyone stops at your stand.
+
+### nightly build
+**Meaning:** A build produced automatically from the latest committed code and assets, usually overnight, so the team and testers have a fresh version each morning. A failed one points to changes from the previous day.
+**Usage:** "The nightly failed on a missing texture reference, who touched the forest level yesterday?"
+**Related:** build number (version number), smoke test (sanity check), continuous integration
+**Plain:** A new copy of the game that a computer puts together every night from everyone's latest work.
+**Simple:** A bakery that bakes overnight, so there's fresh bread to taste and check each morning.
+
+### release candidate (RC)
+**Meaning:** A build believed good enough to ship, which becomes the release unless testing finds a serious problem. Only fixes for such problems go in, and each one produces a new candidate that is tested again.
+**Usage:** "RC2 has a save corruption issue, so we're cutting RC3 tonight."
+**Related:** gold master, code freeze (feature freeze), regression (regression testing)
+**Plain:** A version that could be the final one if nobody finds a serious fault in it.
+**Simple:** The dress rehearsal in full costume: if nothing goes badly wrong, this is the show the audience gets.
+
+### gold master
+**Meaning:** The final approved build sent off for manufacturing or store release. The name comes from the master disc used for copying. Reaching "gold" doesn't end the work, since day one and later patches are common.
+**Usage:** "We went gold on Monday, and everything still open goes into the day one patch."
+**Related:** release candidate (RC), alpha, beta and gold (game milestones), certification
+**Plain:** The finished version of the game that gets copied and sold.
+**Simple:** The final signed-off proof that the printer uses to print every copy of a book.
+
+### code freeze (feature freeze)
+**Meaning:** A point after which no new features or unapproved changes enter the build, only fixes that have been reviewed. A feature freeze stops new functionality, while a code freeze is stricter and limits changes to code at all.
+**Usage:** "Feature freeze is Thursday, anything not merged by then waits for the next update."
+**Related:** string freeze (text lock), content lock (asset lock), release candidate (RC)
+**Plain:** A deadline after which the team stops adding things and only fixes problems.
+**Simple:** Once the guests are on their way you stop trying new dishes and only rescue what's already cooking.
+
+### bug (game bug)
+**Meaning:** Behavior that differs from what the game is meant to do, from clipping through walls to lost saves. A useful report states what happened, what was expected, steps to reproduce, the build number and a screenshot or video.
+**Usage:** "File it as a bug with the build number and a clip, I can't fix what I can't reproduce."
+**Related:** repro steps and repro rate (reproduction steps), bug severity and priority (A/B/C bugs, blocker, showstopper), bug tracker (issue tracker)
+**Plain:** A mistake in the game that makes it act in a way nobody intended.
+**Simple:** A vending machine that takes your coin and gives the wrong snack has a fault in how it works.
+
+### bug triage
+**Meaning:** A regular review where leads sort new bug reports, set severity and priority, assign owners and decide what will not be fixed. Near release the bar for fixing rises, since every change can break something else.
+**Usage:** "Bring it to triage, I'm not sure a rare UI overlap is worth touching this late."
+**Related:** bug severity and priority (A/B/C bugs, blocker, showstopper), won't fix and known shippable, zero bug release (ZBR, zero bug bounce)
+**Plain:** A meeting to decide which problems to fix first, which later and which not at all.
+**Simple:** A busy emergency room sees the broken leg before the scraped knee.
+
+### regression (regression testing)
+**Meaning:** A defect in something that used to work, introduced by a later change. Regression testing reruns checks on existing features and previously fixed bugs, by hand or automatically, especially before a release.
+**Usage:** "Double jump is broken again, that's a regression from yesterday's movement refactor."
+**Related:** smoke test (sanity check), test plan and test cases (game QA), nightly build
+**Plain:** Something that worked before stops working after a change.
+**Simple:** You fix the dripping tap, and then notice the shower, which was fine, has lost its hot water.
+
+### bug tracker (issue tracker)
+**Meaning:** A tool that records each bug or task with a description, status, owner, priority and history. It is the team's shared view of what is broken, being fixed or waiting for verification.
+**Usage:** "If it's not in the tracker it doesn't exist, please don't just mention it in chat."
+**Related:** bug triage, backlog (production backlog), repro steps and repro rate (reproduction steps)
+**Plain:** A shared list of problems, showing who is working on each one and whether it's fixed.
+**Simple:** A repair shop's job board, where every car has a card saying what's wrong and who has it.
+
+### smoke test (sanity check)
+**Meaning:** A short check that a new build starts and its basic paths work, such as reaching the menu, loading a level and saving. It runs before deeper testing so nobody wastes time on a broken build.
+**Usage:** "Smoke test failed, the build crashes on the title screen, don't send it to QA."
+**Related:** nightly build, regression (regression testing), test plan and test cases (game QA)
+**Plain:** A quick first look to make sure the new version isn't completely broken.
+**Simple:** Turning the key to see that the car starts before planning a long test drive.
+
+### edge case
+**Meaning:** An unusual situation at the limits of what the game expects, such as pausing during a death, a full inventory receiving a quest item or a controller unplugged mid-save. Testers hunt them because normal play rarely covers them.
+**Usage:** "Edge case: what if the boss dies on the same frame as the player?"
+**Related:** exploratory testing (ad hoc testing), progression blocker (blocker bug), monkey testing (random input testing)
+**Plain:** A rare or odd situation that the makers may not have thought about.
+**Simple:** A ticket machine works fine until someone pays with forty small coins at once.
+
+### crash
+**Meaning:** The game stops unexpectedly or freezes beyond recovery. Fixing it relies on the log, call stack or crash dump, the build number and matching debug symbols, and games often collect these automatically with the player's consent.
+**Usage:** "Grab the crash dump and log before restarting, otherwise we have nothing to go on."
+**Related:** crash reporting, call stack, repro steps and repro rate (reproduction steps)
+**Plain:** The game suddenly closes or locks up.
+**Simple:** A record player that stops mid-song: to repair it you want to know exactly what it was doing when it stopped.
+
+### acceptance criteria (definition of done)
+**Meaning:** Concrete, checkable conditions a feature or asset must meet before it counts as finished, such as working with a gamepad, having sound and holding the frame rate. A definition of done applies the same baseline to all work.
+**Usage:** "The inventory isn't done, the acceptance criteria say it has to work without a mouse."
+**Related:** user story (feature ticket), milestone, test plan and test cases (game QA)
+**Plain:** A checklist that says when a piece of work is really finished.
+**Simple:** A room counts as painted only when two coats are on, the edges are clean and the covers are gone.
+
+### user story (feature ticket)
+**Meaning:** A short description of a feature from the player's point of view, what they want to do and why, which the team discusses and breaks into tasks. It keeps attention on the experience rather than the implementation.
+**Usage:** "The ticket says players want to compare two weapons without leaving the shop."
+**Related:** acceptance criteria (definition of done), backlog (production backlog), agile sprint (sprint planning)
+**Plain:** One or two sentences saying what a player should be able to do and why.
+**Simple:** A note on the fridge: "I want to see what's for dinner so I can shop on the way home."
+
+### agile sprint (sprint planning)
+**Meaning:** A fixed period, commonly one to four weeks, in which a team commits to a set of tasks chosen in sprint planning and ends with a playable result to review. Unfinished work goes back to be reprioritized.
+**Usage:** "Don't add it mid-sprint, bring it to planning on Monday."
+**Related:** Scrum and Kanban in studios, backlog (production backlog), iteration loop (design iteration)
+**Plain:** A short block of time with an agreed to-do list, after which the team looks at what got done.
+**Simple:** Deciding on Sunday which chores fit into this week, then checking next Sunday how it went.
+
+### Scrum and Kanban in studios
+**Meaning:** Two common ways to organize work. Scrum uses fixed sprints with planning and review, while Kanban moves tasks across a board with limits on work in progress. Studios often mix them, for example Kanban for art and bug fixing.
+**Usage:** "Features run in sprints, but live bugs go on a Kanban board because you can't plan them."
+**Related:** agile sprint (sprint planning), backlog (production backlog), waterfall planning
+**Plain:** Two methods teams use to decide what to work on and to see how it's going.
+**Simple:** One is planning a week of meals in advance, the other is cooking each order as it arrives, a few pans at a time.
+
+### waterfall planning
+**Meaning:** Planning a project as fixed phases done one after another, such as design, build, then test. It suits well-understood, contract-bound work, but games often need to change direction after playtests, which it handles poorly.
+**Usage:** "Waterfall works for the port, but not for a new mechanic we haven't proven."
+**Related:** iteration loop (design iteration), Scrum and Kanban in studios, roadmap
+**Plain:** Doing each stage of a project completely before starting the next one.
+**Simple:** Writing a whole recipe book and printing it before anyone has tasted a single dish.
+
+### roadmap
+**Meaning:** A high-level view of planned features, content and releases in rough order and timeframes. Public ones set player expectations, especially in Early Access and live games, so they are usually kept less precise than internal plans.
+**Usage:** "Don't put co-op on the public roadmap until we know we can ship it."
+**Related:** milestone, Early Access release (paid early access game), backlog (production backlog)
+**Plain:** A rough plan showing what is coming and in which order.
+**Simple:** A road trip sketch listing the towns you hope to pass, without exact arrival times.
+
+### schedule and time estimation (padding)
+**Meaning:** Predicting how long tasks take and arranging them on a calendar. Estimates for untried work are often far too low, so teams add buffer for bugs, rework, absence and integration, and revise as they learn.
+**Usage:** "You said two days for the dialogue system, let's plan a week and be happy if it's less."
+**Related:** risk list (risk register), milestone, scope creep (feature creep), dependency (blocked task)
+**Plain:** Guessing how long the work will take and leaving extra time for surprises.
+**Simple:** The drive takes an hour with empty roads, so you leave an hour and a half before for your flight check-in.
+
+### burn rate (runway)
+**Meaning:** Burn rate is what a studio spends each month, mostly on salaries. Runway is how many months its money lasts at that rate. Both decide how much scope is affordable and when new funding must be in place.
+**Usage:** "At our burn rate we have nine months of runway, and the game needs twelve."
+**Related:** game budget, publisher and developer (publishing deal), scope creep (feature creep)
+**Plain:** How fast the money is being spent, and how long until it runs out.
+**Simple:** With 100 liters in a tank and 10 used each day, you have ten days before you're dry.
+
+### game budget
+**Meaning:** The planned total cost of making and releasing a game: people, contractors, tools, licenses, testing, localization, marketing and post-launch support. Team size times months usually dominates, and marketing is easy to underestimate.
+**Usage:** "There's nothing left in the budget for localization because we didn't plan it at the start."
+**Related:** burn rate (runway), AAA, AA and indie games (game budget tiers), publisher and developer (publishing deal)
+**Plain:** All the money set aside to build the game, tell people about it and look after it afterwards.
+**Simple:** Planning a wedding: food and venue are obvious, but forget the invitations and photos and you'll come up short.
+
+### risk list (risk register)
+**Meaning:** A maintained list of things that could derail the project, each with likelihood, impact, an owner and a plan to reduce it. Reviewing it often pushes the team to test the scariest unknowns early.
+**Usage:** "Online co-op is top of the risk list, so we prototype netcode before any content."
+**Related:** schedule and time estimation (padding), proof of concept, kill criteria (project cancellation)
+**Plain:** A written list of what might go wrong and what the team will do about it.
+**Simple:** Before a picnic you note that it might rain, so you decide in advance which shelter to use.
+
+### dependency (blocked task)
+**Meaning:** A link where one piece of work can't start or finish until another is done, such as animation waiting on a final rig. Spotting these early lets producers reorder work or use placeholders so nobody sits idle.
+**Usage:** "I'm blocked on the rig, can you give me a temporary skeleton so I can start the attacks?"
+**Related:** schedule and time estimation (padding), game producer (producer), risk list (risk register)
+**Plain:** One job has to wait for another job to be finished first.
+**Simple:** You can't hang pictures until the walls are up.
+
+### outsourced QA (external testing studio)
+**Meaning:** Hiring a specialist company to test the game, for extra testers, many hardware setups, languages or certification checks. It works best with clear builds, a test plan and a named contact who answers questions quickly.
+**Usage:** "The external QA team starts Monday, send them the build and the known issues list so they don't refile them."
+**Related:** QA tester (game tester), compatibility testing (hardware matrix testing), localization QA (LQA, linguistic testing)
+**Plain:** Paying another company to hunt for problems in your game. QA means quality assurance.
+**Simple:** Asking a professional inspector to check a house, since they know where to look and you have seen it too often.
+
+### strike team
+**Meaning:** A small temporary group drawn from different disciplines to solve one urgent or stubborn problem, such as loading times or a weak tutorial. It has a clear goal and dissolves once that is met.
+**Usage:** "Performance is still bad, let's put a strike team on it: one programmer, one artist, one designer."
+**Related:** pod structure (feature team), game producer (producer), bug bash
+**Plain:** A few people pulled together for a short time to fix one particular problem.
+**Simple:** When the basement floods, a few neighbors with buckets drop what they're doing until it's dry.
+
+### pod structure (feature team)
+**Meaning:** Organizing a studio into small standing teams, each with the design, code, art, audio and testing skills to own a feature or area from start to finish. It cuts handoffs but needs coordination to keep the game consistent.
+**Usage:** "The movement pod can change the dash without waiting on another department."
+**Related:** strike team, lead (lead designer, lead programmer), generalist vs specialist
+**Plain:** Small mixed teams that each take care of one part of the game.
+**Simple:** Instead of separate departments for walls, wiring and paint, one crew finishes the whole kitchen.
+
+### solo developer (solo dev)
+**Meaning:** One person handling design, code, art, audio, marketing and release, sometimes buying assets or hiring help for parts. Success depends heavily on keeping scope small and finishing.
+**Usage:** "As a solo dev I picked a top-down style so I only have to draw each room once."
+**Related:** AAA, AA and indie games (game budget tiers), hobby project (side project), scope creep (feature creep)
+**Plain:** Someone who makes a game mostly on their own.
+**Simple:** A one-person food truck: the same person cooks, takes money, cleans and paints the sign.
+
+### hobby project (side project)
+**Meaning:** A game made in spare time for enjoyment or learning, without a budget or deadline forced by income. Keeping it small and setting modest goals helps, since motivation is the resource that usually runs out.
+**Usage:** "It's a side project, if I get two evenings a week on it I'm happy."
+**Related:** solo developer (solo dev), game jam, game dev portfolio
+**Plain:** A game someone makes for fun in their free time.
+**Simple:** A model railway in the basement: it grows when you feel like it, and nobody is waiting for it.
+
+### iteration loop (design iteration)
+**Meaning:** The cycle of building a change, playing it, learning from what happened and adjusting. The shorter one pass takes, the more passes a team can afford, so fast tools and tunable values pay off directly.
+**Usage:** "Expose those numbers in the inspector, a two-minute rebuild per tweak kills our iteration."
+**Related:** rapid prototyping (fail fast), playtesting, hot reload
+**Plain:** Try something, see how it plays, change it and try again.
+**Simple:** Seasoning soup: taste, add a pinch of salt, taste again.
+
+### rapid prototyping (fail fast)
+**Meaning:** Building rough, throwaway versions in hours or days to test one question, such as whether a grappling hook is fun. Weak ideas are dropped early, before art and polish have been spent on them.
+**Usage:** "Give it two days with gray boxes, if it isn't fun by then we drop it."
+**Related:** prototype (gameplay prototype, paper prototype), find the fun, game jam
+**Plain:** Making quick rough versions to find out early whether an idea works.
+**Simple:** Folding a paper airplane to test a wing shape before carving one from wood.
+
+### find the fun
+**Meaning:** The early effort of trying variations until one core activity is enjoyable on its own, before planning content around it. The phrase admits that fun often can't be predicted from a document.
+**Usage:** "We're not planning levels yet, we're still finding the fun in the throwing."
+**Related:** rapid prototyping (fail fast), core loop, prototype (gameplay prototype, paper prototype)
+**Plain:** Experimenting until the main thing you do in the game actually feels enjoyable.
+**Simple:** Kicking a ball around with different made-up rules until one version makes everyone want another round.
+
+### proof of concept
+**Meaning:** A small test showing that a particular idea or technical problem can be solved, such as hundreds of units on screen or physics over the network. It answers feasibility, not whether the whole game is good.
+**Usage:** "Do a proof of concept for destructible terrain on the weakest target device first."
+**Related:** prototype (gameplay prototype, paper prototype), tech demo, vertical slice, risk list (risk register)
+**Plain:** A quick experiment to show that something can be done at all.
+**Simple:** Before building a treehouse, you hang from the branch to see that it holds.
+
+### studio (game studio)
+**Meaning:** A company or team that develops games, from a few people to hundreds across several locations. It may be independent, owned by a publisher or platform holder, or work for hire on other companies' titles.
+**Usage:** "We're a five-person studio, so everyone wears at least two hats."
+**Related:** publisher and developer (publishing deal), work for hire (contract development), first-party, second-party and third-party studios
+**Plain:** The company or group of people who make a game.
+**Simple:** Like a band: a named group with different roles that creates something together, sometimes backed by a label.
+
+### first-party, second-party and third-party studios
+**Meaning:** Console terms for a studio's tie to the platform maker. First-party studios are owned by it, third-party ones are independent and may ship anywhere, and second-party is an informal label for independents making exclusives with its funding.
+**Usage:** "As a third-party studio we still have to pass each platform's certification."
+**Related:** studio (game studio), publisher and developer (publishing deal), certification
+**Plain:** Whether a studio belongs to the company that makes the console, works closely with it, or is on its own.
+**Simple:** A store's own bakery, a local baker who supplies only that store, and a brand sold everywhere.
+
+### lead (lead designer, lead programmer)
+**Meaning:** The person responsible for one discipline's direction, quality and people. A lead sets standards, reviews work, plans with production and helps others grow, often while doing less hands-on work than before.
+**Usage:** "Run the new save system past the lead programmer before you build on it."
+**Related:** game producer (producer), creative director and game director, pod structure (feature team)
+**Plain:** The person in charge of the designers, programmers or artists, who guides their work.
+**Simple:** A head chef tastes the dishes, decides how things are done and helps the cooks, and still cooks now and then.
+
+### game designer
+**Meaning:** The person who defines how a game plays: rules, goals, systems, content and the experience they should create. They prototype, write specifications, tune values and change them based on playtests, working closely with programmers and artists.
+**Usage:** "Ask the designer what should happen when you drop the key item, the code can do either."
+**Related:** systems designer and economy designer (numbers designer), level design, creative director and game director
+**Plain:** Someone who decides what players do in a game and what makes it enjoyable.
+**Simple:** The person who invents a board game's rules and keeps changing them after watching friends play.
+
+### quest designer and combat designer (design specializations)
+**Meaning:** Designers who focus on one area. A quest designer builds objectives, flow, dialogue triggers and rewards, while a combat designer shapes moves, enemy behavior, encounters and damage numbers. Larger studios split roles this way.
+**Usage:** "The combat designer wants more wind-up on the ogre, the quest designer just needs it to drop the ring."
+**Related:** game designer, generalist vs specialist, combat design
+**Plain:** Designers who each look after one part of a game, such as its missions or its fights.
+**Simple:** On a film set, one person plans the chase scenes while another plots the mystery.
+
+### generalist vs specialist
+**Meaning:** A generalist can do several kinds of work reasonably well, which small teams need. A specialist goes deep in one, such as rendering or facial animation, which large productions need. Many developers combine broad basics with one strength.
+**Usage:** "For a team of four we want a generalist who can code and also hook up UI and audio."
+**Related:** solo developer (solo dev), pod structure (feature team), game dev portfolio
+**Plain:** Someone who can help with many things versus someone who is an expert in one.
+**Simple:** A village handyman fixes most things around the house, while a piano tuner does one thing extremely well.
+
+### game dev portfolio
+**Meaning:** A short selection of work shown when applying or pitching: playable builds, videos and code or art samples, with a clear note of what you did yourself. A few finished, polished pieces beat many abandoned ones.
+**Usage:** "Put the playable web build at the top of your portfolio, reviewers won't download a zip."
+**Related:** game jam, hobby project (side project), generalist vs specialist
+**Plain:** A collection of your best game work to show people who might hire you.
+**Simple:** A photographer's album of their strongest pictures, not every shot on the camera.
+
+### Game Developers Conference (GDC)
+**Meaning:** A large yearly industry event, now branded GDC Festival of Gaming, usually in San Francisco, with talks on design, programming, art and business, an expo floor and many meetings. Recorded talks are a widely used learning source.
+**Usage:** "There's a good GDC talk on camera systems, watch it before we rewrite ours."
+**Related:** game postmortem (project postmortem), game design pitch deck, studio (game studio)
+**Plain:** A big annual gathering where people who make games share what they've learned and meet each other.
+**Simple:** A trade fair and a series of lessons in one, for people whose job is making games.
+
+### design review
+**Meaning:** A session where a feature or document is examined against the project's goals before or after it is built. Reviewers raise risks, unclear rules and cost, and the outcome is a list of decisions and changes.
+**Usage:** "Let's do a design review on crafting before anyone starts the UI."
+**Related:** playtesting, iteration loop (design iteration), one-page design (one-pager)
+**Plain:** A team discussion about whether an idea for the game does what it is supposed to.
+**Simple:** Family members look over the vacation plan and point out the missed train connection before anything is booked.
+
+### blind playtest (silent observation)
+**Meaning:** A test where players get no explanation or help and the team stays silent while watching. It shows whether the game teaches itself, because every hint from a developer hides a problem real players would face alone.
+**Usage:** "Blind playtest means you sit on your hands, even when they walk past the door three times."
+**Related:** playtesting, think-aloud test, games user research (GUR, game usability testing)
+**Plain:** People try the game cold while the makers watch quietly and don't help.
+**Simple:** Handing someone your assembly instructions and saying nothing, to see if they can build the chair.
+
+### think-aloud test
+**Meaning:** A usability method where testers say what they are looking at, expecting and deciding as they play. It reveals wrong assumptions that watching alone misses, though talking can slow reactions and change behavior in fast games.
+**Usage:** "In the think-aloud she said she assumed the red barrel was a health item."
+**Related:** games user research (GUR, game usability testing), blind playtest (silent observation), playtesting
+**Plain:** The player talks through their thoughts while playing so the makers can hear where they get confused.
+**Simple:** A passenger saying "I think we turn here" out loud tells you why they're about to take the wrong road.
+
+### kill criteria (project cancellation)
+**Meaning:** Conditions agreed in advance under which a project or feature is stopped, such as a failed prototype goal, missed funding or poor retention in a test. Deciding early limits losses and reduces attachment bias.
+**Usage:** "If testers don't want a second run by March, that's our kill criterion, we move on."
+**Related:** risk list (risk register), greenlight (greenlight gate, pitch), proof of concept
+**Plain:** Rules set beforehand that say when to give up on an idea.
+**Simple:** Before fishing you decide that if nothing bites by noon, you go home.
+
+### source of truth (design data ownership)
+**Meaning:** The single authoritative place for a value or decision, such as one data table for weapon stats, with everything else generated from or pointing to it. Clear ownership stops copies from drifting apart.
+**Usage:** "Is the damage in the spreadsheet or the prefab the source of truth? Pick one."
+**Related:** game design document (GDD), data table, data-driven design (table / asset-driven tuning)
+**Plain:** The one official place to look, so people don't work from different versions.
+**Simple:** One family calendar on the wall instead of each person keeping their own with different dates.
+
+### changelog (internal patch notes)
+**Meaning:** A record of what changed between builds, written for the team: fixes, new features, tuning values and known issues. It tells testers what to check and helps trace when a problem appeared.
+**Usage:** "Check the changelog, jump height changed in yesterday's build, so it's not a bug."
+**Related:** build number (version number), regression (regression testing), nightly build
+**Plain:** A list of what is different in the new version.
+**Simple:** A note on a shared recipe saying "less sugar this time, baked five minutes longer".
+
+### build number (version number)
+**Meaning:** A unique identifier stamped into each build, often shown on screen in test versions. Bug reports and playtest notes quote it so the team can match behavior to the exact code and content.
+**Usage:** "Which build number were you on? That crash was fixed two builds ago."
+**Related:** nightly build, changelog (internal patch notes), bug tracker (issue tracker)
+**Plain:** A label that tells exactly which copy of the game someone was playing.
+**Simple:** The batch code on a food package, which shows which production run it came from.
+
+### save compatibility testing
+**Meaning:** Loading save files from earlier released versions in a new build to confirm progress, inventory and world state survive. Teams keep a library of old saves, and migrate data by version number when formats change.
+**Usage:** "We renamed an item ID, so run the old saves before this patch goes out."
+**Related:** object serialization (saving object data), deserialization (loading saved data), regression (regression testing)
+**Plain:** Checking that players don't lose their progress after an update.
+**Simple:** After changing the locks, you check that everyone's existing keys still open the door.
+
+### test coverage for content (coverage map)
+**Meaning:** Tracking which levels, quests, items, paths and platforms have actually been tested on which build. A matrix or map heat view shows gaps that a pass or fail count would hide.
+**Usage:** "Coverage shows nobody has tried the optional cave since the lighting rework."
+**Related:** test plan and test cases (game QA), exploratory testing (ad hoc testing), performance test run (automated flythrough, perf test)
+**Plain:** Keeping track of which parts of the game someone has checked and which nobody has looked at yet.
+**Simple:** Crossing streets off a map as you deliver flyers, so you can see which ones you missed.
+
+### burnout (team health)
+**Meaning:** Lasting exhaustion, cynicism and falling performance from sustained pressure, often tied to long crunch and unclear goals. Teams reduce it with realistic scope, protected time off, workload checks and leads who act on early signs.
+**Usage:** "Three people are working every weekend, that's a burnout risk, we need to cut scope."
+**Related:** crunch (crunch time), scope creep (feature creep), schedule and time estimation (padding)
+**Plain:** Being so worn down by long stress that you can't care or work well anymore.
+**Simple:** A phone that is used all day and never properly charged eventually shuts down.
+
+### NDA (non-disclosure agreement)
+**Meaning:** A contract in which people agree to keep specified information confidential, common for playtesters, contractors, publisher talks and access to console development kits. It covers what may not be shared and for how long.
+**Usage:** "Testers sign the NDA before they get a key, and no streaming."
+**Related:** closed beta and open beta, publisher and developer (publishing deal), dev kit
+**Plain:** A signed promise not to tell others about something. NDA stands for non-disclosure agreement.
+**Simple:** A friend shows you a surprise party plan only after you promise not to tell anyone.
+
+### game design pitch deck
+**Meaning:** A short slide presentation that sells a game idea to a publisher or investor: the hook, genre, audience, look, core loop, team, schedule and budget. It is usually paired with a playable build or footage.
+**Usage:** "Put the gameplay clip on slide two of the pitch deck, nobody reads the lore first."
+**Related:** greenlight (greenlight gate, pitch), publisher and developer (publishing deal), vertical slice
+**Plain:** A few slides explaining why the game is worth paying for.
+**Simple:** Showing a shop owner a sample, a price and a picture of the packaging so they agree to stock your jam.
+
+### localization kit (loc kit)
+**Meaning:** The package sent to translators: exportable text files with string IDs, context notes, a glossary, character descriptions, length limits and screenshots or a build. A good kit prevents many translation errors.
+**Usage:** "The loc kit needs speaker names, German has to know who's talking to whom."
+**Related:** translation context (string comments), glossary for translators (term base), string freeze (text lock)
+**Plain:** Everything translators need to put the game into another language correctly.
+**Simple:** Leaving a house sitter the keys, a list and notes about the cat, not just the address.
+
+### translation context (string comments)
+**Meaning:** Notes attached to each text entry saying where it appears, who says it, what variables mean and how much space there is. Without them a word like "Open" or "Charge" is often translated wrongly.
+**Usage:** "Add a string comment, is \"Fire\" the element or the button that shoots?"
+**Related:** localization kit (loc kit), glossary for translators (term base), localization QA (LQA, linguistic testing)
+**Plain:** A short explanation next to each piece of text so translators know what it means there.
+**Simple:** Being asked to translate the word "bank" without knowing whether it's about money or a river.
+
+### glossary for translators (term base)
+**Meaning:** A list of names, items, skills and recurring terms with their approved translation in each language and notes on meaning. It keeps wording consistent across translators, updates and marketing.
+**Usage:** "Check the term base, we already decided what the mana resource is called in French."
+**Related:** localization kit (loc kit), translation context (string comments), translation memory
+**Plain:** A word list that makes sure special names are translated the same way every time.
+**Simple:** A family agreeing to all call the spare room "the office" so nobody gets confused.
+
+### string freeze (text lock)
+**Meaning:** A deadline after which in-game text may not be added or changed, except for approved fixes, so translation, voice recording and language testing can be completed. Late edits have to be redone in every language.
+**Usage:** "String freeze was Friday, changing that tooltip now means nine translations."
+**Related:** code freeze (feature freeze), content lock (asset lock), localization kit (loc kit)
+**Plain:** A point where the words in the game stop changing so they can all be translated.
+**Simple:** Once the menus are at the printer in several languages, you can't keep renaming dishes.
+
+### untranslated string (missing translation key)
+**Meaning:** Text that shows up in the wrong language or as a raw identifier such as menu_start, because an entry is missing, misspelled or hard-coded. A fallback language and automated missing-key checks catch most cases.
+**Usage:** "The French build shows QUEST_07_TITLE on screen, someone forgot the key."
+**Related:** localization QA (LQA, linguistic testing), localization kit (loc kit), pseudolocalization
+**Plain:** A spot where the game shows a code name or the wrong language instead of proper text.
+**Simple:** A gift tag that still says "NAME HERE" because nobody filled it in.
+
+### plural rules (grammar in variables)
+**Meaning:** Languages have different plural forms, word genders and word order, so joining text fragments with numbers breaks. Localization systems use whole sentences with named variables and per-language plural and gender variants.
+**Usage:** "Don't build \"You got \" plus count plus \" coins\", Polish needs several plural forms."
+**Related:** localization kit (loc kit), translation context (string comments), untranslated string (missing translation key)
+**Plain:** Sentences with numbers or names in them change shape differently in each language.
+**Simple:** English says one mouse but two mice, and other languages have even more versions depending on the number.
+
+### culturalization
+**Meaning:** Adapting content beyond language, such as symbols, gestures, colors, maps, religious references and violence, so a game is acceptable and understood in a target region. It also covers legal and rating requirements that can force changes.
+**Usage:** "Flag the hand gesture for culturalization review, it reads very differently in some markets."
+**Related:** localization kit (loc kit), age rating, localization QA (LQA, linguistic testing)
+**Plain:** Adjusting pictures and topics, not only words, so the game suits people in another country.
+**Simple:** A visitor learns that a friendly hand sign at home is rude abroad and uses a different one.
+
+### fan translation
+**Meaning:** A translation made by players, often for a game never released in their language, through mod files or patches. Developers can support it with editable text files and fonts. Doing it without permission can raise copyright issues.
+**Usage:** "Keep the text in plain files so a fan translation can drop in without unpacking anything."
+**Related:** modding and mod support, localization kit (loc kit), untranslated string (missing translation key)
+**Plain:** Players translating a game themselves so others who speak their language can enjoy it.
+**Simple:** A neighbor who writes the instructions of an imported board game in your language and shares copies.
+
+### backlog (production backlog)
+**Meaning:** The ordered list of features, fixes and tasks not yet started. The team refines and reorders it as priorities change, and takes work from the top. An item being listed is no promise that it will be built.
+**Usage:** "Nice idea, it goes in the backlog, and we'll see if it ever reaches the top."
+**Related:** agile sprint (sprint planning), user story (feature ticket), bug tracker (issue tracker)
+**Plain:** A to-do list of everything still waiting, with the most important at the top.
+**Simple:** The stack of jobs around the house that you pick from when you have a free weekend.

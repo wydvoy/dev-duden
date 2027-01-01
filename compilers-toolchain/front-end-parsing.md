@@ -494,3 +494,297 @@
 **Related:** template instantiation, name resolution (name lookup), argument-dependent lookup (ADL, Koenig lookup)
 **Plain:** A C++ rule where some names in general-purpose code are checked when it's written, and others only when it's used with real types.
 **Simple:** Like a form letter: fixed words are checked when printed, blanks like the name only when filled in.
+
+### lexeme
+**Meaning:** The exact run of characters in the source that the lexer recognized as one token. The token kind says what it is, such as a number, while the lexeme is its actual text, such as 42.
+**Usage:** "Keep the lexeme on the token so the error message can quote it."
+**Related:** token, lexing, literal, identifier
+**Plain:** A lexeme is one word or symbol of code exactly as it was typed.
+**Simple:** 'Fruit' is the category, and 'banana' is the actual thing in your hand.
+
+### keyword (reserved word)
+**Meaning:** A word the language gives a fixed meaning, such as if or return, so it cannot be used as a name. Some languages also have contextual keywords that are special only in certain places.
+**Usage:** "You can't call the field class, that's a keyword."
+**Related:** identifier, lexing, grammar, token
+**Plain:** Some words are reserved by the programming language for its own use, so you can't name your things with them.
+**Simple:** In a card game, 'pass' is a move, so you can't use it as your nickname at the table.
+
+### identifier
+**Meaning:** A name chosen for a variable, function, type or label. The lexer recognizes it by rules about allowed characters, and later stages look it up in symbol tables to find which declaration it refers to.
+**Usage:** "That identifier collides with a macro from the system header."
+**Related:** symbol table, scope, keyword (reserved word), name mangling
+**Plain:** An identifier is a name a programmer gives to something in the code.
+**Simple:** A name tag on a moving box lets you find the right one later.
+
+### literal
+**Meaning:** A value written directly in source code, such as 42, 3.14, 'a' or a quoted string. The compiler determines its type from its form and suffix and may place it in the instruction or in read-only data.
+**Usage:** "Replace that literal with a named constant."
+**Related:** constant folding, lexeme, immediate (immediate operand), type inference
+**Plain:** A literal is a value typed straight into the code rather than stored under a name.
+**Simple:** Writing '5 euros' on the price tag itself instead of 'see price list'.
+
+### operator precedence
+**Meaning:** The rules deciding which operator groups its operands first, so 1 + 2 * 3 means 1 + (2 * 3). Together with associativity they determine the shape of the expression tree the parser builds.
+**Usage:** "The bit mask test is wrong because == has higher precedence than &."
+**Related:** associativity, expression tree, Pratt parsing, grammar
+**Plain:** These rules say which part of a calculation belongs together first, such as multiplication before addition.
+**Simple:** At school you learn to do the times before the plus, even if the plus comes first on the page.
+
+### expression tree
+**Meaning:** A tree where each inner node is an operator and its children are the operands, showing how a calculation combines. Compilers walk it to type-check, simplify and generate code, usually from the leaves upward.
+**Usage:** "Print the expression tree and you'll see the addition ended up under the multiply."
+**Related:** abstract syntax tree (AST), operator precedence, constant folding, AST traversal (tree walk)
+**Plain:** It is a branching picture of a calculation that shows which parts are worked out first.
+**Simple:** A sports tournament bracket: results from the lower matches feed into the next one, up to the final.
+
+### whitespace and comment handling (trivia)
+**Meaning:** How a front end treats spaces, line breaks and comments. A compiler usually discards them after lexing, while formatters and refactoring tools keep them as trivia attached to tokens so the file can be reproduced.
+**Usage:** "The refactoring ate our comments because the parser drops trivia."
+**Related:** lexing, concrete syntax tree, code formatter, abstract syntax tree (AST)
+**Plain:** Blank space and notes don't change what a program does, but tools that rewrite code must not lose them.
+**Simple:** A translator may ignore margin scribbles, but someone retyping the manuscript must copy them too.
+
+### automatic semicolon insertion (ASI)
+**Meaning:** JavaScript rules that let the parser treat certain line breaks as ending a statement. It can surprise: a value on the line after return is not returned, and a line starting with a bracket may join the previous one.
+**Usage:** "ASI puts a semicolon right after that return, so the function gives back undefined."
+**Related:** parser, syntax error, linter, code formatter
+**Plain:** JavaScript adds missing end marks by its own rules, and sometimes not where you would expect.
+**Simple:** A helper adds periods to your dictation and occasionally cuts a sentence in half.
+
+### significant indentation (off-side rule)
+**Meaning:** A syntax style where indentation marks the start and end of blocks, as in Python. The lexer tracks indentation levels and emits special indent and dedent tokens for the parser.
+**Usage:** "Mixed tabs and spaces break the parse, indentation is significant here."
+**Related:** lexing, parser, grammar, whitespace and comment handling (trivia)
+**Plain:** The amount of space at the start of a line tells the computer which lines belong together.
+**Simple:** In a shopping list, items pushed to the right under 'vegetables' belong to that heading.
+
+### maximal munch (longest match)
+**Meaning:** The lexing rule of always taking the longest sequence of characters that forms a valid token. So >= is one operator rather than > and =, and in C a+++b reads as a ++ + b.
+**Usage:** "Maximal munch turns those two slashes into a comment, not two divides."
+**Related:** lexing, lexeme, regular expression (regex), context-sensitive lexing (lexer hack)
+**Plain:** When splitting code into words, the computer grabs as many characters as still make sense as one word.
+**Simple:** Reading 'sunflower', you see one flower, not the sun followed by a flower.
+
+### context-sensitive lexing (lexer hack)
+**Meaning:** Lexing whose result depends on information from the parser or symbol table. The classic lexer hack in C tells the lexer which names are typedefs, because a statement like a * b; is a declaration or a multiplication depending on a.
+**Usage:** "To parse C we need the lexer hack, typedef names change the grammar."
+**Related:** lexing, symbol table, grammar, maximal munch (longest match)
+**Plain:** Sometimes a word in code can only be understood by knowing what was said earlier.
+**Simple:** Whether 'May' is a month or a person depends on who was introduced before.
+
+### regular expression (regex)
+**Meaning:** A notation for patterns of characters, used in compiler front ends to define token kinds such as numbers and identifiers. Lexer generators turn the patterns into finite automata that scan input efficiently.
+**Usage:** "The regex for float literals doesn't allow an exponent."
+**Related:** lexing, lexer generator, maximal munch (longest match), finite automaton
+**Plain:** It is a compact way to describe what a piece of text should look like, such as 'one or more digits'.
+**Simple:** A description like 'two letters then four numbers' lets you pick out every matching license plate.
+
+### shift and reduce (parser actions)
+**Meaning:** The two basic moves of a bottom-up parser. Shift pushes the next token onto a stack, reduce replaces the top items that match a rule's right side with that rule's name. Parser generators report conflicts when both seem possible.
+**Usage:** "Bison reports a shift/reduce conflict on the dangling else."
+**Related:** top-down vs bottom-up parsing, LR parser, parser generator, grammar
+**Plain:** The parser either takes in the next word or bundles the words it already has into a bigger unit.
+**Simple:** Sorting laundry: you pick up another sock, or you fold two matching ones into a pair.
+
+### top-down vs bottom-up parsing
+**Meaning:** Two parsing strategies. Top-down starts from the grammar's start rule and predicts downward, as recursive descent does. Bottom-up gathers tokens and combines them into larger rules, as LR parsers do.
+**Usage:** "We went top-down because the error messages are easier to write."
+**Related:** recursive descent parser, LR parser, shift and reduce (parser actions), left recursion
+**Plain:** One approach starts with the big picture and breaks it down, the other starts with single words and builds up.
+**Simple:** Starting a jigsaw from the picture on the box, or from pieces that happen to click together.
+
+### hand-written parser
+**Meaning:** A parser coded directly, usually as recursive descent, instead of generated from a grammar file. It gives full control over error messages, recovery and speed, but the grammar lives in the code and must be kept consistent by hand.
+**Usage:** "Most of the big compilers use a hand-written parser for better diagnostics."
+**Related:** recursive descent parser, parser generator, error recovery, Pratt parsing
+**Plain:** The programmer writes the code that reads the language step by step, without a tool creating it.
+**Simple:** Sewing a suit by hand takes longer than buying one off the rack, but every seam is your choice.
+
+### backtracking parser
+**Meaning:** A parser that tries one alternative and, if it fails, rewinds the input and tries another. It handles awkward grammars easily, but naive backtracking can take exponential time unless results are memoized.
+**Usage:** "Nested generics make our backtracking parser crawl."
+**Related:** parsing expression grammar, packrat parsing, lookahead, recursive descent parser
+**Plain:** The parser makes a guess about the structure, and if it doesn't work out, goes back and tries another.
+**Simple:** In a maze you follow one path, hit a dead end and return to the last fork.
+
+### semantic action
+**Meaning:** Code attached to a grammar rule that runs when the parser recognizes it, typically to build a tree node or compute a value. Parser generators let you write these next to each rule.
+**Usage:** "The semantic action for that rule builds the call node."
+**Related:** parser generator, grammar, AST node, syntax-directed translation
+**Plain:** It is the instruction for what to do once a certain structure in the code has been recognized.
+**Simple:** A sorting rule: whenever a red envelope arrives, stamp it and put it in the urgent tray.
+
+### visitor pattern (AST visitor)
+**Meaning:** A way to keep operations such as type checking or printing separate from syntax tree node classes. A visitor has one method per node type, and traversal dispatches to the matching one.
+**Usage:** "Add a visitor that collects all string literals."
+**Related:** abstract syntax tree (AST), AST traversal (tree walk), AST node, pattern matching
+**Plain:** One helper walks through the program's structure and does a suitable task at each kind of part.
+**Simple:** A meter reader visits every building and follows a different routine for houses, shops and factories.
+
+### AST node
+**Meaning:** One element of the abstract syntax tree, such as a function call, literal or if statement. It records its kind, its child nodes and usually the source location, and later passes may annotate it with types.
+**Usage:** "Each AST node keeps its line and column for error messages."
+**Related:** abstract syntax tree (AST), AST traversal (tree walk), visitor pattern (AST visitor), source location
+**Plain:** It is one building block in the computer's picture of how your code is structured.
+**Simple:** In a family tree, each person is one entry linked to their parents and children.
+
+### AST traversal (tree walk)
+**Meaning:** Visiting the syntax tree's nodes in a systematic order. Handling a node before its children suits passing information down, such as scopes, and handling it afterwards suits computing results upward, such as types.
+**Usage:** "Resolve names on the way down and infer types on the way back up."
+**Related:** visitor pattern (AST visitor), abstract syntax tree (AST), depth-first search, AST node
+**Plain:** The compiler goes through every part of the program's structure one by one in a set order.
+**Simple:** Checking every room of a house, deciding whether to note each room as you enter or as you leave.
+
+### AST dump (-ast-dump)
+**Meaning:** A printed form of the syntax tree, used to see how the front end understood the code. With Clang it is requested through -Xclang -ast-dump, and many language tools offer something similar.
+**Usage:** "Check the AST dump to see which implicit casts Clang inserted."
+**Related:** abstract syntax tree (AST), parser, clang-tidy, AST node
+**Plain:** It shows on screen how the compiler has broken your code into its parts.
+**Simple:** An X-ray shows the skeleton inside, which you can't see by looking at the skin.
+
+### include directive (#include)
+**Meaning:** A preprocessor line that inserts the contents of another file at that point. Angle brackets search the system and configured include paths, while quotes usually search near the including file first.
+**Usage:** "Use quotes in the #include for our own headers."
+**Related:** header file (.h, .hpp), preprocessor, include guard, translation unit
+**Plain:** This line tells the computer to paste another file's contents right here before translating.
+**Simple:** A letter says 'insert the standard terms here', and a clerk copies them in before sending.
+
+### preprocessed output (-E)
+**Meaning:** The source text a C or C++ compiler actually parses, after all includes are pasted in, macros are expanded and disabled conditional blocks are dropped. The -E option prints it and stops before compilation.
+**Usage:** "Run it with -E and look at what that macro really turns into on line 40."
+**Related:** preprocessor, macro expansion, translation unit, include guard
+**Plain:** It is the code as the compiler sees it after an earlier tool has done all the copying and replacing. Looking at it shows what the shortcuts in the source really became.
+**Simple:** Like reading a form letter after every blank has been filled in and every optional paragraph removed, instead of reading the empty template.
+
+### object-like and function-like macros
+**Meaning:** The two kinds of C preprocessor macro. An object-like macro replaces a plain name with some text, while a function-like macro takes arguments and is expanded only where its name is followed by an opening parenthesis.
+**Usage:** "Keep the buffer size as an object-like macro, but turn that function-like one into an inline function so arguments aren't evaluated twice."
+**Related:** preprocessor, macro expansion, inline function, hygienic macro
+**Plain:** A macro is a text replacement done before the code is compiled. One kind swaps a word for fixed text, the other also fills in values you hand to it.
+**Simple:** An abbreviation always stands for the same phrase. A fill-in-the-blank sentence changes depending on which words you put into the gaps.
+
+### escape sequence
+**Meaning:** A backslash combination inside a string or character literal, such as \n or \", that the lexer translates into a single character. It lets source text express newlines, quotes and other characters that can't be typed there directly.
+**Usage:** "The lexer rejects that path because \q isn't a valid escape sequence, so double the backslashes or use a raw string."
+**Related:** string literal, raw string literal, lexer, string interpolation parsing
+**Plain:** It is a short code written with a backslash that stands for a special character, such as a line break. The program reading the code swaps it for the real character.
+**Simple:** In a dictated letter, saying "new line" doesn't put those words on the page. The typist starts a new line instead.
+
+### unterminated string literal
+**Meaning:** A lexical error where a string's closing quote is missing, so the lexer reaches the end of the line or file while still reading text. Code after the opening quote may be swallowed into the string, which can cause confusing follow-up errors.
+**Usage:** "Ignore the twenty errors below, the first one is an unterminated string literal on line 12."
+**Related:** lexer, error recovery, escape sequence, diagnostic
+**Plain:** Someone opened a text with a quote mark and never closed it. The compiler can't tell where the text ends and the code starts again.
+**Simple:** A friend starts reading a quote aloud and never says where it ends, so you can't tell which words are theirs and which belong to the author.
+
+### string interpolation parsing
+**Meaning:** Handling strings that contain embedded expressions, such as "total: ${price * count}". The lexer has to switch between reading plain text and reading code, tracking nested braces and strings, and the parser builds expression nodes for the embedded parts.
+**Usage:** "Our highlighter breaks on nested template strings because the string interpolation parsing only counts one level of braces."
+**Related:** lexer modes, template literal, abstract syntax tree, escape sequence
+**Plain:** Some languages let you put a calculation right inside a text. The compiler has to notice where the ordinary words stop, understand the code there, and then go back to the words.
+**Simple:** Reading a recipe card that says "add (twice the number of guests) eggs", you pause the sentence, work out the sum, then carry on reading.
+
+### source encoding (UTF-8 source, BOM)
+**Meaning:** The character encoding a compiler assumes when it turns the bytes of a source file into characters. Many toolchains expect UTF-8, and a byte order mark (BOM) at the start is accepted by some tools but trips up others.
+**Usage:** "The umlauts come out garbled on the Windows build, so set the source encoding to UTF-8 explicitly."
+**Related:** UTF-8, byte order mark, lexer, string literal
+**Plain:** A file is stored as numbers, and the encoding is the table that says which number means which letter. If the compiler uses the wrong table, some characters come out wrong.
+**Simple:** Two people use different code books for the same secret message. Most letters match, but the unusual ones turn into nonsense.
+
+### Unicode identifiers (confusables)
+**Meaning:** Names in source code that use letters beyond ASCII, which many languages allow under Unicode identifier rules. Confusables are different characters that look alike, such as Latin a and Cyrillic a, so compilers may normalize names or warn about them.
+**Usage:** "The compiler warns about confusable identifiers here, one of these two variables is spelled with a Cyrillic letter."
+**Related:** lexer, source encoding, homoglyph, linter
+**Plain:** Code can use letters from many alphabets in its names. Some letters from different alphabets look identical, so two names can seem the same while the computer treats them as different.
+**Simple:** A capital I and a small l look alike in some fonts. Two labels using them look identical but point to different boxes.
+
+### forward reference
+**Meaning:** A use of a function, type or variable before its definition appears in the source. Some compilers require an earlier declaration, while others collect all names in a first pass and resolve such uses afterwards.
+**Usage:** "That forward reference fails in C, so add the prototype above the first call."
+**Related:** forward declaration, name resolution, symbol table, single-pass compiler
+**Plain:** The code mentions something that is only explained further down. Depending on the language, you either have to announce it first or the compiler looks ahead by itself.
+**Simple:** A contract uses the word Tenant on page one and defines it on page three. A reader who hasn't skimmed ahead is stuck.
+
+### most vexing parse
+**Meaning:** A C++ parsing rule where a statement that looks like it creates an object, such as Timer t(Clock());, is read as a function declaration. The grammar is ambiguous there, and the language resolves it in favor of the declaration.
+**Usage:** "That isn't an object, it's the most vexing parse, so use braces and the compiler will construct it."
+**Related:** ambiguous grammar, brace initialization, parser, compiler warning
+**Plain:** In C++ a line can look like it makes a new thing but actually only announces a function. When both readings fit, the language rules pick the announcement.
+**Simple:** A note saying "call taxi Smith" could mean phone Smith's taxi or name the taxi Smith. The house rule always picks one, even if you meant the other.
+
+### Flex and Bison
+**Meaning:** Two classic code generators used together. Flex turns regular expression rules into a lexer, and Bison turns a grammar with attached actions into a parser, mostly for C and C++ projects.
+**Usage:** "The config language is old Flex and Bison code, so edit the .l and .y files and never the generated C."
+**Related:** lexer generator, parser generator, LALR parser, grammar
+**Plain:** These tools write the part of a program that reads text for you. One cuts the text into words, the other checks how the words fit together.
+**Simple:** You hand a workshop the spelling rules and the sentence rules, and it builds you a machine that reads sentences.
+
+### Lark and PLY
+**Meaning:** Parsing libraries for Python. Lark takes a grammar written in an EBNF style and builds a parse tree, while PLY is a Python take on lex and yacc where rules are defined in Python functions.
+**Usage:** "For the query language, Lark is enough: write the grammar, and it hands us a tree to walk."
+**Related:** parser generator, EBNF, parse tree, Flex and Bison
+**Plain:** Both help a Python program understand a made-up mini language. You describe the rules of that language and the library does the reading.
+**Simple:** You write down the rules of a board game once, and a referee can then check any move against them.
+
+### Chevrotain, Nearley and Peggy
+**Meaning:** Parser tools for JavaScript. Chevrotain lets you build parsers directly in code without a generation step, Nearley uses Earley parsing and can handle ambiguous grammars, and Peggy generates parsers from parsing expression grammars.
+**Usage:** "We prototyped the filter syntax in Peggy, and switched to Chevrotain when we wanted better error recovery."
+**Related:** parser generator, parsing expression grammar, Earley parser, abstract syntax tree
+**Plain:** These are three ready-made helpers for teaching a JavaScript program to read a custom text format. They differ in how you describe the format and what kinds of rules they cope with.
+**Simple:** Three kits for building the same model bridge: one you assemble by hand, one accepts odd designs, and one follows a strict instruction sheet.
+
+### nom, pest and LALRPOP
+**Meaning:** Rust parsing tools with different styles. nom combines small parser functions and is popular for binary and text formats, pest generates a parser from a PEG grammar file, and LALRPOP generates LR(1) or LALR(1) parsers.
+**Usage:** "Use nom for the binary packet header, LALRPOP is overkill unless we're parsing a real language."
+**Related:** parser combinator, parsing expression grammar, LR parser, procedural macro
+**Plain:** These are three helpers for Rust programs that need to read structured text or data. One snaps small pieces together, the others build the reader from a written rule book.
+**Simple:** You can build a sandwich by stacking ingredients one by one, or hand over a written order and let someone else assemble it.
+
+### railroad diagram (syntax diagram)
+**Meaning:** A picture of a grammar rule as tracks running from left to right through tokens and sub-rules. Every path you can follow from start to end is valid syntax, with branches for choices and loops for repetition.
+**Usage:** "Put a railroad diagram next to the grammar, people read that much faster than the EBNF."
+**Related:** EBNF, grammar, production rule, language specification
+**Plain:** It is a drawing that shows what you are allowed to write in a language. You follow the line like a train, and any route to the end is correct.
+**Simple:** A coffee order drawn as tracks: pass through size, then drink, then optionally loop through extra toppings before reaching the till.
+
+### generalized parsing forest (SPPF)
+**Meaning:** A shared packed parse forest is a compact graph holding every parse tree of an ambiguous input. Identical subtrees are stored once and alternative readings are packed into one node, which parsers such as GLR and GLL can produce.
+**Usage:** "Don't expand every tree, walk the SPPF and prune the readings that fail the type check."
+**Related:** ambiguous grammar, GLR parser, parse tree, disambiguation
+**Plain:** Some sentences can be understood in several ways. This structure keeps all the readings at once without writing the shared parts over and over.
+**Simple:** A trip planner draws the common road once and only forks the map where the routes differ, instead of printing a full map per route.
+
+### Brzozowski derivative parsing
+**Meaning:** A matching technique that, after reading each character, rewrites the regular expression or grammar into one describing what may still follow. The input is accepted if the final expression can match the empty string.
+**Usage:** "The derivative approach gives us a DFA almost for free, every simplified derivative is just another state."
+**Related:** regular expression, DFA, lexer generator, term rewriting
+**Plain:** Each time a letter is read, the pattern is shortened to what is still expected. If nothing more is required at the end, the text fits.
+**Simple:** With a shopping list, you cross off each item as it lands in the cart. You're done when nothing required is left.
+
+### DFA minimization (Hopcroft's algorithm)
+**Meaning:** Shrinking a deterministic finite automaton to the fewest states that accept the same strings, by merging states that can't be told apart. Hopcroft's algorithm does this by repeatedly splitting groups of states that behave differently.
+**Usage:** "After DFA minimization the lexer tables dropped to a fraction of their size."
+**Related:** finite automaton, lexer generator, subset construction, transition table
+**Plain:** A machine that recognizes words often has several steps that do exactly the same job. Merging them gives a smaller machine with identical answers.
+**Simple:** Two hallway doors lead to the same rooms in every situation, so you keep one door and remove the other.
+
+### lossless syntax tree (red-green tree)
+**Meaning:** A syntax tree that keeps every character of the source, including spaces and comments, so the original file can be reproduced exactly. The red-green design uses immutable shared green nodes with positions and parent links supplied by a thin red layer.
+**Usage:** "The refactoring tool needs a lossless syntax tree, otherwise every rename throws away the comments."
+**Related:** abstract syntax tree, concrete syntax tree, incremental parsing, language server
+**Plain:** It is a structured map of code that forgets nothing, not even blank spaces and notes. Editing tools can change one part and leave the rest exactly as written.
+**Simple:** A photocopy with labeled sections keeps the coffee stains and margin notes, unlike a summary that only keeps the main points.
+
+### high-level IR (HIR) and mid-level IR (MIR)
+**Meaning:** Compiler representations between the syntax tree and machine-oriented code. HIR stays close to the source with names resolved and some sugar removed, while MIR breaks functions into simpler statements and basic blocks that suit analysis and optimization.
+**Usage:** "The borrow checker works on MIR, so look there if the HIR seems fine."
+**Related:** intermediate representation, lowering, abstract syntax tree, control flow
+**Plain:** A compiler rewrites your program in stages. The first form still looks like your code, the later one is broken into small plain steps that are easier to examine.
+**Simple:** A recipe goes from the cookbook text, to a tidied outline, to a numbered list of single actions that anyone could follow.
+
+### literal suffix (numeric literal suffix)
+**Meaning:** Letters attached to a number in source code, such as 10u or 3.0f in C, that tell the compiler which type the constant has. It affects overload choice, precision and how arithmetic behaves.
+**Usage:** "Add the f suffix, or that constant is a double and the whole expression gets promoted."
+**Related:** literal, type inference, implicit conversion, lexer
+**Plain:** A letter after a number says what sort of number it is, for example one with less precision or one that can't be negative.
+**Simple:** Writing 5 kg instead of just 5 tells the reader what kind of five you mean before they calculate with it.

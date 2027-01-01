@@ -925,3 +925,199 @@ Extracting, identifying and debugging code that runs on embedded devices, bootlo
 **Related:** UEFI, firmware image, option ROM, binwalk
 **Plain:** A program that shows what is inside a computer's start-up software and lets you take out single parts.
 **Simple:** A cutaway model of a building where you can lift out each room.
+
+### hardware hacking
+**Meaning:** Studying a device at chip and board level to understand or change it: finding debug ports, reading memory chips and watching signals. It is often the way to obtain firmware that the vendor doesn't publish. Work on devices you own or may test.
+**Usage:** "No firmware download anywhere, so it's hardware hacking time: open the case and find the flash."
+**Related:** printed circuit board (PCB) inspection, debug header (unpopulated header), SPI flash
+**Plain:** Opening a gadget and connecting to its electronics to learn how it works.
+**Simple:** Taking the back off a radio and probing the parts to see what each one does.
+
+### embedded device
+**Meaning:** A product with a built-in computer for one purpose, such as a router, camera or thermostat. Reversing it means obtaining its firmware, identifying the processor and system, and often dealing with custom hardware.
+**Usage:** "Most of these embedded devices run a small Linux, so we can read the file system."
+**Related:** BusyBox, vendor SDK, SPI flash
+**Plain:** An everyday gadget with a small computer hidden inside.
+**Simple:** A smart light bulb looks like a bulb, but a tiny computer inside decides what it does.
+
+### printed circuit board (PCB) inspection
+**Meaning:** Examining a device's board to identify the processor, memory chips, radio parts and connectors and to trace how they're linked. It is the first step in hardware analysis and shows where data can be read.
+**Usage:** "Photograph both sides of the PCB before you touch anything."
+**Related:** chip marking, test point (test pad), multimeter and continuity test
+**Plain:** Looking closely at the green board inside a gadget to see which parts it has.
+**Simple:** Opening a car's hood and naming each part before you start working on the engine.
+
+### chip marking
+**Meaning:** The text printed or etched on a chip, usually a maker's logo, part number and date code. Looking up the part number gives the datasheet with pinout and memory details, though some vendors remove or relabel markings.
+**Usage:** "Read the chip marking under a magnifier and find the datasheet."
+**Related:** printed circuit board (PCB) inspection, SPI flash, vendor SDK
+**Plain:** The small writing on a computer chip that says which part it is, so you can look it up.
+**Simple:** The model plate on a washing machine leads you to the right manual.
+
+### test point (test pad)
+**Meaning:** A small exposed metal spot on a circuit board that the factory uses for testing or programming. A reverser probes them to find serial, debug or power signals when there is no connector.
+**Usage:** "One of these test pads carries the serial output during boot."
+**Related:** debug header (unpopulated header), multimeter and continuity test, JTAGulator
+**Plain:** A tiny metal dot on a circuit board where you can touch a wire to pick up signals.
+**Simple:** A doctor's stethoscope spot: a place where you can listen in from outside.
+
+### debug header (unpopulated header)
+**Meaning:** A row of holes or pins on a board, often left without a connector, that exposes a serial console, JTAG or SWD. Soldering pins there may give boot messages, a shell or access to memory, if the vendor didn't disable it.
+**Usage:** "There's an unpopulated header with four holes, probably UART."
+**Related:** test point (test pad), JTAGulator, root shell on a device
+**Plain:** A spare socket spot that developers used while building the gadget, sometimes still working.
+**Simple:** A service hatch left in the wall after construction, which may or may not be locked.
+
+### JTAGulator
+**Meaning:** An open-source hardware tool that tries combinations of connected board pins to identify which ones are JTAG or serial lines. It saves guessing on unlabeled headers, provided the voltage is set correctly.
+**Usage:** "Hook the unknown pads to the JTAGulator and let it find the pinout."
+**Related:** debug header (unpopulated header), test point (test pad), multimeter and continuity test
+**Plain:** A small device that figures out which pins on a circuit board are the ones used for inspection.
+**Simple:** Trying every key on an unlabeled key ring automatically until the right one turns.
+
+### multimeter and continuity test
+**Meaning:** Using a multimeter to find ground and supply voltage and, in continuity mode with power off, to check which points are directly connected. It maps unknown pads to chip pins before you attach anything sensitive.
+**Usage:** "Do a continuity test from the header to the chip to see which pin is which."
+**Related:** test point (test pad), printed circuit board (PCB) inspection, debug header (unpopulated header)
+**Plain:** A handheld meter that shows voltage and whether two spots on a board are connected by a wire.
+**Simple:** It beeps when both ends of the same cable are touched, so you can tell which cable is which.
+
+### U-Boot console
+**Meaning:** The interactive prompt of the U-Boot boot loader, often reachable over a serial port by interrupting startup. It may let you print settings, read memory or flash and change how the system boots, unless the vendor locked it.
+**Usage:** "Interrupt the boot, and from the U-Boot console we can dump the flash."
+**Related:** debug header (unpopulated header), root shell on a device, SPI flash
+**Plain:** A hidden menu that appears before a gadget's system starts, where you can type commands.
+**Simple:** The startup settings screen of a PC, but typed as commands.
+
+### root shell on a device
+**Meaning:** A command prompt with full administrator rights on a device, often obtained through a serial console or boot settings on your own hardware. It lets you copy files, inspect running processes and test findings from static analysis.
+**Usage:** "We have a root shell over serial, so copy the binaries off and check what's listening."
+**Related:** debug header (unpopulated header), BusyBox, U-Boot console
+**Plain:** Full command access to a gadget, so you can see and do almost anything on it.
+**Simple:** Having every key to a building, including the control room.
+
+### default credentials
+**Meaning:** Usernames and passwords set at the factory and sometimes stored in a firmware image as hashes or plain text. Analysts look for them because they expose devices that were never reconfigured, and report them to the vendor.
+**Usage:** "The firmware contains default credentials in the password file, add that to the report."
+**Related:** root shell on a device, firmware encryption, embedded device
+**Plain:** The factory-set login that many devices ship with, which anyone who studies the software can find.
+**Simple:** A new lock that every buyer receives with the code 0000.
+
+### firmware encryption
+**Meaning:** Shipping update images encrypted so they look random until the device decrypts them. Analysts then get the key or plain code from the device itself, for instance from an older unencrypted version or the boot loader.
+**Usage:** "The update is all high entropy, so there's firmware encryption, check what the previous release did."
+**Related:** binary visualization (entropy graph, byte plot), firmware signature check, U-Boot console
+**Plain:** The software update for a gadget is scrambled so outsiders can't read it.
+**Simple:** A letter in code that only the recipient's decoder can turn back into words.
+
+### firmware signature check
+**Meaning:** The device verifying a cryptographic signature before it installs or boots an image, so only vendor-signed code is accepted. It blocks modified firmware, and analysts examine how thoroughly and at which stage it's checked.
+**Usage:** "We can unpack the image, but the firmware signature check rejects our rebuilt one."
+**Related:** firmware encryption, checksum recalculation (fixing the checksum), U-Boot console
+**Plain:** The gadget checks that an update really comes from its maker before using it.
+**Simple:** A bank only honors a check with the right signature, no matter how neat the rest looks.
+
+### vendor SDK
+**Meaning:** The development kit a chip maker supplies, with drivers, network stacks and examples that make up much of a typical firmware. Matching its functions in the binary labels large parts automatically and leaves the product's own code.
+**Usage:** "Build the vendor SDK with symbols and match it against the dump."
+**Related:** chip marking, symbols, STM32
+**Plain:** Ready-made code from a chip's maker that many gadgets are built on.
+**Simple:** If you know the standard cake mix, you only need to work out what the baker added.
+
+### SPI flash
+**Meaning:** A small serial flash memory chip that holds the boot loader, firmware and settings in many devices. With a programmer or clip, you can read its contents directly, ideally while the main processor is kept from accessing it.
+**Usage:** "Clip onto the SPI flash and read it twice to make sure the dumps match."
+**Related:** eMMC dump, EEPROM, NOR versus NAND flash
+**Plain:** A small chip that often stores a gadget's entire software, and can be copied with simple tools.
+**Simple:** The memory card of a camera, except soldered to the board.
+
+### eMMC dump
+**Meaning:** A copy of a device's eMMC chip, a managed flash storage with its own controller, read in circuit or after removal. The image holds partitions and file systems that standard tools can mount unless they're encrypted.
+**Usage:** "Take an eMMC dump first, then work only on the copy."
+**Related:** SPI flash, NOR versus NAND flash, firmware encryption
+**Plain:** A full copy of the storage chip built into a gadget.
+**Simple:** Photocopying a whole notebook so you can study it without marking the original.
+
+### EEPROM
+**Meaning:** A small rewritable memory that keeps data without power, used for settings, serial numbers, calibration and sometimes passwords. Dumping it and comparing copies after changing a setting shows which bytes store what.
+**Usage:** "Change the setting, dump the EEPROM again and diff the two."
+**Related:** SPI flash, checksum recalculation (fixing the checksum), unknown field (unk, reserved)
+**Plain:** A tiny chip that remembers a gadget's settings even when it's unplugged.
+**Simple:** The sticky note inside a device that keeps your preferences while the power is off.
+
+### BusyBox
+**Meaning:** A single program that provides many common Linux commands in a compact form, typical for routers and other small devices. In a firmware image, the command names are links to it, and its version and enabled features matter for analysis.
+**Usage:** "Most commands in the root file system are just links to BusyBox."
+**Related:** embedded device, root shell on a device, static versus dynamic linking
+**Plain:** One small program that does the jobs of many, used in gadgets with little space.
+**Simple:** A pocket knife: one object, many tools.
+
+### NOR versus NAND flash
+**Meaning:** NOR flash allows direct random reads, so code can run from it, and is usually small. NAND is cheaper and larger but read in pages with error correction and bad blocks, which a raw dump has to handle.
+**Usage:** "It's NAND, so strip the spare bytes and apply error correction before unpacking."
+**Related:** SPI flash, eMMC dump, firmware encryption
+**Plain:** Two kinds of memory chips: one is easy to read directly, the other holds more but needs cleanup after copying.
+**Simple:** A single sheet you can read anywhere, versus a fat binder with a few torn pages and corrections.
+
+### ESP32 and ESP8266 (esptool)
+**Meaning:** Popular Wi-Fi microcontrollers found in many smart home gadgets. The esptool utility talks to their boot loader over serial and can read the flash, unless flash encryption or secure download restrictions are enabled.
+**Usage:** "It's an ESP32, so put it in download mode and read the flash with esptool."
+**Related:** Xtensa, RISC-V, SPI flash
+**Plain:** Cheap chips with built-in Wi-Fi whose software can often be copied with a free tool.
+**Simple:** A smart plug with a service port: connect a cable and it hands over its software, unless locked.
+
+### STM32
+**Meaning:** A widespread family of ARM Cortex-M microcontrollers. Reversers load its firmware as Thumb code at the flash address and map peripheral registers from the reference manual. Readout protection may block dumping over the debug port.
+**Usage:** "It's an STM32 with readout protection on, so SWD won't give us the flash."
+**Related:** Thumb mode, interrupt vector table recovery, peripheral register identification
+**Plain:** A very common small computer chip inside all sorts of devices.
+**Simple:** The workhorse chip of gadgets, like a standard motor that turns up in many appliances.
+
+### Arduino and Raspberry Pi as tools
+**Meaning:** Inexpensive boards that can be programmed to act as serial adapters, flash readers, signal loggers or JTAG probes when analyzing a device. Voltage levels must match the target, or the chip may be damaged.
+**Usage:** "No programmer here, but a Raspberry Pi can read that SPI chip."
+**Related:** SPI flash, Bus Pirate and Flipper Zero, debug header (unpopulated header)
+**Plain:** Cheap little computer boards that can be turned into tools for reading other gadgets.
+**Simple:** Using a spare laptop cable and a bit of code where a special instrument would otherwise be needed.
+
+### Bus Pirate and Flipper Zero
+**Meaning:** Handheld gadgets for talking to electronics. The Bus Pirate speaks common chip protocols such as UART, SPI and I2C from a terminal, and the Flipper Zero focuses on radio and contactless tags, with some pin access too.
+**Usage:** "Use the Bus Pirate to poke the I2C chip before writing any code."
+**Related:** EEPROM, SPI flash, Arduino and Raspberry Pi as tools
+**Plain:** Pocket-sized tools that let you communicate with chips or wireless devices.
+**Simple:** A universal travel adapter for electronics: it fits many different plugs and languages.
+
+### UEFI firmware reversing
+**Meaning:** Analyzing the code that initializes a PC and starts the operating system. The image contains many PE-style modules that talk through protocols identified by GUIDs, and tools like UEFITool split it apart for a disassembler.
+**Usage:** "Extract the modules with UEFITool and look for the one handling the password."
+**Related:** SPI flash, GUID and age, embedded controller (EC)
+**Plain:** Studying the software that runs when you press a computer's power button, before Windows or Linux starts (UEFI).
+**Simple:** Watching the stage crew set up before the show, to see exactly what they do.
+
+### baseband (modem firmware)
+**Meaning:** The software on a phone's cellular modem, which handles radio protocols on its own processor. It is large, closed, timing sensitive and hard to debug, so analysis relies heavily on static work and emulation.
+**Usage:** "The crash is in the baseband, so we can't just attach a debugger."
+**Related:** firmware encryption, firmware signature check, vendor SDK
+**Plain:** The separate software inside a phone that handles calls and mobile data.
+**Simple:** A second, private worker in the phone who only deals with the radio and rarely lets anyone watch.
+
+### embedded controller (EC)
+**Meaning:** A small microcontroller in laptops that manages the keyboard, battery, charging, fans and power buttons with its own firmware. Reversing it helps explain or change low-level behavior, and a bad flash can leave the machine dead.
+**Usage:** "The fan curve lives in the embedded controller, not in the BIOS."
+**Related:** UEFI firmware reversing, 8051 (MCS-51), SPI flash
+**Plain:** A little helper chip in a laptop that looks after things like the battery, fans and keyboard.
+**Simple:** The building caretaker who handles heating and lights while everyone else does the office work.
+
+### interrupt vector table recovery
+**Meaning:** Identifying the table of handler addresses, often at the start of microcontroller firmware. Its entries give function starting points and hint at the correct load address, which makes the rest of a raw image analyzable.
+**Usage:** "The vector table shows the reset handler, so the base address must be 0x08000000."
+**Related:** STM32, Thumb mode, peripheral register identification
+**Plain:** Finding the list at the start of a chip's software that says which code reacts to which event.
+**Simple:** A list of emergency numbers by the door shows who responds to what, and where they are.
+
+### peripheral register identification
+**Meaning:** Matching the fixed memory addresses that firmware reads and writes to hardware units such as UART, timers or pins, using the datasheet or SVD files. Naming them reveals what a function does.
+**Usage:** "Load the SVD file and those magic addresses turn into UART registers."
+**Related:** chip marking, STM32, interrupt vector table recovery
+**Plain:** Working out which special addresses in a chip control which hardware parts.
+**Simple:** Labeling the switches in a fuse box, so you know which one controls the kitchen.

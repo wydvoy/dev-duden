@@ -414,3 +414,122 @@ Injection, SSRF, XXE, upload and path handling, deserialisation, and security he
 **Related:** Rate limiting, Credential stuffing, API throttling / rate limiting
 **Plain:** A rate-limit key decides who gets counted when a website limits how often requests can be made: by internet address, by user account, or both.
 **Simple:** A library limiting loans per card rather than per household, so a busy family isn't punished for one member.
+
+### OWASP Top 10
+**Meaning:** A periodically updated list of major security risk categories for web applications, published by the nonprofit OWASP. Web teams use it in design, code review and testing. It raises awareness and is not a complete security standard.
+**Usage:** "Before release, go through the OWASP Top 10 and note how we handle access control and injection."
+**Related:** broken access control, injection, XSS, penetration test
+**Plain:** It is a well-known list of the biggest dangers for websites, made by a security community called OWASP (Open Worldwide Application Security Project).
+**Simple:** Like a list of the most common causes of house fires. Check those first, but other things can still burn.
+
+### IDOR (insecure direct object reference, BOLA)
+**Meaning:** A flaw where a site or API returns or changes a record just because its ID is in the request, without checking that this user may access it. Fix it with an ownership check on the server for every request. BOLA means broken object level authorization.
+**Usage:** "Changing the number in the invoice URL shows other customers' invoices, that's an IDOR."
+**Related:** broken access control, authorization, UUID, API security
+**Plain:** A website forgets to check whether something really belongs to you, so you could see another person's data by asking for a different number.
+**Simple:** A coat check that hands out any coat whose number you say, without looking at your ticket.
+
+### open redirect
+**Meaning:** A flaw where a site forwards visitors to whatever address is given in a parameter, such as a return link after login. Attackers use the trusted domain to disguise phishing links. Prevent it by allowing only relative paths or a fixed list of targets.
+**Usage:** "The next parameter after login accepts any URL, restrict it to paths on our own site."
+**Related:** phishing, redirect, allowlist, input validation
+**Plain:** A trusted website can be misused to send you on to a harmful one, because it doesn't check where it is sending you.
+**Simple:** A hotel porter who walks guests to any address on a slip of paper, even one a stranger slipped into their pocket.
+
+### broken access control
+**Meaning:** Missing or wrong checks that let users do things they shouldn't, such as opening admin pages or editing other accounts. Hiding a button is no protection. The server must check permissions on every request and deny by default.
+**Usage:** "The delete endpoint only checks that you're logged in, not that you're an admin. That's broken access control."
+**Related:** authorization, IDOR, role-based access control, OWASP Top 10
+**Plain:** The website lets people do more than they are allowed to, because nobody checks their permission properly.
+**Simple:** A door marked "Staff only" that has no lock. The sign stops polite people and nobody else.
+
+### HTTP request smuggling
+**Meaning:** An attack that exploits a front server, such as a proxy, and a back server disagreeing about where one request ends and the next begins. Hidden data is then treated as a separate request. Patched, strictly parsing servers and HTTP/2 to the backend reduce the risk.
+**Usage:** "The proxy and the app server read conflicting length headers differently, which opens the door to request smuggling."
+**Related:** reverse proxy, Content-Length, chunked transfer encoding, HTTP/2
+**Plain:** Two servers in a row read the same message differently, so an attacker can hide a second message inside the first.
+**Simple:** Two clerks divide a stack of forms differently. Pages one counts as part of your form become a separate form for the other.
+
+### Host header injection
+**Meaning:** A flaw where an app trusts the Host header of a request, which the sender can set freely, and uses it to build links or cache entries. Password reset emails can then point to a foreign domain. Use a configured base URL and accept only known hosts.
+**Usage:** "Don't build the reset link from the request's Host header, read the site URL from the config."
+**Related:** HTTP headers, allowed hosts, password reset, cache poisoning
+**Plain:** A website believes whatever a request claims the site's address is, and may then put a wrong address into its own links.
+**Simple:** A company prints whatever return address a caller dictates on its official letters, so replies go to the wrong place.
+
+### log injection (sensitive data in logs)
+**Meaning:** Log injection is user input that adds fake or misleading lines to logs, for example through line breaks. A related problem is passwords or tokens being written to logs. Use structured logging, escape input and redact sensitive fields.
+**Usage:** "We're logging the whole request body, so login passwords end up in plain text. Redact them."
+**Related:** structured logging, redaction, input validation, audit log
+**Plain:** Logs are the server's diary. Outsiders shouldn't be able to write fake entries into it, and passwords shouldn't be noted there.
+**Simple:** A visitor book where one guest writes extra lines under other names, or where the receptionist copies down everyone's door code.
+
+### email header injection (contact form abuse)
+**Meaning:** A flaw where text from a form, such as the sender or subject, goes unchecked into email headers, so line breaks can add recipients and turn the site into a spam sender. Reject line breaks, use a proper mail library and rate limit the form.
+**Usage:** "Strip newlines from the email field, or the contact form can be used to mail strangers."
+**Related:** input validation, spam, rate limiting, SMTP
+**Plain:** A contact form can be tricked into sending mail to many other people if the website doesn't check what is typed into it.
+**Simple:** You give a secretary a note for addressing one envelope, and hidden lines on it add a hundred more recipients.
+
+### honeypot field
+**Meaning:** A form field hidden from people but present in the HTML. Simple bots fill in every field, so a value there marks the submission as spam. It is cheap and invisible to users, but smarter bots get past it.
+**Usage:** "Add a honeypot to the signup form first, maybe we won't need a CAPTCHA at all."
+**Related:** spam bot, CAPTCHA, form validation, rate limiting
+**Plain:** It is a trap box on a form that people never see. Only automated programs fill it in, which gives them away.
+**Simple:** A note only a photocopier can read says "sign here too". Whoever signs that spot isn't a person.
+
+### Turnstile and reCAPTCHA
+**Meaning:** Services that help a website tell people from bots on forms and logins. Turnstile comes from Cloudflare, reCAPTCHA from Google. The page gets a token from the service, and your server must verify it before trusting the request.
+**Usage:** "The widget shows up fine, but we never verify the token on the server, so bots just post to the API directly."
+**Related:** CAPTCHA, bot protection, rate limiting, honeypot field
+**Plain:** These are checks that try to make sure a real person, not a program, is using a website form.
+**Simple:** A doorman gives real guests a wristband, and the bar still has to look at it before serving.
+
+### WAF for websites (web application firewall)
+**Meaning:** A filter in front of a website that inspects HTTP requests and blocks suspicious ones, such as common injection patterns or abusive traffic. It is often part of a CDN or hosting service. It adds a layer of protection but doesn't fix flaws in the code.
+**Usage:** "The WAF is blocking our editors because their article contains SQL examples, add an exception for the CMS route."
+**Related:** reverse proxy, CDN, rate limiting, OWASP Top 10
+**Plain:** A web application firewall is a guard that checks visitors' requests and turns away the ones that look like attacks.
+**Simple:** A mail room opens suspicious parcels before they reach the office. The office should still lock its own cupboards.
+
+### Helmet (security header middleware)
+**Meaning:** A Node.js package, mostly used with Express, that sets security related HTTP response headers with sensible defaults, such as Content-Security-Policy and Strict-Transport-Security. The policy often needs adjusting to the scripts and resources your site really loads.
+**Usage:** "We added Helmet and the analytics script stopped loading, the content security policy needs that domain."
+**Related:** Content-Security-Policy, HSTS, Express, middleware
+**Plain:** Helmet is a small add-on for a web server that tells browsers to be more careful with your site.
+**Simple:** Like handling labels on a parcel, such as "do not open elsewhere", that the delivery service actually obeys.
+
+### encryption at rest and in transit
+**Meaning:** In transit means data is encrypted while it travels, for a website usually with HTTPS, and also between app and database. At rest means stored data such as disks and backups is encrypted. Neither protects against an app that hands data to the wrong user.
+**Usage:** "The host encrypts the database at rest, but we still need TLS on the connection from the app."
+**Related:** HTTPS, TLS, database backup, key management
+**Plain:** Information is scrambled both while it is being sent and while it is saved, so outsiders who get hold of it can't read it.
+**Simple:** Valuables travel in a locked case and are kept in a safe once they arrive.
+
+### penetration test (pentest)
+**Meaning:** An authorized, agreed attempt by security testers to break into a web application, to find weaknesses before real attackers do. Scope, time window and rules are set in writing, and the result is a report with findings and fixes.
+**Usage:** "The pentest report lists two access control issues, let's fix those before the customer audit."
+**Related:** OWASP Top 10, vulnerability scan, security audit, bug bounty
+**Plain:** Experts are asked to attack your website on purpose, with permission, to find the holes so you can close them.
+**Simple:** You hire someone to try every door and window of your shop and tell you which ones opened.
+
+### exposed .env or .git folder
+**Meaning:** A deployment mistake where private files can be downloaded by URL: .env holds secrets such as database passwords, and .git can reveal source code and history. Serve only the public folder, block dotfiles and change any secret that was exposed.
+**Usage:** "The web root points at the project folder, so the .env file is downloadable. Fix it and rotate every key."
+**Related:** secrets management, web root, environment variables, secret rotation
+**Plain:** Private files with passwords or the program's code accidentally sit where anyone on the internet can fetch them.
+**Simple:** The note with your safe combination is lying in the shop window.
+
+### directory listing
+**Meaning:** A web server setting that shows a clickable list of a folder's files when there is no index page. It can reveal backups, uploads or config files that were never meant to be found. Turn it off unless you want a public file index.
+**Usage:** "Anyone can browse our uploads folder, disable directory listing on the server."
+**Related:** web server, index file, autoindex, information disclosure
+**Plain:** The server shows visitors a list of all files in a folder, including ones they were not supposed to know about.
+**Simple:** Asking for one document and being handed the list of everything in the cabinet.
+
+### debug mode in production
+**Meaning:** Leaving a framework's development mode on for the live site, so errors show stack traces, settings or even an interactive console to visitors. It leaks information and can allow code execution. Turn it off and send details to server logs instead.
+**Usage:** "The error page shows our database host, someone deployed with debug mode still on."
+**Related:** stack trace, error tracking, environment variables, production
+**Plain:** The live website still shows the detailed technical messages meant only for developers, which gives away inside information.
+**Simple:** A restaurant serving dinner with the recipe notes, supplier bills and storeroom key on the tray.

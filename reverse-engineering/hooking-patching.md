@@ -589,3 +589,157 @@ Redirecting execution, intercepting calls and changing bytes: in memory and on d
 **Related:** game hacking, Cheat Engine, pointer scan, binary patching
 **Plain:** A small helper program you run next to a game that changes numbers inside it, like lives or money, while you play.
 **Simple:** Like a hidden dial on a board game's bank that lets you print extra money whenever you like.
+
+### original function pointer
+**Meaning:** The address a hooking library returns so a hook can still call the function's untouched behavior. It usually points to a trampoline holding the overwritten first instructions followed by a jump back into the function. Calling the hooked address instead would re-enter the hook.
+**Usage:** "Save the original pointer and call it at the end, or the game will never actually load the file."
+**Related:** hooking, hook recursion, pre-hook and post-hook (prefix, postfix)
+**Plain:** A saved route to the function as it was before you changed it, so your code can still let it do its normal job.
+**Simple:** You put a sign redirecting visitors to your desk, but keep the back door to the real office so you can send them on.
+
+### pre-hook and post-hook (prefix, postfix)
+**Meaning:** Two ways of adding code around a function: a pre-hook runs before it and can inspect or change arguments or skip the call, a post-hook runs after it and can read or replace the result. Modding frameworks often call them prefix and postfix.
+**Usage:** "Use a postfix to double the returned damage, no need to touch the original method."
+**Related:** hooking, original function pointer, Java method hooking
+**Plain:** Running extra code just before or just after a program does something, to change what goes in or what comes out.
+**Simple:** Checking ingredients before a cake goes in the oven is the pre-hook. Adding icing after it comes out is the post-hook.
+
+### function interposition (interposing)
+**Meaning:** Replacing a library function by making the dynamic linker resolve calls to your version, for example with LD_PRELOAD on Linux or DYLD_INSERT_LIBRARIES on macOS. The machine code stays unchanged. Calls that are inlined, statically linked or bound directly inside a library are missed.
+**Usage:** "Preload a library that wraps open, then we can see every file the tool touches."
+**Related:** hooking, fishhook, statically linked library code
+**Plain:** Slipping your own version of a standard function in front of the real one, so the program calls yours without being edited.
+**Simple:** You put your name first in the phone list. Anyone looking up "plumber" reaches you, and you may pass them on.
+
+### fishhook
+**Meaning:** A small C library that redirects imported functions in Mach-O programs on iOS and macOS while they run, by rewriting the symbol pointers the program uses to reach other libraries. It cannot affect calls that don't go through those pointers, such as direct calls within one binary.
+**Usage:** "fishhook works for the system call wrapper because the app imports it, but not for its internal functions."
+**Related:** function interposition (interposing), method swizzling, macOS app reversing
+**Plain:** A tool that changes where an Apple program looks when it calls a function from outside, so your code gets the call.
+**Simple:** Editing the speed-dial buttons on a phone: pressing "bank" now calls you, but numbers dialed by hand are unaffected.
+
+### method swizzling
+**Meaning:** Swapping the implementations of Objective-C methods through the runtime while a program runs. Because calls are resolved by selector, every later message goes to the new code. Reversers use it to log or change behavior in iOS and macOS apps.
+**Usage:** "Swizzle the certificate check method on the test device and log what it receives."
+**Related:** Objective-C selectors, hooking, fishhook
+**Plain:** Exchanging what two named actions in an Apple app actually do, while the app is running.
+**Simple:** Swapping the labels on two doorbell wires: pressing the front button now rings the back bell.
+
+### Java method hooking
+**Meaning:** Intercepting Java or Kotlin methods inside the Android runtime, with tools such as Frida or Xposed-style frameworks, to read arguments, change return values or replace the method. It works on the running app without rebuilding it, but usually needs root or a repackaged app.
+**Usage:** "Hook the login method and print the parameters before they get signed."
+**Related:** Android Runtime (ART), Frida Gadget, LSPatch and app repackaging
+**Plain:** Stepping into an Android app while it runs to watch or change what one of its actions does.
+**Simple:** A supervisor standing beside one worker, noting each request handed to them and sometimes changing the answer.
+
+### Frida Gadget
+**Meaning:** Frida packaged as a shared library that is loaded by the target app itself instead of being injected by a server. It is added by repackaging the app or changing a library it already loads, which allows instrumentation on devices without root or jailbreak.
+**Usage:** "The test phone isn't rooted, so add the Gadget to the APK and resign it."
+**Related:** adding an import (import injection), apk resigning (zipalign, apksigner), Java method hooking
+**Plain:** An analysis tool built into a copy of an app, so you can inspect it without special control over the phone.
+**Simple:** Instead of sending an inspector into a locked building, you hire one who already works inside.
+
+### LSPatch and app repackaging
+**Meaning:** Repackaging means unpacking an Android app, changing its code or contents, rebuilding it and signing it with your own key. LSPatch automates this by embedding a loader for Xposed-style modules into the app, so hooks work without root. The new signature can break updates and integrity checks.
+**Usage:** "Patch the app with LSPatch for testing, but the login will fail if it checks its signature."
+**Related:** apk resigning (zipalign, apksigner), Java method hooking, Frida Gadget
+**Plain:** Taking an app apart, adding something and putting it back together so you can study or test how it behaves.
+**Simple:** Opening a toy, adding a small light to see the gears, and closing it with a new seal that shows it was opened.
+
+### apk resigning (zipalign, apksigner)
+**Meaning:** Android installs only signed packages, so a modified APK must be signed again with your own key. The usual order is zipalign, which aligns the file contents, then apksigner. The original app has to be removed first, because an update signed with a different key is refused.
+**Usage:** "Run zipalign before apksigner, otherwise the alignment step breaks the signature."
+**Related:** LSPatch and app repackaging, smali, Android app reversing (APK reversing)
+**Plain:** After changing an Android app, you have to seal it with your own digital signature or the phone won't accept it.
+**Simple:** Resealing an envelope with your own wax stamp: it closes fine, but everyone can tell it isn't the sender's stamp.
+
+### ad hoc codesign (codesign -s -)
+**Meaning:** Signing a macOS binary without any certificate, using a dash as the identity. It records hashes of the code so the system will run it, notably on Apple silicon where unsigned code is refused. It proves nothing about who made the file.
+**Usage:** "After patching the bytes it gets killed on launch, so run codesign -f -s - on it."
+**Related:** binary diff patch, macOS app reversing, apk resigning (zipalign, apksigner)
+**Plain:** A basic signature with no name attached, just enough to let a Mac start a program you changed.
+**Simple:** Putting fresh tape on a box you opened: it holds the box shut again, but doesn't say who taped it.
+
+### instruction cache flush after patching
+**Meaning:** On ARM and some other processors, changing code in memory does not automatically update the instruction cache, so the CPU may still run the old bytes. After writing a patch you call a flush or clear-cache routine from the system or compiler. Skipping it causes random failures.
+**Usage:** "The hook works only sometimes on the phone, did you flush the instruction cache after writing it?"
+**Related:** hooking, page protection (RWX permissions), thread-safe patching (suspend threads)
+**Plain:** The processor keeps a quick copy of the program it is running. After changing the program, you must tell it to throw that copy away.
+**Simple:** You correct a recipe in the book, but the cook still works from an old photocopy until you take it away.
+
+### instruction length disassembler (length disassembler)
+**Meaning:** A minimal decoder that only determines how many bytes each instruction occupies. Hooking code needs it on variable-length architectures such as x86, so it copies whole instructions into the trampoline instead of cutting one in half when making room for a jump.
+**Usage:** "The jump needs five bytes, so the length disassembler takes the first three instructions, seven bytes in total."
+**Related:** original function pointer, hooking, absolute jump stub (14-byte jump)
+**Plain:** A small helper that measures where each command in machine code ends, so nothing gets chopped in the middle.
+**Simple:** Before cutting space in a sentence, you find where each word ends, so you never remove half a word.
+
+### hook recursion
+**Meaning:** A failure where a hook ends up calling itself, for instance by calling the hooked function directly or by logging through a function that uses it. The calls repeat until the stack overflows. Calling the original pointer or using a per-thread guard flag prevents it.
+**Usage:** "Your malloc hook prints with a function that calls malloc, that's why the stack blows up."
+**Related:** original function pointer, hooking, thread-local storage
+**Plain:** Your added code triggers itself again and again until the program crashes.
+**Simple:** An email auto-reply that answers its own auto-replies, filling the inbox until it bursts.
+
+### thread-safe patching (suspend threads)
+**Meaning:** Modifying code in a running program without another thread executing half-written bytes. Hooking libraries often suspend the other threads, move any instruction pointer that sits inside the patched area, write the change and resume them. Suspending at the wrong moment can also deadlock on held locks.
+**Usage:** "Install all hooks in one transaction so the other threads are paused only once."
+**Related:** hooking, instruction cache flush after patching, MinHook / Detours (hook libraries)
+**Plain:** Changing a program while it runs, after pausing its other activities so none of them trips over a half-finished change.
+**Simple:** Road workers close the lane before replacing a paving slab, so nobody steps into the gap mid-repair.
+
+### jump distance limit (rel32 range)
+**Meaning:** The common five-byte x86-64 jump stores a signed 32-bit offset, so it only reaches targets within about 2 GB either way. Hooking code therefore allocates memory near the target or places a relay there that makes a longer jump.
+**Usage:** "The allocation landed too far away for a rel32 jump, so request memory close to the module."
+**Related:** absolute jump stub (14-byte jump), hooking, module base address
+**Plain:** The short kind of jump in a program can only travel so far. For farther places you need a longer form or a stepping stone.
+**Simple:** A footbridge spans only so far. To cross a wider river, you build a stop on a nearby island first.
+
+### absolute jump stub (14-byte jump)
+**Meaning:** A small piece of x86-64 code that jumps to any 64-bit address, commonly an indirect jump followed by the eight-byte target, 14 bytes in total. It needs no spare register but takes more room than a short jump, which matters in tiny functions.
+**Usage:** "The function is only eight bytes long, so a 14-byte absolute jump won't fit."
+**Related:** jump distance limit (rel32 range), instruction length disassembler (length disassembler), hooking
+**Plain:** A longer instruction that can send the program anywhere in memory, at the price of taking up more space.
+**Simple:** Writing a full postal address instead of "two doors down": it takes more room but works from anywhere.
+
+### version-dependent offset
+**Meaning:** An address or structure position that is valid only for one build of a program, because recompiling moves code and fields. Tools cope by keying offsets to a file hash or version, or by searching for byte patterns that survive updates.
+**Usage:** "The game updated overnight and every hardcoded offset is wrong, switch to pattern scanning."
+**Related:** module base address, symbol porting (symbol transfer), ROM map (RAM map)
+**Plain:** A noted location inside a program that stops being right after the next update.
+**Simple:** "The sugar is on the third shelf" is true until someone rearranges the cupboard.
+
+### ASI loader
+**Meaning:** A DLL that loads plugin files with the .asi extension, which are themselves DLLs, into a game at startup. It is usually installed by giving it the name of a system library the game already loads. Many older Windows game mods rely on it.
+**Usage:** "Drop the loader in as dinput8.dll and put the widescreen fix in the scripts folder."
+**Related:** DLL search order, adding an import (import injection), widescreen and frame rate patch
+**Plain:** A small helper file placed next to a game that loads add-ons when the game starts.
+**Simple:** A power strip plugged into the game's socket: one connection, and several add-ons can hang off it.
+
+### funchook and subhook
+**Meaning:** Two small open source C libraries for installing function hooks from your own code. Each overwrites the start of a function with a jump and offers a way to call the original. They suit projects that want few dependencies, with platform and architecture support differing between them.
+**Usage:** "We only hook three functions, so subhook is enough and builds in seconds."
+**Related:** MinHook / Detours (hook libraries), PolyHook and SafetyHook, original function pointer
+**Plain:** Two lightweight add-ons that let programmers redirect functions without writing the tricky low-level parts.
+**Simple:** Pocket toolkits: less in them than a full workshop, but enough to reroute a few wires.
+
+### PolyHook and SafetyHook
+**Meaning:** Open source C++ libraries for hooking functions, mainly on x86 and x64. PolyHook offers several techniques, including inline detours and table swaps. SafetyHook focuses on inline and mid-function hooks with careful handling of relocated instructions and running threads. Game modding projects use both.
+**Usage:** "We need a hook in the middle of a function to read a register, SafetyHook can do that."
+**Related:** MinHook / Detours (hook libraries), funchook and subhook, thread-safe patching (suspend threads)
+**Plain:** Modern building blocks that programmers use to insert their own code into a program that is already compiled.
+**Simple:** Like adjustable clamps that fit many shapes: you pick the kind of grip that suits the spot you want to hold.
+
+### adding an import (import injection)
+**Meaning:** Editing an executable's import information so the system loader brings in an extra library before the program runs. It gives a permanent way to load analysis or mod code without injecting at run time. The file changes, so signatures and integrity checks no longer match.
+**Usage:** "Add our logging DLL to the import table of a copy and run that instead."
+**Related:** section injection (adding a section), ASI loader, Frida Gadget
+**Plain:** Changing a program file so it loads one more library of code every time it starts.
+**Simple:** Adding one more name to a guest list the doorman reads at opening time, so that person is always let in.
+
+### section injection (adding a section)
+**Meaning:** Appending a new section to an executable file to hold extra code or data, then updating the headers and pointing execution into it with a jump. It is used when a patch doesn't fit in the existing space. Scanners often treat unusual sections as suspicious.
+**Usage:** "There's no code cave big enough, so add a section for the new routine."
+**Related:** adding an import (import injection), binary diff patch, page protection (RWX permissions)
+**Plain:** Making room inside a program file for new code by attaching an extra block to it.
+**Simple:** A full notebook gets an added page at the back, with a note in the text saying "continue there".

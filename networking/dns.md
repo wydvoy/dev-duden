@@ -539,3 +539,276 @@
 **Related:** SPF / DKIM / DMARC, TXT Record, MTA-STS
 **Plain:** It shows a company's logo beside its emails, provided the emails are proven to be genuine.
 **Simple:** The official crest on an envelope, allowed only once the post office has checked the sender.
+
+### DNS lookup (DNS query)
+**Meaning:** A request asking the Domain Name System for records of a name, most often the IP address to connect to. Your device usually asks a recursive resolver, which finds the answer from authoritative servers or its cache.
+**Usage:** "The page is slow before anything loads, the DNS lookup alone takes two seconds."
+**Related:** DNS server (name server), DNS cache, DNS query types (QTYPE), DNS timeout
+**Plain:** DNS (Domain Name System) turns a website name into the number computers use. A lookup is asking for that number.
+**Simple:** Finding a friend's number in your contacts before you can call them.
+
+### DNS server (name server)
+**Meaning:** A server that answers DNS questions. An authoritative name server holds the official records of a zone, while a recursive resolver looks answers up on behalf of clients and caches them.
+**Usage:** "Query the authoritative name server directly to see whether the change is really published."
+**Related:** DNS lookup (DNS query), DNS cache, name server change (pointing nameservers), PowerDNS and dnsmasq
+**Plain:** It is a computer that answers "what is the address for this name?", either from its own official list or by asking others.
+**Simple:** One clerk keeps the official register, another goes and asks the register for you and remembers the answer.
+
+### DNS cache
+**Meaning:** Stored DNS answers kept by the browser, the operating system, the router or the resolver until their time to live runs out. It saves lookups, but means different people can see old and new values for a while.
+**Usage:** "It works on my phone but not my laptop, probably a stale DNS cache."
+**Related:** flush DNS, TTL lowering before migration, DNS lookup (DNS query), DNS server (name server)
+**Plain:** Computers remember website addresses for a while so they don't have to ask again each time.
+**Simple:** You jot a friend's address on a sticky note. It saves time until the friend moves.
+
+### flush DNS
+**Meaning:** Clearing locally stored DNS answers so the next lookup is fetched fresh, for instance with ipconfig /flushdns on Windows. It does not clear caches on resolvers elsewhere, and browsers may keep their own.
+**Usage:** "Flush DNS and restart the browser, the record changed this morning."
+**Related:** DNS cache, TTL lowering before migration, DNS lookup (DNS query)
+**Plain:** It tells your computer to forget the website addresses it remembered and look them up again.
+**Simple:** Throwing away your old sticky notes so you have to check the current phone list.
+
+### DNS zone editor (DNS settings at the registrar)
+**Meaning:** The web page at a DNS host or registrar where you add and change a domain's records, such as A, CNAME, MX and TXT. Changes only count at the provider the domain's name servers point to.
+**Usage:** "I added the record in the zone editor, but the domain uses another provider's name servers."
+**Related:** name server change (pointing nameservers), pointing a domain to a server, DNS server (name server)
+**Plain:** It is the settings page where you say where your web address and email should lead.
+**Simple:** A building's directory board you can edit yourself, as long as it is the board visitors actually read.
+
+### name server change (pointing nameservers)
+**Meaning:** Updating the name servers listed for a domain at its registrar so another provider answers for it. Copy all existing records to the new provider first, and expect old delegations to linger in caches, sometimes for a day or two.
+**Usage:** "Recreate the MX records before the name server change, or mail stops."
+**Related:** DNS zone editor (DNS settings at the registrar), DNS server (name server), registry vs registrar, DNS cache
+**Plain:** You choose which company keeps the official address list for your domain.
+**Simple:** Switching accountants: hand over all the books first, and tell the tax office who to ask from now on.
+
+### subdomain
+**Meaning:** A name added in front of a domain, such as api.example.com, with its own DNS records. It can point to a different server or provider than the main domain, or be delegated to separate name servers.
+**Usage:** "Put the docs on a subdomain, then they can live on a different host."
+**Related:** www vs non-www, pointing a domain to a server, subdomain takeover, DNS zone editor (DNS settings at the registrar)
+**Plain:** A subdomain is an extra name in front of your web address, like blog or shop, that can lead somewhere else.
+**Simple:** One street address with separate doorbells for the office, the workshop and the flat.
+
+### www vs non-www
+**Meaning:** Deciding whether a site's main address is the bare domain or the www host, and redirecting the other to it with a permanent redirect. Both need DNS records and certificate coverage.
+**Usage:** "The certificate only covers www, so the bare domain throws a warning."
+**Related:** subdomain, pointing a domain to a server, CNAME flattening
+**Plain:** example.com and www.example.com can be set up separately. Pick one as the real one and forward the other.
+**Simple:** A shop with two doors puts a sign on one saying "please use the other entrance", and keeps both doors working.
+
+### pointing a domain to a server
+**Meaning:** Creating DNS records so a name leads to your site: A for an IPv4 address, AAAA for IPv6, or CNAME to another host name given by a platform. The server must also accept that host name and hold a certificate.
+**Usage:** "DNS points to the new box, but it still shows the default page until we add the virtual host."
+**Related:** DNS zone editor (DNS settings at the registrar), subdomain, CNAME flattening, DNS verification record (domain ownership check)
+**Plain:** It is telling the internet which computer should answer when people type your web address.
+**Simple:** Updating the map so your shop's name leads to its building. The shop still has to open its door.
+
+### domain expiry and renewal
+**Meaning:** Domains are registered for a limited period and must be renewed. After expiry the site and mail can stop, there is often a grace or more costly redemption period, and then others may register the name.
+**Usage:** "Turn on auto-renew and check the card on file, nobody wants the domain to lapse."
+**Related:** registry vs registrar, domain transfer (auth code, EPP code), domain parking, typosquatting domain
+**Plain:** A web address is rented, not bought forever. If you don't pay again in time, you can lose it.
+**Simple:** A rented locker: miss the payment and after a while someone else can take it.
+
+### domain transfer (auth code, EPP code)
+**Meaning:** Moving a domain's registration to another registrar, usually by unlocking it, getting an authorization code from the current one and entering it at the new one. DNS hosting does not necessarily move with it.
+**Usage:** "Ask them for the EPP code and remove the transfer lock, then we start the move."
+**Related:** registry vs registrar, name server change (pointing nameservers), domain expiry and renewal
+**Plain:** You move your web address to a different seller, using a secret code that proves you're allowed to.
+**Simple:** Taking your phone number to a new carrier: the old one gives you a code, the new one asks for it.
+
+### registry vs registrar
+**Meaning:** A registry runs a top-level domain such as .com or .de and keeps its official database. A registrar is the accredited or authorized company that sells names under it to customers and passes changes to the registry.
+**Usage:** "The registrar's panel shows the new name servers, but the registry hasn't published them yet."
+**Related:** domain transfer (auth code, EPP code), WHOIS privacy, domain expiry and renewal, name server change (pointing nameservers)
+**Plain:** The registry manages an ending like .com. The registrar is the shop where you buy your name.
+**Simple:** The land office keeps the official book of plots, and the real estate agent is who you actually deal with.
+
+### WHOIS privacy
+**Meaning:** A registrar option or default that hides the owner's personal contact details in public registration data, which is queried through WHOIS or its successor RDAP. The registrar still knows who the owner is.
+**Usage:** "Enable WHOIS privacy, otherwise your home address may end up public."
+**Related:** registry vs registrar, domain parking, domain transfer (auth code, EPP code)
+**Plain:** It keeps your name and address out of the public record of who owns a web address.
+**Simple:** An unlisted phone number: the phone company knows it's you, the public directory doesn't show it.
+
+### domain parking
+**Meaning:** Leaving a registered domain without a real site, showing a placeholder or advertising page. A domain that sends no mail should still publish records that tell receivers to reject mail using its name.
+**Usage:** "We own the misspelled variants too, they're parked and redirect nowhere yet."
+**Related:** domain expiry and renewal, typosquatting domain, DNS zone editor (DNS settings at the registrar)
+**Plain:** You keep a web address reserved but only show a simple placeholder page there.
+**Simple:** A fenced empty plot with a "coming soon" sign.
+
+### subdomain takeover
+**Meaning:** A DNS record still points to a hosted service that was deleted, and someone else claims that resource to serve content under your subdomain. Remove records when retiring services, audit them and use domain verification where offered.
+**Usage:** "The old campaign CNAME is still there, that's a subdomain takeover waiting to happen."
+**Related:** dangling DNS record, subdomain, DNS verification record (domain ownership check)
+**Plain:** A forgotten web address still points to a rented spot you gave up, and a stranger moves into that spot.
+**Simple:** Your sign still points to a market stall you stopped renting, and someone else now sells under your name there.
+
+### dangling DNS record
+**Meaning:** A DNS record whose target no longer exists or no longer belongs to you, such as a released IP address or a removed cloud hostname. It breaks links and may let another party receive the traffic.
+**Usage:** "We released that address last month but the A record is still dangling."
+**Related:** subdomain takeover, elastic IP (reserved public IP), CNAME chain, DNS as code (octoDNS, Terraform)
+**Plain:** It is an entry in your address list that leads to something that is no longer there or no longer yours.
+**Simple:** A contact saved under "Grandma" whose number has since been given to a stranger.
+
+### typosquatting domain
+**Meaning:** A domain registered to resemble a well-known one, with swapped, missing or look-alike characters, to catch mistyped visits or to pose as the real sender. Monitoring new registrations, mail filtering and takedown requests counter it.
+**Usage:** "The invoice came from a typosquatting domain, one letter off from our supplier."
+**Related:** domain parking, DNS filtering (protective DNS), URL filtering
+**Plain:** Someone registers a web address that looks almost like a real one to fool people who mistype or don't look closely.
+**Simple:** A shop sign with one letter changed, placed next to the famous store it imitates.
+
+### MX priority
+**Meaning:** The preference number on a mail exchanger record that tells sending servers which host to try first. Lower numbers come first, and equal numbers share the load.
+**Usage:** "The backup server has priority 10 and the main one 20, that's backwards."
+**Related:** DNS zone editor (DNS settings at the registrar), DNS query types (QTYPE), pointing a domain to a server
+**Plain:** MX (mail exchanger) entries say which servers receive your email. The number sets the order, smallest first.
+**Simple:** A delivery note saying "try door 10 first, and if nobody opens, try door 20".
+
+### DNS verification record (domain ownership check)
+**Meaning:** A record, usually TXT and sometimes CNAME, that a service asks you to publish with a unique value to prove you control a domain before enabling mail, certificates or hosting for it.
+**Usage:** "Add the TXT record they gave you, verification fails until it resolves."
+**Related:** DNS zone editor (DNS settings at the registrar), subdomain takeover, DNS query types (QTYPE), pointing a domain to a server
+**Plain:** A service gives you a code to put in your domain settings. Only the real owner can do that.
+**Simple:** "If this is your house, put a red card in the front window." Only someone with a key can.
+
+### CNAME flattening
+**Meaning:** A DNS provider feature that looks up the target of an alias itself and returns the resulting addresses. It allows alias-like behavior at the bare domain, where a standard CNAME cannot sit beside the required SOA and NS records.
+**Usage:** "The platform only gives us a host name, so use a provider with CNAME flattening for the apex."
+**Related:** CNAME chain, pointing a domain to a server, www vs non-www, DNS server (name server)
+**Plain:** The DNS provider follows the nickname for you and hands out the final address, so it works even for your main web address.
+**Simple:** Asked for "the plumber", your assistant looks up who that currently is and gives the caller the actual number.
+
+### CNAME chain
+**Meaning:** An alias that points to another alias, possibly several times, before reaching address records. Resolvers must follow each step, which can add delay and more places to break, and loops never resolve.
+**Usage:** "Our shop name goes through four CNAMEs, no wonder the first lookup is slow."
+**Related:** CNAME flattening, dangling DNS record, DNS lookup (DNS query), DNAME record
+**Plain:** A web name forwards to another name, which forwards again, until one finally gives an address.
+**Simple:** "Ask Ben", Ben says "ask Mia", Mia says "ask Tom", and only Tom knows the answer.
+
+### DNAME record
+**Meaning:** A DNS record that redirects the whole subtree below a name to another domain, so lookups for anything under it are rewritten. It does not alias the name itself.
+**Usage:** "A DNAME maps every host under the old internal zone to the new one."
+**Related:** CNAME chain, CNAME flattening, DNS query types (QTYPE), internal DNS (private zone)
+**Plain:** It forwards all the names underneath one domain to the matching names under another.
+**Simple:** A company moves offices and every room number in the old building now means the same room number in the new one.
+
+### NAPTR record
+**Meaning:** A Naming Authority Pointer record holds ordered rewrite rules that turn a name into service addresses or URIs. It appears in SIP telephony and ENUM, which maps phone numbers into DNS.
+**Usage:** "Calls fail because the NAPTR record doesn't advertise TLS for SIP."
+**Related:** DNS query types (QTYPE), DNS lookup (DNS query), DNS server (name server)
+**Plain:** It is a DNS entry with rules for finding a service, often used so internet phone systems know where and how to connect.
+**Simple:** A reception sheet saying "for calls use this line first, for faxes use that one".
+
+### CDS and CDNSKEY
+**Meaning:** Records a child zone publishes to signal which DNSSEC key information its parent should list. Parents that support this can update the DS record automatically during key rollovers.
+**Usage:** "Our registry reads CDS records, so the key rollover doesn't need a manual ticket."
+**Related:** DNSSEC chain of trust, RRSIG record, registry vs registrar
+**Plain:** A domain publishes a note saying "my security key changed", and the level above can update its records by itself.
+**Simple:** You post your new signature sample where the bank checks regularly, instead of visiting the branch.
+
+### RRSIG record
+**Meaning:** The DNSSEC record holding a digital signature over a set of records, with validity start and end times. A validating resolver checks it with the zone's public DNSKEY, and expired signatures make lookups fail.
+**Usage:** "The zone went dark because the RRSIGs expired, the signing job hadn't run."
+**Related:** DNSSEC chain of trust, CDS and CDNSKEY, DNS server (name server)
+**Plain:** It is a digital signature that shows a DNS answer really comes from the domain's owner and wasn't altered.
+**Simple:** A stamped seal with a use-by date on a certificate: forged or expired, it gets refused.
+
+### DNSSEC chain of trust
+**Meaning:** The linked signatures that let a resolver verify DNS answers from a trusted root key downward. Each parent zone holds a DS record, a fingerprint of the child's key, and one broken link makes validation fail.
+**Usage:** "The DS at the registrar still matches the old key, so the chain of trust is broken."
+**Related:** RRSIG record, CDS and CDNSKEY, DNS hijacking, registry vs registrar
+**Plain:** DNSSEC (DNS security extensions) lets each level vouch for the next, so you can check that an address answer is genuine.
+**Simple:** You trust the principal, who vouches for a teacher, who vouches for the student's report card.
+
+### DNS over TCP (truncated response)
+**Meaning:** When a UDP answer is too large, the server sets the truncated flag and the client repeats the query over TCP. DNS servers and firewalls therefore need to allow port 53 on TCP as well as UDP.
+**Usage:** "Big TXT records fail because the firewall only permits UDP 53."
+**Related:** DNS lookup (DNS query), DNS timeout, firewall rule, DNSSEC chain of trust
+**Plain:** Short address answers travel in a quick single packet. Long ones need a proper connection, which must be allowed too.
+**Simple:** A reply too long for a text message gets sent as a letter instead, so your mailbox must be open.
+
+### DNS query types (QTYPE)
+**Meaning:** The field in a DNS question saying which kind of record is wanted, such as A, AAAA, MX, TXT, NS or CNAME. The same name can give different answers, or none, depending on the type.
+**Usage:** "Your dig asked for A, the host only has AAAA, so query that type."
+**Related:** DNS lookup (DNS query), MX priority, DNS verification record (domain ownership check), NAPTR record
+**Plain:** When you ask about a web name, you also say what you want to know, such as its address or its mail server.
+**Simple:** Looking up a friend, you ask for either their phone number, their email or their home address.
+
+### REFUSED (DNS response code)
+**Meaning:** A DNS status meaning the server declines to answer, typically because of policy: it does not offer recursion to your address or does not serve that zone. It differs from NXDOMAIN, which says the name does not exist.
+**Usage:** "We get REFUSED because the resolver only accepts queries from the office range."
+**Related:** DNS server (name server), DNS lookup (DNS query), DNS timeout, DNS filtering (protective DNS)
+**Plain:** The name server received your question and deliberately said "I won't answer that for you".
+**Simple:** A members-only information desk: they heard you, but you're not on the list.
+
+### DNS timeout
+**Meaning:** A lookup that gets no reply within the client's waiting time, for example because the resolver is down, a firewall drops port 53 or packets are lost. Applications then see delays or resolution errors.
+**Usage:** "Every first request hangs five seconds, the first resolver in the list is timing out."
+**Related:** DNS lookup (DNS query), DNS server (name server), REFUSED (DNS response code), DNS over TCP (truncated response)
+**Plain:** Your computer asked for an address and nobody answered in time.
+**Simple:** You ring the information line, it just keeps ringing, and eventually you hang up and try another.
+
+### DNS leak
+**Meaning:** Name lookups going to a resolver outside a VPN tunnel while other traffic uses the tunnel, revealing visited names to the local network or provider. Forcing the VPN's resolver and covering IPv6 prevents it.
+**Usage:** "The test shows my ISP's resolver while connected, we have a DNS leak."
+**Related:** DNS lookup (DNS query), internal DNS (private zone), DNS filtering (protective DNS)
+**Plain:** A VPN (virtual private network) should hide which sites you look up. In a leak, those questions slip out past it.
+**Simple:** You send letters through a private courier but still ask the local mail carrier for every address.
+
+### DNS filtering (protective DNS)
+**Meaning:** A resolver that refuses or redirects lookups for names on blocklists, such as malware, phishing or unwanted categories. It is simple to deploy, but does not stop connections made straight to an IP address.
+**Usage:** "The build fails because protective DNS blocks that download domain, request an exception."
+**Related:** URL filtering, DNS server (name server), allowlist and blocklist, IP reputation list
+**Plain:** The address lookup service refuses to give out addresses for known harmful sites.
+**Simple:** A directory assistant who won't connect you to numbers known for scams.
+
+### DNS hijacking
+**Meaning:** Redirecting lookups by changing resolver settings on a device or router, tampering with answers, or taking over the account that controls a domain. Strong account security, registry locks, updated routers and monitoring for record changes counter it.
+**Usage:** "The router hands out a resolver we don't know, looks like DNS hijacking."
+**Related:** DNSSEC chain of trust, on-path attacker, DNS filtering (protective DNS), subdomain takeover
+**Plain:** Someone tampers with the address book of the internet for you, so the right name leads to the wrong place.
+**Simple:** Someone changes the entry for your bank in your contacts, and you call them instead.
+
+### internal DNS (private zone)
+**Meaning:** DNS names that resolve only inside a company, VPN or cloud network, served by resolvers there. The same name may deliberately give a different answer inside than outside, called split-horizon DNS.
+**Usage:** "That hostname lives in the private zone, connect to the VPN first."
+**Related:** .local and .internal names, private link (private endpoint), hybrid cloud networking, DNS leak
+**Plain:** These are names for a company's own systems that only work from inside its network.
+**Simple:** The internal phone extension list: "dial 204 for IT" means nothing from outside the building.
+
+### .local and .internal names
+**Meaning:** Name endings for private use. .local is reserved for multicast DNS discovery on the local link, and .internal has been set aside by ICANN for private networks. Public certificate authorities do not issue certificates for either.
+**Usage:** "Don't use .local for the corporate zone, it clashes with multicast DNS. Take .internal."
+**Related:** internal DNS (private zone), DNS server (name server), container DNS
+**Plain:** Some name endings are meant only for home or company networks and never lead anywhere on the public internet.
+**Simple:** Nicknames used within a family: fine at home, useless on a letter to a stranger.
+
+### TTL lowering before migration
+**Meaning:** Reducing a record's time to live well before moving a service, so cached copies expire quickly at switchover. It must be done at least one old TTL in advance, and the value can be raised again afterwards.
+**Usage:** "Drop the TTL to 300 today, we cut over on Thursday."
+**Related:** DNS cache, flush DNS, blue-green traffic switch, name server change (pointing nameservers)
+**Plain:** TTL (time to live) says how long an address may be remembered. Shorten it before a move so people learn the new one fast.
+**Simple:** Before moving house, you tell friends to double-check your address every day instead of once a month.
+
+### DNS load and prefetch (dns-prefetch)
+**Meaning:** Resolving a host name before it is needed, for example with a dns-prefetch link hint for third-party origins, so the later request starts sooner. Each extra host a page uses otherwise adds its own lookup.
+**Usage:** "Add dns-prefetch for the font host and shave off that first lookup."
+**Related:** DNS lookup (DNS query), DNS cache, content delivery network (CDN)
+**Plain:** The browser looks up addresses ahead of time, so they are ready when the page needs them.
+**Simple:** Checking the route to your next stop while you're still finishing lunch.
+
+### PowerDNS and dnsmasq
+**Meaning:** Two open-source DNS programs for different scales. PowerDNS offers authoritative and recursive servers, with database backends suited to many zones, while dnsmasq is a small DNS forwarder and DHCP server common on routers and test setups.
+**Usage:** "dnsmasq is plenty for the lab, the customer zones stay on PowerDNS."
+**Related:** DNS server (name server), DNS cache, internal DNS (private zone), OpenWrt
+**Plain:** Both are programs that answer name lookups, one built for big collections of domains, one tiny for small networks.
+**Simple:** A city records office versus the list of names stuck on your fridge.
+
+### DNS as code (octoDNS, Terraform)
+**Meaning:** Keeping DNS records in version-controlled files and applying them with tools such as octoDNS or Terraform. Changes get reviewed, previewed and reverted like code, and manual edits show up as drift.
+**Usage:** "Don't click in the console, open a change to the zone file and let the pipeline apply it."
+**Related:** DNS zone editor (DNS settings at the registrar), dangling DNS record, firewall change request
+**Plain:** Instead of editing address settings by hand on a website, you write them in files that are checked and applied automatically.
+**Simple:** A recipe book with tracked edits instead of changes scribbled straight onto the dish.

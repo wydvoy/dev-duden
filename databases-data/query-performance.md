@@ -577,3 +577,409 @@ How storage layout, indexes, plans, statistics and connection behaviour decide h
 **Related:** connection pool exhaustion, resource leak, idle in transaction, timeout
 **Plain:** The program borrows database connections and forgets to give them back.
 **Simple:** Library books that never come back until the shelf is empty.
+
+### latency
+**Meaning:** The time one database request takes, from sending a query to receiving its result, including network, waiting and execution. Teams watch percentiles such as p50 and p99 rather than only the average, which hides slow cases.
+**Usage:** "Query latency is fine on average, but p99 doubled after the release."
+**Related:** throughput, tail latency, round trip, slow query
+**Plain:** How long you wait for the database to answer one request.
+**Simple:** The time between ordering one coffee and having it in your hand.
+
+### throughput (queries per second, QPS, TPS)
+**Meaning:** How much work a database completes in a given time, counted as QPS (queries per second) or TPS (transactions per second). It depends on the query mix, and near saturation adding load raises latency instead of throughput.
+**Usage:** "We handle a few thousand TPS, but those are tiny inserts, not the reporting queries."
+**Related:** latency, benchmark, load testing, connection pool
+**Plain:** How many requests the database gets through each second.
+**Simple:** Not how long one car takes on the road, but how many cars pass the bridge every minute.
+
+### tail latency (p99 query time)
+**Meaning:** The duration of the slowest requests, often described by p99, the time that 99 percent of queries beat. Causes include lock waits, cold cache, checkpoints and large tenants. A page issuing many queries is likely to hit at least one slow one.
+**Usage:** "Our p99 query time spikes during backups, even though the median is flat."
+**Related:** latency, percentile, lock wait, checkpoint
+**Plain:** The wait experienced in the worst few cases, which averages don't show.
+**Simple:** A bus is usually on time, but once in a hundred rides it is very late, and riders remember that one.
+
+### query tuning (query optimization)
+**Meaning:** Making a query do less work by reading its plan, then adding or changing indexes, rewriting the SQL, refreshing statistics or adjusting the data model. Changes are confirmed by measuring with realistic data.
+**Usage:** "After some query tuning it reads a few hundred pages instead of the whole table."
+**Related:** EXPLAIN, index, query plan, statistics
+**Plain:** Improving how a request is written or supported so the database answers it with less effort.
+**Simple:** Taking a shortcut through town instead of driving every street to find one house.
+
+### slow query
+**Meaning:** A statement that takes longer than is acceptable, often because it scans far more rows than it returns, waits on locks or sorts large amounts. Slow query logs and statistics views help find the worst ones.
+**Usage:** "The slow query log shows the same search running for eight seconds."
+**Related:** slow query log, EXPLAIN, missing index, lock wait
+**Plain:** A request to the database that takes too long to answer.
+**Simple:** Asking for one receipt and watching the clerk go through every box in the storeroom.
+
+### missing index
+**Meaning:** The situation where a frequent filter, join or sort has no suitable index, so the database reads far more rows than needed, often the whole table. The plan and the number of rows discarded point to it.
+**Usage:** "There's a missing index on customer_id, every order lookup scans the table."
+**Related:** sequential scan, composite index, foreign key, EXPLAIN
+**Plain:** The database has no shortcut for this kind of search and has to check everything.
+**Simple:** A thick manual without an index at the back: you turn every page to find one word.
+
+### over-indexing
+**Meaning:** Having more indexes than the queries need. Every insert, delete and many updates must maintain them, and they take disk and memory. Unused and duplicate indexes are candidates for removal after checking replicas and rare jobs.
+**Usage:** "This table has eleven indexes and half are never read, that's why writes crawl."
+**Related:** write amplification, unused index, composite index, index maintenance
+**Plain:** Too many shortcuts slow down saving, because each one has to be updated.
+**Simple:** A book with twenty different indexes means editing twenty lists whenever you add a page.
+
+### index column order (leftmost prefix rule)
+**Meaning:** A composite B-tree index is sorted by its first column, then the next. Queries use it efficiently when they constrain the leading columns, so equality filters usually come first and a range or sort column after them.
+**Usage:** "The index is on country then city, filtering only by city can't use it well."
+**Related:** composite index, B-tree, selectivity, sort avoidance
+**Plain:** The order of fields in a combined index decides which searches it can speed up.
+**Simple:** A phone book sorted by surname, then first name, is little help if you only know the first name.
+
+### index on low-selectivity column (boolean index)
+**Meaning:** An index on a column with very few distinct values, such as a true-false flag, matches a large share of rows, so the optimizer often prefers a scan. A partial index or composite index helps when the searched value is rare.
+**Usage:** "Don't index is_active alone, make it a partial index for the few inactive rows."
+**Related:** selectivity, partial index, full table scan, query optimizer
+**Plain:** A shortcut is not much use if the answer covers half of everything anyway.
+**Simple:** A bookmark for every page with text on it saves no time compared with reading straight through.
+
+### INCLUDE columns
+**Meaning:** Extra columns stored in an index's leaf entries but not part of its search key, supported by PostgreSQL and SQL Server. They let a query be answered from the index alone, at the cost of a larger index.
+**Usage:** "Add total as an INCLUDE column and this lookup becomes index-only."
+**Related:** covering index, index-only scan, composite index, B-tree
+**Plain:** Additional details copied into an index so the database needn't visit the table for them.
+**Simple:** A contact list sorted by name that also shows the phone number, so you never open the full file.
+
+### descending index
+**Meaning:** An index whose column is stored from highest to lowest. A single-column ascending B-tree can usually be read backwards, so it matters mostly in composite indexes that mix directions, such as customer ascending and date descending.
+**Usage:** "Make created_at a descending index column so it matches the feed's sort order."
+**Related:** composite index, ORDER BY, sort avoidance, backward index scan
+**Plain:** An index arranged so that the biggest or newest values come first.
+**Simple:** A pile of mail per person with the latest letter on top.
+
+### multicolumn sort with index (sort avoidance)
+**Meaning:** When an index already stores rows in the order a query asks for, including column directions, the database reads them in sequence and skips a separate sort. With a LIMIT it can stop after the first rows.
+**Usage:** "Match the index to the ORDER BY and the sort step disappears from the plan."
+**Related:** composite index, ORDER BY, descending index, top-N heapsort
+**Plain:** If data is already filed in the order you want, nothing needs sorting first.
+**Simple:** Taking the first ten folders from an alphabetized drawer instead of collecting all of them and sorting.
+
+### index merge (bitmap AND)
+**Meaning:** Using several indexes for one query and combining their matches, by intersection for AND or union for OR. PostgreSQL does it with bitmap scans, MySQL calls it index merge. One suitable composite index is often faster.
+**Usage:** "The plan shows a BitmapAnd of two indexes, a composite one would save that work."
+**Related:** bitmap heap scan, composite index, EXPLAIN, OR condition performance
+**Plain:** Two separate shortcuts are used together and only the right overlap is kept.
+**Simple:** One list of red cars and one of vans: you keep the plates appearing on both.
+
+### index locality (random insert cost)
+**Meaning:** How close together new index entries land. Increasing keys fill the same few pages, while random keys such as UUIDv4 scatter writes across the whole index, causing more cache misses, page splits and disk traffic once it outgrows memory.
+**Usage:** "Inserts slowed down because random keys ruined index locality."
+**Related:** page split, UUIDv4 vs sequential ID, buffer cache, B-tree
+**Plain:** Adding entries in order keeps the work in one spot. Random ones make the database jump all over.
+**Simple:** Adding today's letters at the end of one drawer, versus opening a different drawer for every letter.
+
+### OR condition performance (UNION rewrite)
+**Meaning:** Conditions joined by OR, especially on different columns or tables, can stop the optimizer from using indexes well. Rewriting as separate indexed queries combined with UNION sometimes helps. UNION removes duplicate rows, so check that the result stays the same.
+**Usage:** "The OR across email and phone scans everything, try two queries with UNION."
+**Related:** index merge, UNION, EXPLAIN, query rewrite
+**Plain:** Searching for either this or that can be slow, and asking twice and combining may be quicker.
+**Simple:** Looking up a name in one index and a number in another beats reading every card for either one.
+
+### IN list with thousands of values
+**Meaning:** A filter listing a huge number of literals makes long SQL text that costs memory and time to parse and plan, may hit parameter limits and can't share a cached plan well. An array parameter or a temporary table joined to the data is often better.
+**Usage:** "The ORM sends an IN list with thousands of IDs, load them into a temp table instead."
+**Related:** temporary table, prepared statement, query batching, plan cache
+**Plain:** Giving the database a gigantic list to match against makes it slow before it even starts searching.
+**Simple:** Reading ten thousand names over the phone, instead of handing over a printed sheet.
+
+### offset pagination (deep pagination)
+**Meaning:** Paging with OFFSET and LIMIT. The database still produces and discards all skipped rows, so later pages get slower, and inserts between requests can shift items. Keyset pagination continues after the last seen value instead.
+**Usage:** "Page 5000 times out because offset pagination reads everything before it."
+**Related:** keyset pagination, LIMIT, cursor pagination, count query for pagination
+**Plain:** To show a late page, the database first counts past every earlier entry.
+**Simple:** Finding page 300 of a notebook without page numbers by leafing through the first 299 every time.
+
+### count query for pagination
+**Meaning:** An extra COUNT query that finds the total number of matches to show page numbers. It may have to visit every matching row and can cost far more than fetching the page. Alternatives are estimates, cached counts or just a next button.
+**Usage:** "The page loads fast, it's the count query for pagination that takes three seconds."
+**Related:** offset pagination, counter cache, keyset pagination, estimated count
+**Plain:** Counting every result just to say how many pages there are can be the slowest part.
+**Simple:** Counting every grain in the jar before serving one spoonful.
+
+### fetch size (row prefetch)
+**Meaning:** The number of rows a database driver retrieves in each network trip while reading a result. Too small causes many round trips, too large uses much memory. Some drivers load the whole result unless configured to stream.
+**Usage:** "Raise the fetch size for the export, it's doing a round trip every ten rows."
+**Related:** round trip, server-side cursor, database driver, streaming results
+**Plain:** How many records are carried over at a time from the database to the program.
+**Simple:** Carrying groceries from the car one apple at a time, or a bag per trip.
+
+### round trip (network round trip)
+**Meaning:** One message from the application to the database and the reply back. Its delay is paid for every sequential statement, so many quick queries add up, especially when app and database are far apart.
+**Usage:** "Each insert is fast, but thousands of round trips make the job crawl."
+**Related:** latency, query batching, chatty application, pipelining
+**Plain:** The travel time for asking the database something and getting the answer back.
+**Simple:** Walking to the shop and back for each ingredient takes longer than the buying itself.
+
+### chatty application
+**Meaning:** An application that sends many tiny queries, often one per item or field, where a few would do. Network round trips and per-query overhead dominate, while each statement looks fast on its own. Tracing requests reveals it.
+**Usage:** "One page load runs 400 queries, that's a chatty application, not a slow database."
+**Related:** N+1 query problem, round trip, query batching, ORM
+**Plain:** A program that keeps bothering the database with lots of small questions.
+**Simple:** A guest who calls the waiter separately for the fork, the napkin and the salt.
+
+### query batching
+**Meaning:** Combining many similar operations into fewer requests, such as one multi-row insert or one lookup for a list of keys. It cuts round trips and overhead. Oversized batches hold locks longer and use more memory.
+**Usage:** "Batch the inserts in groups of a thousand instead of sending them one by one."
+**Related:** round trip, bulk insert, N+1 query problem, DataLoader
+**Plain:** Sending several requests together instead of one at a time.
+**Simple:** Taking all the letters to the mailbox in one walk.
+
+### query plan node (operator)
+**Meaning:** One step in an execution plan, such as a scan, join, sort or aggregate, that takes rows from its child steps and passes results upward. Each shows estimates, and with actual execution also real row counts and timing.
+**Usage:** "The expensive plan node is the sort, everything below it is quick."
+**Related:** EXPLAIN, execution plan, nested loop join, Volcano model
+**Plain:** A single task within the database's step-by-step plan for answering a query.
+**Simple:** One station on an assembly line that receives parts, does its job and passes them on.
+
+### buffers in EXPLAIN (shared hit and read)
+**Meaning:** PostgreSQL's BUFFERS option reports the pages each plan step touched. A shared hit was found in the database's own cache, a read had to be requested from the operating system, which may serve it from its cache or from disk.
+**Usage:** "Run it with BUFFERS, the shared read count shows how cold the cache was."
+**Related:** EXPLAIN ANALYZE, shared buffers, logical reads, buffer cache hit ratio
+**Plain:** A report showing how much data a query handled and how much of it was already at hand.
+**Simple:** Counting which ingredients were already on the counter and which had to be fetched from the cellar.
+
+### plan visualizer (explain.dalibo.com, pgMustard)
+**Meaning:** A tool that turns EXPLAIN output into a tree or chart and highlights costly steps and bad estimates, such as explain.dalibo.com or pgMustard. Plans can contain table names and data values, so check before sharing them online.
+**Usage:** "Paste the JSON plan into a visualizer and see where the time goes."
+**Related:** EXPLAIN ANALYZE, query plan node, row estimate error, query tuning
+**Plain:** A program that draws the database's plan as a picture so the slow part stands out.
+**Simple:** A subway map is easier to follow than a written list of every stop and transfer.
+
+### generic plan vs custom plan
+**Meaning:** For a prepared statement, a custom plan is built for the given parameter values, while a generic plan is built once and reused. Reuse saves planning time but can be poor when values differ widely in how many rows they match.
+**Usage:** "It's only slow as a prepared statement, Postgres switched to a generic plan."
+**Related:** prepared statement, plan cache, parameter sniffing, data skew
+**Plain:** The database either makes a fresh plan for each value or reuses a one-size-fits-all plan.
+**Simple:** Planning each delivery route by address, or always driving the same loop whether the stop is next door or far away.
+
+### auto_explain
+**Meaning:** A PostgreSQL module that writes the execution plans of statements exceeding a set duration into the server log. It catches the plan used at the moment of slowness. Timing actual execution adds overhead, so thresholds and sampling matter.
+**Usage:** "Load auto_explain with a one second threshold and we'll see the bad plan when it happens."
+**Related:** EXPLAIN, slow query log, pg_stat_statements, shared_preload_libraries
+**Plain:** An add-on that automatically notes how slow requests were carried out.
+**Simple:** A dashboard camera that saves the footage only when the drive goes badly.
+
+### Query Store
+**Meaning:** A SQL Server and Azure SQL feature that records query texts, execution plans and runtime statistics over time. It shows which queries got slower after a plan change and can force an earlier plan.
+**Usage:** "Query Store shows the plan flipped last night, force the old one for now."
+**Related:** execution plan, plan regression, parameter sniffing, wait statistics
+**Plain:** A built-in history of how requests performed and which method the database used each time.
+**Simple:** A training log that shows which route you ran each day and how long it took.
+
+### Performance Schema and sys schema
+**Meaning:** MySQL's Performance Schema collects detailed runtime measurements about statements, waits, locks and I/O. The sys schema provides readable views over it, such as the statements with the highest total time or tables scanned in full.
+**Usage:** "Check the sys schema view of statement digests to see what's eating the time."
+**Related:** slow query log, EXPLAIN, wait event, statement digest
+**Plain:** MySQL's internal measurements, plus easier summaries of them.
+**Simple:** A car's raw sensor readings and the dashboard that turns them into something you can read at a glance.
+
+### fast locally, slow in production
+**Meaning:** A query that performs well on a developer's machine but badly live, because small test data hides full scans and the planner picks different plans. Concurrency, lock waits, cold cache and network distance add to it.
+**Usage:** "It's fast locally, slow in production, because my database has fifty rows."
+**Related:** EXPLAIN ANALYZE, staging environment, load testing, statistics
+**Plain:** Something that works quickly with a little test data struggles with the real amount and real traffic.
+**Simple:** Finding a friend in your living room is instant. The same method in a full stadium takes all day.
+
+### ORM-generated query
+**Meaning:** SQL written by an object-relational mapper from code. It can select unneeded columns, join many tables or repeat lookups per item, so log the actual statements and read their plans when something is slow.
+**Usage:** "Turn on SQL logging, the ORM-generated query joins six tables for one name."
+**Related:** ORM, N+1 query problem, lazy loading, slow query log
+**Plain:** An ORM (object-relational mapper) writes database requests for the programmer, and they aren't always efficient.
+**Simple:** An assistant who does your shopping may bring back far more than you needed unless you check the list.
+
+### logical reads (buffer gets)
+**Meaning:** The number of data pages a query touches, whether they come from memory or disk. Because it barely depends on what happens to be cached, it is a steadier measure of work than elapsed time when comparing query versions.
+**Usage:** "The new index cut logical reads from 80,000 to 12."
+**Related:** buffer cache, page, physical reads, buffers in EXPLAIN
+**Plain:** A count of how many blocks of data the database had to look at.
+**Simple:** Counting the pages you flipped through, no matter whether the book was already on your desk.
+
+### IOPS (input/output operations per second)
+**Meaning:** The number of disk reads and writes storage can perform each second. Cloud volumes often cap it, and a database hitting the cap shows rising latency even with spare CPU. Better indexes, more memory or faster storage reduce the pressure.
+**Usage:** "CPU is idle but we're pinned at the IOPS limit of the volume."
+**Related:** I/O wait, throughput, buffer cache, provisioned storage
+**Plain:** How many times per second the disk can be asked to read or write something.
+**Simple:** A single librarian can fetch only so many books a minute, however fast the readers read.
+
+### I/O wait
+**Meaning:** Time in which a database process is stalled until storage finishes a read or write, and in operating system metrics, CPU idle time while such requests are outstanding. High values point to heavy disk reading, slow storage or too little cache.
+**Usage:** "Most sessions are in I/O wait, so adding cores won't help."
+**Related:** IOPS, wait event, buffer cache, checkpoint
+**Plain:** The database is sitting still because it is waiting for the disk to deliver or save data.
+**Simple:** A cook stands with empty hands while someone is still bringing the vegetables up from the cellar.
+
+### CPU-bound query
+**Meaning:** A query whose time goes mainly into processor work, such as sorting, hashing, aggregating, evaluating functions or decompressing, rather than waiting for storage or locks. Faster disks don't help, while less data, better indexes or parallel execution may.
+**Usage:** "Everything is cached and it still takes five seconds, it's a CPU-bound query."
+**Related:** I/O wait, hash join, parallel query, just-in-time compilation in databases (JIT)
+**Plain:** The slowness comes from calculating, not from fetching the data.
+**Simple:** All the ingredients are on the table, and the time goes into chopping them.
+
+### buffer cache hit ratio
+**Meaning:** The share of page requests served from the database's memory cache. A drop can signal a growing working set or large scans, but a high ratio doesn't prove queries are efficient, since they may read far too many cached pages.
+**Usage:** "The buffer cache hit ratio looks great, yet that query still touches a million pages."
+**Related:** buffer cache, working set, logical reads, shared buffers
+**Plain:** How often the needed data is already in fast memory instead of having to be loaded.
+**Simple:** How often the tool you want is already on your belt rather than back in the van.
+
+### working set (active dataset)
+**Meaning:** The portion of data and index pages a database uses regularly. When it fits in memory, most reads avoid the disk. When it grows beyond that, latency can climb sharply even though the traffic looks unchanged.
+**Usage:** "Performance fell off a cliff when the working set stopped fitting in RAM."
+**Related:** buffer cache, buffer cache hit ratio, IOPS, partitioning
+**Plain:** The part of all stored data that is actually needed day to day.
+**Simple:** The books you keep on your desk. Once you need more than fit there, you keep walking to the shelf.
+
+### connection overhead
+**Meaning:** The cost of opening and keeping database connections: network and TLS handshakes, authentication and server memory or a process per connection, as in PostgreSQL. Reusing connections through a pool avoids paying setup for each request.
+**Usage:** "Opening a new connection per request adds more time than the query itself."
+**Related:** connection pool, TLS connection, connection storm, PgBouncer
+**Plain:** Just connecting to the database takes effort and memory before any real work is done.
+**Simple:** Dialing, waiting and greeting for every single sentence, instead of staying on the line.
+
+### connection storm
+**Meaning:** A sudden flood of new connections, for example after a restart, failover or scale-out, that exhausts the server's CPU, memory or connection limit. Pooling, a proxy and retries with backoff and random delay soften it.
+**Usage:** "After the failover every pod reconnected at once and the connection storm took it down again."
+**Related:** connection pool, exponential backoff, thundering herd, max_connections
+**Plain:** So many programs try to connect at the same moment that the database chokes.
+**Simple:** Everyone redials the hotline the second it comes back, and the switchboard jams again.
+
+### pool size
+**Meaning:** The maximum number of database connections a connection pool keeps. Beyond what the server's cores and disks can run at once, more connections add contention instead of speed, and every application instance's pool counts toward the server limit.
+**Usage:** "Ten instances with a pool size of 50 is 500 connections, that's why we hit the limit."
+**Related:** connection pool, max_connections, query queueing, PgBouncer
+**Plain:** How many open lines to the database a program keeps ready to share.
+**Simple:** A kitchen with four burners doesn't cook faster with twenty cooks crowding around it.
+
+### query queueing (admission control)
+**Meaning:** Limiting how many statements run at the same time and making the rest wait, through a pool, a proxy or database workload settings. A short wait keeps memory and CPU from being overwhelmed and protects important work.
+**Usage:** "Put reports in their own queue so they can't starve checkout queries."
+**Related:** pool size, workload management, statement timeout, backpressure
+**Plain:** Extra requests wait their turn so the database doesn't try to do everything at once.
+**Simple:** A popular museum lets visitors in as others leave, so the rooms stay walkable.
+
+### noisy neighbor
+**Meaning:** Another tenant, application or job sharing the same database server or hardware and consuming CPU, disk or memory, so your queries slow down without any change on your side. Resource limits or separate instances contain it.
+**Usage:** "Latency jumps every night because a noisy neighbor on the shared instance runs exports."
+**Related:** multitenancy, resource limits, query queueing, IOPS
+**Plain:** Someone else using the same machine hogs it, and your requests suffer.
+**Simple:** One flatmate takes a long hot shower and yours turns cold.
+
+### runaway query
+**Meaning:** A statement that keeps consuming CPU, memory, disk or temporary space far beyond expectations, often from a missing join condition. A statement timeout stops it automatically, or an operator cancels or terminates the session.
+**Usage:** "Kill the runaway query, it's filling the disk with temporary files."
+**Related:** statement timeout, cartesian product, pg_cancel_backend, temporary files
+**Plain:** A request that has gone out of control and won't finish in any reasonable time.
+**Simple:** A tap left running: someone has to turn it off before the floor floods.
+
+### top-N heapsort
+**Meaning:** A sorting method PostgreSQL uses for ORDER BY with a LIMIT: it keeps only the best N rows seen so far in a small heap instead of sorting everything. The input is still read fully unless an index provides the order.
+**Usage:** "The plan says top-N heapsort, so memory isn't the problem, the scan is."
+**Related:** ORDER BY, LIMIT, sort avoidance, work_mem
+**Plain:** To find the ten highest, the database keeps a running top ten rather than ordering the whole list.
+**Simple:** Judging a pile of entries while holding only the three best so far, dropping one whenever a better one appears.
+
+### hash aggregate vs sort aggregate
+**Meaning:** Two ways to execute grouping. A hash aggregate keeps a running result per group in an in-memory table. A sort aggregate reads rows ordered by the grouping key and finishes one group at a time, which pays off when order already exists.
+**Usage:** "It switched to a sort aggregate because the planner thought the groups wouldn't fit in memory."
+**Related:** GROUP BY, work_mem, query plan node, spill to disk
+**Plain:** The database either keeps a separate tally for each group, or lines the items up first and counts them group by group.
+**Simple:** Counting mixed coins with one pile per value on the table, or first lining them up by value and counting each run.
+
+### partition-wise join
+**Meaning:** Joining two tables partitioned the same way on the join key by joining each matching pair of partitions separately. The smaller pieces need less memory and can run in parallel, though planning gets more expensive.
+**Usage:** "Both tables are partitioned by tenant, so enable partition-wise join and compare the plan."
+**Related:** partitioning, hash join, parallel query, partition key
+**Plain:** Matching sections of two big tables are combined pair by pair instead of all at once.
+**Simple:** Matching socks room by room, knowing each pair's other half is in the same room's laundry basket.
+
+### join elimination
+**Meaning:** An optimizer dropping a joined table from the plan when no column of it is needed and keys or constraints guarantee the join can't add or remove rows. It often applies to views that join more than a given query uses.
+**Usage:** "The view joins customers, but thanks to join elimination we don't pay for it here."
+**Related:** query optimizer, foreign key, unique constraint, view
+**Plain:** The database skips combining a table when doing so couldn't change the answer.
+**Simple:** You don't phone someone for information you're not going to use.
+
+### subquery flattening (decorrelation)
+**Meaning:** An optimizer rewriting a nested query into a join or semi-join, so it isn't run again for every outer row. Decorrelation does this for subqueries that refer to the outer row. Not every form can be rewritten.
+**Usage:** "This correlated subquery isn't being flattened, write it as a join yourself."
+**Related:** correlated subquery, semi-join, query rewrite, query optimizer
+**Plain:** The database turns a question inside a question into one combined step, which is usually much faster.
+**Simple:** Instead of walking to the archive once per name, you take the whole list and look everyone up in one visit.
+
+### constant folding and query rewrite
+**Meaning:** Transformations before plan selection: fixed expressions are computed once, redundant conditions removed and views or subqueries rearranged into equivalent forms. The result must return the same rows while giving the optimizer better options.
+**Usage:** "Constant folding turns the date arithmetic into one value, so the index still applies."
+**Related:** query optimizer, sargable predicate, subquery flattening, view
+**Plain:** The database tidies up your request into a simpler one with the same answer before deciding how to run it.
+**Simple:** A recipe saying two times three eggs is read as six eggs before anyone starts.
+
+### Volcano model (iterator model)
+**Meaning:** A way of executing query plans where each operator asks its child for the next row, processes it and hands it up. It is simple and avoids materializing everything, but per-row calls add overhead, which vectorized engines reduce by passing batches.
+**Usage:** "The LIMIT stops early because in the Volcano model nothing is produced until asked for."
+**Related:** query plan node, vectorized execution, pipeline breaker, just-in-time compilation in databases (JIT)
+**Plain:** Each step of a plan requests one record at a time from the step before it.
+**Simple:** A bucket line where each person asks for the next bucket only when their hands are free.
+
+### just-in-time compilation in databases (JIT)
+**Meaning:** Compiling parts of a query, such as filters and expressions, into machine code while it runs. It can speed long CPU-heavy queries, but compilation time can outweigh the gain for short ones, so it is controlled by cost thresholds or settings.
+**Usage:** "JIT added half a second to a quick query, raise the threshold or turn it off."
+**Related:** CPU-bound query, cost estimate, Volcano model, vectorized execution
+**Plain:** The database turns part of your request into faster processor instructions on the spot, which takes a little preparation.
+**Simple:** Making a custom tool pays off for a thousand screws, not for one.
+
+### SIMD
+**Meaning:** Single instruction, multiple data: processor instructions that apply one operation to several values at once. Analytical and vectorized database engines use it to filter, compare and sum batches of column values much faster.
+**Usage:** "The columnar engine uses SIMD for that filter, that's why it chews through billions of rows."
+**Related:** vectorized execution, columnar storage, CPU-bound query, batch processing
+**Plain:** The processor handles several numbers in one go instead of one at a time.
+**Simple:** Stamping eight envelopes with one press of a wide stamp.
+
+### runtime filter (dynamic filtering)
+**Meaning:** A filter built during execution from one side of a join, such as a set or Bloom filter of keys, and pushed to the other side's scan. It skips rows, files or partitions that can't match before they reach the join.
+**Usage:** "Dynamic filtering prunes most of the fact table once the small dimension is read."
+**Related:** Bloom filter, partition pruning, hash join, predicate pushdown
+**Plain:** What the database learns from one table while running is used to skip useless data in another.
+**Simple:** Once you know the guests all come from two streets, you only check mailboxes there.
+
+### load testing
+**Meaning:** Running a database with realistic queries, data volume and concurrency, at and above expected traffic, to find limits before users do. Watch latency percentiles, locks, connections and disk, not only average throughput.
+**Usage:** "Load test with production-like data, ten users on an empty table tells us nothing."
+**Related:** benchmark, tail latency, staging environment, connection pool
+**Plain:** Trying out how the database copes with heavy use before the real rush.
+**Simple:** Driving loaded trucks over a new bridge before opening it to traffic.
+
+### benchmark
+**Meaning:** A repeatable workload used to compare database settings, schemas or products, such as pgbench or a replay of your own queries. Results depend on data size, cache state, concurrency and hardware, so change one thing at a time.
+**Usage:** "Run the benchmark twice, the first pass was warming up the cache."
+**Related:** pgbench, load testing, throughput, latency
+**Plain:** A standard test run the same way each time, so that results can be compared fairly.
+**Simple:** Timing two runners on the same track, on the same day, over the same distance.
+
+### denormalized counter (counter cache)
+**Meaning:** A stored total, such as the number of comments on a post, kept on the parent row so pages needn't count child rows each time. It must be updated with the changes and can drift, and a very busy counter causes row contention.
+**Usage:** "Keep a comments_count column and recalculate it now and then in case it drifts."
+**Related:** denormalization, trigger, row lock contention, count query for pagination
+**Plain:** The database keeps a running total instead of counting again every time someone looks.
+**Simple:** A tally sheet by the jar, updated with each cookie taken, saves counting the cookies.
+
+### summary table (rollup table)
+**Meaning:** A table holding precomputed totals, such as sales per product per day, filled by jobs or triggers. Reports read far fewer rows, but the figures are only as fresh and correct as the last update, including late changes.
+**Usage:** "The dashboard reads the daily rollup table, not the raw events."
+**Related:** materialized view, downsampling, aggregation, ETL
+**Plain:** Totals are worked out ahead of time and stored, so reports appear quickly.
+**Simple:** A shop writes down each day's takings, so the monthly figure doesn't require adding every receipt.
+
+### multithreading in query execution (thread pool)
+**Meaning:** Using several threads inside the database server. A thread pool lets many connections share a limited set of workers, and some engines also split one large query across threads. PostgreSQL instead uses separate processes, including for parallel query workers.
+**Usage:** "With the thread pool, thousands of idle connections don't each need their own thread."
+**Related:** parallel query, connection pool, worker process, context switch
+**Plain:** The database does several pieces of work at once, either for many users or within one big request.
+**Simple:** A few waiters serve many tables in turns, and for a banquet several carry plates for the same table.

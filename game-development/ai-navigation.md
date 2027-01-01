@@ -643,3 +643,248 @@
 **Related:** boss fight, telegraphing, weighted random selection, enrage timer
 **Plain:** The rules that decide which attack a boss uses next.
 **Simple:** Like a drummer with five known beats: you learn each one, but not which comes next.
+
+### enemy AI
+**Meaning:** The code that decides what opponents perceive, choose and do, such as moving, attacking, dodging or retreating. Its goal is an enjoyable, readable challenge, not the strongest possible play.
+**Usage:** "The enemy AI just walks straight at you, give the archers a reason to keep their distance."
+**Related:** finite state machine, behavior tree, pathfinding
+**Plain:** The rules that make computer-controlled opponents act. AI here means artificial intelligence, usually simple hand-written logic.
+**Simple:** A guard follows his orders: see an intruder, shout, run after them, go back if they escape.
+
+### AI state (idle, patrol, chase, attack)
+**Meaning:** One mode a computer-controlled character is in, with its own behavior and rules for switching to others. A first enemy is often written as a few states with conditions such as seeing the player or losing sight.
+**Usage:** "It's stuck in chase because nothing sends it back to patrol when you hide."
+**Related:** finite state machine, state transition, enemy AI
+**Plain:** What the enemy is busy with right now, such as waiting, walking a route or attacking. It does one at a time.
+**Simple:** A house cat is napping, then stalking, then pouncing, and something has to happen for it to switch.
+
+### chase behavior (pursue the player)
+**Meaning:** Behavior in which an enemy moves toward the player, following a path around obstacles and updating it as the target moves. It ends when the enemy gets in range, loses sight for a while or reaches its leash limit.
+**Usage:** "Don't repath every frame during the chase, a few times a second is enough."
+**Related:** pathfinding, leash range, attack decision
+**Plain:** The enemy runs after you until it catches up or gives up.
+**Simple:** In a game of tag, the chaser keeps steering toward wherever you are now, not where you started.
+
+### attack decision (attack range check)
+**Meaning:** The logic that decides whether and how an enemy strikes now, based on distance, line of sight, facing, cooldowns and what other enemies are doing. With several attacks, each can be scored or weighted for the situation.
+**Usage:** "The boss swings at empty air because the range check ignores height."
+**Related:** cooldown, line of sight, attack token
+**Plain:** The enemy checks if you are close enough and if it is ready, then picks which move to use.
+**Simple:** A fencer waits until the opponent is within reach, then chooses a thrust or a step back.
+
+### AI difficulty tuning (AI skill levels)
+**Meaning:** Adjusting how well opponents play through behavior, such as aim error, reaction delay, aggression, use of abilities or search depth. This often feels better than only raising health and damage.
+**Usage:** "On easy, let only one enemy attack at a time and widen their aim error."
+**Related:** AI handicaps, difficulty curve, attack token
+**Plain:** Making computer opponents play smarter or clumsier so beginners and experts both get a fitting challenge.
+**Simple:** A tennis coach can play gently with a child and hard with a rival without changing the rules.
+
+### believable AI (illusion of intelligence)
+**Meaning:** The design principle that characters only need to appear to think in ways the player can notice. Visible reactions, voice lines, pauses and plausible mistakes often do more than complex hidden reasoning.
+**Usage:** "Nobody can tell the flanking is scripted, it reads as believable because the guy shouts about it."
+**Related:** barks, predictable AI, AI handicaps
+**Plain:** What matters is that a character seems clever and alive to you, even if the rules behind it are simple.
+**Simple:** A stage actor glances at a fake window and says it looks like rain, and you believe there is a sky outside.
+
+### predictable AI (readable behavior)
+**Meaning:** Opponent behavior consistent enough that players can learn its patterns and plan around them. Clear tells and stable rules make wins feel earned, while a little variation keeps it from becoming rote.
+**Usage:** "Keep the patrol predictable, the stealth puzzle falls apart if guards turn at random."
+**Related:** telegraphing, patrol route, believable AI
+**Plain:** Enemies act in ways you can learn, so you can outsmart them with practice.
+**Simple:** A skipping rope turned at a steady rhythm lets you time your jump in.
+
+### heuristic (A* heuristic)
+**Meaning:** In game pathfinding, the function that estimates the remaining cost from a cell or node to the goal so A* explores promising directions first. If it never overestimates, the path found is shortest. Overestimating searches faster but can give worse routes.
+**Usage:** "Use octile distance as the heuristic since units can move diagonally."
+**Related:** A* pathfinding, Manhattan distance, Dijkstra's algorithm
+**Plain:** A quick guess of how far it still is to the destination, which helps a character search for a route in the right direction first.
+**Simple:** Walking in a strange town toward a tall church tower: you try streets that head that way before others.
+
+### waypoint graph (node graph navigation)
+**Meaning:** Navigation using points placed in a level and links between those a character can travel between. Path search runs over the graph. It is cheap and controllable, but movement can look rigid and changes to the level mean updating points.
+**Usage:** "The drones fly on a waypoint graph, there's no navmesh up there."
+**Related:** navigation mesh, A* pathfinding, patrol route
+**Plain:** Designers mark spots in the level and which ones connect, and characters travel from spot to spot.
+**Simple:** A subway map: you can only go from station to station along the drawn lines.
+
+### grid pathfinding (tile pathfinding)
+**Meaning:** Finding routes across a level divided into cells, each passable or blocked and optionally with a movement cost. A search such as BFS, Dijkstra or A* expands through neighboring cells, with rules for diagonals and corners.
+**Usage:** "Stop diagonal moves from cutting between two walls in the grid pathfinding."
+**Related:** A* pathfinding, breadth-first search, tilemap
+**Plain:** The map is treated like graph paper, and the computer works out which squares to step through to get somewhere.
+**Simple:** Solving a maze drawn on squared paper by filling in which boxes you can reach next.
+
+### breadth-first search (BFS)
+**Meaning:** A search that visits all cells one step away, then two steps, and so on. On grids where every move costs the same it finds shortest paths, and tactics games use it to highlight every tile a unit can reach.
+**Usage:** "Run a BFS from the knight with a depth of four and color the tiles it visits."
+**Related:** grid pathfinding, Dijkstra's algorithm, flood fill
+**Plain:** Checking all nearby squares first, then the ones a step further, spreading outward evenly.
+**Simple:** Ripples from a pebble in a pond reach everything close before anything far.
+
+### depth-first search (DFS)
+**Meaning:** A search that follows one branch as far as it goes before backing up to try another. Games use it to carve mazes, check which regions connect and explore decision trees, but it doesn't guarantee the shortest path.
+**Usage:** "The maze generator is a randomized DFS, which is why you get those long winding corridors."
+**Related:** procedural generation, breadth-first search, backtracking
+**Plain:** Going down one route to its end, then stepping back to the last fork and trying the next.
+**Simple:** Exploring a cave with a string: walk one tunnel until it stops, rewind, take another.
+
+### Dijkstra's algorithm
+**Meaning:** A search that always expands the cheapest reached node next, giving lowest-cost paths when no cost is negative. Games use it for terrain costs, movement ranges and distance maps toward many targets, where A* with a single goal doesn't fit.
+**Usage:** "Run Dijkstra from all the exits once and let the whole crowd follow the distance map downhill."
+**Related:** flow field pathfinding, heuristic, breadth-first search
+**Plain:** A method for finding the cheapest route when some ground, such as mud, is slower to cross than other ground.
+**Simple:** A hiker always extends whichever trail has cost the least time so far, so the first arrival at the hut is the quickest way.
+
+### raycast sensor (wall and edge detection)
+**Meaning:** A short invisible ray cast from a character to sense its surroundings, such as forward to find walls or downward ahead of its feet to find ledges. Simple enemies turn around based on what it hits.
+**Usage:** "Point a second ray down past the front foot so the slime stops walking off platforms."
+**Related:** raycast, collision layer, patrol route
+**Plain:** The character pokes an invisible line into the world to feel for a wall or a drop before walking on.
+**Simple:** A person with a white cane taps ahead to find a step before putting a foot there.
+
+### field of view check (dot product test)
+**Meaning:** Testing whether a target is within a character's viewing cone by comparing its forward direction with the direction to the target, often via a dot product, plus a distance limit. A raycast then confirms nothing blocks the view.
+**Usage:** "Compare the dot product with the cosine of half the view angle, no need to compute the angle itself."
+**Related:** dot product, line of sight, raycast
+**Plain:** The game checks whether you are in front of the enemy, close enough and not hidden, before it counts as seen.
+**Simple:** A flashlight beam: things inside the cone and not behind a wall get lit, everything else stays unseen.
+
+### civilian AI (crowd AI)
+**Meaning:** Behavior for non-combatant characters who walk routines, avoid each other, react to events and flee danger. Because there are many, their logic is kept cheap and is often simplified or removed far from the player.
+**Usage:** "The civilians keep strolling through the gunfight, hook them up to the panic event."
+**Related:** crowd simulation, NPC routine, AI level of detail
+**Plain:** The everyday people in a game who go about their business and run away when things get dangerous.
+**Simple:** Extras in a movie street scene: they chat and stroll, and scatter when the action starts.
+
+### traffic AI (vehicle traffic system)
+**Meaning:** A system that moves computer-driven vehicles along lane data, keeping distance, obeying signals and reacting to obstacles. Cars far from the player are often simulated crudely or despawned to save processing time.
+**Usage:** "Two cars are deadlocked at the junction, neither one yields."
+**Related:** spline, crowd simulation, AI level of detail
+**Plain:** The other cars in the game drive by themselves, stop at lights and try not to hit each other.
+**Simple:** Toy cars on a slot track that also know to brake when the one ahead slows.
+
+### wildlife AI (animal behavior)
+**Meaning:** Behavior for animals driven by senses and needs, such as grazing, drinking, sleeping, hunting, fleeing and moving in herds. It makes a world feel inhabited and gives hunting or taming systems something to read.
+**Usage:** "The deer should smell you when you're upwind, not only see you."
+**Related:** flocking, needs-based AI, AI perception
+**Plain:** Rules that make animals in a game act like animals, feeding, resting and running from danger.
+**Simple:** One startled bird takes off and the rest of the flock goes with it.
+
+### sports AI (team AI)
+**Meaning:** Logic controlling teammates and opponents in a sports game, where a team layer picks tactics and positions and each athlete decides to pass, mark, run or shoot. It must look like the sport while leaving the user in charge.
+**Usage:** "The wingers all crowd the ball, the team AI isn't holding its shape."
+**Related:** utility AI, formation movement, steering behaviors
+**Plain:** The computer plays the other team and your teammates, deciding where to stand and whom to pass to.
+**Simple:** A coach sets who covers which part of the field, and each player still decides what to do with the ball.
+
+### card game AI
+**Meaning:** A computer opponent for a card game that picks plays without seeing hidden cards. It uses rules and heuristics or simulates many possible deals, and an honest one doesn't peek at the player's hand.
+**Usage:** "The card game AI samples possible hands for you and picks the play that does best on average."
+**Related:** Monte Carlo tree search, evaluation function, hidden information
+**Plain:** The computer player has to guess what you are holding from what has been played, then choose its best card.
+**Simple:** A card player remembers which aces are gone and bets on where the rest probably are.
+
+### strategy game AI (computer opponent)
+**Meaning:** An opponent that manages economy, research, expansion and armies, usually as layers: long-term plans, mid-level tasks and individual unit control. On high difficulty many games also grant it resource or vision bonuses.
+**Usage:** "The AI never expands past two bases, its economy planner stalls when wood runs out."
+**Related:** goal-oriented action planning, utility AI, fog of war
+**Plain:** The computer rival that gathers resources, builds and attacks, trying to beat you at running an empire.
+**Simple:** A general plans the campaign, captains handle battles and soldiers handle the next step.
+
+### chess engine (game-playing engine)
+**Meaning:** A program that finds moves by searching possible continuations and scoring positions with hand-written rules or a neural network. Despite the name it is not a game engine, and it is usually paired with a separate board interface.
+**Usage:** "Plug the chess engine into the UI and cap its depth for the beginner level."
+**Related:** minimax, alpha-beta pruning, evaluation function
+**Plain:** The thinking part of a computer chess player: it looks many moves ahead and picks the most promising one.
+**Simple:** Before moving a piece, you imagine the replies and your answers to them, only it imagines millions.
+
+### evaluation function
+**Meaning:** A function that gives a game position a score from one side's view, based on features such as material, position and safety, or a trained model. Search algorithms use it when they can't play to the end.
+**Usage:** "The AI trades its queen for a pawn, something is off in the evaluation function."
+**Related:** minimax, chess engine, heuristic
+**Plain:** A way for the computer to judge how good the situation on the board is for it.
+**Simple:** Glancing at a half-played board game and saying "red is clearly ahead" by counting pieces and good spots.
+
+### emotion model (NPC mood)
+**Meaning:** Internal values such as fear, anger or trust that change with events, fade over time and influence a character's choices, animation and dialogue. NPC means non-player character.
+**Usage:** "Let fear build with each fallen ally and make the bandit flee past a threshold."
+**Related:** NPC memory, needs-based AI, utility AI
+**Plain:** Computer-controlled characters keep track of feelings, which change how they behave toward you.
+**Simple:** A neighbor's dog is wary at first, warms up after treats and stays cross for a while after a stepped-on tail.
+
+### NPC memory (remembering the player)
+**Meaning:** Stored facts about what a non-player character has seen or experienced, such as a theft, a favor or the player's last known position, used later in decisions and dialogue. Some memories expire and important ones are saved with the game.
+**Usage:** "The shopkeeper forgets the theft after a reload because NPC memory isn't in the save data."
+**Related:** world state, emotion model, save data
+**Plain:** Characters in the game remember what you did and treat you accordingly.
+**Simple:** A baker who recalls that you paid the missing coin yesterday greets you warmly today.
+
+### learning AI (adaptive enemies)
+**Meaning:** Opponents that change tactics based on what the player does, often by counting habits and shifting weights, not by training a large model. Changes are bounded so behavior stays fair and testable.
+**Usage:** "If you keep attacking from the left, the adaptive enemies start guarding that side."
+**Related:** player modeling, dynamic difficulty adjustment, utility AI
+**Plain:** Enemies that notice your favorite tricks and start countering them.
+**Simple:** A friend who has lost three times to your opening move finally blocks it.
+
+### player modeling
+**Meaning:** Estimating a player's skill, preferences or play style from data such as accuracy, deaths, routes and choices, so the game can adapt difficulty or content and designers can study behavior.
+**Usage:** "The model thinks they're a cautious explorer, so spawn more side paths."
+**Related:** dynamic difficulty adjustment, telemetry, learning AI
+**Plain:** The game builds a rough picture of how you play and adjusts to it.
+**Simple:** A good waiter notices you always skip dessert and stops pushing the cake.
+
+### needs-based AI (motives)
+**Meaning:** A decision approach where characters have needs such as hunger, energy or fun that drain over time, and choose the action or object expected to satisfy the most pressing ones. It is common in life simulations.
+**Usage:** "The villagers never sleep because the bed advertises less value than the snack table."
+**Related:** utility AI, smart object, NPC routine
+**Plain:** Characters decide what to do based on what they are lacking, such as food, rest or company.
+**Simple:** You notice you're hungrier than you are tired, so you eat before going to bed.
+
+### world state (AI world model)
+**Meaning:** The set of facts a game AI works from while deciding, such as whether the door is locked or where the player was last seen. It may be outdated or wrong on purpose, and planners simulate actions by changing a copy of it.
+**Usage:** "The guard still thinks the alarm is off, nothing writes that into his world state."
+**Related:** goal-oriented action planning, blackboard, NPC memory
+**Plain:** What a computer character believes is true right now, which is not always what is really happening.
+**Simple:** You think the milk is in the fridge because you saw it this morning, so you plan coffee around it.
+
+### AI perception sharing (alert propagation)
+**Meaning:** Passing one character's detection of a threat to others nearby, by shout range, radio or a shared alarm. Delays and distance limits keep a single sighting from instantly alerting the whole level.
+**Usage:** "Delay the alert spread by a second so a quick takedown can stop it."
+**Related:** AI perception, squad AI, barks
+**Plain:** When one enemy spots you, it warns others close by.
+**Simple:** One meerkat barks and the ones near it look up, then the ones near them.
+
+### enemy spawning fairness (spawn out of sight)
+**Meaning:** Rules that choose spawn points so new enemies don't appear in view or on top of the player, checking camera visibility, line of sight and minimum distance, sometimes adding a visible or audible warning.
+**Usage:** "A zombie popped into existence in front of me, filter out spawn points the camera can see."
+**Related:** spawn point, line of sight, telegraphing
+**Plain:** The game places new enemies where you can't watch them appear and not right next to you.
+**Simple:** Stagehands move the set while the curtain is closed, never in front of the audience.
+
+### pathfinding jitter (path oscillation)
+**Meaning:** A unit flickering between directions because repeated path searches alternate between routes of similar cost, or because avoidance and path following fight each other. Adding hysteresis, repathing less often or keeping the current route unless clearly worse helps.
+**Usage:** "The tank wiggles at the fork, only switch paths if the new one is noticeably shorter."
+**Related:** pathfinding, local avoidance, hysteresis
+**Plain:** A character keeps changing its mind about which way to go and twitches on the spot.
+**Simple:** Two people in a hallway keep sidestepping the same way, left, right, left, and nobody gets past.
+
+### doorway jam (AI traffic jam)
+**Meaning:** Characters getting stuck at a narrow passage because they all want the same space and their avoidance pushes against each other. Queuing, priority rules, slot reservation or wider openings fix it.
+**Usage:** "Five guards are wedged in the door, let one reserve it while the others wait."
+**Related:** local avoidance, crowd simulation, navigation mesh
+**Plain:** Too many characters try to squeeze through one small opening at once and nobody moves.
+**Simple:** A crowd rushing a single bus door gets on slower than a line would.
+
+### AI sandbox level (AI test arena)
+**Meaning:** A small level built only for developing and observing AI, with simple geometry, cover, doors and controls to spawn characters, change conditions and show debug drawings, so behavior problems can be reproduced quickly.
+**Usage:** "Reproduce it in the AI sandbox level before digging through the full map."
+**Related:** debug visualization, test level, greyboxing
+**Plain:** A bare practice room where developers watch computer characters and check they behave properly.
+**Simple:** A driving school's empty lot with a few cones, where mistakes are easy to spot.
+
+### bot personality (AI personality traits)
+**Meaning:** Parameters that bias a computer opponent's choices, such as aggression, caution, greed or preferred weapons, so bots sharing the same logic play noticeably differently.
+**Usage:** "Same behavior tree, just give this bot high aggression and no patience."
+**Related:** utility AI, AI difficulty tuning, behavior tree
+**Plain:** Settings that make one computer player bold and another careful, so they don't all feel the same.
+**Simple:** Two card players know the same rules, but one bets big and one folds early.

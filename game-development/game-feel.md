@@ -340,3 +340,199 @@
 **Related:** art pass, juice, vertical slice, quality of life feature
 **Plain:** A list of small details to check before a game feels finished.
 **Simple:** Checking for toothpaste on your shirt before the interview.
+
+### visual feedback
+**Meaning:** On-screen response showing that an action registered and what it did, such as a flash, particles, animation, number or changed button state. Without it players repeat inputs or think the game is broken.
+**Usage:** "There's no visual feedback when the door is locked, people just keep pressing."
+**Related:** game feel, hit marker, particle effect, audio feedback
+**Plain:** The game shows you that something happened when you did something.
+**Simple:** A lift button lights up when pressed, so you don't jab it five more times.
+
+### audio feedback (confirmation sound)
+**Meaning:** A sound confirming an input or result, such as a click on a menu, a chime on pickup or a thud on a hit. Slight pitch variation keeps repeated sounds from grating.
+**Usage:** "Randomize the pitch on the coin sound, it gets annoying fast."
+**Related:** sound effect, game feel, visual feedback, audio cue
+**Plain:** A noise that tells you the game heard you.
+**Simple:** The beep at a shop checkout tells you the item scanned without looking.
+
+### time freeze on kill (kill slow-mo)
+**Meaning:** Pausing or slowing the game for a fraction of a second when a notable kill happens, to emphasize it. It should be rare and short, and online games can only fake it locally.
+**Usage:** "Slow motion on every kill gets old, keep it for the last enemy of the wave."
+**Related:** hitstop, time scale, kill cam, game feel
+**Plain:** The action slows for an instant so you can savor an important moment.
+**Simple:** A sports replay slows down just as the winning ball goes in.
+
+### screen flash
+**Meaning:** Briefly tinting or whitening the whole screen to mark a big event such as an explosion or damage. Rapid or intense flashing can trigger seizures in photosensitive people, so limit it and offer an option to reduce it.
+**Usage:** "Turn the white screen flash into a soft fade and add it to the reduce flashing setting."
+**Related:** photosensitivity, post-processing, visual feedback, vignette on damage
+**Plain:** The whole picture lights up for a moment to show something big happened.
+**Simple:** A camera flash gets your attention at once, and many of them in a row are unpleasant or even dangerous.
+
+### vignette on damage (low-health vignette)
+**Meaning:** A red or dark tint around the screen edges that shows the player has been hurt or is near death, often pulsing with low health. It must stay readable without hiding the action.
+**Usage:** "The low-health vignette is so thick I can't see who's shooting me."
+**Related:** damage indicator, HUD, screen flash, health regeneration
+**Plain:** The edges of the screen turn red or dim to warn you that you're badly hurt.
+**Simple:** A warning light around the dashboard's rim that you notice without looking straight at it.
+
+### recoil feedback (weapon kick)
+**Meaning:** What the player sees, hears and feels when a weapon fires: gun animation, camera kick, muzzle flash, sound and vibration. It can be separate from the actual change in aim, so it can feel strong without hurting accuracy.
+**Usage:** "Add more visual kick to the pistol without moving the crosshair."
+**Related:** gunplay, recoil pattern, muzzle flash, controller vibration pattern
+**Plain:** The jolt and bang that make firing feel powerful.
+**Simple:** A toy cap pistol with a loud snap feels stronger than a silent one, though both aim the same.
+
+### controller vibration pattern (rumble curve)
+**Meaning:** The strength, frequency and duration of controller vibration over time for an event, such as a sharp tick for a click or a fading rumble for an explosion. Players need an intensity setting or off switch.
+**Usage:** "Make the rumble curve spike on impact and decay fast, not buzz for a full second."
+**Related:** haptic feedback, rumble, adaptive triggers, game feel
+**Plain:** How the controller shakes in your hands, and for how long, to match what happens in the game.
+**Simple:** A gentle tap on the shoulder and a long shake say very different things.
+
+### recovery animation (end lag)
+**Meaning:** The part of an action after its effect has happened, such as pulling a sword back after a swing, during which the character can't freely act again. Longer end lag makes a move riskier, and shorter or cancelable recovery makes it feel snappier.
+**Usage:** "The heavy slash needs more end lag, right now you can spam it with no risk at all."
+**Related:** frame data (startup, active, recovery frames), animation cancelling (cancel window), telegraphing (attack tell)
+**Plain:** The short moment after a move when your character is still finishing it and can't do anything else. Big moves usually leave you stuck longer.
+**Simple:** After throwing a bowling ball you need a moment to straighten up before you can pick up the next one.
+
+### snappy vs floaty controls
+**Meaning:** Two opposite ways movement can feel. Snappy controls reach full speed, stop and turn almost at once, while floaty controls react slowly, drift and hang in the air. Developers tune acceleration, friction and gravity to place a character between the two.
+**Usage:** "Testers say the jump feels floaty, so let's raise gravity on the way down and shorten the slide when you stop."
+**Related:** acceleration curve, deceleration curve (friction curve), responsiveness (input responsiveness), apex hang (gravity modulation)
+**Plain:** Snappy means the character does exactly what you press right away. Floaty means it feels slow and drifty, like it weighs very little.
+**Simple:** A shopping cart on a smooth floor keeps rolling after you let go. A drawer with a catch stops right where you push it.
+
+### input lenience (forgiveness mechanics)
+**Meaning:** Hidden tolerance that accepts input that is slightly early, late or inaccurate, such as letting a jump work just after leaving a ledge. It narrows the gap between what the player meant and what the strict simulation would do.
+**Usage:** "Add a bit of lenience on the wall jump, people swear they pressed it in time."
+**Related:** coyote time (ledge grace period), jump buffering, corner correction (corner nudge), buffer window (input window)
+**Plain:** The game quietly helps when you're a tiny bit off with your timing or aim, so failing feels fair instead of picky.
+**Simple:** A shop that closes at six still lets you in when you reach the door a few seconds late.
+
+### buffer window (input window)
+**Meaning:** The span of time, usually counted in frames or milliseconds, during which a button press made too early is remembered and carried out as soon as the action becomes possible. Too short a window drops inputs, and too long a window triggers actions the player no longer wants.
+**Usage:** "Bump the buffer window to eight frames, the combo keeps dropping when you press attack a bit early."
+**Related:** input buffering (action queueing), jump buffering, animation cancelling (cancel window)
+**Plain:** A short period in which the game remembers a button you pressed too soon and does the action when it can.
+**Simple:** You press the elevator button while the doors are still closing, and the elevator remembers it and goes there next.
+
+### just-frame input
+**Meaning:** An input that only counts when it lands on one exact frame, often giving a stronger version of a move. The term comes from fighting games, where it rewards practiced players, and it asks for far more precision than a normal input window.
+**Usage:** "The powered-up uppercut is a just-frame, so don't widen the window or it loses its point."
+**Related:** frame data (startup, active, recovery frames), buffer window (input window), fighting game (versus fighter)
+**Plain:** A move you only get if you press the button at exactly the right instant, a tiny fraction of a second.
+**Simple:** Like clapping at the very moment a ball you dropped hits the floor, not a blink before or after.
+
+### simultaneous press tolerance (chord leniency)
+**Meaning:** A short grace period that treats two or more buttons pressed at slightly different moments as one combined input, since people rarely hit them on the same frame. The game may wait a few frames before deciding whether a single or a combined action was meant.
+**Usage:** "Throws are punch plus kick, so give it a couple of frames of chord leniency or you'll get a jab instead."
+**Related:** input lenience (forgiveness mechanics), buffer window (input window), responsiveness (input responsiveness)
+**Plain:** When a move needs two buttons at once, the game still accepts them if one comes a split second after the other.
+**Simple:** A duet still sounds like it started together even if one singer begins a hair before the other.
+
+### auto-target (soft targeting)
+**Meaning:** A system that turns or nudges an attack toward a likely enemy without the player locking on. It usually picks the target by distance, facing and stick direction, so melee swings and shots connect more often while the player stays in control.
+**Usage:** "Soft targeting should prefer whoever the stick is pointing at, not just the closest enemy."
+**Related:** aim assist (reticle friction, aim magnetism), lock-on targeting (target lock, Z-targeting), input lenience (forgiveness mechanics)
+**Plain:** The game gently turns your attack toward the enemy you probably meant to hit, so you don't swing at thin air.
+**Simple:** A waiter sees you roughly waving toward the water jug and hands you the jug, without you pointing exactly.
+
+### magnetism for pickups (item vacuum)
+**Meaning:** Behavior that pulls coins, ammo or experience gems toward the player once they come within a certain radius. It saves the player from lining up exactly with each item and gives a pleasing rush when many arrive at once.
+**Usage:** "Make the pickup radius an upgrade, and accelerate the gems so they don't trail behind you forever."
+**Related:** juice (game juice), survivors-like (bullet heaven, horde survivor), easing functions (ease-in, ease-out, Penner easing)
+**Plain:** Items close to your character fly to you on their own, so you don't have to walk over every single one.
+**Simple:** Running a magnet over spilled paper clips: you only need to get near them and they jump up to it.
+
+### physics toy (fiddle factor)
+**Meaning:** An object or system that is fun to poke, throw, stretch or stack with no goal or reward attached. Designers use such toys to test whether interaction is enjoyable by itself, and scatter them in menus and levels so players have something to fiddle with.
+**Usage:** "The rope bridge has no purpose, but every playtester spent a minute bouncing on it, so it stays."
+**Related:** juice (game juice), active ragdoll (physical animation), find the fun
+**Plain:** Something in a game that is enjoyable just to play around with, even though it doesn't help you win.
+**Simple:** Popping bubble wrap: there is no score, yet people keep doing it because it feels good in the fingers.
+
+### satisfying destruction (debris feedback)
+**Meaning:** The mix of breaking pieces, dust, sound, shake and timing that makes smashing an object feel forceful. Objects are often swapped for pre-cut fragments that fly away from the hit and are cleaned up shortly after to save performance.
+**Usage:** "The crates just vanish right now, give them some splinters flying away from the hit and a crunchy sound."
+**Related:** juice (game juice), screen shake (trauma-based shake), hitstop (hit pause, hit lag), feedback layering
+**Plain:** When you break something in a game, pieces fly and sounds crash so that it feels like you really smashed it.
+**Simple:** Knocking down a tower of wooden blocks is fun because of the clatter and the blocks rolling everywhere.
+
+### number go up (visible growth)
+**Meaning:** Informal name for the pleasure of watching values such as damage, currency or level keep rising. Games lean on it by showing numbers, bars and totals clearly and by letting upgrades raise them in noticeable jumps.
+**Usage:** "Late game stalls because the damage looks the same for an hour, players need to see number go up."
+**Related:** idle game (incremental game, clicker), reward fanfare (victory jingle), game balance
+**Plain:** The simple joy of seeing your score, money or strength get bigger and bigger.
+**Simple:** Dropping coins into a clear jar and watching the pile rise is nicer than putting them in a closed box.
+
+### reward fanfare (victory jingle)
+**Meaning:** A short burst of music, animation and effects that marks a success such as winning a fight or finding a rare item. Its size should match the achievement, and frequent ones need to be brief or skippable so they don't get tiresome.
+**Usage:** "The level-up jingle is great once, but after the fiftieth time it needs to be half as long."
+**Related:** feedback layering, juice (game juice), chest opening sequence (reveal anticipation)
+**Plain:** The little celebration with music and sparkles that the game plays when you do something well.
+**Simple:** The bell that rings when someone hits the top of a strength tester at a fair.
+
+### chest opening sequence (reveal anticipation)
+**Meaning:** A staged moment that delays showing a reward, with a shaking lid, rising sound or colored glow that hints at its value. The wait builds excitement, so players who open many chests need a way to speed it up or skip it.
+**Usage:** "Let a tap skip the chest animation, but keep the glow color so people still see the rarity coming."
+**Related:** reward fanfare (victory jingle), feedback layering, loot box
+**Plain:** The dramatic pause before a game shows what you got, used to make you curious and excited.
+**Simple:** Slowly unwrapping a present while trying to guess what's inside from the shape.
+
+### restart speed (instant retry)
+**Meaning:** The time between failing and being back in control. In hard games with short attempts, restarting within a second or so by skipping death screens, reloads and repeated cutscenes keeps frustration low and makes players willing to try again.
+**Usage:** "Don't reload the whole scene on death, just reset the enemies and put the player back."
+**Related:** respawn (death and respawn), precision platformer, masocore and kaizo (rage game)
+**Plain:** How fast you can try again after losing. The shorter the wait, the less annoying it is to fail.
+**Simple:** Practicing basketball shots is easier when the ball rolls straight back to you than when you have to fetch it.
+
+### animation blending delay (input-to-animation delay)
+**Meaning:** The gap between pressing a button and seeing the character clearly start to move, often caused by slow cross-fades between animations or long wind-up poses. The game logic may react at once while the visuals lag, which players perceive as sluggish controls.
+**Usage:** "Movement starts on frame one, but the 0.3 second blend out of idle makes it look like input lag."
+**Related:** responsiveness (input responsiveness), animation cancelling (cancel window), animation-driven vs code-driven movement
+**Plain:** You press a button and the character takes a moment to visibly do anything, because it is still smoothly changing poses.
+**Simple:** A slow dimmer switch: the lamp did register your touch, but it seems late because the light creeps up.
+
+### sense of speed
+**Meaning:** The impression of moving fast, created by more than the actual velocity. A wider field of view, a low camera, nearby objects rushing past, motion blur, wind sound and slight shake all make the same speed feel faster.
+**Usage:** "The car does 300 but feels slow, add roadside posts and widen the FOV as you boost."
+**Related:** camera look-ahead (camera lead), screen shake (trauma-based shake), field of view
+**Plain:** How fast a game feels, which depends a lot on what you see and hear and not only on the real speed.
+**Simple:** Riding a bike past a fence feels much quicker than flying in a plane, where the clouds barely seem to move.
+
+### sense of scale (size perception)
+**Meaning:** How convincingly something reads as huge or tiny. Giants feel large when they move slowly, make deep delayed sounds, shake the ground, are framed by a low camera and stand next to familiar things such as doors or trees.
+**Usage:** "The titan walks like a normal guy, slow the steps and add dust and rumble or it just looks close to us."
+**Related:** weight (game feel), screen shake (trauma-based shake), environment art
+**Plain:** The tricks that make a player feel that a creature or building is truly enormous, not just a bigger picture.
+**Simple:** A photo of a large pumpkin only looks amazing once a child is standing next to it.
+
+### idle feedback (living idle)
+**Meaning:** Small ongoing movement while nothing is happening, such as breathing, blinking, swaying grass or a pulsing button. It shows that the game is still running, suggests what can be interacted with and keeps characters from looking like statues.
+**Usage:** "Give the shopkeeper a breathing loop and an occasional glance, right now he looks frozen."
+**Related:** procedural animation, oscillation with sine (bobbing, pulsing), juice (game juice)
+**Plain:** Tiny movements in a game while you aren't doing anything, so the world still seems alive.
+**Simple:** A sleeping cat still breathes and twitches an ear, which is how you know it isn't a stuffed toy.
+
+### overjuicing (feedback overload)
+**Meaning:** Adding so much shake, flash, particles and sound that the player can no longer read what is happening or which event matters. It can also cause discomfort, so strong effects are saved for big moments and often offered with intensity settings.
+**Usage:** "We're overjuicing it, every coin shakes the screen and you can't see the boss's tell anymore."
+**Related:** juice (game juice), readability (gameplay readability), feedback layering
+**Plain:** So many flashy effects that the game gets confusing or tiring to look at.
+**Simple:** If every sentence on a page is highlighted in bright yellow, you can no longer tell which one is important.
+
+### kinesthetics (kinesthetic design)
+**Meaning:** The part of game design concerned with the bodily sense of controlling something virtual: how input, motion, camera and feedback combine into a feeling in the hands. Designers tune it by playing and adjusting values, since it is hard to judge from a document.
+**Usage:** "The mechanics are fine on paper, it's the kinesthetics of the grapple that need another week."
+**Related:** game feel, responsiveness (input responsiveness), haptics (rumble, vibration feedback)
+**Plain:** The study of how moving things in a game feels to your body, even though you are only pressing buttons or a screen.
+**Simple:** Two pens can write the same words, yet one glides nicely and the other scratches. Designers care about that difference.
+
+### game feel
+**Meaning:** The moment-to-moment sensation of controlling a game, shaped by input response, movement physics, camera, animation and sound. Juice, the extra effects that make actions feel punchy, is one part of it, but feedback can't fix controls that respond badly.
+**Usage:** "Get the game feel right in a gray box level before anyone starts on the art."
+**Related:** juice (game juice), responsiveness (input responsiveness), kinesthetics (kinesthetic design), weight (game feel)
+**Plain:** How nice it is to play a game with your hands: whether moving, jumping and hitting respond well and feel satisfying.
+**Simple:** A good door handle and a wobbly one both open the door, but only one feels pleasant to use.

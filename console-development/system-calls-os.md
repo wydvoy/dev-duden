@@ -517,3 +517,87 @@
 **Related:** secure boot, firmware, system software update, custom firmware on consoles
 **Plain:** Tiny one-time switches that stop a console from returning to an old, less secure version.
 **Simple:** A turnstile that only turns forward: once through, you can't go back.
+
+### file system path (case sensitivity)
+**Meaning:** The text address of a file in the game's data. Some targets treat upper and lower case as different and some restrict separators, length or writable locations, so a path that works on a Windows PC may fail elsewhere.
+**Usage:** "The file is Hero.png but the code asks for hero.png, that's why it only breaks on the console."
+**Related:** build pipeline, pak file (archive file, asset bundle), save data, build break
+**Plain:** The address of a file. Some systems see capital and small letters as different, so the spelling must match exactly.
+**Simple:** A strict clerk who says there is no "smith" on file, only "Smith".
+
+### memory page (page size)
+**Meaning:** The fixed-size block in which the system reserves, maps and protects memory. Console allocators often choose between smaller and larger page sizes, trading wasted space against fewer address translation misses.
+**Usage:** "Use large pages for the streaming pool, but not for lots of tiny allocations."
+**Related:** virtual memory, translation lookaside buffer (TLB), memory allocator, memory protection (read, write, execute permissions)
+**Plain:** Memory is handed out in equal-sized chunks. Bigger chunks are quicker to keep track of but can waste room.
+**Simple:** Storage units come in fixed sizes: rent a large one for one chair and most of it sits empty.
+
+### page fault (access violation)
+**Meaning:** A processor exception raised when code touches memory that is not mapped or not permitted. On a console an unhandled one usually ends the title and produces a crash dump with the faulting address.
+**Usage:** "Access violation reading near zero, someone dereferenced a null pointer."
+**Related:** crash (title crash), memory protection (read, write, execute permissions), null pointer, symbolication (symbolicated crash dump)
+**Plain:** The game tried to use memory it was not allowed to, and the system stopped it.
+**Simple:** Trying to open a hotel room with no key for it: the alarm sounds and you're escorted out.
+
+### memory protection (read, write, execute permissions)
+**Meaning:** Rules on each memory page saying whether it may be read, written or executed, enforced by hardware. They catch stray writes during development and stop retail code from turning data into instructions.
+**Usage:** "Mark the config block read-only after loading and see who tries to write to it."
+**Related:** memory page (page size), page fault (access violation), just-in-time compilation restriction (JIT ban), memory stomp (memory corruption)
+**Plain:** Each part of memory has a sign saying what may be done with it. Breaking the rule stops the program.
+**Simple:** A museum where some things may be touched, some only looked at, and staff step in otherwise.
+
+### module loading (PRX, DLL)
+**Meaning:** Loading extra code files into a running title, such as PRX modules on PlayStation or DLLs on Xbox. Retail consoles accept only signed modules shipped with the title or provided by the system.
+**Usage:** "The middleware comes as a separate module, so load it before the first audio call."
+**Related:** dynamic linking, code signing, static library, platform SDK
+**Plain:** Parts of the program can be kept in separate files and brought in when needed, as long as they are officially approved.
+**Simple:** Calling in a specialist who must show a company badge before entering the workshop.
+
+### just-in-time compilation restriction (JIT ban)
+**Meaning:** The rule that retail console titles generally may not create new executable code while running. Scripting languages must then use interpreters or ahead-of-time compilation, which can make script-heavy code noticeably slower than on PC.
+**Usage:** "Profile the Lua code on the kit, without JIT it's a lot slower than on your desktop."
+**Related:** ahead-of-time compilation (AOT on console), IL2CPP (console scripting backend), memory protection (read, write, execute permissions), interpreter
+**Plain:** Just-in-time means translating code while the program runs. Consoles usually forbid it for safety, so games prepare their code beforehand.
+**Simple:** An exam where you may bring finished notes but may not write new ones into the rule book.
+
+### hypervisor
+**Meaning:** A thin layer that some consoles run beneath the operating system to control access to hardware and memory. On Xbox it keeps the game and the system in separate partitions with their own resources, and elsewhere it mainly helps protect the platform against tampering.
+**Usage:** "Your title runs in its own partition, the hypervisor keeps the system apps out of your cores."
+**Related:** virtual machine, reserved system resources, secure boot (chain of trust), operating system
+**Plain:** A supervisor program below the operating system. It can divide one machine into separate sections and guards what each part may touch.
+**Simple:** A building manager who gives each tenant separate rooms and holds the master keys.
+
+### secure boot (chain of trust)
+**Meaning:** A startup sequence in which each stage verifies the digital signature of the next, beginning with code fixed in the chip. It ensures the console runs only official system software, and a failed check stops the boot.
+**Usage:** "Retail units won't start our unsigned build because the chain of trust rejects it."
+**Related:** code signing, digital signature, hypervisor, jailbreak (console jailbreak)
+**Plain:** When the console starts, every step checks that the next one really comes from the maker before running it.
+**Simple:** A relay where each runner checks the next one's official badge before handing over the baton.
+
+### constrained mode
+**Meaning:** An Xbox state in which a title keeps running with reduced resources because something else is in front, for example after the player goes to Home. The title should lower its work and pause gameplay where fitting, and it is suspended if it stays out of focus long enough.
+**Usage:** "In constrained mode we drop to a cheaper render path and pause the single-player game."
+**Related:** focus loss (input focus), suspend and resume, title lifecycle, reserved system resources
+**Plain:** When you leave a game for the console's home screen, it keeps running for a while but gets less computing power, so it should take it easy.
+**Simple:** A cook called away from the stove turns the burners down and lets the soup simmer until they are back.
+
+### focus loss (input focus)
+**Meaning:** The moment a system menu, dialog or overlay takes over controller input from the title. The game should pause if it can, release held inputs and resume cleanly, and certification checks this behavior.
+**Usage:** "The character keeps running after you open the system menu, we never clear input on focus loss."
+**Related:** constrained mode, suspend and resume, certification, pause menu
+**Plain:** The console's own menu grabs your button presses for a while. The game should wait and not carry on as if you were still playing.
+**Simple:** When someone rings the doorbell mid board game, everyone holds their move until you're back.
+
+### suspend deadline (suspend time limit)
+**Meaning:** The short time a platform gives a title to react to a suspend notification before it is frozen or terminated. The game must release resources and finish critical writes within it, so long saves cannot start at that point.
+**Usage:** "Don't compress the whole save inside the suspend handler, you'll miss the deadline."
+**Related:** suspend and resume, save data, certification, title lifecycle
+**Plain:** When the console goes to sleep, the game gets only a few moments to wrap up.
+**Simple:** The last call before a shop closes: pay for what's in your hand, no time to start browsing.
+
+### HDMI-CEC (one-touch play)
+**Meaning:** Consumer Electronics Control, a feature of HDMI that lets a console, television and audio system send commands over the cable. One-touch play turns on the TV and switches input when the console wakes. The console system handles it, not the game.
+**Usage:** "The TV switching on by itself during testing is just HDMI-CEC."
+**Related:** HDMI, rest mode, remote control, video output
+**Plain:** Devices joined by an HDMI cable, the usual screen cable, can wake each other and pick the right input.
+**Simple:** Opening your car door switches on the inside light without you touching a switch.

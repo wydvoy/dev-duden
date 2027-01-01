@@ -106,3 +106,150 @@ Models, datasets, methods and simulators used to teach robots skills from data a
 **Related:** Simulation-to-Real Transfer, MuJoCo, Isaac Sim, Reality Gap
 **Plain:** Testing a trained robot brain in a second simulator before risking a real robot.
 **Simple:** Asking a second doctor before agreeing to surgery.
+
+### reinforcement learning (RL)
+**Meaning:** Training a robot behavior by trial and error: the policy acts, receives rewards and is updated to collect more. For robots this mostly happens in simulation, where millions of falls cost nothing, and the result is then transferred to hardware.
+**Usage:** "The walking gait comes from reinforcement learning in sim, nobody hand-tuned those steps."
+**Related:** reward function (robot reward), policy (robot policy), sim-to-real transfer, parallel environments
+**Plain:** A robot learns by trying things over and over and being scored, until it gets good at scoring.
+**Simple:** Teaching a dog to sit with treats: it tries things and repeats whatever earned one.
+
+### policy (robot policy)
+**Meaning:** The function, usually a neural network, that takes what the robot observes, such as joint angles and camera images, and outputs what to do next. It is what training produces and what runs on the robot.
+**Usage:** "The policy runs at fifty hertz on the onboard computer and outputs joint targets."
+**Related:** observation space, action space, visuomotor policy, inference
+**Plain:** The robot's learned habit for deciding what to do in each situation.
+**Simple:** A practiced cyclist's reflexes: feel a wobble, steer a little. No thinking through rules.
+
+### reward function (robot reward)
+**Meaning:** The formula that scores a robot's behavior during learning, often mixing task progress with penalties for energy use, jerky motion or falls. The policy optimizes exactly what is written, not what was meant.
+**Usage:** "Add an action smoothness term to the reward function, the legs are vibrating."
+**Related:** reinforcement learning, reward shaping, reward hacking, success rate
+**Plain:** The scoring rule that tells a learning robot what counts as doing well.
+**Simple:** Points in a game: players do whatever earns points, so the rules had better reward the right things.
+
+### reward hacking
+**Meaning:** A policy finding a way to score highly without doing the intended task, such as sliding on its knees instead of walking or exploiting a simulator flaw. It is caught by watching rollouts, not just reward curves.
+**Usage:** "Reward went up but it's just hovering next to the object, classic reward hacking."
+**Related:** reward function (robot reward), reality gap, episode (rollout), safe exploration
+**Plain:** The robot finds a loophole that earns points without actually doing the job.
+**Simple:** A child told to clean their room shoves everything under the bed: the floor is clear, the room isn't tidy.
+
+### observation space
+**Meaning:** The definition of everything a policy receives at each step, including shapes, units and ranges, such as joint positions, body tilt, camera images and the previous action. It may only contain what the real robot can measure.
+**Usage:** "Sim had ground contact forces in the observation space, but the robot has no such sensor."
+**Related:** action space, policy (robot policy), privileged learning, proprioception
+**Plain:** The list of things the robot's learned brain is allowed to sense.
+**Simple:** A driver sees the road and dashboard, not the engine's inside. Their decisions rest only on that.
+
+### action space
+**Meaning:** The set of commands a robot policy can output, such as joint position targets, torques, end effector movements or gripper open and close. The choice strongly affects how easily it learns and transfers to hardware.
+**Usage:** "We switched the action space from torques to joint targets and training stabilized."
+**Related:** observation space, policy (robot policy), position / velocity / torque control, action chunking
+**Plain:** The menu of moves the robot's learned brain can choose from.
+**Simple:** A game controller's buttons and sticks: whatever you want to do must be expressed through them.
+
+### episode (rollout)
+**Meaning:** One run of a task from a starting state until success, failure or time limit. Training collects many, and evaluating a policy means running rollouts and counting outcomes.
+**Usage:** "Reset the scene after every episode, and log video for the failed rollouts."
+**Related:** success rate (task success rate), policy (robot policy), demonstration (expert demo)
+**Plain:** One complete try at a task, from the start to success or giving up.
+**Simple:** One round of a video game level: you start, play, and either finish or start over.
+
+### demonstration (expert demo)
+**Meaning:** A recording of a task being done correctly, usually by a person teleoperating or guiding the robot, with synchronized camera images, joint states and actions. It serves as training data for imitation learning.
+**Usage:** "Throw out that expert demo, the operator paused halfway and the policy will copy the pause."
+**Related:** imitation learning, leader-follower teleoperation, teleoperation dataset (Open X-Embodiment), Lead-Through Programming
+**Plain:** A person showing the robot how to do something while everything is recorded.
+**Simple:** A cooking video you copy, except the robot also records how every hand joint moved.
+
+### teleoperation dataset (Open X-Embodiment)
+**Meaning:** A collection of recorded, remote-controlled robot demonstrations with observations and actions. Open X-Embodiment is a large shared one that pools data from many labs and robot types to train more general policies.
+**Usage:** "We pretrain on the Open X-Embodiment data and fine-tune on our own two hundred demos."
+**Related:** demonstration (expert demo), robot foundation model, cross-embodiment, policy fine-tuning
+**Plain:** A big shared pile of recordings of people steering robots, used to teach other robots.
+**Simple:** A recipe collection gathered from many kitchens teaches more than one family's notebook.
+
+### parallel environments (massively parallel simulation)
+**Meaning:** Running thousands of copies of a simulated robot at once, often on a GPU, so reinforcement learning gathers experience far faster than real time. Each copy can have different terrain and physics.
+**Usage:** "With four thousand parallel environments the walking policy trains over lunch."
+**Related:** reinforcement learning, Isaac Sim, domain randomization, real-time factor
+**Plain:** Thousands of virtual robots practicing at the same time inside a computer.
+**Simple:** A thousand students each try a puzzle differently and share what worked, instead of one student trying a thousand times.
+
+### curriculum learning
+**Meaning:** Training a robot on easy versions of a task first and raising the difficulty as it succeeds, such as flat ground, then slopes, then stairs. It helps when the full task almost never yields reward early on.
+**Usage:** "The curriculum moves a robot up a terrain level only after it crosses the current one."
+**Related:** reinforcement learning, parallel environments, reward shaping, success rate
+**Plain:** Letting the robot practice simple cases before hard ones.
+**Simple:** Learning to ride with training wheels, then on an empty lot, then in the street.
+
+### policy fine-tuning
+**Meaning:** Continuing to train a pretrained robot policy on a smaller set of data from your own robot, cameras and tasks. It needs far less data than training from scratch, but the observation and action formats must match.
+**Usage:** "Policy fine-tuning on fifty demos fixed the grasp, once we matched the camera viewpoint."
+**Related:** robot foundation model, demonstration (expert demo), cross-embodiment, distribution shift
+**Plain:** Taking a robot brain that already knows a lot and giving it some extra lessons for your setup.
+**Simple:** An experienced driver needs only a short ride to get used to your car.
+
+### success rate (task success rate)
+**Meaning:** The share of trials in which a robot completes a task under defined conditions. It is only meaningful with the number of trials, the variation tested and a clear success criterion.
+**Usage:** "Eighty percent success rate over ten trials tells us little, run a hundred."
+**Related:** episode (rollout), generalization (unseen objects), cycle time
+**Plain:** How often the robot actually gets the job done out of all its tries.
+**Simple:** A basketball player's free throws: seven baskets from ten shots.
+
+### generalization (unseen objects)
+**Meaning:** A robot policy's ability to keep working with objects, rooms, lighting or instructions that were not in its training data. It is measured by testing on held-out variations, not by repeating training scenes.
+**Usage:** "It picks the training mug every time, but generalization to unseen objects is poor."
+**Related:** distribution shift, domain randomization, success rate (task success rate), robot foundation model
+**Plain:** Whether the robot can handle things and places it never practiced with.
+**Simple:** Having learned to open your own front door, can you open a stranger's with a different handle?
+
+### distribution shift
+**Meaning:** A mismatch between what a policy saw in training and what it meets on the robot, such as a moved camera, new lighting or states the demonstrator never visited. Performance can degrade sharply and without warning.
+**Usage:** "Someone bumped the camera mount, that distribution shift alone broke the policy."
+**Related:** compounding errors, reality gap, generalization (unseen objects), DAgger
+**Plain:** The real situation looks different from what the robot practiced on, so it gets confused.
+**Simple:** You learned to drive on sunny roads and now face your first snowstorm.
+
+### offline reinforcement learning
+**Meaning:** Learning a policy from a fixed set of logged robot data with rewards, without trying new actions. Methods must avoid trusting actions the data never covered, where value estimates are often wildly optimistic.
+**Usage:** "We have months of fleet logs, try offline reinforcement learning before running anything new on hardware."
+**Related:** reinforcement learning, imitation learning, distribution shift, rosbag
+**Plain:** The robot learns better behavior from old recordings only, without practicing again.
+**Simple:** Improving at chess by studying past games without playing any yourself.
+
+### inverse reinforcement learning
+**Meaning:** Inferring a reward function that explains how an expert behaves, then optimizing a policy for it. It is useful when good behavior, like polite navigation, is easier to show than to write as a formula.
+**Usage:** "Use inverse reinforcement learning on the human-driven runs to estimate how much clearance people prefer."
+**Related:** reward function (robot reward), imitation learning, demonstration (expert demo), social navigation
+**Plain:** The robot watches someone and works out what goal they must have had.
+**Simple:** Seeing a friend always take the shady side of the street, you guess they care about staying cool.
+
+### safe exploration
+**Meaning:** Letting a robot try new actions while keeping it within limits that protect itself, people and equipment, using bounded actions, safety filters, fall detection or a human ready to stop it.
+**Usage:** "Safe exploration on the real arm means a workspace box and a force limit under the policy."
+**Related:** reinforcement learning, control barrier function (CBF), Torque Limit, Emergency Stop (E-Stop)
+**Plain:** Allowing a robot to experiment while making sure it can't do real damage.
+**Simple:** A toddler learns to climb in a playroom with soft mats, not on a kitchen counter.
+
+### flow matching policy
+**Meaning:** A robot policy that creates a short action sequence by starting from random noise and moving it along a learned velocity field, conditioned on observations. It can represent several valid ways to do a task, often in few computation steps.
+**Usage:** "The flow matching policy needs only a handful of steps per chunk, so it keeps up with the control loop."
+**Related:** diffusion policy, action chunking, pi0, visuomotor policy
+**Plain:** A learned method that turns random numbers step by step into a smooth series of robot moves.
+**Simple:** A sculptor starts with a rough lump and nudges it in the right direction until a shape appears.
+
+### visuomotor policy
+**Meaning:** A learned policy that maps camera images, usually together with joint states, directly to motor actions, without a separate step that computes object poses and then plans.
+**Usage:** "The visuomotor policy corrects the grasp while moving, but it's sensitive to the background."
+**Related:** policy (robot policy), imitation learning, visual servoing, sense-plan-act pipeline
+**Plain:** A robot brain that goes straight from what it sees to how it moves.
+**Simple:** Catching a ball: your eyes guide your hand without you calculating any positions.
+
+### long-horizon task
+**Meaning:** A task made of many dependent steps over a long time, such as clearing a table. Small errors and low per-step reliability multiply, so systems need progress checks, recovery behaviors or a high-level planner.
+**Usage:** "Each skill works nine times in ten, so on a long-horizon task with ten steps we mostly fail."
+**Related:** task and motion planning, Behavior Tree, success rate (task success rate), compounding errors
+**Plain:** A job with many steps in a row, where one slip can spoil everything after it.
+**Simple:** Building a tall tower of blocks: each block is easy, but finishing all of them without a collapse is not.

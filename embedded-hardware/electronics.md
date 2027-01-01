@@ -1000,3 +1000,682 @@
 **Related:** PCBA, Schematic / ERC, DFM/DFT/DFA, Footprint / land pattern
 **Plain:** The shopping list for building a device, with every single part on it.
 **Simple:** A recipe's ingredient list: one missing spice and dinner has to wait.
+
+### circuit
+**Meaning:** A connected arrangement of parts in which current flows from a supply through components that do something and back again. If the loop is broken, no current flows and the part stays off.
+**Usage:** "The LED is dark because the circuit isn't closed, there's no path back to ground."
+**Related:** ground reference, electronic component (part), schematic, short to ground
+**Plain:** A loop that electricity travels around, passing through parts like lamps or chips. Break the loop and everything stops.
+**Simple:** A model train on an oval track runs only while the track is closed. Remove one piece and it stops.
+
+### electronic component (part)
+**Meaning:** A single building block of a circuit, such as a resistor, capacitor, transistor, connector or chip. In design work each one has a value, ratings, a package and a manufacturer part number that purchasing relies on.
+**Usage:** "Put the exact part number in the schematic, not just 10k resistor."
+**Related:** integrated circuit (IC, chip), component library (symbol and footprint library), datasheet, bill of materials
+**Plain:** One of the individual pieces soldered onto a circuit board, each with its own small job.
+**Simple:** Like the ingredients of a dish: flour, eggs and salt each do one thing, and together they become a cake.
+
+### integrated circuit (IC, chip)
+**Meaning:** Many transistors and other elements built on one piece of semiconductor and sealed in a package with pins or pads. Microcontrollers, regulators, sensors and logic gates are all examples.
+**Usage:** "Which IC is that next to the connector? Read the top marking."
+**Related:** electronic component (part), microcontroller, datasheet, pin 1 marking
+**Plain:** A chip: a tiny piece of material holding a whole circuit, often thousands or billions of parts, inside a small black case.
+**Simple:** Like a whole town of tiny workshops shrunk onto a fingernail, with only its doors showing on the outside.
+
+### VCC and VDD (supply voltage)
+**Meaning:** Labels for positive power pins or nets. The names come from bipolar and MOS transistor terms, but in practice both mean "supply here", and the datasheet states which voltage each pin accepts.
+**Usage:** "Check the datasheet before you put 5 V on VCC, that sensor is a 3.3 V part."
+**Related:** ground reference, logic level, voltage regulator, decoupling capacitor
+**Plain:** The pins where a chip gets its power. The label does not say how many volts, so look it up.
+**Simple:** A socket marked "water in" tells you where the hose goes, not how much pressure it can stand.
+
+### polarity (plus and minus)
+**Meaning:** The direction in which a part or supply must be connected. Diodes, LEDs, electrolytic capacitors, batteries and many power jacks have a plus and minus side, and reversing them can block current or destroy parts.
+**Usage:** "Check the polarity on that barrel jack, some adapters put minus in the center."
+**Related:** reverse polarity protection, diode, electrolytic capacitor, silkscreen label (reference designator, R1, U3)
+**Plain:** Some parts only work one way round. Swap plus and minus and they stay dead or break.
+**Simple:** A battery put into a toy backwards: nothing happens, and with some devices something gets damaged.
+
+### passive vs active components
+**Meaning:** Passive components such as resistors, capacitors and inductors can't add power to a signal. Active ones such as transistors and amplifier chips use a power source to switch or amplify.
+**Usage:** "The passives are cheap and easy to swap, the active parts are what we're worried about sourcing."
+**Related:** transistor, resistor, capacitor, amplifier (audio amplifier, instrumentation amplifier)
+**Plain:** Some parts only resist, store or slow electricity, while others use power to boost or switch it.
+**Simple:** A funnel just guides water, but a pump plugged into the wall can push it uphill.
+
+### impedance
+**Meaning:** A circuit's opposition to alternating or changing signals, combining resistance with the frequency-dependent effects of capacitance and inductance, measured in ohms. It explains why filters, sensor inputs and fast traces behave differently at different frequencies.
+**Usage:** "The sensor has a high output impedance, so the ADC needs a longer sampling time."
+**Related:** impedance matching (50 ohm trace), capacitive reactance, low-pass and high-pass filter, sample-and-hold (ADC acquisition time)
+**Plain:** How much a circuit holds back a changing electrical signal. The amount depends on how fast the signal changes.
+**Simple:** Walking through water is easy when slow and hard when you try to rush. The resistance depends on your pace.
+
+### resistor color code
+**Meaning:** Colored bands on through-hole resistors that encode the value, multiplier and tolerance, with four or five bands being common. Small surface-mount resistors use printed number codes or no marking instead.
+**Usage:** "Brown, black, orange is 10k, but measure it if the light is bad."
+**Related:** tolerance (component tolerance), resistor, multimeter, power rating (wattage)
+**Plain:** Colored stripes on a tiny part that tell you how strongly it resists electricity.
+**Simple:** Like colored belts in martial arts: you read the color instead of asking, once you have learned the order.
+
+### tolerance (component tolerance)
+**Meaning:** The allowed deviation of a part's real value from its marked value, such as a 1 percent or 10 percent resistor. Designs must still work when several parts sit at the unlucky ends of their ranges, including temperature drift.
+**Usage:** "Use 1 percent resistors in the divider or every board reads a different battery voltage."
+**Related:** resistor color code, temperature coefficient, ADC calibration (offset and gain error), worst-case analysis
+**Plain:** How far off a part is allowed to be from what its label says.
+**Simple:** A bag labeled one kilogram of apples may weigh a little more or less, and the recipe should still work.
+
+### power rating (wattage)
+**Meaning:** The maximum power a part can dissipate as heat without damage, usually stated for a given ambient temperature. Designers keep a margin, since a hot enclosure lowers what the part can really take.
+**Usage:** "That resistor burns half a watt and it's rated for a quarter, pick a bigger one."
+**Related:** power dissipation (self-heating), derating, breakdown voltage (voltage rating), thermal camera (hot spot check)
+**Plain:** How much heat a part can stand before it gets damaged, given in watts.
+**Simple:** A small frying pan can take a gentle flame but warps over a roaring one.
+
+### breakdown voltage (voltage rating)
+**Meaning:** The voltage at which insulation or a semiconductor junction starts to conduct when it shouldn't. A part's maximum rated voltage sits below that point, and designs leave extra margin for spikes.
+**Usage:** "A 16 V capacitor on a 12 V rail is too tight with those spikes, use 25 V or more."
+**Related:** power rating (wattage), motor noise (flyback spike), TVS diode, derating
+**Plain:** The highest electrical pressure a part can take before it gives way.
+**Simple:** A dam holds water up to a certain height. Build it with room to spare for the spring flood.
+
+### rise time and fall time
+**Meaning:** How long a signal takes to go from low to high or back, usually measured between 10 and 90 percent of the swing. Slow edges corrupt fast buses, while very sharp ones add ringing and radio noise.
+**Usage:** "SDA looks like a shark fin, the rise time is too long, lower the pull-up value."
+**Related:** pull-up strength (I2C pull-up value), oscilloscope trigger, signal integrity, square wave and sine wave
+**Plain:** How quickly a signal switches from off to on and back. Too slow or too abrupt can both cause trouble.
+**Simple:** A heavy gate takes time to swing open and shut. Push people through too fast and some hit it half closed.
+
+### frequency and period
+**Meaning:** Frequency is how many times a signal repeats per second, in hertz, and period is the time of one repetition. One is the reciprocal of the other, which is the basic step when setting timers, PWM and sample rates.
+**Usage:** "For a 50 Hz servo signal the period is 20 ms, set the timer reload to match."
+**Related:** square wave and sine wave, PWM, timer prescaler, clock (system clock, MHz)
+**Plain:** How often something repeats each second, and how long one round takes.
+**Simple:** A playground swing: how many round trips it makes each second is the frequency, and how long one round trip takes is the period.
+
+### square wave and sine wave
+**Meaning:** A square wave jumps between two levels, like a digital clock or PWM output. A sine wave varies smoothly at a single frequency, like mains AC, while a square wave contains many higher harmonics that can cause interference.
+**Usage:** "The crystal shows a rough sine on the scope, the MCO pin gives a clean square wave."
+**Related:** frequency and period, PWM, harmonics, rise time and fall time
+**Plain:** Two signal shapes: one flips sharply between on and off, the other rises and falls gently.
+**Simple:** Flicking a light switch makes a square pattern of brightness. Slowly turning a dimmer up and down makes a smooth one.
+
+### time constant (RC time constant)
+**Meaning:** In a resistor-capacitor circuit, resistance times capacitance, giving the time to charge to about 63 percent of the applied voltage. After about five time constants the capacitor is practically full.
+**Usage:** "10k and 100 nF give a 1 ms time constant, that's enough to tame the button bounce."
+**Related:** low-pass and high-pass filter, capacitor, debouncing, rise time and fall time
+**Plain:** A number that says how fast a capacitor, a tiny temporary energy store, fills up or empties. RC means resistor and capacitor.
+**Simple:** Filling a bucket through a narrow hose: a thinner hose or a bigger bucket means a longer wait.
+
+### low-pass and high-pass filter
+**Meaning:** Circuits or firmware routines that pass one range of frequencies and weaken another. A low-pass keeps slow changes and suppresses fast noise, and a high-pass removes slow offsets and drift while keeping quick changes.
+**Usage:** "Add an RC low-pass before the ADC pin to knock down the switching noise."
+**Related:** time constant (RC time constant), moving average (smoothing readings), cutoff frequency, anti-aliasing filter
+**Plain:** Something that lets slow changes through and blocks fast ones, or the other way round.
+**Simple:** Thick walls let you hear the neighbor's bass but not the high chatter, a low-pass you can live in.
+
+### pull-up strength (I2C pull-up value)
+**Meaning:** The size of the resistor that pulls an open-drain line high. A smaller value is stronger, giving faster rising edges but more current when the line is low, and several modules with their own pull-ups add up in parallel.
+**Usage:** "Four breakouts with pull-ups each, the combined value is too low now, remove some."
+**Related:** open drain, rise time and fall time, I2C speed modes (100 kHz, 400 kHz), bus capacitance
+**Plain:** How hard a small resistor pulls a wire back to "on" after a chip lets go. Too weak is slow, too strong wastes power.
+**Simple:** A door spring: a weak one closes the door sluggishly, and a very stiff one makes it hard to hold open.
+
+### drive strength (pin current limit)
+**Meaning:** How much current an output pin can provide while still keeping a valid voltage, together with the absolute maximum per pin and for the whole chip. Some microcontrollers let you configure it, but heavy loads need a transistor or driver.
+**Usage:** "Don't drive the relay straight from the pin, it's way past the current limit."
+**Related:** source and sink current, motor driver (H-bridge, L298N), Darlington array (ULN2003), fan-out (loading)
+**Plain:** How much power one connection point of a chip can safely give. Big things need a helper part.
+**Simple:** Your little finger can flip a switch but cannot lift a suitcase. Ask a stronger arm to do that.
+
+### source and sink current
+**Meaning:** A pin sources current when it drives high and feeds a load connected to ground, and sinks current when it drives low and takes in current from the supply through the load. Chips often have different limits for each.
+**Usage:** "Wire the LED to 3.3 V and let the pin sink it, then low means on."
+**Related:** drive strength (pin current limit), open drain, active low, digital output (blinking an LED)
+**Plain:** A chip's pin can either push electricity out to a part or let it flow in from the part.
+**Simple:** A tap pours water into a bowl, a drain takes it away. A pin can play either role.
+
+### tri-state (three-state output)
+**Meaning:** An output that can drive high, drive low or go high-impedance, which effectively disconnects it. This lets several devices share a line, provided only one drives it at a time.
+**Usage:** "The flash should tri-state MISO when its chip select is high."
+**Related:** bus contention, chip select, open drain, floating pin
+**Plain:** Besides on and off, an output has a third choice: stay out of it completely so others can use the wire.
+**Simple:** In a meeting you can say yes, say no, or keep quiet and let someone else speak.
+
+### fan-out (loading)
+**Meaning:** The number of inputs one output can drive reliably. Each connected input adds current draw or capacitance, and too many slow the edges or pull voltage levels out of range, so a buffer is added.
+**Usage:** "That clock feeds six chips, add a buffer before the fan-out ruins the edges."
+**Related:** rise time and fall time, drive strength (pin current limit), buffer, bus capacitance
+**Plain:** How many other parts one signal can feed before it gets too weak or slow.
+**Simple:** One garden hose split into ten sprinklers gives each only a dribble. A booster pump fixes that.
+
+### switching noise (ripple)
+**Meaning:** The small periodic variation and sharp spikes on a supply rail, mainly from switching regulators and fast digital loads. It can upset ADC readings, audio and radios, and is reduced with good capacitors, layout and filtering.
+**Usage:** "The readings jitter at the buck's frequency, measure the ripple with a short ground spring."
+**Related:** PSRR (power supply rejection ratio), decoupling capacitor, buck converter, low-pass and high-pass filter
+**Plain:** Tiny unwanted wobbles in a power supply that can disturb sensitive parts.
+**Simple:** A washing machine shaking the floor makes it hard to draw a straight line at the table above.
+
+### power budget (current budget)
+**Meaning:** A tally of what every part of a board draws on each voltage rail, including peaks, compared with what the regulators, battery or port can supply. It is done before choosing the power circuit.
+**Usage:** "Add the Wi-Fi peak to the budget, the average alone looks fine but the regulator will sag."
+**Related:** battery life calculation, efficiency (regulator efficiency), brownout, USB power limit (500 mA)
+**Plain:** A list of how much electricity each part needs, to make sure the power source can feed them all at once.
+**Simple:** Before plugging the kettle, toaster and heater into one strip, add them up so the fuse does not blow.
+
+### battery life calculation
+**Meaning:** An estimate of run time from usable battery capacity divided by average current, where sleep and active phases are weighted by how long each lasts. Regulator losses, self-discharge, temperature and aging make real results shorter than the simple figure.
+**Usage:** "It sleeps at microamps, but that status LED alone would halve the battery life."
+**Related:** power budget (current budget), deep sleep, duty cycle, efficiency (regulator efficiency)
+**Plain:** Working out how long a gadget will run before the battery is empty.
+**Simple:** A water tank and a dripping tap: divide what is in the tank by what leaves each hour, then allow for evaporation.
+
+### LiPo battery safety (protection circuit)
+**Meaning:** Lithium polymer cells can swell or catch fire if overcharged, deeply discharged, shorted, punctured or overheated. A protection circuit disconnects the cell on voltage or current faults, but it does not replace a proper lithium charger.
+**Usage:** "That pouch is puffy, stop using it and don't charge it again."
+**Related:** battery charger IC (TP4056), battery management system (BMS), thermal runaway, NTC thermistor
+**Plain:** The rechargeable flat batteries in small gadgets need care. A small safety circuit cuts them off when something is wrong.
+**Simple:** Like a pressure cooker with a safety valve: very useful, but you never block the valve or dent the pot.
+
+### battery management system (BMS)
+**Meaning:** Electronics that watch the cells of a battery pack, stop charging or discharging outside safe voltage, current and temperature limits, and balance the cells. Larger systems also estimate state of charge and report over a bus.
+**Usage:** "The BMS cut the pack off because one cell dropped below its limit."
+**Related:** LiPo battery safety (protection circuit), cell balancing, state of charge, CAN bus
+**Plain:** The guard circuit in a battery pack that keeps every cell healthy and shuts things off when unsafe.
+**Simple:** Like a swimming coach watching a relay team, making sure nobody is overworked and everyone keeps level.
+
+### battery charger IC (TP4056)
+**Meaning:** A chip that charges a lithium cell with constant current and then constant voltage, and stops when the current falls off. The TP4056 is a common single-cell linear charger, and it does not by itself protect the cell from over-discharge.
+**Usage:** "Use the TP4056 module that also has the protection chip on it."
+**Related:** LiPo battery safety (protection circuit), Feather (Adafruit Feather), battery management system (BMS), linear regulator
+**Plain:** A small chip that fills a rechargeable battery gently and stops when it is full. IC means integrated circuit.
+**Simple:** Like a fuel pump nozzle that pours fast, slows near the top and clicks off when the tank is full.
+
+### power supply unit (wall adapter, PSU)
+**Meaning:** The unit that turns mains AC into the low DC voltage a device runs on. Its voltage must match, its current rating must cover the peak load, and cheap uncertified ones can be noisy or unsafe.
+**Usage:** "The board resets under load because that old phone charger can't deliver enough current."
+**Related:** mains voltage (line voltage), USB power limit (500 mA), switching noise (ripple), voltage regulator
+**Plain:** The plug-in block that turns wall electricity into the gentle kind that electronics can use.
+**Simple:** Like a pressure reducer between the city water main and your drip irrigation.
+
+### efficiency (regulator efficiency)
+**Meaning:** The share of the power going into a regulator that comes out to the load. A linear regulator loses the voltage difference as heat, while a switching one usually does far better, though its efficiency drops at very light loads.
+**Usage:** "Going from 12 V to 3.3 V with a linear regulator is awful for efficiency, use a buck."
+**Related:** buck converter, linear regulator, power dissipation (self-heating), quiescent current
+**Plain:** How much of the incoming energy actually reaches the circuit instead of being wasted as heat.
+**Simple:** Pouring juice from a big jug into a glass: whatever splashes on the table never gets drunk.
+
+### power dissipation (self-heating)
+**Meaning:** The electrical power a part turns into heat, which raises its temperature according to how well the package and board carry it away. It limits regulators and drivers and can skew readings from a temperature sensor on the same board.
+**Usage:** "The board reads two degrees high, that's the regulator and the sensor heating itself."
+**Related:** power rating (wattage), thermal pad, efficiency (regulator efficiency), thermal camera (hot spot check)
+**Plain:** Parts get warm while working. Too much warmth damages them or fools a nearby thermometer.
+**Simple:** A thermometer kept in your pocket measures mostly you, not the room.
+
+### PSRR (power supply rejection ratio)
+**Meaning:** A measure in decibels of how much a regulator or amplifier suppresses noise on its supply so it doesn't reach the output. It usually worsens as the noise frequency rises, so check the datasheet graph at the frequency that matters.
+**Usage:** "That LDO has poor PSRR at the buck's switching frequency, add a ferrite."
+**Related:** switching noise (ripple), LDO regulator, ferrite bead, signal-to-noise ratio (SNR)
+**Plain:** A score for how well a part ignores the wobbles in its own power.
+**Simple:** Good car suspension keeps your coffee still on a bumpy road, though very fast rattles may still get through.
+
+### creepage and clearance
+**Meaning:** Minimum spacing between conductors at dangerous voltage differences: clearance is the shortest path through air and creepage the shortest path along a surface. Safety standards set the values from voltage, pollution level and insulation type, and slots in the board can lengthen creepage.
+**Usage:** "The relay traces are too close to the low-voltage side, check creepage and add a slot."
+**Related:** mains voltage (line voltage), galvanic isolation, PCB layout, safety certification
+**Plain:** The safety gaps kept between high-voltage parts and everything else, so electricity cannot jump or creep across.
+**Simple:** A moat around a castle: too wide to jump, and the walk along its bed is longer still.
+
+### mains voltage (line voltage)
+**Meaning:** The AC supply from the wall, roughly 100 to 240 V depending on the country, which can kill and start fires. Products switching it need isolation, fusing, proper spacing and certified parts, and hobby boards should stay behind approved modules.
+**Usage:** "Don't design the mains side yourself, use a certified supply module and stay on low voltage."
+**Related:** creepage and clearance, galvanic isolation, power supply unit (wall adapter, PSU), relay
+**Plain:** The electricity in your wall socket. It is dangerous and should only be handled with proper, approved parts and training.
+**Simple:** A campfire is fine behind a ring of stones. Wall power needs its own solid barrier and someone who knows fire.
+
+### magic smoke (released smoke)
+**Meaning:** Joke term for the smoke from a burned-out part, as if chips ran on smoke that stops working once it escapes. In practice it means overvoltage, reversed polarity or a short, and the cause must be found before replacing the part.
+**Usage:** "I plugged the battery in backwards and let the magic smoke out of the regulator."
+**Related:** polarity (plus and minus), short to ground, breakdown voltage (voltage rating), reverse polarity protection
+**Plain:** A humorous way of saying an electronic part has burned and is broken for good.
+**Simple:** Like saying a toaster "gave up the ghost": the puff of smoke means that part will not work again.
+
+### cold solder joint
+**Meaning:** A joint where the solder did not melt or wet the metal properly, often dull, grainy or ball-shaped. It may conduct only sometimes, causing faults that change with pressure or temperature.
+**Usage:** "It works when I press on the connector, reflow those pins, one is a cold joint."
+**Related:** flux, intermittent fault (loose connection), soldering iron (soldering station), continuity test (beep test)
+**Plain:** A badly soldered connection that looks attached but does not always make contact.
+**Simple:** A sticker pressed on a cold, dusty surface seems fine until one corner lifts at the worst moment.
+
+### solder bridge
+**Meaning:** Excess solder joining two pads or pins that should be separate, causing shorts or wrong signals. It is common on fine-pitch chips and is usually cleared with flux and wick, while some boards use deliberate bridges as configuration jumpers.
+**Usage:** "Two pins on the USB connector are bridged, that's why it won't enumerate."
+**Related:** desoldering (solder wick, hot air), flux, short to ground, solder mask
+**Plain:** A stray blob of metal connecting two points that should not touch.
+**Simple:** Frosting that runs from one cupcake onto its neighbor and sticks them together.
+
+### flux
+**Meaning:** A chemical that removes oxide from metal while soldering so molten solder wets pads and leads. Solder wire often has a core of it, and some types leave residue that should be cleaned off.
+**Usage:** "Add more flux before you drag the iron across those pins."
+**Related:** soldering iron (soldering station), solder bridge, cold solder joint, solder paste
+**Plain:** A paste or liquid that cleans the metal as you solder, so the melted metal flows and sticks properly.
+**Simple:** Like washing a greasy pan before painting it, so the paint actually holds.
+
+### desoldering (solder wick, hot air)
+**Meaning:** Removing solder or whole parts from a board. Copper braid called wick soaks up excess solder, a suction pump clears holes and a hot air station melts all pins of a surface-mount chip at once.
+**Usage:** "Lift the chip with hot air, then clean the pads with wick and flux."
+**Related:** flux, solder bridge, soldering iron (soldering station), rework
+**Plain:** Undoing soldering so a broken or wrong part can be taken off and replaced.
+**Simple:** Like soaking up spilled wax with paper, or warming a glued label until it peels off.
+
+### soldering iron (soldering station)
+**Meaning:** A heated tip that melts solder to join component leads to pads. A station adds adjustable, regulated temperature and interchangeable tips, which helps with both tiny pins and large ground connections.
+**Usage:** "Use a wider tip for the ground pin, the fine one can't deliver enough heat."
+**Related:** flux, thermal relief, cold solder joint, desoldering (solder wick, hot air)
+**Plain:** A very hot pen-like tool that melts a soft metal to attach electronic parts.
+**Simple:** Like a glue gun for metal: heat the parts, feed in the material, let it set.
+
+### reflow oven (reflow profile)
+**Meaning:** An oven that solders surface-mount parts by heating the whole board with pasted pads along a set temperature curve: preheat, soak, peak above the solder's melting point and controlled cooling. The profile must suit the paste and the most sensitive parts.
+**Usage:** "Tombstoned resistors all over, check the reflow profile, the ramp is too fast."
+**Related:** solder paste, stencil, pick-and-place file (centroid file), tombstoning
+**Plain:** A special oven that solders all the tiny parts of a board at once by warming it in carefully timed stages.
+**Simple:** Like baking bread with a set schedule: warm it gently, give it full heat briefly, then let it cool.
+
+### continuity test (beep test)
+**Meaning:** A multimeter mode that beeps when two probed points have very low resistance between them. It checks wires, joints and suspected shorts, and is done with the circuit unpowered.
+**Usage:** "Power off and beep out the cable, I think pin three is broken."
+**Related:** multimeter, short to ground, cold solder joint, intermittent fault (loose connection)
+**Plain:** A quick check with a meter that makes a sound when two spots are connected by metal.
+**Simple:** Shout into one end of a pipe and listen at the other to learn whether it is open.
+
+### measuring current in series
+**Meaning:** To read current with a multimeter, the circuit is opened and the meter inserted so that all the current flows through it, on the matching current socket and range. Putting a meter set to current across a supply creates a short.
+**Usage:** "Pull the jumper and put the meter in its place to see the sleep current."
+**Related:** multimeter, current clamp (power meter), shunt resistor, short to ground
+**Plain:** To measure how much electricity flows, the meter has to become part of the path, not just touch two points.
+**Simple:** A water meter is fitted into the pipe so all the water passes through it, not clipped onto the outside.
+
+### short to ground
+**Meaning:** An unintended low-resistance path from a supply or signal to ground. On a power rail it draws large current, trips protection or heats parts, and on a signal it holds the line low.
+**Usage:** "The 3.3 V rail reads 0.4 ohms to ground, something's shorted."
+**Related:** ground reference, continuity test (beep test), solder bridge, thermal camera (hot spot check)
+**Plain:** Electricity takes a shortcut it should not, straight back to the zero point. Things stop working and may get hot.
+**Simple:** A hole in a hose near the tap: all the water rushes out there and the sprinkler gets nothing.
+
+### intermittent fault (loose connection)
+**Meaning:** A problem that comes and goes, often from a loose wire, worn connector, cracked joint or breadboard contact, and sometimes from heat or vibration. It is found by wiggling, tapping or warming parts while logging the symptom.
+**Usage:** "It only fails when the cable moves, reseat the connector before blaming the code."
+**Related:** cold solder joint, continuity test (beep test), jumper wire (Dupont wire), brownout
+**Plain:** A fault that shows up only now and then, frequently because something is not firmly connected.
+**Simple:** A lamp that flickers when you bump the table: the bulb is fine, but the plug is loose.
+
+### perfboard (stripboard, protoboard)
+**Meaning:** A board with a grid of holes for building soldered prototypes by hand. Plain perfboard has separate pads you wire yourself, while stripboard has copper strips that connect rows and are cut where needed.
+**Usage:** "The breadboard version is flaky, solder it onto perfboard for the demo."
+**Related:** breadboard, solder bridge, prototype to production, PCB layout
+**Plain:** A ready-made board full of holes where you solder parts to make a sturdier homemade circuit.
+**Simple:** Like a pegboard in a workshop: the holes are already there, and you arrange and fasten things your way.
+
+### schematic symbol
+**Meaning:** The standardized drawing that represents a component in a schematic, such as a zigzag or box for a resistor. In design software its pin numbers must match the footprint, or the board is wired wrong.
+**Usage:** "The symbol has collector and emitter swapped compared with the footprint."
+**Related:** schematic, component library (symbol and footprint library), footprint, datasheet
+**Plain:** A small standard picture that stands for a part in a circuit drawing.
+**Simple:** Like the fork-and-knife sign on a map: it means restaurant without showing the building.
+
+### PCB layout
+**Meaning:** The design step where component footprints are placed on the board outline and copper traces, planes and vias are drawn to match the schematic. Placement affects noise, heat, manufacturability and whether the board fits its case.
+**Usage:** "Move the decoupling caps right next to the pins before you route anything else."
+**Related:** schematic, design rule check, airwire (ratsnest), PCB layer (two-layer, four-layer)
+**Plain:** Arranging the parts on a circuit board and drawing the metal paths between them. PCB means printed circuit board.
+**Simple:** Like planning a floor: first place the furniture, then run the cables so nobody trips over them.
+
+### PCB layer (two-layer, four-layer)
+**Meaning:** A level of copper in the board stack, separated by insulating material. Two-layer boards route on top and bottom, while four-layer boards typically add continuous ground and power planes, which helps noise and fast signals.
+**Usage:** "Go four-layer for the radio board, it's cheap now and we get a solid ground plane."
+**Related:** PCB layout, via, ground plane, impedance matching (50 ohm trace)
+**Plain:** A circuit board can hold several stacked sheets of copper wiring, like floors in a building.
+**Simple:** A road junction with an overpass: paths cross on different levels without ever touching.
+
+### autorouter
+**Meaning:** A function in PCB software that draws traces to satisfy the connections and design rules automatically. It can finish simple boards, but it knows little about noise, return paths or current, so critical nets are routed by hand.
+**Usage:** "Route power and the crystal yourself, then let the autorouter try the slow signals."
+**Related:** airwire (ratsnest), PCB layout, design rule check, length matching (trace tuning)
+**Plain:** A tool that tries to draw all the wiring on a circuit board for you. Its results need checking.
+**Simple:** A route planner finds a way to every address but does not know which street floods when it rains.
+
+### airwire (ratsnest)
+**Meaning:** A thin guide line in PCB software showing that two pads should be connected but have no copper yet. All of them together form the ratsnest, which guides part placement and shows what is left to route.
+**Usage:** "Rotate that chip and half the airwires stop crossing."
+**Related:** PCB layout, autorouter, netlist, pad
+**Plain:** A temporary line on the design screen reminding you of a connection you still need to draw.
+**Simple:** Like strings stretched between pins on a plan before the real pipes are laid.
+
+### pad
+**Meaning:** An exposed area of copper on a board where a component lead or terminal is soldered, or where a probe or wire touches. Footprints define pad sizes, which affect how reliably parts solder.
+**Usage:** "The pads are too short for that package, I can't get the iron onto them."
+**Related:** footprint, solder mask, thermal relief, surface finish (ENIG, HASL)
+**Plain:** A small bare metal spot on a circuit board where a part gets soldered on.
+**Simple:** Like the glue dots marked on a craft sheet showing where each piece goes.
+
+### silkscreen label (reference designator, R1, U3)
+**Meaning:** Text printed on the board that names parts and marks polarity or connectors. A reference designator such as R1 or U3 links the physical spot to the same part in the schematic and parts list.
+**Usage:** "U3 is getting hot, what is that in the schematic?"
+**Related:** schematic, pin 1 marking, bill of materials, PCB layout
+**Plain:** The white lettering on a circuit board that names each part, so people can find it in the drawings.
+**Simple:** Like numbered tags on theater seats that match the numbers on the seating plan.
+
+### pin 1 marking
+**Meaning:** A dot, notch, bevel or printed mark that shows where a chip or connector's pin numbering begins. The same spot is marked on the board so the part isn't mounted rotated.
+**Usage:** "Line up the dot with the triangle on the silkscreen before you solder it."
+**Related:** silkscreen label (reference designator, R1, U3), footprint, polarity (plus and minus), datasheet
+**Plain:** A little sign on a chip showing which corner counts as the start, so it goes on the right way round.
+**Simple:** The notch on a puzzle piece's edge tells you which way to turn it before you press it in.
+
+### component library (symbol and footprint library)
+**Meaning:** The collection in PCB design software that holds each part's schematic symbol, board footprint and often a 3D model and ordering data. Errors here get copied into every board that uses the part, so new entries are checked against the datasheet.
+**Usage:** "I added the regulator to our library, someone please verify the footprint."
+**Related:** schematic symbol, footprint, PCB layout, datasheet
+**Plain:** A catalog inside the design program with the drawing and the exact shape of every part.
+**Simple:** Like a box of cookie cutters: if one is the wrong shape, every cookie made with it is wrong too.
+
+### PCB manufacturer (fab house, JLCPCB, PCBWay)
+**Meaning:** A company that produces circuit boards from uploaded manufacturing files such as Gerbers and drill data, often with optional assembly. Their minimum trace widths, hole sizes and stackups should be set as design rules before layout.
+**Usage:** "Load the fab's design rules before routing, then send the Gerbers."
+**Related:** Gerber file, design rule check, turnaround time and lead time, pick-and-place file (centroid file)
+**Plain:** A factory that makes your circuit board from the design files you send, sometimes with the parts already soldered on.
+**Simple:** Like a print shop: you upload the file, choose the material and quantity, and copies arrive by mail.
+
+### turnaround time and lead time
+**Meaning:** Turnaround is how long a manufacturer or assembler takes to produce an order, and lead time is how long until ordered parts are available. Long component lead times can dictate the schedule and force design changes.
+**Usage:** "Boards take a week, but that microcontroller has a months-long lead time, order it now."
+**Related:** PCB manufacturer (fab house, JLCPCB, PCBWay), second source (drop-in replacement part), bill of materials, end of life part (EOL, NRND)
+**Plain:** How long you wait for boards to be made and for parts to be delivered.
+**Simple:** A cake takes an hour to bake, but if the special flour ships next month, the party waits for the flour.
+
+### pick-and-place file (centroid file)
+**Meaning:** A table giving each surface-mount part's reference designator, X and Y position, rotation and board side. Assembly machines use it with the parts list, and wrong rotation or origin settings are common mistakes to check in the preview.
+**Usage:** "The assembly preview shows the diodes turned around, fix the rotation in the centroid file."
+**Related:** bill of materials, reflow oven (reflow profile), silkscreen label (reference designator, R1, U3), PCB manufacturer (fab house, JLCPCB, PCBWay)
+**Plain:** A list that tells the assembly robot where to put every part and which way to turn it.
+**Simple:** Like a seating chart with coordinates: this guest sits here, facing this way.
+
+### panelization (V-score, mouse bites)
+**Meaning:** Arranging several boards into one larger panel for easier manufacturing and assembly, then separating them. V-scoring cuts grooves along straight lines, while mouse bites are rows of small holes in narrow tabs that snap apart.
+**Usage:** "Panelize them two by five with mouse bites, the outline is too round for V-score."
+**Related:** PCB manufacturer (fab house, JLCPCB, PCBWay), pick-and-place file (centroid file), fiducial, keep-out area (antenna keep-out)
+**Plain:** Making many small boards as one big sheet and breaking them apart afterwards.
+**Simple:** Like a sheet of postage stamps with little holes between them so you can tear each one off.
+
+### castellated holes
+**Meaning:** Plated holes cut in half along a board edge, forming notched contacts. They let a small module be soldered flat onto another board like a surface-mount part, as many radio modules are.
+**Usage:** "Order it with castellations and we can reflow the module straight onto the main board."
+**Related:** pad, Seeed Studio XIAO, surface-mount technology, PCB manufacturer (fab house, JLCPCB, PCBWay)
+**Plain:** Little half circles of metal on the edge of a board, used to solder it onto a bigger one.
+**Simple:** Like the scalloped edge of a castle wall, with each notch giving solder a place to grip.
+
+### impedance matching (50 ohm trace)
+**Meaning:** Making source, trace and load impedances agree so fast or radio signals aren't reflected back. A 50 ohm antenna trace gets its width from the board stackup and distance to the ground plane.
+**Usage:** "Ask the fab for the stackup and calculate the width for a 50 ohm antenna trace."
+**Related:** impedance, PCB layer (two-layer, four-layer), length matching (trace tuning), keep-out area (antenna keep-out)
+**Plain:** Shaping the copper path so a fast signal travels smoothly to the end instead of bouncing back.
+**Simple:** A wave in a rope bounces where the rope suddenly gets thicker. Keep it even and the wave passes on.
+
+### length matching (trace tuning)
+**Meaning:** Giving related fast signals, such as a differential pair or a memory data bus, nearly equal trace lengths so they arrive together. Software adds zigzag meanders to the shorter ones until they are within tolerance.
+**Usage:** "Tune the USB pair and the memory lines, one data bit is much longer than the rest."
+**Related:** clock skew (sampling edge error), impedance matching (50 ohm trace), setup time and hold time, PCB layout
+**Plain:** Making wires that work together equally long, so their signals reach the end at the same time.
+**Simple:** Runners in lanes on a curved track get staggered starts so that all cover the same distance.
+
+### ground stitching vias
+**Meaning:** Many vias that connect ground copper on different layers, placed across planes, along board edges and beside fast signals. They give return current a short path and reduce noise and radiation.
+**Usage:** "Add stitching vias along the RF trace, the top ground pour is just floating islands there."
+**Related:** via, ground plane, EMC pre-compliance test, impedance matching (50 ohm trace)
+**Plain:** Lots of tiny plated holes that tie the zero-volt copper on both sides of a board firmly together.
+**Simple:** Like quilting stitches that hold two layers of fabric tight, so neither flaps around on its own.
+
+### thermal relief
+**Meaning:** A pad connected to a copper plane by a few narrow spokes instead of solid copper. It keeps the plane from drawing heat away during soldering, while very high current or heat-spreading pads may use solid connections instead.
+**Usage:** "This ground pin has no thermal relief, you'll never solder it by hand."
+**Related:** pad, ground plane, cold solder joint, soldering iron (soldering station)
+**Plain:** Thin metal bridges around a solder spot that keep it from losing heat too fast while you work on it.
+**Simple:** A pot handle joined by thin metal struts stays at its own temperature instead of sharing the pot's.
+
+### keep-out area (antenna keep-out)
+**Meaning:** A region of the layout where copper, parts or vias are forbidden by a rule. Around a radio module's antenna, metal nearby would detune it and shorten range, so the module datasheet states the clearance.
+**Usage:** "The ground pour runs under the antenna, add the keep-out from the module datasheet."
+**Related:** PCB layout, impedance matching (50 ohm trace), design rule check, enclosure (case, housing)
+**Plain:** A marked area of the board that must stay empty, for example so a radio signal can get out.
+**Simple:** Do not park in front of the garage door: the space has to stay clear for it to work.
+
+### flex PCB (rigid-flex)
+**Meaning:** A circuit board on thin bendable film, often polyimide, used to fold into tight spaces or connect moving parts. Rigid-flex joins stiff and flexible sections in one board, and bend areas need their own layout rules.
+**Usage:** "Keep vias and parts out of the bend zone on the flex."
+**Related:** PCB layout, PCB layer (two-layer, four-layer), ribbon cable, wearable device
+**Plain:** A circuit board that can bend, useful inside small or moving gadgets.
+**Simple:** Like a drinking straw with a bendy section: the straight parts stay firm, and one part is made to fold.
+
+### surface finish (ENIG, HASL)
+**Meaning:** The coating on exposed copper that protects it from oxidation and keeps it solderable. HASL is a hot-air leveled solder layer, cheap but uneven, and ENIG is flat nickel with a thin gold layer, good for fine-pitch parts.
+**Usage:** "Pick ENIG, those tiny pads need a flat finish."
+**Related:** pad, PCB manufacturer (fab house, JLCPCB, PCBWay), solder paste, copper weight (1 oz copper)
+**Plain:** A thin protective layer on the bare metal spots of a board, so they do not tarnish before soldering.
+**Simple:** Like varnish on wood or plating on a fork: it guards the material underneath.
+
+### copper weight (1 oz copper)
+**Meaning:** Copper thickness on a PCB, given as ounces of copper spread over one square foot, where 1 oz is about 35 micrometers. Heavier copper carries more current and heat but limits how fine traces can be.
+**Usage:** "Either widen the motor traces or order 2 oz copper."
+**Related:** PCB layer (two-layer, four-layer), surface finish (ENIG, HASL), power dissipation (self-heating), PCB manufacturer (fab house, JLCPCB, PCBWay)
+**Plain:** How thick the metal wiring on a circuit board is. Thicker metal can carry more electricity.
+**Simple:** A thick garden hose passes more water than a thin one, but it cannot squeeze into small gaps.
+
+### second source (drop-in replacement part)
+**Meaning:** An alternative part, ideally from another manufacturer, that fits the same footprint and works in the circuit without redesign. Pinout, ratings, startup behavior and firmware-visible details must be compared before trusting a claim of compatibility.
+**Usage:** "Qualify a second source for that regulator before it goes out of stock."
+**Related:** end of life part (EOL, NRND), turnaround time and lead time, bill of materials, datasheet
+**Plain:** A backup part you can use instead of the original without changing the board.
+**Simple:** A generic printer cartridge that fits your printer, once you have checked that it really prints properly.
+
+### end of life part (EOL, NRND)
+**Meaning:** A component the maker is phasing out. NRND means not recommended for new designs, and EOL announces that production will stop, usually with a last date to order, after which teams need stock or a redesign.
+**Usage:** "The radio chip is marked NRND, don't put it in the new board."
+**Related:** second source (drop-in replacement part), turnaround time and lead time, lifecycle status, bill of materials
+**Plain:** A part that will soon no longer be made, so products using it must plan a replacement. EOL means end of life.
+**Simple:** Your favorite pen's refills are being discontinued: buy a supply now or switch pens.
+
+### counterfeit components
+**Meaning:** Parts that are fake, relabeled, recycled or rejected but sold as genuine. They may fail early or differ from the datasheet, so buy from authorized distributors and check markings, behavior and packaging when something looks odd.
+**Usage:** "These sensors from that cheap listing report the wrong ID, they're probably clones."
+**Related:** second source (drop-in replacement part), authorized distributor, datasheet, incoming inspection
+**Plain:** Chips that pretend to be the real thing but are not. Buying from trusted sellers avoids most of them.
+**Simple:** A brand-name label sewn onto a cheap jacket looks right until the first rain.
+
+### enclosure (case, housing)
+**Meaning:** The box or shell around a device that protects the board from touch, dust, water and knocks. It affects heat, antenna range, connector access and safety ratings, so it is designed together with the board.
+**Usage:** "Check the USB cutout against the 3D model before you order the enclosures."
+**Related:** IP rating, keep-out area (antenna keep-out), mounting hole, power dissipation (self-heating)
+**Plain:** The outer casing that holds and protects the electronics.
+**Simple:** Like a phone case with holes in the right places: it shields the insides but still lets you plug in.
+
+### JST vs Dupont vs screw terminal
+**Meaning:** Three common wiring connectors. JST families are small keyed, latching plugs, Dupont connectors are the loose push-on ones used with pin headers, and screw terminals clamp bare wire for field wiring. JST comes in several pitches that look similar.
+**Usage:** "Dupont is fine on the bench, but put a keyed JST on the battery."
+**Related:** jumper wire (Dupont wire), pin header (header pins), polarity (plus and minus), crimping tool
+**Plain:** Different ways to join wires to a board: a snap-in plug, a simple push-on pin, or a screw that clamps the wire.
+**Simple:** A seat belt clicks in one way, a push pin just sticks in, and a clamp holds whatever you tighten it on.
+
+### USB connector types (USB-C, Micro-USB)
+**Meaning:** The physical USB plugs seen on boards. Micro-USB is small, one-way and older, while USB-C is reversible, supports more power and needs correct configuration channel wiring. The connector shape alone doesn't tell you the data speed or power.
+**Usage:** "Switch the next revision to USB-C and don't forget the CC resistors."
+**Related:** CC resistors (USB-C 5.1k resistors), charge-only USB cable, USB power limit (500 mA), ESD protection
+**Plain:** The different shapes of USB plug. USB-C fits either way up, but two similar sockets can still differ in what they do.
+**Simple:** Two identical-looking doors may lead to a closet or to a highway: the shape does not reveal what is behind.
+
+### CC resistors (USB-C 5.1k resistors)
+**Meaning:** Resistors of 5.1 kOhm from each of the two CC pins to ground on a USB-C device that receives power. They tell the source a sink is attached, and without them a proper USB-C charger supplies nothing.
+**Usage:** "It powers from an A-to-C cable but not C-to-C, you're missing the CC resistors."
+**Related:** USB connector types (USB-C, Micro-USB), USB Power Delivery, USB power limit (500 mA), pull-down resistor
+**Plain:** Two tiny parts that let a USB-C charger know something is plugged in and wants power. CC means configuration channel.
+**Simple:** A "please deliver here" sign on the porch: without it the delivery van drives past.
+
+### I/O expander (MCP23017, PCF8574)
+**Meaning:** A chip that adds extra input and output pins controlled over I2C or SPI. The MCP23017 offers 16 pins over I2C and the PCF8574 eight, trading speed and timing precision for pin count.
+**Usage:** "We're out of GPIOs, hang the buttons and LEDs on an MCP23017."
+**Related:** I2C, I2C address (7-bit address), shift register, Arduino Mega
+**Plain:** A helper chip that gives a board more connection points through just a couple of wires. I/O means input and output.
+**Simple:** A power strip for pins: one socket used on the wall turns into many.
+
+### I2C multiplexer (TCA9548A)
+**Meaning:** A switch chip that splits one I2C bus into several branches, eight on the TCA9548A, and connects the ones you select. It lets devices with the same fixed address be used side by side.
+**Usage:** "All four distance sensors answer at the same address, put them behind the mux."
+**Related:** I2C address (7-bit address), I2C, I/O expander (MCP23017, PCF8574), pull-up strength (I2C pull-up value)
+**Plain:** A selector that lets a board talk to one group of chips at a time, so identical ones do not talk over each other.
+**Simple:** A switchboard operator plugging you through to one of eight offices that all have extension 100.
+
+### real-time clock module (DS3231)
+**Meaning:** A module with a chip that keeps date and time from a backup battery while the main board is off, read over I2C. The DS3231 has a temperature-compensated oscillator and drifts far less than a basic crystal clock.
+**Usage:** "The logger loses the date after power cycles, add a DS3231."
+**Related:** I2C, coin cell, NTP, crystal oscillator
+**Plain:** A small clock on its own battery, so the gadget still knows the time after being unplugged.
+**Simple:** Like a wristwatch that keeps ticking while you sleep, so you need not ask the time on waking.
+
+### motor noise (flyback spike)
+**Meaning:** Electrical disturbance from motors and other coils. Switching off an inductive load produces a high voltage spike, and brushes and start current add noise and dips, which can reset or damage a board without diodes, capacitors and separate supply wiring.
+**Usage:** "The board reboots whenever the pump stops, check the flyback diode."
+**Related:** flyback diode, motor driver (H-bridge, L298N), brownout, switching noise (ripple)
+**Plain:** Motors kick back electrical jolts that can confuse or damage the electronics next to them.
+**Simple:** Slam a fast-flowing tap shut and the pipes bang. A coil does the same with voltage.
+
+### Darlington array (ULN2003)
+**Meaning:** A chip with several paired-transistor switches that let weak logic pins control higher-current loads. The ULN2003 has seven channels that sink current to ground and includes clamp diodes for relays and small motors.
+**Usage:** "Drive the little stepper through a ULN2003, not from the pins."
+**Related:** drive strength (pin current limit), stepper motor, motor noise (flyback spike), relay
+**Plain:** A helper chip that lets a board's tiny signals switch on stronger things.
+**Simple:** A row of seven light-touch buttons, each closing a heavy switch that you could not push directly.
+
+### amplifier (audio amplifier, instrumentation amplifier)
+**Meaning:** A circuit that makes a small signal larger using external power. An audio amplifier drives speakers, while an instrumentation amplifier precisely boosts the tiny difference between two sensor wires and rejects noise common to both.
+**Usage:** "The load cell gives millivolts, it needs an instrumentation amp before the ADC."
+**Related:** Wheatstone bridge, signal-to-noise ratio (SNR), operational amplifier, load cell (HX711)
+**Plain:** A part that makes weak electrical signals stronger, so a speaker can play them or a chip can measure them.
+**Simple:** A magnifying glass for signals: the print is the same, only large enough to read.
+
+### Wheatstone bridge
+**Meaning:** Four resistors in two voltage dividers, measured by the voltage difference between their midpoints. Small resistance changes in strain gauges or pressure sensors unbalance it, giving a signal that is then amplified.
+**Usage:** "One wire of the bridge is broken, that's why the scale output is pinned to one side."
+**Related:** load cell (HX711), amplifier (audio amplifier, instrumentation amplifier), voltage divider, barometric pressure sensor
+**Plain:** A clever arrangement of four resistors that reveals very small changes, used in scales.
+**Simple:** A balance scale with two equal pans: even a feather added to one side makes it tip noticeably.
+
+### ADC resolution (10-bit, 12-bit)
+**Meaning:** The number of bits in a converter's result, which sets how many voltage steps it can report: 1024 for 10 bits and 4096 for 12 bits. Noise and reference accuracy often make the useful precision lower than the bit count.
+**Usage:** "The code still divides by 1023, but this chip's ADC is 12-bit."
+**Related:** reference voltage, ADC calibration (offset and gain error), sampling rate (ADC sample rate), analog input (analogRead)
+**Plain:** How finely a chip can measure a voltage. More bits mean smaller steps. ADC means analog-to-digital converter.
+**Simple:** A ruler marked in millimeters reads finer than one marked in centimeters, if your hand is steady enough.
+
+### sampling rate (ADC sample rate)
+**Meaning:** How many readings the converter takes per second. To capture a signal it must be more than twice the highest frequency present, otherwise aliasing produces false slower signals.
+**Usage:** "At 100 samples per second the motor vibration aliases, sample faster or filter first."
+**Related:** sample-and-hold (ADC acquisition time), low-pass and high-pass filter, aliasing, DMA
+**Plain:** How often the chip looks at a signal each second. Looking too rarely gives a misleading picture.
+**Simple:** Glance at a clock only every 55 minutes and the minute hand seems to creep backwards.
+
+### sample-and-hold (ADC acquisition time)
+**Meaning:** The ADC's input stage charges a small capacitor from the pin, then disconnects and converts that frozen value. Acquisition time must be long enough for the capacitor to settle, especially with high-resistance sources.
+**Usage:** "Switching channels gives crosstalk, increase the sampling time."
+**Related:** impedance, ADC resolution (10-bit, 12-bit), time constant (RC time constant), sampling rate (ADC sample rate)
+**Plain:** The chip takes a quick snapshot of a voltage and holds it still while it works out the number.
+**Simple:** Fill a cup from a tap, carry it away and measure it. Pull it away too early and it reads low.
+
+### ADC calibration (offset and gain error)
+**Meaning:** Correcting a converter's readings using known voltages. Offset error shifts every result by a fixed amount and gain error scales it, so measuring two reference points lets firmware compute the correction.
+**Usage:** "Measure at two known voltages per board and store offset and gain in flash."
+**Related:** ADC resolution (10-bit, 12-bit), reference voltage, sensor calibration, tolerance (component tolerance)
+**Plain:** Teaching a chip to correct its own measuring mistakes by comparing them with known values.
+**Simple:** A bathroom scale that shows two kilos when empty gets zeroed, then checked with a known weight.
+
+### signal-to-noise ratio (SNR)
+**Meaning:** The strength of the wanted signal compared with unwanted noise, usually in decibels. On a board it decides how small a sensor change or weak radio message can still be told apart.
+**Usage:** "Average a few readings and move the trace away from the regulator, the SNR is poor."
+**Related:** switching noise (ripple), amplifier (audio amplifier, instrumentation amplifier), ADC resolution (10-bit, 12-bit), moving average (smoothing readings)
+**Plain:** How clearly the real signal stands out from random disturbance.
+**Simple:** Hearing a friend in a quiet library is easy, and at a loud concert the same voice gets lost.
+
+### thermal camera (hot spot check)
+**Meaning:** An infrared imager used to see which parts of a powered board heat up, revealing shorts, overloaded regulators or weak thermal design. Shiny metal reads inaccurately, so matte tape or coating helps.
+**Usage:** "Power the dead board with a current limit and look for the hot spot on the thermal camera."
+**Related:** short to ground, power dissipation (self-heating), bench power supply, power rating (wattage)
+**Plain:** A camera that shows heat as colors, so you can spot the part that is getting too warm.
+**Simple:** Like feeling a forehead for fever, but seeing every spot on the board at once without touching.
+
+### EMC pre-compliance test
+**Meaning:** An in-house or rented check of a device's radio emissions and resistance to disturbances before the accredited test lab. It catches problems while layout, filtering or shielding can still be changed cheaply.
+**Usage:** "Do a pre-compliance scan now, failing at the lab means a board respin."
+**Related:** spectrum analyzer (near-field probe), Faraday cage (shielding can), CE marking, FCC certification
+**Plain:** A practice exam for a gadget, checking that it does not disturb radios before the official test. EMC means electromagnetic compatibility.
+**Simple:** A dress rehearsal: find the squeaky floorboard before the audience arrives.
+
+### Faraday cage (shielding can)
+**Meaning:** A conductive enclosure that blocks much electromagnetic energy from passing in or out. On boards it is a grounded metal can soldered over radios or noisy circuits, and it must not cover a radio's antenna.
+**Usage:** "Add a footprint for a shielding can over the RF section, we can fit it if the scan fails."
+**Related:** EMC pre-compliance test, ground stitching vias, keep-out area (antenna keep-out), ground reference
+**Plain:** A metal cover that keeps radio interference from getting in or out.
+**Simple:** A phone inside a closed metal tin often loses signal, because the metal keeps the radio waves outside.
+
+### brushless motor (BLDC, ESC)
+**Meaning:** A motor with magnets on the rotor and windings that electronics energize in sequence, without brushes. It needs a controller, called an ESC in drones and model vehicles, that switches three phases in step with the rotor.
+**Usage:** "Remove the props before you flash or test the ESC."
+**Related:** field-oriented control (FOC), DC motor, Hall effect sensor, back EMF
+**Plain:** An efficient motor that needs an electronic driver to tell its coils when to push. ESC means electronic speed controller.
+**Simple:** Pushing a merry-go-round: helpers around it must each push at the right moment for it to spin smoothly.
+
+### field-oriented control (FOC)
+**Meaning:** A method that measures rotor position and phase currents and steers the motor's magnetic field to stay at the best angle for torque. It runs smoothly and efficiently at low speed but needs fast math and careful tuning.
+**Usage:** "The gimbal jerks with six-step commutation, move it to FOC."
+**Related:** brushless motor (BLDC, ESC), PID controller (PID tuning), Clarke and Park transforms, PWM
+**Plain:** A smart way to drive a brushless motor so it turns quietly and wastes little energy.
+**Simple:** Pushing a bicycle pedal always at the angle where your leg turns it best, not straight down the whole way round.
+
+### PID controller (PID tuning)
+**Meaning:** A feedback loop that compares a measurement with a target and sets the output from the present error (P), its accumulated history (I) and its rate of change (D). Tuning picks the three gains so it settles quickly without oscillating.
+**Usage:** "The heater overshoots by ten degrees, lower P and limit the integral."
+**Related:** integral windup, PWM, field-oriented control (FOC), 3D printer firmware (Marlin, Klipper)
+**Plain:** A way for a device to keep adjusting itself until temperature or speed matches the goal. PID stands for proportional, integral, derivative.
+**Simple:** Adjusting a shower: turn more when far off, nudge if it stays cool, ease off as it warms quickly.
+
+### microphone module (MAX4466, INMP441)
+**Meaning:** A small board that gives a microcontroller sound input. MAX4466 modules pair an electret capsule with a preamplifier and output an analog voltage, while the INMP441 is a digital MEMS microphone that streams samples over I2S.
+**Usage:** "Use the I2S mic for recording, the analog one is fine just for detecting claps."
+**Related:** I2S, sampling rate (ADC sample rate), amplifier (audio amplifier, instrumentation amplifier), MEMS
+**Plain:** A tiny ear for a circuit board. Some report sound as a changing voltage, others as ready-made numbers.
+**Simple:** One helper hums back what it hears for you to measure, the other writes it down as numbers.
+
+### camera module (OV2640)
+**Meaning:** A small image sensor with lens on a ribbon cable. The OV2640 is a 2 megapixel sensor with built-in JPEG output, common on ESP32 camera boards, where memory limits resolution and frame rate.
+**Usage:** "Enable PSRAM or the OV2640 can't give you frames that large."
+**Related:** ESP32-CAM, PSRAM, frame buffer, flex PCB (rigid-flex)
+**Plain:** A tiny camera that plugs into a small board to take pictures or video.
+**Simple:** Like the little eye above a laptop screen, sold on its own for your homemade gadget.
+
+### time-of-flight sensor (VL53L0X)
+**Meaning:** A distance sensor that emits invisible infrared laser pulses and measures how long the reflection takes. The VL53L0X is a small I2C module for short ranges, affected by target surface and strong sunlight.
+**Usage:** "The VL53L0X reads short through the dirty cover glass, calibrate for it."
+**Related:** ultrasonic sensor (HC-SR04), I2C, LiDAR, sensor calibration
+**Plain:** A sensor that finds how far away something is by timing how long light takes to bounce back.
+**Simple:** Like timing an echo in a canyon, but with light, which is enormously faster than a shout.
+
+### gas and air quality sensor (MQ series, CO2 sensor)
+**Meaning:** MQ sensors use a heated metal oxide whose resistance changes with several gases, so they indicate rather than identify or measure precisely. True CO2 sensors often use infrared absorption, while some cheap ones only estimate CO2 from other gases.
+**Usage:** "That MQ board isn't a CO2 meter, get an NDIR sensor for the classroom project."
+**Related:** sensor calibration, analog input (analogRead), NDIR, temperature and humidity sensor (DHT22, BME280)
+**Plain:** Sensors that notice gases or stale air. Cheap ones give a rough hint and are no safety alarm.
+**Simple:** Your nose tells you something smells in the kitchen, but not exactly what or how much.
+
+### current clamp (power meter)
+**Meaning:** A jaw placed around a single conductor that measures current from its magnetic field without breaking the circuit. Around a whole cable the opposing currents cancel, and power also needs voltage and phase, which a power meter measures.
+**Usage:** "Clamp only the live wire, around the whole cord it reads zero."
+**Related:** measuring current in series, differential probe (current probe), Hall effect sensor, mains voltage (line voltage)
+**Plain:** A tool that reads how much electricity flows through a wire just by closing around it.
+**Simple:** Like counting traffic with a sensor beside one lane, without stopping any cars.

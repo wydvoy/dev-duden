@@ -519,3 +519,234 @@ Interactive debuggers, disassemblers and instrumentation frameworks used to reas
 **Related:** string reference, stack strings, FLOSS, xxd / hexdump
 **Plain:** A tool that fishes readable words out of any file.
 **Simple:** Shining a torch into a dark box to read whatever labels happen to show.
+
+### debugger
+**Meaning:** A tool that runs or attaches to a program, pauses it at chosen points and shows its registers, memory and call stack. Reversers use it without source code, to confirm what disassembly suggests and to see values that only exist at run time.
+**Usage:** "Put it in the debugger and grab the decrypted string right after the function returns."
+**Related:** debugging, WinDbg commands (lm, bp, k, dt), Ghidra debugger
+**Plain:** A tool that lets you pause a running program and look inside it, one step at a time.
+**Simple:** Pausing a video and going frame by frame to see how a magic trick is done.
+
+### IDA Free
+**Meaning:** The no-cost edition of the IDA disassembler, limited to x86 and x86-64 programs, with decompilation done through a cloud service and no IDAPython or SDK access. Its license does not allow commercial use.
+**Usage:** "For a hobby crackme, IDA Free is enough, just remember decompiling goes to their server."
+**Related:** Binary Ninja Python API, CodeBrowser (Ghidra main window), debugger
+**Plain:** A free, limited version of a well-known tool for taking programs apart to see how they work.
+**Simple:** The free tier of a photo app: the basics work, some tools are only in the paid version.
+
+### CodeBrowser (Ghidra main window)
+**Meaning:** Ghidra's main analysis window, combining the disassembly listing, the decompiler view, the symbol tree and other panels. Clicking in one view moves the others to the same place, and renaming or retyping there updates everywhere.
+**Usage:** "Open the binary in CodeBrowser and accept the default analysis."
+**Related:** Ghidra project, symbol tree, data type manager
+**Plain:** The main screen of Ghidra, a free tool for studying programs, where you see the program's insides from several angles.
+**Simple:** A map app showing street view and overhead view side by side, both moving together.
+
+### Ghidra project
+**Meaning:** The container Ghidra stores on disk with your imported programs, analysis results, names, types and comments. The original file stays unchanged, and a shared project on a server lets several analysts work with versioning.
+**Usage:** "Zip up the Ghidra project so the others get all our function names."
+**Related:** CodeBrowser (Ghidra main window), data type manager, symbol tree
+**Plain:** A saved workspace that holds the programs you're studying and all the notes you made about them.
+**Simple:** A detective's case folder: the evidence stays as it is, and your notes collect around it.
+
+### symbol tree
+**Meaning:** The panel in Ghidra that lists a program's imports, exports, functions, labels, classes and namespaces. It is the usual starting point: pick an interesting import or export and follow its references into the code.
+**Usage:** "Expand the imports in the symbol tree and see who calls the crypto functions."
+**Related:** CodeBrowser (Ghidra main window), import table, symbols
+**Plain:** A clickable list of all the named parts found inside a program.
+**Simple:** The index at the back of a book: find a name, jump to the page.
+
+### data type manager
+**Meaning:** Ghidra's window for structures, enums, function signatures and type archives. Applying types from it turns raw offsets in the decompiler into named fields and gives library calls readable parameters.
+**Usage:** "Create the struct in the data type manager and apply it to that pointer."
+**Related:** CodeBrowser (Ghidra main window), watching a structure change (struct view), symbol tree
+**Plain:** The place in Ghidra where you describe the shapes of data, so the program's insides read more clearly.
+**Simple:** Adding column headings to a table of bare numbers, so each one suddenly means something.
+
+### Ghidra debugger
+**Meaning:** The part of Ghidra that connects to an external debugger such as GDB, LLDB or the Windows debugging engine and shows the running program alongside your static analysis. Names and types you defined appear while you step.
+**Usage:** "Use the Ghidra debugger so you see our function names while it runs."
+**Related:** debugger, CodeBrowser (Ghidra main window), source-level versus assembly-level debugging
+**Plain:** A way to watch a program run inside Ghidra, with all the notes you made while reading it.
+**Simple:** Driving a route with your own annotated map, with a dot showing where you are right now.
+
+### Binary Ninja Python API
+**Meaning:** The scripting interface of the Binary Ninja disassembler. Scripts can walk functions, basic blocks and its intermediate languages, rename things, patch bytes and run without the graphical window in licenses that allow it.
+**Usage:** "I wrote a script with the Binary Ninja Python API to rename all the logging functions."
+**Related:** IDA plugin (IDA SDK), r2pipe, IDA Free
+**Plain:** A way to give Binary Ninja, a program analysis tool, instructions in the Python programming language so it does repetitive work for you.
+**Simple:** Instead of relabeling five hundred folders by hand, you tell an assistant the rule once.
+
+### r2pipe
+**Meaning:** A small library that lets a script in Python or another language send commands to radare2 and read back the results, many of them as JSON. It is the usual way to automate radare2 analysis.
+**Usage:** "Loop over the samples with r2pipe and dump the strings from each."
+**Related:** Binary Ninja Python API, IDA plugin (IDA SDK), string encoding in binaries (ASCII, UTF-8, UTF-16)
+**Plain:** A connector that lets your own script operate radare2, a free tool for taking programs apart.
+**Simple:** A remote control for the tool: your script presses the buttons and reads the screen.
+
+### WinDbg commands (lm, bp, k, dt)
+**Meaning:** Short typed commands of the Windows debugger. lm lists loaded modules, bp sets a breakpoint, k shows the call stack and dt displays a data type or structure using symbols.
+**Usage:** "Type k when it breaks and paste me the stack."
+**Related:** symbol path (loading symbols, .sympath), debugger, kernel debugging over network (KDNET)
+**Plain:** Brief keywords you type to tell a Windows inspection tool what to show or where to pause.
+**Simple:** Like keyboard shortcuts: a couple of letters instead of hunting through menus.
+
+### Immunity Debugger
+**Meaning:** An older 32-bit Windows user-mode debugger, based on an OllyDbg-style interface, with built-in Python scripting. It still appears in exploit development courses and old write-ups, while newer work mostly uses actively maintained debuggers.
+**Usage:** "The tutorial uses Immunity Debugger, but x64dbg can do the same steps."
+**Related:** debugger, edb (Evan's Debugger), IDA plugin (IDA SDK)
+**Plain:** An older tool for pausing and inspecting Windows programs that can be automated with Python scripts.
+**Simple:** An old but familiar toolbox that still shows up in many how-to videos.
+
+### edb (Evan's Debugger)
+**Meaning:** A graphical debugger for Linux whose layout resembles OllyDbg, with disassembly, registers, stack and memory in one window and support for plugins. It is aimed at working on binaries without source code.
+**Usage:** "If you miss the OllyDbg layout on Linux, try edb."
+**Related:** debugger, Immunity Debugger, ptrace_scope
+**Plain:** A point-and-click tool for inspecting running programs on Linux.
+**Simple:** A car's diagnostic screen that shows all the gauges at once.
+
+### Visual Studio debugger without source
+**Meaning:** Using Visual Studio to attach to a program you have no code for and step through it in the disassembly window, with register and memory views. It works for quick checks, but dedicated tools offer far more for analysis.
+**Usage:** "You can check that crash with the Visual Studio debugger without source, just open the disassembly view."
+**Related:** source-level versus assembly-level debugging, symbol path (loading symbols, .sympath), debugger
+**Plain:** A programmer's everyday tool can also pause and inspect programs whose original code you don't have.
+**Simple:** Using a kitchen knife to open a box: it works, though a box cutter would be better.
+
+### Process Monitor filter
+**Meaning:** Rules in the Windows Process Monitor tool that show only matching events, for example by process name, operation or path. Without them the millions of file, registry and process events bury what the target actually does.
+**Usage:** "Add a Process Monitor filter for the sample's process name before you run it."
+**Related:** Sysinternals, file system activity, process tree
+**Plain:** A setting that hides everything except the activity of the program you care about.
+**Simple:** Searching your bank statement for one shop instead of reading every line.
+
+### Autoruns
+**Meaning:** A Sysinternals tool that lists programs, services, drivers, scheduled tasks and other entries that start automatically on Windows. Analysts compare its output before and after running a sample to find how it persists.
+**Usage:** "Save an Autoruns snapshot first, then we can see what the installer added."
+**Related:** Sysinternals, clean snapshot (revert the VM), registry hive
+**Plain:** A tool that shows everything that starts by itself when a Windows computer is switched on or a user signs in.
+**Simple:** Checking which alarms are set on your phone, including ones you didn't set yourself.
+
+### Sysinternals
+**Meaning:** Microsoft's free collection of Windows inspection tools, including Process Monitor, Process Explorer, Autoruns and Strings. Reversers use them to observe what a program does before and alongside reading its code.
+**Usage:** "Grab the Sysinternals tools and watch what it touches before opening it in a disassembler."
+**Related:** Autoruns, Process Monitor filter, process handles (handle list)
+**Plain:** A free toolbox from Microsoft for seeing what is really going on inside a Windows computer.
+**Simple:** A mechanic's set of gauges: plug them in and watch what the engine does.
+
+### Resource Hacker
+**Meaning:** A Windows tool for viewing, extracting and editing the resources stored in programs and DLLs, such as icons, dialogs, menus, strings and version information. It helps with triage and shows embedded data that may hide a second file.
+**Usage:** "Open it in Resource Hacker, there's a suspiciously large blob in the resources."
+**Related:** executable file (EXE), self-extracting archive (SFX), binary file
+**Plain:** A tool for looking at and changing the pictures, texts and windows packed inside a Windows program.
+**Simple:** Opening the back of a photo frame to see what else was tucked in behind the picture.
+
+### nm
+**Meaning:** A command-line tool that lists the symbols of object files, libraries and executables with their addresses and types. On a stripped binary the normal list is empty, but the dynamic symbols may still be shown with the -D option.
+**Usage:** "Run nm -D on the library to see which functions it exports."
+**Related:** symbols, c++filt and undname, ldd
+**Plain:** A command that prints the list of named parts inside a program file.
+**Simple:** Reading the labels on a fuse box to learn which circuits it has.
+
+### ldd
+**Meaning:** A Linux command that prints which shared libraries a program needs and where they would be loaded from. Some implementations may run code from the file while doing so, so for untrusted samples read the ELF headers instead.
+**Usage:** "Don't run ldd on the sample, check its needed libraries with readelf."
+**Related:** static versus dynamic linking, RPATH and RUNPATH, LD_DEBUG
+**Plain:** A command that shows which other code files a Linux program depends on. It shouldn't be used on files you don't trust.
+**Simple:** A recipe's shopping list, showing what else must be in the house before you can cook.
+
+### c++filt and undname
+**Meaning:** Tools that turn mangled C++ symbol names back into readable signatures, c++filt for the GCC and Clang style and undname for the Microsoft style. The result reveals class names and parameter types.
+**Usage:** "Pipe that symbol through c++filt and you'll get the class and argument types."
+**Related:** symbols, nm, import table
+**Plain:** Tools that decode the cryptic names C++ programs use internally into names a person can read.
+**Simple:** Expanding a parcel tracking code back into sender, receiver and contents.
+
+### symbol path (loading symbols, .sympath)
+**Meaning:** The list of local folders and symbol servers where a Windows debugger looks for PDB files, set in WinDbg with .sympath. With correct symbols, stacks and structures of system libraries show real names.
+**Usage:** "Your stack is just offsets, fix the symbol path and reload."
+**Related:** WinDbg commands (lm, bp, k, dt), GUID and age, debug information
+**Plain:** A setting that tells the inspection tool where to find the files that translate raw locations into readable names.
+**Simple:** Telling your phone where your contacts are stored, so calls show names instead of numbers.
+
+### source-level versus assembly-level debugging
+**Meaning:** Source-level debugging steps through lines of the original code using debug information, while assembly-level debugging steps through individual processor instructions. Reversers usually only have the second, sometimes helped by a decompiler view.
+**Usage:** "No source here, so it's assembly-level debugging with the decompiler next to it."
+**Related:** debugger, debug information, Visual Studio debugger without source
+**Plain:** You can follow a program in the words its author wrote, or, without those, in the tiny steps the processor takes.
+**Simple:** Following a dance from the choreographer's notes, or by watching each single foot movement.
+
+### WinAppDbg and pykd
+**Meaning:** Two separate Python tools for scripting Windows debugging. WinAppDbg is a library for attaching to processes, setting breakpoints and reading memory, while pykd connects Python to the WinDbg engine, as a module or as a debugger extension.
+**Usage:** "Script it with pykd so we don't click through every breakpoint hit."
+**Related:** WinDbg commands (lm, bp, k, dt), debugger, Binary Ninja Python API
+**Plain:** Add-ons that let a Python script control the inspection of Windows programs automatically.
+**Simple:** Setting up a robot to press "pause, note, continue" for you a thousand times.
+
+### Volatility
+**Meaning:** An open-source framework that analyzes memory images of a computer, listing processes, loaded modules, network connections and signs of injected code. Reversers use it to recover unpacked or injected code that never existed as a file.
+**Usage:** "Run Volatility on the memory image and dump the injected region for analysis."
+**Related:** memory scanning (value scan), packer, core dump
+**Plain:** A tool that studies a saved copy of a computer's working memory to see what was running at that moment.
+**Simple:** Examining a photo of a busy desk to work out what someone was doing.
+
+### mitmproxy
+**Meaning:** An open-source intercepting proxy that shows and can modify HTTP and HTTPS traffic of a test device that trusts its certificate. It is scriptable in Python and helps reverse an app's private API.
+**Usage:** "Point the test phone at mitmproxy and record what the app sends at login."
+**Related:** Burp Suite, certificate pinning, SSL key log (SSLKEYLOGFILE)
+**Plain:** A go-between that lets you read what your own test device sends over the internet, even though it is normally encrypted.
+**Simple:** You route your test letters through your own desk and open them before sending them on.
+
+### Burp Suite
+**Meaning:** A web testing toolkit built around an intercepting proxy, in which you can view, change and replay requests. Reversers use it to learn how an app talks to its server and what the server accepts, on systems they are allowed to test.
+**Usage:** "Catch the request in Burp Suite and replay it with a different item ID on the test server."
+**Related:** mitmproxy, certificate pinning, network activity
+**Plain:** A tool that sits between an app and the internet so a tester can see and edit the messages passing through.
+**Simple:** Proofreading and editing a form at the counter before the clerk receives it.
+
+### objection
+**Meaning:** A command-line toolkit built on Frida for exploring mobile apps at run time, with ready commands for listing classes, browsing app storage and turning off certificate pinning on test devices.
+**Usage:** "Use objection to poke around the app's classes before writing your own script."
+**Related:** Frida script (Interceptor), frida-trace, certificate pinning
+**Plain:** A ready-made toolbox for looking inside a running phone app without writing your own code first.
+**Simple:** A starter kit with the common tools already assembled, so you don't have to forge your own.
+
+### apktool
+**Meaning:** A tool that decodes Android APK files into readable resources, the manifest and smali code, and can rebuild them after changes. A rebuilt app must be signed again before a device will install it.
+**Usage:** "Decode it with apktool and check the manifest for exported components."
+**Related:** APK, DEX file, root and jailbreak detection
+**Plain:** A tool that unpacks an Android app so you can read it, and can pack it back together.
+**Simple:** Taking apart a toy kit, reading the parts list, then putting it back in the box.
+
+### Compiler Explorer (Godbolt)
+**Meaning:** A website that shows the assembly a chosen compiler produces for source code you type in, with lines color-matched. Reversers use it to learn how loops, switches, divisions and classes look after compilation.
+**Usage:** "Type that switch into Compiler Explorer and see if it produces the same jump table."
+**Related:** assembly language (ASM), bytecode versus machine code, pattern-based deobfuscation (peephole cleanup)
+**Plain:** A website where you write a bit of code and instantly see the low-level steps it turns into.
+**Simple:** A translator showing your sentence and the foreign one side by side, so you learn the patterns.
+
+### dotPeek
+**Meaning:** A free .NET decompiler and assembly browser that turns DLLs and EXEs back into C# code and lets you navigate usages. It can also export the result as a project.
+**Usage:** "Open the DLL in dotPeek, it's .NET so you'll get almost the original C#."
+**Related:** .NET assembly, CLR header (COR20 header), .NET Reactor and Dotfuscator
+**Plain:** A free tool that turns programs built with Microsoft's .NET platform back into readable code.
+**Simple:** Turning a recording of a song back into sheet music you can read.
+
+### Recaf and Bytecode Viewer
+**Meaning:** Open-source tools for inspecting and editing Java bytecode. They open JAR and class files, show several decompilers' output or the raw instructions, and let you change a class and save it again.
+**Usage:** "Patch that method in Recaf and repackage the JAR for a test."
+**Related:** Java class file (CAFEBABE), constant pool, bytecode versus machine code
+**Plain:** Tools for reading and changing programs written for Java when you don't have their original code.
+**Simple:** An editor that opens a sealed document, lets you fix one line and seals it again.
+
+### process handles (handle list)
+**Meaning:** The table of operating system objects a process currently has open, such as files, registry keys, mutexes and other processes. Listing them with tools like Process Explorer shows what a program is working with, and a distinctive mutex name can identify malware.
+**Usage:** "Check the handle list, it has a strange named mutex and an open handle to another process."
+**Related:** Sysinternals, process tree, file system activity
+**Plain:** A list of all the things a running program is currently holding open.
+**Simple:** The keys on a janitor's belt show which rooms they can get into right now.
+
+### kernel debugging over network (KDNET)
+**Meaning:** Windows support for debugging a target machine's kernel from a second computer over a network connection, used with WinDbg. It is the common setup for analyzing drivers inside a virtual machine, since pausing the kernel freezes the whole target.
+**Usage:** "Set up KDNET on the test VM so we can step through the driver from the host."
+**Related:** debugger, debug object and debug port, WinDbg commands (lm, bp, k, dt)
+**Plain:** Inspecting the core of one Windows computer from another one through a network connection.
+**Simple:** A surgeon can't operate on themselves, so a second person stands outside and does the work.

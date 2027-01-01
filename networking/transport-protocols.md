@@ -487,3 +487,248 @@
 **Related:** dual stack, IPv6, AAAA Record, TCP Handshake
 **Plain:** Your device tries the new and the old kind of address almost together and takes the faster one.
 **Simple:** Calling two taxi firms seconds apart and getting into whichever car arrives first.
+
+### TCP vs UDP
+**Meaning:** The two main transport protocols. TCP sets up a connection and delivers a byte stream reliably and in order, with congestion control. UDP sends independent datagrams with no guarantees, leaving recovery and pacing to the application.
+**Usage:** "File sync goes over TCP, but the voice packets use UDP because a late one is useless."
+**Related:** reliable delivery, datagram, QUIC, congestion control
+**Plain:** One way of sending makes sure everything arrives in order. The other just sends quickly and does not check.
+**Simple:** Registered mail with a signature for every parcel, compared with tossing flyers into mailboxes.
+
+### TCP segment
+**Meaning:** One chunk of a TCP byte stream together with its TCP header, carried inside an IP packet. The header holds ports, sequence and acknowledgment numbers, flags and window size. Segment boundaries do not match the application's writes.
+**Usage:** "One send call turned into three TCP segments, so the receiver has to keep reading until the message is complete."
+**Related:** TCP, MSS, sequence number, IP packet
+**Plain:** TCP cuts a long stream of data into small labeled pieces for the trip.
+**Simple:** A long scroll cut into numbered strips, each posted separately and taped back together on arrival.
+
+### datagram
+**Meaning:** A self-contained message sent without setting up a connection, carrying enough addressing to travel on its own. UDP delivers datagrams whole or not at all, with no promise of arrival or order.
+**Usage:** "Each reading fits in one datagram, so a lost one just means we wait for the next."
+**Related:** UDP, packet, connectionless protocol, MTU
+**Plain:** A single message sent on its own, with no phone call set up first and no receipt.
+**Simple:** A postcard: it has the address on it, travels alone and may or may not arrive.
+
+### SYN, ACK and sequence numbers (sequence number)
+**Meaning:** TCP numbers every byte it sends. SYN packets exchange the starting numbers when a connection opens, and ACKs name the next byte the receiver expects. From this both sides detect losses, duplicates and wrong order.
+**Usage:** "We see SYN go out and no SYN-ACK come back, so a firewall is eating it."
+**Related:** TCP handshake, retransmission, TCP segment, SACK
+**Plain:** Computers number the data they send and confirm what has arrived, so gaps are noticed.
+**Simple:** Reading out a phone number in parts while the listener says "got it, go on from the fifth digit".
+
+### ordered delivery
+**Meaning:** The guarantee that a receiving program gets data in the order it was sent, even if packets arrive shuffled. The transport holds back later data until missing pieces arrive, which can stall everything behind one lost packet.
+**Usage:** "We don't need ordered delivery across files, so give each one its own QUIC stream."
+**Related:** head-of-line blocking, TCP, sequence number, out-of-order packets
+**Plain:** What you send comes out on the other side in the same order.
+**Simple:** Pages of a fax are stacked in order, and page three waits in the tray until page two shows up.
+
+### reliable delivery
+**Meaning:** A transport feature that confirms received data and resends what seems lost, until it arrives or the connection is given up. It does not guarantee timing, or that the application processed the data.
+**Usage:** "TCP gives reliable delivery, but we still need an application reply to know the order was saved."
+**Related:** acknowledgment, retransmission, TCP, idempotency
+**Plain:** The network keeps trying until the data gets there, or tells you the connection failed.
+**Simple:** A courier who returns until someone signs for the parcel. The signature doesn't mean anyone opened it.
+
+### window scaling
+**Meaning:** A TCP option that multiplies the advertised window by a power of two, raising it far beyond the 16-bit limit of 65,535 bytes. Both sides must offer it during the handshake. Without it, long fast paths stay underused.
+**Usage:** "Some old firewall strips window scaling, that's why the transfer across the ocean crawls."
+**Related:** receive window, bandwidth-delay product, TCP options, long fat network
+**Plain:** A setting agreed at the start that lets much more data be on its way before a confirmation is needed.
+**Simple:** A form has room for only four digits, so both agree that every number written counts in thousands.
+
+### bandwidth-delay product (BDP)
+**Meaning:** Link speed multiplied by round-trip time: the amount of data that must be in flight to keep a path full. If the TCP window or buffers are smaller, throughput stays below the link speed.
+**Usage:** "The BDP on that link is several megabytes, so the default socket buffer is far too small."
+**Related:** round-trip time, receive window, window scaling, congestion window
+**Plain:** It is how much data fits into the connection while you wait for the first answer.
+**Simple:** A long garden hose holds a lot of water before any comes out the end. A short one fills almost at once.
+
+### long fat network (LFN)
+**Meaning:** A path with both high bandwidth and high delay, and therefore a large bandwidth-delay product. TCP needs window scaling, large buffers and suitable congestion control to use it well.
+**Usage:** "Between the two continents we have an LFN, a single default connection won't fill it."
+**Related:** bandwidth-delay product, window scaling, congestion control, SACK
+**Plain:** A connection that is very fast but very long, so lots of data is on the way at any moment. People pronounce LFN like "elephant".
+**Simple:** A very wide highway between distant cities: you need many trucks already driving to keep deliveries steady.
+
+### congestion avoidance
+**Meaning:** The TCP phase after slow start in which the sending window grows cautiously instead of doubling each round trip. On signs of congestion, such as loss, the window is cut. Algorithms differ in how they grow and back off.
+**Usage:** "After the first loss the flow sits in congestion avoidance and climbs slowly."
+**Related:** slow start, congestion window, CUBIC, packet loss
+**Plain:** After a quick start, the sender speeds up gently to avoid jamming the network.
+**Simple:** Once you are near the limit of how much you can carry, you add one box at a time.
+
+### congestion collapse
+**Meaning:** A state where a network is busy but little useful data gets through, because senders keep retransmitting into already full queues. TCP congestion control was developed after early internet collapses in the 1980s.
+**Usage:** "Retrying instantly from every client is how you build your own congestion collapse."
+**Related:** congestion control, retransmission, exponential backoff, packet loss
+**Plain:** Everyone resends because nothing seems to arrive, which makes the jam even worse.
+**Simple:** In a crowded room everyone repeats themselves louder, and soon nobody can understand anything.
+
+### loss-based vs delay-based congestion control
+**Meaning:** Two ways a sender detects a crowded path. Loss-based algorithms such as CUBIC slow down when packets are dropped. Delay-based ones watch round-trip times rise and slow down earlier. BBR models bandwidth and minimum delay instead of reacting mainly to loss.
+**Usage:** "On the lossy radio link, a loss-based algorithm backs off far more than it needs to."
+**Related:** CUBIC, BBR, bufferbloat, congestion window
+**Plain:** One kind of sender slows down when data goes missing, the other when data starts taking longer.
+**Simple:** One driver brakes after hitting the car ahead's bumper, another as soon as the gap starts shrinking.
+
+### ESTABLISHED and LISTEN
+**Meaning:** Two TCP connection states shown by tools such as ss and netstat. LISTEN is a socket waiting for incoming connections on a port. ESTABLISHED is a connection whose handshake finished and that can carry data.
+**Usage:** "Nothing is in LISTEN on that port, so the service never started."
+**Related:** TCP handshake, socket, TIME_WAIT, ss
+**Plain:** One means a program is waiting for someone to call. The other means a call is in progress.
+**Simple:** A phone waiting to ring, compared with a phone with two people talking.
+
+### TCP options (MSS, SACK, timestamps)
+**Meaning:** Optional header fields that extend TCP. Maximum segment size, window scale and permission for selective acknowledgment are announced in the SYN packets, while SACK blocks and timestamps appear in later segments. Middle devices sometimes strip or rewrite them.
+**Usage:** "Compare the TCP options in the SYN on both sides, something in between is removing SACK."
+**Related:** MSS, SACK, window scaling, TCP timestamps
+**Plain:** Extra features two computers agree on when they first connect.
+**Simple:** Before a video call, both sides mention what they can do, such as screen sharing or captions.
+
+### TCP timestamps
+**Meaning:** A TCP option in which each segment carries a clock value that the other side echoes back. It gives accurate round-trip measurements and helps reject old duplicate segments when sequence numbers wrap around on fast links.
+**Usage:** "With timestamps enabled, the stack can measure RTT even when a segment was retransmitted."
+**Related:** round-trip time, sequence number, PAWS, TCP options
+**Plain:** Each piece of data carries a time mark, so the sender knows how long the trip took.
+**Simple:** You write the sending time on a letter, your friend copies it onto the reply, and you see how long it took.
+
+### PSH and URG flags
+**Meaning:** Two bits in the TCP header. PSH asks the receiving side to hand buffered data to the application promptly, and stacks set it on their own. URG marks urgent data with a pointer and is rarely used today.
+**Usage:** "The PSH flag just marks the end of that write, it is not why the request is slow."
+**Related:** TCP segment, socket buffer, Nagle's algorithm, SYN
+**Plain:** Small markers on a data piece saying "pass this on now" or "this is urgent".
+**Simple:** A sticky note on a folder saying "don't wait for the rest, read this now".
+
+### spurious retransmission
+**Meaning:** A resend of data that had in fact arrived or was only delayed. It happens when acknowledgments are lost or late, delay jumps suddenly, or reordering looks like loss. It wastes capacity and can needlessly shrink the sending window.
+**Usage:** "The analyzer flags spurious retransmissions, the ACKs are just arriving late over that link."
+**Related:** retransmission, retransmission timeout, out-of-order packets, SACK
+**Plain:** The sender repeats something the other side already received.
+**Simple:** You send a second birthday card because the thank-you note for the first one was slow.
+
+### out-of-order packets
+**Meaning:** Packets that arrive in a different order than they were sent, for example after taking different paths or queues. TCP reorders them but may mistake heavy reordering for loss, and real-time media needs a jitter buffer.
+**Usage:** "Per-packet load balancing across the two links is giving us out-of-order packets."
+**Related:** packet reordering tolerance, jitter buffer, ECMP, sequence number
+**Plain:** Pieces of data overtake each other on the way and must be sorted again.
+**Simple:** Two letters posted a day apart can land in the mailbox the other way round.
+
+### packet reordering tolerance
+**Meaning:** How long or how far a transport waits for a missing packet before declaring it lost. Classic TCP retransmits after three duplicate acknowledgments, while newer methods such as RACK also use time, so mild reordering causes fewer false resends.
+**Usage:** "With more reordering tolerance the stack stops resending packets that were only a bit late."
+**Related:** out-of-order packets, fast retransmit, spurious retransmission, tail loss probe
+**Plain:** The sender gives a late piece of data a little grace time before sending it again.
+**Simple:** You wait a few minutes for a late friend before calling to ask whether they are coming at all.
+
+### tail loss probe
+**Meaning:** A TCP technique that sends an extra segment when the last data of a burst stays unacknowledged for about two round trips. The reply reveals which packets are missing, so recovery starts without waiting for the longer retransmission timeout.
+**Usage:** "Short responses recover much faster with tail loss probes, no more full timeout on the last packet."
+**Related:** retransmission timeout, fast retransmit, SACK, round-trip time
+**Plain:** When the end of a message may be lost, the sender quickly pokes the other side to find out.
+**Simple:** The last page of your fax gets no confirmation, so you quickly ask "did that arrive?" instead of waiting an hour.
+
+### initial congestion window (IW10)
+**Meaning:** The amount of data TCP may send on a new connection before any acknowledgment returns. The common value is ten segments, about 14 KB on typical networks. Small responses that fit in it finish in one round trip.
+**Usage:** "Keep the critical HTML small enough for the initial congestion window."
+**Related:** slow start, congestion window, MSS, round-trip time
+**Plain:** It is how much a server can send right away before it must hear back.
+**Simple:** On a first visit you are handed ten plates to carry. Prove you manage, and you get more.
+
+### pacing
+**Meaning:** Sending packets spaced out at a target rate instead of releasing a whole window at once. It reduces short queue spikes and losses at bottleneck links and is used by congestion controls such as BBR.
+**Usage:** "Enable pacing on the sender, the bursts are overflowing the small switch buffers."
+**Related:** congestion window, BBR, burst, queue
+**Plain:** Data is sent in a steady rhythm rather than in big lumps.
+**Simple:** People entering a subway one by one through a gate instead of all shoving in together.
+
+### MSS clamping
+**Meaning:** A router or firewall lowering the maximum segment size in passing TCP SYN packets, so both ends send smaller segments that still fit after tunnel headers are added. It helps TCP only, not UDP.
+**Usage:** "Clamp the MSS on the tunnel interface and those hanging page loads will go away."
+**Related:** MTU, path MTU discovery, PPPoE, tunnel MTU problem
+**Plain:** A device on the way quietly tells both computers to use smaller pieces so they fit through a narrow section.
+**Simple:** A moving company tells you to pack smaller boxes because one doorway on the route is narrow.
+
+### QUIC stream
+**Meaning:** An independent, ordered flow of bytes inside one QUIC connection. A lost packet stalls only the streams whose data it carried, not the others. HTTP/3 uses a stream for each request.
+**Usage:** "Each download gets its own QUIC stream, so one lost packet doesn't freeze the rest."
+**Related:** QUIC, HTTP/3, multiplexing, head-of-line blocking
+**Plain:** One connection is split into several lanes that don't hold each other up.
+**Simple:** Several checkout lines in one shop: a problem at one till does not stop the others.
+
+### QUIC connection ID
+**Meaning:** A value in QUIC packets that identifies the connection independently of IP address and port. When a phone moves from Wi-Fi to mobile data, the connection can continue after the new path is validated. Load balancers use it for routing.
+**Usage:** "The load balancer has to route on the connection ID, or migration sends users to the wrong backend."
+**Related:** QUIC, connection migration, five-tuple, NAT rebinding
+**Plain:** A label that lets a connection survive when your device changes networks.
+**Simple:** A case number stays the same even if you phone from a different number.
+
+### QUIC datagrams
+**Meaning:** A QUIC extension for sending messages that are not retransmitted and not ordered, inside an encrypted, congestion-controlled connection. They suit games, media and tunneling, where old data is worthless. WebTransport exposes them to web apps.
+**Usage:** "Send position updates as QUIC datagrams and keep chat on a reliable stream."
+**Related:** QUIC stream, UDP, WebTransport, MASQUE
+**Plain:** Quick messages that may get lost, sent through an otherwise secure connection.
+**Simple:** Shouting the current score across the room: if someone misses it, the next shout replaces it anyway.
+
+### DCCP
+**Meaning:** Datagram Congestion Control Protocol, a transport that sends unreliable datagrams over a connection with built-in congestion control. It was meant for media and games, but weak support in operating systems and NAT devices kept it rare.
+**Usage:** "DCCP would fit on paper, but nothing on the path passes it, so we use UDP."
+**Related:** UDP, TCP, protocol ossification, congestion control
+**Plain:** A little-used way of sending data that does not resend lost pieces but still slows down when the network is busy.
+**Simple:** A well-designed plug that hardly any wall socket accepts.
+
+### UDP checksum
+**Meaning:** A 16-bit value in the UDP header that the receiver uses to detect damaged datagrams, which are then discarded. It also covers parts of the IP header. It is optional over IPv4 and normally required over IPv6, and it does not stop deliberate tampering.
+**Usage:** "The capture shows bad UDP checksums on outgoing packets only, that's just checksum offload."
+**Related:** UDP, checksum offload, datagram, data integrity
+**Plain:** A small check number that shows whether a message got garbled on the way.
+**Simple:** Adding up a receipt: if the total no longer matches the items, something got smudged.
+
+### UDP timeout in NAT
+**Meaning:** The idle time after which a NAT router deletes the mapping for a UDP flow. It is often much shorter than for TCP, sometimes under a minute. Replies then no longer reach the inside host, so applications send keepalives.
+**Usage:** "The game disconnects when you idle in the lobby, the NAT's UDP timeout is expiring."
+**Related:** NAT, PersistentKeepalive, keepalive, connection tracking
+**Plain:** A home router forgets a quiet connection fast, and later answers get lost.
+**Simple:** A receptionist drops your table reservation if you haven't shown any sign of life for a while.
+
+### middlebox
+**Meaning:** Any device between the endpoints that does more than forward packets, such as a firewall, NAT, proxy or load balancer. It may inspect, filter or rewrite traffic, and its assumptions can break newer protocols.
+**Usage:** "Direct it works, through the customer's network it hangs, some middlebox is mangling the handshake."
+**Related:** firewall, NAT, protocol ossification, deep packet inspection
+**Plain:** A machine in the middle of the route that looks at or changes your data as it passes.
+**Simple:** A customs officer who opens parcels on the way and sometimes repacks them badly.
+
+### protocol ossification
+**Meaning:** The loss of ability to change a protocol because deployed middle devices expect its old form and drop anything new. It is why QUIC encrypts most of its header, and why TLS 1.3 disguises itself to look like TLS 1.2.
+**Usage:** "We can't just add a new TCP flag, ossification means half the internet would drop it."
+**Related:** middlebox, QUIC, TLS 1.3, GREASE
+**Plain:** Old equipment along the way makes it hard to improve the rules of the internet.
+**Simple:** A sorting machine that rejects any envelope of a new shape, so everyone keeps using the old shape.
+
+### TCP simultaneous open
+**Meaning:** A rare case where two hosts send SYN packets to each other at the same time using matching ports, and TCP merges them into one connection. NAT traversal by TCP hole punching relies on it.
+**Usage:** "The hole punch only succeeds when both SYNs cross, that's a TCP simultaneous open."
+**Related:** TCP handshake, hole punching, NAT traversal, SYN
+**Plain:** Both computers try to start the same conversation at once, and it still becomes a single connection.
+**Simple:** Two people offer a handshake at the same instant and simply shake hands once.
+
+### port range (registered and dynamic ports)
+**Meaning:** Port numbers run from 0 to 65535. IANA defines 0 to 1023 as system or well-known ports, 1024 to 49151 as registered ports for particular services, and 49152 to 65535 as dynamic ports. Operating systems may use other ranges for outgoing connections.
+**Usage:** "Don't pin our service in the ephemeral range, an outgoing connection might grab the port first."
+**Related:** port number, ephemeral port, IANA, well-known port
+**Plain:** Port numbers are grouped: some are reserved for famous services, some are listed for particular programs, and the rest are for temporary use.
+**Simple:** Room numbers in a building: low ones for permanent offices, middle ones booked by tenants, high ones for visitors.
+
+### five-tuple
+**Meaning:** The source IP address, destination IP address, source port, destination port and transport protocol that together identify one connection or flow. Firewalls, NAT and load balancers use it to track and hash traffic.
+**Usage:** "ECMP hashes the five-tuple, so one big connection always stays on the same link."
+**Related:** flow (network flow), connection tracking, ECMP, NAT
+**Plain:** Five details that tell one network conversation apart from all others.
+**Simple:** A booking is identified by guest, hotel, room, arrival desk and type of stay. Change one and it is a different booking.
+
+### flow (network flow)
+**Meaning:** A set of packets that share identifying fields, usually the five-tuple, and belong to one conversation in one direction or both. Network devices balance, meter, filter and record traffic per flow.
+**Usage:** "The flow records show one host opening thousands of flows to the same port."
+**Related:** five-tuple, NetFlow, ECMP, connection tracking
+**Plain:** All the pieces of data that belong to the same exchange between two programs.
+**Simple:** All the letters in one ongoing correspondence, as opposed to everything in the mailbag.

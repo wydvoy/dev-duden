@@ -575,3 +575,199 @@ Techniques programs use to detect debuggers, VMs and unpackers: and the concepts
 **Related:** TEB (thread environment block), PEB (process environment block), anti-debug, timing check
 **Plain:** A small shared area of memory Windows places at the same spot in every program, holding facts like the current time and Windows version.
 **Simple:** Like a public clock and notice board in a town square that everyone can glance at without asking anyone.
+
+### anti-analysis (evasion techniques)
+**Meaning:** Everything built into a program to slow down or mislead the person examining it, including obfuscation, packing, debugger checks and virtual machine detection. It appears both in malicious software and in commercial copy protection, and it costs an analyst time rather than making analysis impossible.
+**Usage:** "Half the sample is anti-analysis, the actual behavior is only a few functions."
+**Related:** anti-debug, obfuscation, packer
+**Plain:** All the ways a program tries to hide how it works from someone who studies it. Some bad programs use them, and so does copy protection.
+**Simple:** A treasure map with false trails and coded notes. You can still find the spot, it just takes much longer.
+
+### name obfuscation (renamed symbols)
+**Meaning:** Replacing meaningful class, method and field names with short or random ones, common in Java, Android and .NET programs. The logic stays intact, so analysts rebuild meaning from strings, calls into system libraries and behavior, and rename things as they learn.
+**Usage:** "Every class is called a, b or c, so start from the network calls and work backwards."
+**Related:** obfuscation, symbols, APK, .NET Reactor and Dotfuscator
+**Plain:** The helpful names inside a program are swapped for meaningless ones. It still works, but you can't tell from a name what a part does.
+**Simple:** Every jar in the pantry gets relabeled "A", "B" and "C". You have to open each one to learn what's inside.
+
+### packer detection
+**Meaning:** Recognizing that a file has been packed, and ideally with which tool, from unusual section names, a very short import table, high entropy or known stub code. It's an early triage step because it decides whether static analysis is worth starting.
+**Usage:** "Run packer detection first, otherwise you'll waste an hour reading the unpacking stub."
+**Related:** packer, anti-analysis (evasion techniques), binary visualization (entropy graph, byte plot)
+**Plain:** Checking whether a program has been squashed or scrambled before you try to read it.
+**Simple:** Shaking a gift box before opening it. The weight and rattle tell you there's another box inside.
+
+### patching anti-debug checks
+**Meaning:** Changing a debugger check in your own test copy, or in its memory, so that it always reports that no debugger is present. Typical edits flip a conditional jump or replace a call with a fixed result. Only do this where you're allowed to analyze the software.
+**Usage:** "I patched the anti-debug check in my copy, now we can step through the startup code."
+**Related:** anti-debug, live patching during debugging, return value modification
+**Plain:** Switching off the part of a program that notices it's being examined, in a copy you use for testing.
+**Simple:** Covering the motion sensor on your own alarm while you study the wiring, so it doesn't keep going off.
+
+### debug heap flags
+**Meaning:** Windows sets extra flags in a process's memory manager settings when the program is started under a debugger, which adds checks and fill patterns to allocated memory. Programs can read these flags to spot a debugger, and memory bugs may behave differently there.
+**Usage:** "It detects us even with the usual check hidden, probably through the debug heap flags."
+**Related:** anti-debug, heap inspection, debug object and debug port
+**Plain:** When a program is started inside an inspection tool, Windows manages its memory a bit differently, and the program can notice that.
+**Simple:** A rental car in test mode has an extra dashboard light. A driver who looks for it knows the test is on.
+
+### debug object and debug port
+**Meaning:** Internal Windows kernel items created when a debugger attaches: the debug object receives the debug events and the process's debug port points to it. Programs can query them through low-level system calls, so they reveal a debugger that the simple checks miss.
+**Usage:** "Hiding the debugger flag isn't enough, the sample also asks for the debug port."
+**Related:** anti-debug, self-debugging (process debugging itself), kernel debugging over network (KDNET)
+**Plain:** Behind the scenes, Windows keeps a note of which program is inspecting which. A program can ask for that note.
+**Simple:** A hotel front desk keeps a visitor log. A guest can ask whether anyone has signed in to see them.
+
+### self-debugging (process debugging itself)
+**Meaning:** A protection where a program starts a second copy that attaches to the first as its debugger. Since a process normally has only one debugger at a time, the analyst's tool can't attach anymore, and the two copies may depend on each other to run.
+**Usage:** "Attaching fails because it's self-debugging, the child already holds that slot."
+**Related:** anti-debug, nanomites, child process debugging (follow fork)
+**Plain:** The program inspects itself so that nobody else can, because only one inspector is allowed at a time.
+**Simple:** Sitting on the only chair next to your desk so nobody else can sit there and watch.
+
+### TracerPid check
+**Meaning:** A Linux anti-debugging check that reads the process status file under /proc and looks at the TracerPid line. A value other than zero means another process, such as a debugger or system call tracer, is attached.
+**Usage:** "The binary opens its own status file at startup, that's a TracerPid check."
+**Related:** anti-debug, ptrace_scope, debugger
+**Plain:** On Linux, each running program has a small report about itself. One line says whether something is watching it.
+**Simple:** Glancing at your phone's indicator to see whether an app is using the camera right now.
+
+### breakpoint detection (0xCC scan)
+**Meaning:** A program searching or checksumming its own code for changes made by a debugger, above all the byte 0xCC that x86 software breakpoints write over an instruction. Hardware breakpoints leave the code unchanged and are the usual way around this check.
+**Usage:** "My software breakpoint gets noticed by a 0xCC scan, I'll use a hardware breakpoint."
+**Related:** anti-debug, watchdog thread, breakpoint on API call (bp on CreateFileW)
+**Plain:** To pause a program, an inspection tool often changes a tiny bit of its code. The program can check itself for such changes.
+**Simple:** You notice someone slipped a bookmark into your diary, so you know it has been read.
+
+### Frida detection
+**Meaning:** Checks an app makes for signs of the Frida instrumentation toolkit, such as its libraries in memory, its default network port, thread names or altered function beginnings. Analysts find the failing check by tracing what the app reads just before it quits.
+**Usage:** "The app closes as soon as the script loads, it has Frida detection."
+**Related:** Frida script (Interceptor), hook detection, root and jailbreak detection
+**Plain:** An app looking for traces of a popular tool that people use to observe and change apps while they run.
+**Simple:** A shop that checks for hidden cameras before it opens, and stays closed if it finds one.
+
+### root and jailbreak detection
+**Meaning:** Checks that let a mobile app refuse to run, or limit itself, on a device whose system protections were removed. Apps look for known files, tools, writable system areas or attestation results. Analysts meet it because test phones are often rooted or jailbroken.
+**Usage:** "The banking app won't start on the test phone because of root detection."
+**Related:** emulator detection, Frida detection, hook detection
+**Plain:** An app checks whether the phone's built-in safety locks have been broken open, and may refuse to work if so.
+**Simple:** A bouncer who won't let you in if your ID card looks like it has been tampered with.
+
+### emulator detection
+**Meaning:** Code that looks for signs of a virtual phone, such as generic device names, missing sensors or emulator-specific files and drivers. Apps and malware use it to hide behavior, which is why a sample can look harmless in a lab and act differently on real hardware.
+**Usage:** "Nothing happens in the emulator, so check for emulator detection or try a real device."
+**Related:** root and jailbreak detection, online sandbox (ANY.RUN, Hybrid Analysis), anti-analysis (evasion techniques)
+**Plain:** An app works out that it's running on a pretend phone inside a computer and not on a real one.
+**Simple:** An actor notices the "street" is a painted film set and stops behaving as they would outside.
+
+### hook detection
+**Meaning:** A program checking whether functions it relies on have been redirected, for instance by comparing their first instructions in memory with the copy on disk or by checking where table entries point. It is aimed at monitoring tools, instrumentation and cheats.
+**Usage:** "Our logging hook gets reported, their hook detection compares the function bytes with the file."
+**Related:** Frida detection, watchdog thread, live patching during debugging
+**Plain:** The program checks whether someone has secretly rerouted one of its actions so they can listen in or change it.
+**Simple:** Checking that your mail still goes to your own address and hasn't been forwarded to a stranger.
+
+### watchdog thread
+**Meaning:** In a protected program, a background thread that repeats integrity and debugger checks for as long as the program runs, and reacts if one fails. Patching a single check at startup isn't enough then, so analysts look for the loop and suspend or neutralize it in their test copy.
+**Usage:** "It dies a few seconds after my patch, there's a watchdog thread rechecking the code."
+**Related:** hook detection, breakpoint detection (0xCC scan), patching anti-debug checks
+**Plain:** A helper inside the program that keeps looking around for tampering, again and again, while the main work goes on.
+**Simple:** A night guard who walks the same round every few minutes instead of checking the doors only once.
+
+### nanomites
+**Meaning:** A protection technique that replaces selected jump instructions with breakpoints. A second process, acting as debugger, catches each breakpoint, looks up in a table where the jump should go and resumes the program there, so a dumped copy is broken without that table.
+**Usage:** "The dump crashes right away because the jumps are nanomites handled by the parent."
+**Related:** self-debugging (process debugging itself), packer, obfuscation
+**Plain:** Parts of the program's directions are cut out and kept by a helper, who supplies them only while it runs.
+**Simple:** A road trip where the turns are missing from your map and a friend on the phone tells you each one.
+
+### indirect call obfuscation
+**Meaning:** Hiding which function a call goes to by computing the address at run time, often from encoded tables or arithmetic. Disassemblers then show a call to a register with no cross-reference, and analysts resolve targets by tracing or by emulating the calculation.
+**Usage:** "Every call goes through RAX after some math, so the call graph is empty."
+**Related:** obfuscation, instruction tracing deobfuscation, constant unfolding
+**Plain:** The program hides which part it's about to use next by working out the destination only at the last moment.
+**Simple:** Instead of "call Grandma", a note says "add these numbers and dial the result".
+
+### constant unfolding
+**Meaning:** An obfuscation that replaces a simple value with a chain of operations that produces it, such as several additions, shifts and XORs. It hides telling numbers like magic values or sizes. Decompilers or simplification scripts often fold them back.
+**Usage:** "These twenty instructions are just constant unfolding, the result is always 16."
+**Related:** symbolic simplification, obfuscation, pattern-based deobfuscation (peephole cleanup)
+**Plain:** A plain number is disguised as a long calculation, so a reader can't spot it at a glance.
+**Simple:** Writing your age as "half of 100, minus 30, plus 8" instead of just 28.
+
+### instruction tracing deobfuscation
+**Meaning:** Recording the instructions a program actually executes and rebuilding its logic from that record. Junk code that never runs disappears and computed jump targets become visible, but only the paths taken in those runs are covered.
+**Usage:** "Record a trace of the license routine and deobfuscate from that, the static view is useless."
+**Related:** trace diffing, indirect call obfuscation, symbolic simplification
+**Plain:** Instead of reading a deliberately confusing program, you record what it really did, step by step, and study that.
+**Simple:** Ignoring someone's tangled explanation of their route and just following their GPS track.
+
+### symbolic simplification
+**Meaning:** Treating inputs as unknown variables, building the formula an obfuscated code block computes and reducing it with algebra or a solver. A long tangle of operations may turn out to be a single addition or XOR.
+**Usage:** "Symbolic simplification shows that whole block is just x XOR y."
+**Related:** symbolic variable, SMT solver, constant unfolding
+**Plain:** Using math to boil a needlessly complicated calculation down to its short form.
+**Simple:** "Double it, add ten, halve it, subtract five" always gives back the number you started with.
+
+### pattern-based deobfuscation (peephole cleanup)
+**Meaning:** Scripts that search for known junk sequences an obfuscator produces and replace each with the simple equivalent, looking at a few instructions at a time. It is quick to write and effective against one tool, but breaks when the patterns change.
+**Usage:** "A peephole cleanup script removes the push and pop noise and the function becomes readable."
+**Related:** obfuscation, constant unfolding, auto assembler script
+**Plain:** Finding the same kinds of useless filler again and again and replacing each with what it really means.
+**Simple:** Using find and replace to remove every "um" and "you know" from a transcript.
+
+### emulation-based string decryption
+**Meaning:** Running only a program's own decoding routine inside an emulator to recover its encrypted strings, without executing the whole sample. A script calls the decoder for every place it's used and writes the plain text back as comments in the disassembler.
+**Usage:** "Don't reimplement the cipher, emulate their decoder and dump all the strings."
+**Related:** Speakeasy, obfuscation, instruction tracing deobfuscation
+**Plain:** Letting the program's own unscrambling part run in a safe pretend computer to reveal its hidden texts.
+**Simple:** Instead of cracking a secret code yourself, you borrow just the decoder ring and read every message with it.
+
+### Enigma, ASPack and MPRESS
+**Meaning:** Packers for Windows programs that turn up in older samples. ASPack and MPRESS mainly compress the file, while Enigma is a commercial protector that adds licensing, virtualization and anti-debugging, so it takes considerably more work to analyze.
+**Usage:** "The old sample is only ASPack, so unpacking it should be quick."
+**Related:** packer, packer detection, anti-debug
+**Plain:** Three tools that wrap a program so it takes up less space or is harder to examine.
+**Simple:** Some parcels are just shrink-wrapped, others are locked in a safe. Enigma is closer to the safe.
+
+### .NET Reactor and Dotfuscator
+**Meaning:** Commercial protection tools for .NET programs. They rename symbols, encrypt strings and scramble control flow, and some also add native wrappers or anti-tamper checks, which makes the output of .NET decompilers much harder to use.
+**Usage:** "The decompiler shows empty method bodies, looks like .NET Reactor."
+**Related:** .NET assembly, name obfuscation (renamed symbols), dotPeek
+**Plain:** Tools that developers use to make programs built with Microsoft's .NET platform harder to copy or read.
+**Simple:** Scratching the labels off every wire and bundling them together before selling the gadget.
+
+### JavaScript obfuscator
+**Meaning:** A tool that rewrites web code into an unreadable form with renamed variables, encoded string arrays and flattened control flow. Because the code must still run in the browser, analysts can format it, evaluate the string decoder and rename things step by step.
+**Usage:** "The checkout script went through a JavaScript obfuscator, start by decoding the string array."
+**Related:** obfuscation, name obfuscation (renamed symbols), debugging
+**Plain:** A tool that scrambles a website's program code so visitors can't easily read it, although the browser still can.
+**Simple:** A letter with no spaces, odd nicknames and words swapped for numbers. The meaning is there, but hard to get.
+
+### software watermarking
+**Meaning:** Hiding an identifying mark in a program or its files, such as a customer number or a pattern in code layout, so a leaked copy can be traced to its source. Analysts find such marks by comparing two copies given to different buyers.
+**Usage:** "The two builds differ in one data block, probably a software watermark per customer."
+**Related:** license server check (online activation), binary file, code coverage diffing (coverage difference)
+**Plain:** A hidden mark in a program that shows who a particular copy was given to.
+**Simple:** Each guest gets an invitation with one slightly different comma. A leaked photo shows whose it was.
+
+### license server check (online activation)
+**Meaning:** A program asking a remote server whether its license is valid before it runs or unlocks features. In analysis you look at what is sent, how the answer is verified, often with a signature, and what happens when the server can't be reached.
+**Usage:** "The license server check only trusts signed responses, so faking the reply won't work."
+**Related:** trial limitation (time bomb), network activity, certificate pinning
+**Plain:** The program phones home to ask whether you're allowed to use it.
+**Simple:** A gym turnstile that checks with the front office whether your membership is still paid.
+
+### trial limitation (time bomb)
+**Meaning:** A check that disables a program after a set date, a number of days or a number of starts, using stored counters or the system clock. Analysts recognize it from time functions and from hidden values in the registry or in files.
+**Usage:** "The old tool stopped working overnight, it has a trial limitation tied to the install date."
+**Related:** time check (date check), license server check (online activation), registry hive
+**Plain:** A built-in timer in trial software that stops it working after a while.
+**Simple:** A free sample ticket that is valid for thirty days and then no longer opens the door.
+
+### time check (date check)
+**Meaning:** Code that compares the current date or time with a stored value and branches on the result. It may enforce an expiry date or make malware act only from a certain day on, so analysts change the clock of a test machine to reach the hidden path.
+**Usage:** "Nothing happened in the sandbox because of a date check, set the VM clock forward and rerun it."
+**Related:** trial limitation (time bomb), timing check, clean snapshot (revert the VM)
+**Plain:** The program looks at the clock and decides what to do based on today's date.
+**Simple:** An advent calendar whose doors only open on the right day. Change the date and you see what's behind them.

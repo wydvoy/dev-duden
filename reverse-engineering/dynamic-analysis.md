@@ -673,3 +673,339 @@ Terms for observing a program while it runs: breakpoints, tracing, stepping, API
 **Related:** symbolic execution, concolic execution, angr, Z3
 **Plain:** Trying every possible route through a program quickly becomes far too much work.
 **Simple:** A maze where each junction doubles the number of routes you still have to try.
+
+### debugging
+**Meaning:** In reversing, running a target under a debugger to see what it really does: which paths execute, what values functions receive and what appears only after decryption. The aim is understanding unknown code rather than fixing your own.
+**Usage:** "Static analysis stalls here, let's start debugging and watch the arguments."
+**Related:** debugger, clean snapshot (revert the VM), reproducing behavior
+**Plain:** Running a program under close watch, pausing it and looking inside, to learn how it works.
+**Simple:** Watching a clock run with the back cover off to see which gear moves what.
+
+### run to cursor
+**Meaning:** A debugger command that resumes execution until it reaches the line or address you selected, like a one-time breakpoint. It is handy for skipping loops and setup code you don't care about.
+**Usage:** "Click below the loop and run to cursor, no need to step through every round."
+**Related:** run until return (execute till return), hit count, debugger
+**Plain:** "Let the program continue and stop exactly where I'm pointing."
+**Simple:** Fast-forwarding a film to the scene you tapped on the timeline.
+
+### run until return (execute till return)
+**Meaning:** A debugger command that continues until the current function is about to return or has returned. It gets you back out after stepping into something uninteresting and lets you read the function's result.
+**Usage:** "This is just a library function, run until return and check what came back."
+**Related:** run to cursor, CALL and RET, return value register (RAX on x64, X0 on ARM64)
+**Plain:** "Finish this sub-task and stop when you come back."
+**Simple:** You skip the rest of a side story and stop reading where the main plot resumes.
+
+### changing registers while debugging
+**Meaning:** Editing register or flag values while the program is paused, to force a branch, fake a result or try an input. The change affects only this run and is a quick way to test a theory before patching.
+**Usage:** "Set RAX to 1 after the check and see what unlocks in our test build."
+**Related:** zero flag (ZF), setting the instruction pointer, return value modification
+**Plain:** Changing a value the processor is holding while the program is paused, to see what happens next.
+**Simple:** Moving a game piece during a practice match to try out a different outcome.
+
+### setting the instruction pointer
+**Meaning:** Moving the next instruction to be executed to a different address by hand, to skip a check or rerun a block. The stack and registers are not adjusted, so a careless jump easily crashes the program.
+**Usage:** "Set the instruction pointer past the call, but keep the stack balanced."
+**Related:** changing registers while debugging, live patching during debugging, run to cursor
+**Plain:** Telling a paused program to continue from a different place than it would have.
+**Simple:** Lifting the needle on a record and putting it down on another part of the song.
+
+### breakpoint on API call (bp on CreateFileW)
+**Meaning:** A breakpoint on a system function, such as CreateFileW for opening files, so the program pauses whenever it asks the system for something. The arguments show what it wants and the call stack leads back to the program's own code.
+**Usage:** "Set a breakpoint on CreateFileW and we'll see which config file it opens."
+**Related:** return address, hit count
+**Plain:** Making the program pause each time it asks Windows for something, such as opening a file.
+**Simple:** A chime on the shop door tells you each time someone goes out, and you see what they carry.
+
+### hit count
+**Meaning:** The number of times a breakpoint has been reached, which many debuggers track and can use as a condition to stop only on a later hit. It helps when a crash or interesting value appears only after many harmless calls.
+**Usage:** "It fails on the 500th item, so set the breakpoint to stop at that hit count."
+**Related:** breakpoint on API call (bp on CreateFileW), run to cursor, debugger
+**Plain:** A counter of how often the program passed a marked spot, which can decide when to pause.
+**Simple:** Telling a friend on a running track to stop you on the tenth lap, not the first.
+
+### access violation (segfault while debugging)
+**Meaning:** The error raised when a program reads, writes or executes memory it may not access. In a debugger it stops at the faulting instruction, so the address and registers show which pointer was bad, and some protected programs trigger it on purpose.
+**Usage:** "We get an access violation right after the patch, I probably broke an offset."
+**Related:** first-chance and second-chance exception, core dump, memory operand (dereference in assembly)
+**Plain:** The program tried to touch memory that isn't its to use, and the system stops it.
+**Simple:** Trying your key in a stranger's front door: you're stopped right there.
+
+### first-chance and second-chance exception
+**Meaning:** The Windows debugger is told about an exception twice: first before the program's own handlers see it, and again only if none of them handles it. The second means a crash, while many first-chance exceptions are normal or deliberate.
+**Usage:** "Ignore the first-chance exceptions, the program catches them itself."
+**Related:** access violation (segfault while debugging), just-in-time debugging (postmortem debugger), nanomites
+**Plain:** The inspection tool hears about an error before the program tries to fix it, and again if the program couldn't.
+**Simple:** A supervisor is told a glass is falling, and called again only if nobody catches it.
+
+### debug output (DbgView)
+**Meaning:** Text a Windows program sends with OutputDebugString, which an attached debugger shows and the Sysinternals DbgView tool can capture without one. Forgotten messages in release builds can explain what the program is doing.
+**Usage:** "Run DbgView while it starts, they left their debug output in."
+**Related:** Sysinternals, debugger, debug information
+**Plain:** Notes a program writes for its developers, which you can listen in on with the right tool.
+**Simple:** Overhearing a cook who mutters every step aloud while working.
+
+### child process debugging (follow fork)
+**Meaning:** Keeping the debugger attached when the target starts another process, through GDB's follow-fork-mode or the child debugging option of Windows debuggers. Without it, the interesting work may happen in a process you never see.
+**Usage:** "The parent exits right away, enable follow fork and stay with the child."
+**Related:** process tree, self-debugging (process debugging itself), debugging
+**Plain:** When a program starts a second program, the inspection tool follows that one too.
+**Simple:** A reporter keeps following the story when it passes from one person to another.
+
+### debugging a DLL
+**Meaning:** Analyzing a library that can't run by itself, by loading it from a host program, such as the real application, rundll32 or a small custom loader, then breaking on its entry point or exported functions.
+**Usage:** "To debug the DLL, set rundll32 as the host and break when the module loads."
+**Related:** import table, program arguments and working directory, debugger
+**Plain:** Some code files only work when another program uses them, so you start that program in order to watch them.
+**Simple:** To test a car stereo on the bench, you first connect it to a power supply and speakers.
+
+### debugging a service
+**Meaning:** Inspecting a Windows service or background daemon that the system starts itself, by attaching to the running process. Catching its startup needs tricks such as a launch option that starts a debugger, a wait loop or longer service timeouts in a test machine.
+**Usage:** "The bug is in startup, so we need to catch the service before it finishes initializing."
+**Related:** debug privilege (SeDebugPrivilege), just-in-time debugging (postmortem debugger), debugging
+**Plain:** Inspecting a program that runs in the background and starts on its own, which makes it harder to catch.
+**Simple:** To watch the early-morning baker at work, you have to arrange to be there before the shift starts.
+
+### just-in-time debugging (postmortem debugger)
+**Meaning:** A Windows setting that starts a chosen debugger automatically when a program crashes with an unhandled exception. The debugger attaches to the failed process, so you can inspect its state at the moment of failure.
+**Usage:** "Register the debugger for just-in-time debugging on the test VM and wait for it to crash."
+**Related:** minidump, first-chance and second-chance exception, debugger
+**Plain:** When a program crashes, an inspection tool opens right away so you can see what went wrong.
+**Simple:** A dashboard camera that switches on the moment of a bump.
+
+### minidump
+**Meaning:** A compact Windows crash file with thread stacks, registers, loaded modules and as much memory as it was configured to keep. Analysts open it in a debugger to inspect a past state, but they can't run it further.
+**Usage:** "Open the minidump in WinDbg and check which module is on the crashing stack."
+**Related:** core dump, just-in-time debugging (postmortem debugger), symbol path (loading symbols, .sympath)
+**Plain:** A small file that records the state of a Windows program, often at the moment it crashed.
+**Simple:** A photo of an accident scene: you can study it closely, but nothing in it moves anymore.
+
+### core dump
+**Meaning:** A file with a Linux process's memory and register state, written when it crashes or on request. For a reverser it is a snapshot that can contain unpacked code and decrypted data, and it opens in GDB alongside the binary.
+**Usage:** "Take a core dump after it unpacks itself and analyze that in the disassembler."
+**Related:** minidump, packer, Volatility
+**Plain:** A saved copy of what a program had in memory, which can be studied later.
+**Simple:** Freezing a chess game mid-match so you can examine every piece's position at leisure.
+
+### memory scanning (value scan)
+**Meaning:** Searching a running program's memory for a known value, then changing that value in the program and filtering the hits until only the right address remains. It is the usual way to locate a variable before finding the code that uses it.
+**Usage:** "Scan for 100 health, take damage, scan for the new number and repeat."
+**Related:** unknown initial value scan, pointer chain, memory editing
+**Plain:** Hunting through a program's memory for a number you can see on screen, narrowing it down each time it changes.
+**Simple:** Finding your suitcase among many by removing all that don't match, clue by clue.
+
+### code injection for analysis (agent)
+**Meaning:** Loading your own helper code, the agent, into the observed process so it can hook functions, read objects and report back to a script. Instrumentation tools work this way, and it should only be used on software you're allowed to analyze.
+**Usage:** "The agent inside the process logs every decrypted message back to our script."
+**Related:** Frida script (Interceptor), LD_PRELOAD, live patching during debugging
+**Plain:** Putting a small observer inside a running program so it can report what happens there.
+**Simple:** Attaching a small camera to a sheepdog to see the herd from the inside.
+
+### Frida script (Interceptor)
+**Meaning:** A JavaScript program that Frida runs inside a target process. Its Interceptor attaches to chosen functions so you can read or change arguments and return values as they're called, without modifying the file.
+**Usage:** "Write a Frida script that logs the key each time the encrypt function runs."
+**Related:** frida-trace, objection, Frida detection, return value modification
+**Plain:** A short script that listens in on specific actions of a running app and can change what goes in or comes out.
+**Simple:** A helper at a doorway who notes what each person carries in and out.
+
+### frida-trace
+**Meaning:** A command-line tool from Frida that takes function name patterns, generates a small handler script for each match and logs the calls live. You then edit the handlers to print the arguments you care about.
+**Usage:** "Start with frida-trace on anything called open to see which files it reads."
+**Related:** Frida script (Interceptor), objection, breakpoint on API call (bp on CreateFileW)
+**Plain:** A quick way to get a running log of which chosen actions an app performs, without writing a script first.
+**Simple:** A call log on your phone that only records numbers matching a pattern you picked.
+
+### return value modification
+**Meaning:** Overriding what a function reports, through a hook or in the debugger, so you can see how the rest of the program reacts during tests. It is often used to get past a failing environment check in your own lab.
+**Usage:** "Hook the root check and return false, just for our test device."
+**Related:** return value register (RAX on x64, X0 on ARM64), Frida script (Interceptor), patching anti-debug checks
+**Plain:** Changing the answer one part of a program gives to another, to see what happens.
+**Simple:** In a fire drill, you tell the system "smoke detected" to watch how everyone responds.
+
+### SSL key log (SSLKEYLOGFILE)
+**Meaning:** A file in which supporting browsers and TLS libraries write the session secrets when the SSLKEYLOGFILE variable or an equivalent hook is set. Wireshark reads it to decrypt captured traffic from your own test setup.
+**Usage:** "Set SSLKEYLOGFILE before launching the app and load the file into Wireshark."
+**Related:** mitmproxy, certificate pinning, network activity
+**Plain:** A file holding the temporary keys of your own encrypted connections, so you can read the recorded traffic.
+**Simple:** Keeping a copy of the key to your own locked diary so you can check what's written.
+
+### certificate pinning
+**Meaning:** An app accepting only a specific server certificate or public key instead of any the system trusts. It blocks the usual proxy inspection, so analysts find the check and disable it on a test device they're allowed to modify.
+**Usage:** "The proxy shows only failed handshakes, so the app probably uses certificate pinning."
+**Related:** mitmproxy, Burp Suite, objection
+**Plain:** The app only talks to a server that shows one particular ID, and refuses any go-between.
+**Simple:** You only hand the parcel to the one courier you know by face, even if another has a uniform.
+
+### eBPF tracing (bpftrace)
+**Meaning:** Running small verified programs in the Linux kernel that record system calls and function entries, with bpftrace as a short scripting language for it. It observes a target without attaching a debugger, though it needs elevated rights.
+**Usage:** "A bpftrace one-liner shows every file it opens, and the TracerPid check stays quiet."
+**Related:** DTrace, ETW (Event Tracing for Windows), TracerPid check
+**Plain:** A way to watch what programs do on Linux from inside the system's core, with little slowdown.
+**Simple:** Traffic cameras record passing cars without stopping any of them.
+
+### ETW (Event Tracing for Windows)
+**Meaning:** The built-in Windows event system through which the kernel and applications publish events that tools can record. Analysts use it to see process, file, network and .NET activity without hooking the target.
+**Usage:** "Record an ETW trace while you run it and we'll see which assemblies it loads."
+**Related:** eBPF tracing (bpftrace), DTrace, file system activity
+**Plain:** A built-in Windows logbook of what's happening on the computer, which tools can listen to.
+**Simple:** A building's badge system already logs who goes where, so you only need to read it.
+
+### DTrace
+**Meaning:** A dynamic tracing tool with its own scripting language, available on macOS, FreeBSD, NetBSD, Solaris-family systems and Windows, with ports for Linux. Scripts log system calls and function entries, though macOS System Integrity Protection limits what can be traced.
+**Usage:** "Use DTrace to list every file the Mac app opens at launch."
+**Related:** eBPF tracing (bpftrace), System Integrity Protection (SIP, hardened runtime), ETW (Event Tracing for Windows)
+**Plain:** A tool that reports what programs are doing while they run, based on questions you write.
+**Simple:** Asking a doorman to note only who enters after nine, and getting exactly that list.
+
+### LD_PRELOAD
+**Meaning:** A Linux environment variable naming libraries to load before all others, so their functions replace same-named ones in a dynamically linked program. Analysts use it to log or fake calls, and it has no effect on statically linked code.
+**Usage:** "Preload a fake time function with LD_PRELOAD and see what happens after the expiry date."
+**Related:** static versus dynamic linking, LD_DEBUG, code injection for analysis (agent)
+**Plain:** A setting that lets your own code step in front of a program's usual helpers.
+**Simple:** Your own stand-in answers the phone first, so the usual person never gets the call.
+
+### LD_DEBUG
+**Meaning:** An environment variable that makes the glibc dynamic loader print what it does, such as the search for libraries and how symbols are bound. It shows why a wrong library or function gets used.
+**Usage:** "Run it with LD_DEBUG=libs to see where that library is really coming from."
+**Related:** LD_PRELOAD, ldd, RPATH and RUNPATH
+**Plain:** A switch that makes Linux explain, step by step, how it collects the code files a program needs.
+**Simple:** Asking a helper to say out loud which shelves they check while fetching your things.
+
+### program arguments and working directory
+**Meaning:** The command-line options and current folder a target is started with. Programs may read files relative to that folder or behave differently without the expected options, so the debugger must be set up to match a normal run.
+**Usage:** "It quits in the debugger because the working directory is wrong and the config isn't found."
+**Related:** debugging a DLL, reproducing behavior, process tree
+**Plain:** The extra instructions a program gets when started, and the folder it starts in. Both can change what it does.
+**Simple:** The same delivery driver behaves differently depending on the address on the note and where they set off from.
+
+### reproducing behavior
+**Meaning:** Finding the exact steps, input, files and environment that make the code you care about run. Without this you can't break on it or compare runs, and malware may need a particular date, network reply or system setting.
+**Usage:** "Reproducing the behavior is the hard part, it only triggers with a specific reply from the server."
+**Related:** code coverage diffing (coverage difference), program arguments and working directory, clean snapshot (revert the VM)
+**Plain:** Working out how to make a program do the interesting thing again, on demand.
+**Simple:** Finding which exact combination of actions makes the car rattle, so the mechanic can hear it.
+
+### clean snapshot (revert the VM)
+**Meaning:** A saved state of the analysis virtual machine before a sample runs, which you return to afterwards. It undoes the sample's changes and makes every run start from the same conditions.
+**Usage:** "Revert the VM to the clean snapshot before you run the next sample."
+**Related:** host-only network, Autoruns, reproducing behavior
+**Plain:** A saved picture of a test computer that you can jump back to, as if nothing had happened.
+**Simple:** Saving a game before a risky fight and loading it again afterwards.
+
+### online sandbox (ANY.RUN, Hybrid Analysis)
+**Meaning:** A web service that runs a submitted file in an isolated machine and reports processes, file changes and network connections. It is a fast first look, but uploads on public plans may be visible to others, so never send confidential files.
+**Usage:** "Check the hash in an online sandbox first, and don't upload anything from the customer."
+**Related:** CAPE and Cuckoo, emulator detection, network activity
+**Plain:** A website that runs a suspicious file on its own isolated computer and tells you what it did.
+**Simple:** A test lab opens the strange package for you and sends back a report.
+
+### CAPE and Cuckoo
+**Meaning:** Open-source sandboxes you host yourself that run samples in virtual machines and write behavior reports. CAPE grew out of Cuckoo and adds extraction of unpacked payloads and configurations.
+**Usage:** "Queue the batch in CAPE overnight and we'll read the reports tomorrow."
+**Related:** online sandbox (ANY.RUN, Hybrid Analysis), clean snapshot (revert the VM), host-only network
+**Plain:** Systems you set up yourself that automatically run suspicious files in a safe, separate computer and record what they do.
+**Simple:** Your own sealed test room with cameras, where each suspicious item is tried in turn.
+
+### process tree
+**Meaning:** The parent-child view of which process started which. In a behavior report it shows the chain from a sample to the helpers it launched, and odd pairs, such as a document viewer starting a command shell, stand out.
+**Usage:** "The process tree shows the installer spawning PowerShell, look at that child next."
+**Related:** child process debugging (follow fork), file system activity, Sysinternals
+**Plain:** A family tree of running programs, showing which one started which.
+**Simple:** Tracing a rumor back: who told whom, starting from the first person.
+
+### file system activity
+**Meaning:** The files and folders a program creates, reads, changes or deletes while running. Watching it shows where configuration is stored, what an installer drops and which data is collected.
+**Usage:** "The file system activity shows it writes a second executable to the temp folder."
+**Related:** Process Monitor filter, network activity, process tree
+**Plain:** A record of which files a program touches while it runs.
+**Simple:** Checking which drawers a visitor opened and what they left behind.
+
+### network activity
+**Meaning:** The domain names a target looks up, the addresses and ports it connects to and the data it sends. In analysis it reveals servers and protocols, and is captured in an isolated lab with fake or monitored internet.
+**Usage:** "The network activity shows a DNS lookup every minute, even when it looks idle."
+**Related:** host-only network, mitmproxy, file system activity
+**Plain:** Who a program contacts over the internet and what it says to them.
+**Simple:** Reading the addresses on the letters leaving a house.
+
+### host-only network
+**Meaning:** A virtual network that connects the analysis VM only to the host computer or other lab machines, with no route to the internet. It lets you observe connection attempts while keeping a sample from reaching outside.
+**Usage:** "Switch the adapter to host-only before running anything unknown."
+**Related:** clean snapshot (revert the VM), network activity, CAPE and Cuckoo
+**Plain:** A private network inside one computer, so a risky program can't reach the internet.
+**Simple:** A toy phone line between two rooms: you can talk across the house but can't call out.
+
+### code coverage diffing (coverage difference)
+**Meaning:** Recording which code runs with and without a particular action and subtracting the two. What remains is a short list of blocks tied to that action, a quick way to find the relevant function in a large binary.
+**Usage:** "Record one run without exporting and one with, then diff the coverage."
+**Related:** Lighthouse, trace diffing, reproducing behavior
+**Plain:** Comparing two recordings of which parts of a program were used, to find the part behind one button.
+**Simple:** Note which lights are on before and after pressing a switch, and you know what it controls.
+
+### Lighthouse
+**Meaning:** A code coverage plugin for disassemblers such as IDA and Binary Ninja. It loads coverage recorded by a tracing tool, colors the executed blocks and can combine or subtract several recordings.
+**Usage:** "Load both traces into Lighthouse and subtract them to isolate the feature."
+**Related:** code coverage diffing (coverage difference), IDA plugin (IDA SDK), trace diffing
+**Plain:** An add-on that highlights, inside an analysis tool, which parts of a program actually ran.
+**Simple:** Footprints in fresh snow show which paths people really walked.
+
+### trace diffing
+**Meaning:** Comparing two execution recordings in order to find the first point where they take different paths. With a working and a failing input, that spot usually leads straight to the deciding check.
+**Usage:** "Diff the traces for a valid and an invalid file and look where they split."
+**Related:** code coverage diffing (coverage difference), instruction tracing deobfuscation, rr (reversible debugger for Linux)
+**Plain:** Laying two step-by-step recordings side by side to see where they start to differ.
+**Simple:** Two friends take the same walk until one fork. That fork is where to look.
+
+### symbolic variable
+**Meaning:** A stand-in for an unknown input that a symbolic execution tool tracks through the code as a formula instead of a concrete number. The conditions gathered along a path are then solved to get real input values.
+**Usage:** "Make the eight input bytes symbolic variables and let the engine find the accepted ones."
+**Related:** SMT solver, symbolic simplification, emulation-based string decryption
+**Plain:** A placeholder like "x" for a value you don't know yet, carried through the program's calculations.
+**Simple:** Solving "x plus 3 equals 10": you keep the x until the math tells you it's 7.
+
+### Speakeasy
+**Meaning:** An open-source Python emulator for Windows user-mode and kernel-mode code, including shellcode. It fakes operating system functions and logs the calls, so you see behavior without running the sample on real Windows.
+**Usage:** "Run the shellcode through Speakeasy and see which APIs it asks for."
+**Related:** emulation-based string decryption, CAPE and Cuckoo, breakpoint on API call (bp on CreateFileW)
+**Plain:** A pretend Windows that runs a suspicious piece of code and writes down what it tries to do.
+**Simple:** A flight simulator: the pilot's actions are recorded, and no real plane can crash.
+
+### rr (reversible debugger for Linux)
+**Meaning:** A Linux tool that records a program run and replays it exactly under GDB, allowing you to step backward. A reverser can set a watchpoint on a value and run in reverse to the instruction that wrote it.
+**Usage:** "Record it once with rr, then reverse-continue to whoever modified that buffer."
+**Related:** trace diffing, debugger, reproducing behavior
+**Plain:** A tool that records a program run so you can play it again and even rewind it.
+**Simple:** Rewinding security footage to see who moved the vase.
+
+### heap inspection
+**Meaning:** Examining a program's dynamically allocated memory while it runs or in a dump, to find objects, buffers and decrypted data. Allocation sizes and the code that requested them help rebuild structure layouts.
+**Usage:** "Inspect the heap after login, the parsed packet object should still be there."
+**Related:** watching a structure change (struct view), debug heap flags, memory scanning (value scan)
+**Plain:** Looking through the memory a program borrows while running, to see what it keeps there.
+**Simple:** Going through the boxes in a rented storage unit to work out what someone collects.
+
+### watching a structure change (struct view)
+**Meaning:** Viewing a block of memory as a structure with named fields while the program runs, so you see which values change with each action. This is how unknown fields get their meaning and names.
+**Usage:** "Keep the struct view open while you move the character and see which floats change."
+**Related:** data type manager, heap inspection, entity list
+**Plain:** Watching a group of related values update live to learn what each one stands for.
+**Simple:** Turning knobs one at a time while watching a dashboard to see which gauge responds.
+
+### debug privilege (SeDebugPrivilege)
+**Meaning:** A Windows right that lets a process open and inspect processes belonging to other users or the system, normally held by administrators and enabled by debuggers when needed. Protected processes stay off limits despite it.
+**Usage:** "Run the debugger elevated, attaching to that service needs debug privilege."
+**Related:** debugging a service, ptrace_scope, process handles (handle list)
+**Plain:** A special permission on Windows that allows one program to look inside other programs it doesn't own.
+**Simple:** A building manager's master key opens most apartments, though some have an extra lock.
+
+### System Integrity Protection (SIP, hardened runtime)
+**Meaning:** macOS protections that limit debugging: SIP stops tools from attaching to system processes even as root, and the hardened runtime blocks attaching to apps that lack the entitlement allowing it. Analysts use a dedicated test Mac or VM.
+**Usage:** "The debugger can't attach because of the hardened runtime, check the app's entitlements."
+**Related:** DTrace, ptrace_scope, app bundle (Info.plist)
+**Plain:** Built-in locks on Apple computers that stop tools from looking inside certain programs.
+**Simple:** Some display cases in a museum stay locked even for most staff.
+
+### ptrace_scope
+**Meaning:** A Linux setting from the Yama security module that limits which processes may attach to others with ptrace. A common default only allows a debugger to attach to its own child processes, unless it has extra privileges.
+**Usage:** "GDB says operation not permitted when attaching, check ptrace_scope."
+**Related:** TracerPid check, debug privilege (SeDebugPrivilege), edb (Evan's Debugger)
+**Plain:** A Linux safety setting that decides which programs are allowed to inspect which other programs.
+**Simple:** A playground rule: you may look in your own child's backpack, but not in other children's.

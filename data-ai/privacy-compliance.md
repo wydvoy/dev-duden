@@ -699,3 +699,276 @@
 **Related:** SBOM, model card, training-data provenance, supply chain attack
 **Plain:** A list of every ingredient in an AI product.
 **Simple:** The ingredients label that tells you which jars to recall when one spice was bad.
+
+### privacy
+**Meaning:** People's ability to control what information about them is collected, used and shared. In data and AI work it shapes what may be gathered, trained on, prompted with or logged, and for how long.
+**Usage:** "Before we log full prompts, check what that does to user privacy."
+**Related:** personal data (PII), data minimization, consent, anonymization
+**Plain:** Your right to decide who learns things about you and what they do with them.
+**Simple:** Telling your doctor about a problem doesn't mean your boss or an advertiser gets to hear it.
+
+### privacy policy (privacy notice)
+**Meaning:** A public statement of what personal data an organization collects, why, on what legal basis, who receives it, how long it is kept and what rights people have. Training models or sending data to AI vendors may need to appear in it.
+**Usage:** "The privacy notice doesn't mention model training, legal has to update it first."
+**Related:** consent management platform (CMP), legitimate interest, transparency obligation (AI disclosure duty)
+**Plain:** The page that tells you what a company does with information about you.
+**Simple:** A notice at a building entrance saying cameras record, why, and how long the footage is kept.
+
+### cookie consent (consent banner)
+**Meaning:** Asking visitors before a site stores or reads cookies and similar data that aren't strictly necessary, such as for analytics or advertising. It also decides which tracking data may flow into your warehouse and models.
+**Usage:** "Conversion data dropped because the consent banner now blocks analytics until people accept."
+**Related:** consent management platform (CMP), tracking pixel, GDPR
+**Plain:** The pop-up asking whether a website may save small files that track what you do.
+**Simple:** A shop assistant asks before noting down which shelves you look at, and doesn't if you say no.
+
+### consent management platform (CMP)
+**Meaning:** Software that shows consent choices, records who agreed to what and when, and passes those signals to tags, analytics and data pipelines so they act accordingly.
+**Usage:** "Join on the CMP's consent flag before adding anyone to the training table."
+**Related:** cookie consent (consent banner), purpose limitation, audit log
+**Plain:** A tool that remembers what each person agreed to and tells other systems.
+**Simple:** A guest list with notes: this person is fine with photos, that one isn't, and the photographer checks it.
+
+### legitimate interest
+**Meaning:** A legal basis under the GDPR for processing personal data when an organization's real need is not overridden by the person's rights and expectations. It requires a documented balancing test, and people can object.
+**Usage:** "If we rely on legitimate interest for fraud scoring, write up the balancing test."
+**Related:** GDPR, consent, data protection impact assessment (DPIA)
+**Plain:** A lawful reason to use personal data without asking, if the need is fair and doesn't harm people's rights too much.
+**Simple:** A shop may use cameras against theft, but not point one into the changing room.
+
+### profiling (automated decision-making)
+**Meaning:** Automatically analyzing personal data to evaluate or predict things about a person, such as credit risk or interests. The GDPR limits decisions based solely on automated processing that have legal or similarly significant effects.
+**Usage:** "The model only ranks applicants, but if nobody really reviews it, it's an automated decision."
+**Related:** GDPR, human-in-the-loop, algorithmic fairness, data protection impact assessment (DPIA)
+**Plain:** A computer judges what kind of person you are from your data, and sometimes decides things about you.
+**Simple:** An app looks at your spending and decides on its own that you don't get the loan.
+
+### biometric data
+**Meaning:** Data from measuring physical or behavioral traits, such as face, voice or fingerprint. Under the GDPR, biometric data used to identify someone uniquely is a special category with stricter conditions, and some other laws require explicit written consent.
+**Usage:** "Storing voice prints counts as biometric data, so we need a separate consent step."
+**Related:** personal data (PII), GDPR, face recognition, likeness rights (voice and face consent)
+**Plain:** Information from your body, such as your face or fingerprint, that can identify you and is protected more strictly.
+**Simple:** You can change a stolen password, but you can't get a new fingerprint.
+
+### children's data (COPPA)
+**Meaning:** Personal data of minors, which gets extra legal protection. In the US, COPPA requires verifiable parental consent before online services collect data from children under 13, and other laws set their own age limits and duties.
+**Usage:** "If the app is aimed at kids, COPPA applies before a single event gets logged."
+**Related:** consent, GDPR, data minimization, age verification
+**Plain:** Information about children is protected more strongly, and often a parent must agree first.
+**Simple:** Like a school trip: the child wants to go, but a parent has to sign the slip.
+
+### linkage attack
+**Meaning:** Re-identifying people by matching a dataset without names against other data that shares attributes such as birth date, ZIP code and sex. Reducing detail, aggregating and differential privacy lower the risk.
+**Usage:** "Dropping names isn't enough, a linkage attack can use ZIP code and birth date."
+**Related:** anonymization, k-anonymity, differential privacy, pseudonymization
+**Plain:** Finding out who someone is by combining separate pieces of information that seemed harmless alone.
+**Simple:** "A tall left-handed nurse on Elm Street" has no name, but neighbors know exactly who that is.
+
+### redaction (masking private text)
+**Meaning:** Removing or replacing sensitive values, such as names, account numbers or keys, before text is shared, logged, labeled or sent to a model. Automatic redaction misses cases, so sample and check its output.
+**Usage:** "Redact the customer numbers before the transcript goes into the prompt."
+**Related:** PII detection (PII scrubbing, Presidio), pseudonymization, data minimization
+**Plain:** Blacking out private details before other people or programs see a text.
+**Simple:** Covering the account number with tape before showing someone your bank letter.
+
+### PII detection (PII scrubbing, Presidio)
+**Meaning:** Finding personal data in text or other data using patterns, checksums and named entity recognition, then masking or removing it. Presidio is an open-source framework from Microsoft for this. No detector catches everything.
+**Usage:** "Run Presidio over the logs before they land in the training bucket."
+**Related:** redaction (masking private text), named entity recognition, personal data (PII)
+**Plain:** Software that searches text for things like names and phone numbers and hides them. PII means information that identifies a person.
+**Simple:** Running a highlighter over a letter for every name and number, then cutting those bits out.
+
+### training on user data (model training opt-out)
+**Meaning:** Whether a vendor or product uses people's inputs, outputs or feedback to train models. Defaults differ between consumer and business plans, so check the terms, opt-out settings and retention periods.
+**Usage:** "Confirm our plan excludes training on our data before anyone pastes contracts in."
+**Related:** zero data retention, third-party risk (vendor risk management), privacy policy (privacy notice)
+**Plain:** Whether what you type into an AI service can later be used to teach the AI, and whether you can say no.
+**Simple:** Asking a print shop whether they keep copies of your documents to use as samples.
+
+### legal hold
+**Meaning:** An instruction to preserve data relevant to a dispute or investigation, suspending normal deletion schedules for it, including in logs, datasets and chat histories.
+**Usage:** "Pause the retention job for those accounts, they're under legal hold."
+**Related:** retention policy, audit log, data deletion in backups, right to erasure
+**Plain:** An order not to delete certain records because they may be needed in a court case.
+**Simple:** You usually throw out old receipts, but not the ones for the item you're arguing about.
+
+### data deletion in backups
+**Meaning:** Handling erasure requests when copies exist in backups and snapshots. Common approaches are letting backups expire on schedule, reapplying deletions after a restore or destroying a per-person encryption key.
+**Usage:** "Keep a deletion list and replay it after any restore, or erased users come back."
+**Related:** right to erasure, crypto-shredding, retention policy, legal hold
+**Plain:** Making sure deleted information also disappears from spare copies, or at least never comes back from them.
+**Simple:** You tear up a photo, but must remember not to reprint it from the old memory card.
+
+### sovereign cloud (digital sovereignty)
+**Meaning:** Cloud services set up so that data, operations and access fall under a particular jurisdiction's control, for example with local staff and operators. Offers vary, so check who can access data and which laws can still reach it.
+**Usage:** "The ministry requires a sovereign cloud, EU data centers alone aren't enough."
+**Related:** data residency, regional endpoint, data localization
+**Plain:** An online computing service built so that one country's or region's laws and people stay in charge of it.
+**Simple:** Keeping your valuables in a local vault run by local staff, not one whose owner abroad holds a spare key.
+
+### standard contractual clauses (SCCs)
+**Meaning:** Contract terms adopted by the European Commission that parties sign to transfer personal data to countries without an adequacy decision. They usually come with an assessment of the destination's laws and any extra safeguards needed.
+**Usage:** "The vendor processes in a third country, so attach the SCCs to the agreement."
+**Related:** GDPR, EU-US Data Privacy Framework (adequacy decision), data processing agreement (DPA)
+**Plain:** Ready-made EU contract wording in which the receiver promises to protect data sent abroad.
+**Simple:** A standard rental agreement: both sides sign fixed terms instead of inventing their own protections.
+
+### EU-US Data Privacy Framework (adequacy decision)
+**Meaning:** An arrangement, backed by a European Commission adequacy decision, that lets personal data go from the EU to US organizations certified under it. Earlier arrangements were struck down in court, so teams watch its legal status.
+**Usage:** "Check whether the provider is certified under the framework, otherwise we need SCCs."
+**Related:** standard contractual clauses (SCCs), GDPR, data residency
+**Plain:** An agreement that allows data to be sent from Europe to US companies that signed up to follow certain privacy rules.
+**Simple:** A trusted-traveler list: companies on it pass through the border with less paperwork, as long as the program stands.
+
+### supervisory authority (data protection authority)
+**Meaning:** An independent public body that enforces data protection law, handles complaints, investigates, issues orders and fines, and receives breach notifications.
+**Usage:** "If the leak is notifiable, the supervisory authority has to hear from us within 72 hours."
+**Related:** GDPR, data breach notification, privacy fine (GDPR penalty)
+**Plain:** The official office that checks whether organizations treat personal data lawfully.
+**Simple:** Like a food inspector, but for personal information: it visits, takes complaints and can issue penalties.
+
+### privacy fine (GDPR penalty)
+**Meaning:** A monetary penalty for breaking privacy law. Under the GDPR, the most serious violations can cost up to 20 million euros or 4 percent of worldwide annual turnover, whichever is higher, and authorities can also order processing to stop.
+**Usage:** "The fine is bad, but an order to delete the training set would hurt more."
+**Related:** supervisory authority (data protection authority), GDPR, data breach
+**Plain:** Money an organization must pay for mishandling people's personal information.
+**Simple:** A speeding ticket that grows with the company's size, and sometimes the car is taken off the road too.
+
+### joint controllers
+**Meaning:** Two or more organizations that together decide why and how personal data is processed. Under the GDPR they must set out who handles which duties, and people can exercise their rights against any of them.
+**Usage:** "We both choose what the shared dataset is for, so we're probably joint controllers."
+**Related:** data controller, data processor, data processing agreement (DPA), GDPR
+**Plain:** Organizations that decide together what happens to personal data and share the responsibility.
+**Simple:** Two neighbors who jointly put up a camera and choose where it points are both answerable for it.
+
+### deployer vs provider (AI Act roles)
+**Meaning:** Under the EU AI Act, a provider develops an AI system or model, or has it developed, and places it on the market under its own name. A deployer uses a system under its own authority. Obligations differ, and substantial changes can make you a provider.
+**Usage:** "We bought the screening tool, so we're the deployer, unless we rebrand or retrain it."
+**Related:** EU AI Act, high-risk AI system, general-purpose AI model (GPAI)
+**Plain:** The EU rules treat the maker of an AI system and the one using it differently.
+**Simple:** A carmaker must build a safe car, and a taxi firm must use it properly. Rebadge and rebuild it, and you become the maker.
+
+### prohibited AI practices (unacceptable risk)
+**Meaning:** Uses of AI that the EU AI Act bans outright, such as social scoring, harmful manipulation, untargeted scraping of face images to build recognition databases and emotion recognition at work or school, with narrow exceptions for some.
+**Usage:** "Reading employees' emotions from webcam video is a prohibited practice, drop that feature."
+**Related:** EU AI Act, high-risk AI system, biometric data
+**Plain:** Some uses of AI are forbidden in the EU because they are considered too harmful to people's rights.
+**Simple:** Like banned building materials: you may not use them at all, however carefully you plan to.
+
+### general-purpose AI model (GPAI)
+**Meaning:** The EU AI Act's term for a model that can perform a wide range of tasks and be built into many systems. Providers have documentation and copyright duties, and models with systemic risk carry more, such as evaluation and incident reporting.
+**Usage:** "Our supplier offers the GPAI model, we need their documentation for our own system."
+**Related:** EU AI Act, deployer vs provider (AI Act roles), technical documentation (conformity assessment), foundation model
+**Plain:** An all-round AI model that can be used for many different things, with special rules for whoever makes it.
+**Simple:** An engine sold to many vehicle builders: its maker must explain how it works and what it was built from.
+
+### transparency obligation (AI disclosure duty)
+**Meaning:** Legal duties, for example in the EU AI Act, to tell people when they are interacting with an AI system and to mark or disclose certain AI-generated or manipulated content such as deepfakes.
+**Usage:** "The support chat has to say it's a bot at the start of the conversation."
+**Related:** EU AI Act, AI-generated content label, watermarking, deepfake
+**Plain:** The duty to tell people when they are dealing with a machine or looking at computer-made media.
+**Simple:** A phone line that says "you are speaking with an automated assistant" before you tell it your problem.
+
+### technical documentation (conformity assessment)
+**Meaning:** The records showing how an AI system was designed, trained, tested and monitored and how it meets legal requirements. Under the EU AI Act, high-risk systems need it for conformity assessment before they reach the market.
+**Usage:** "Start the technical documentation now, reconstructing the data choices later is painful."
+**Related:** EU AI Act, model card, high-risk AI system, audit log
+**Plain:** A thorough file proving how an AI system was built and checked, so it can be approved.
+**Simple:** A house's building file with plans, materials and inspection reports that you show before anyone may move in.
+
+### AI policy (acceptable use policy)
+**Meaning:** An organization's written rules on which AI tools staff may use, what data may go into them, which uses need approval and who checks the output.
+**Usage:** "The AI policy says no customer data in personal accounts, use the company workspace."
+**Related:** AI inventory (use case register), responsible AI, shadow AI, trade secret leakage
+**Plain:** A company's rules for what employees may and may not do with AI tools.
+**Simple:** Like rules for a company car: who may drive it, what for and what must never go in the trunk.
+
+### AI inventory (use case register)
+**Meaning:** A maintained list of the AI systems and use cases in an organization, with owner, purpose, data, vendor, risk level and review status. It is the basis for governance and regulatory checks.
+**Usage:** "Add the new summarizer to the AI inventory with an owner before it goes live."
+**Related:** AI policy (acceptable use policy), model registry, data protection impact assessment (DPIA)
+**Plain:** A list of all the places a company uses AI, who is responsible and how risky each one is.
+**Simple:** The list a school keeps of every fire extinguisher, where it is and who checks it.
+
+### indemnification (copyright shield)
+**Meaning:** A contract promise by a vendor to defend or pay for certain claims, such as copyright claims over model output. It usually has conditions and exclusions, for example if safeguards were switched off or inputs infringed rights.
+**Usage:** "Their copyright shield doesn't cover fine-tuned models, read the exclusions."
+**Related:** third-party risk (vendor risk management), data licensing, terms of service
+**Plain:** The supplier promises to cover some legal costs if someone sues over what its AI produced, under certain conditions.
+**Simple:** A warranty: the maker pays if the product causes a covered problem, but not if you tampered with it.
+
+### trade secret leakage
+**Meaning:** Confidential material, such as source code, formulas or plans, leaving the organization's control, for instance by being pasted into an unapproved AI service. It can weaken legal protection, so approved tools and data loss prevention matter.
+**Usage:** "Someone pasted the pricing algorithm into a public chatbot, treat it as a leak."
+**Related:** AI policy (acceptable use policy), shadow AI, data loss prevention (DLP), training on user data (model training opt-out)
+**Plain:** A company's secrets end up somewhere outside where it can no longer control them.
+**Simple:** Discussing the secret family recipe loudly on a crowded train: you can't take it back.
+
+### secrets vault
+**Meaning:** A service that stores passwords, API keys and tokens encrypted, controls who or what may read them, logs access and supports rotation. Pipelines fetch secrets at run time instead of keeping them in code or notebooks.
+**Usage:** "Take the warehouse password out of the notebook and read it from the vault."
+**Related:** secret rotation, API key, least privilege, audit log
+**Plain:** A locked, guarded store for passwords and keys that programs use.
+**Simple:** A hotel key cabinet that only opens for authorized staff and notes who took which key.
+
+### tamper-evident log
+**Meaning:** A record designed so that later changes or deletions can be detected, for example by chaining entry hashes or writing to storage that can't be overwritten. It supports audits of who accessed data or changed a model.
+**Usage:** "Send access events to the tamper-evident log so nobody can quietly edit history."
+**Related:** audit log, hash chain, WORM storage, access review (recertification)
+**Plain:** A diary where you can tell if someone later altered or removed a page.
+**Simple:** A notebook with sewn, numbered pages: a torn-out sheet leaves an obvious gap.
+
+### break-glass access (emergency access)
+**Meaning:** A controlled way to get elevated rights, such as reading production data, during an emergency. Access is time-limited, requires a reason, raises an alert and is reviewed afterwards.
+**Usage:** "The pipeline is down at night, use break-glass and file the reason."
+**Related:** least privilege, access review (recertification), tamper-evident log, role-based access control (RBAC)
+**Plain:** A special emergency key that gives extra access for a short time, and everyone can see it was used.
+**Simple:** The fire alarm box with a glass cover: anyone can break it in an emergency, but not unnoticed.
+
+### access review (recertification)
+**Meaning:** A periodic check in which data or system owners confirm that each person and service account still needs its permissions, and remove the rest.
+**Usage:** "The quarterly access review found three former contractors still able to query the warehouse."
+**Related:** least privilege, role-based access control (RBAC), audit log, data owner
+**Plain:** Regularly checking who can still see which data and taking away access that is no longer needed.
+**Simple:** Once in a while you ask who still has a key to the flat, and collect the ones from old roommates.
+
+### ISO 27001
+**Meaning:** The international standard ISO/IEC 27001 for an information security management system: assessing risks, choosing controls and improving them. Certification by an auditor shows the process exists within a stated scope, not that nothing can go wrong.
+**Usage:** "Ask the labeling vendor for their ISO 27001 certificate and check what the scope covers."
+**Related:** SOC 2, third-party risk (vendor risk management), ISO/IEC 42001
+**Plain:** A widely recognized standard showing that an organization manages the security of information in an organized way.
+**Simple:** A hygiene certificate for a kitchen: it shows proper routines are followed and checked, not that no dish will ever go bad.
+
+### DORA and NIS2
+**Meaning:** Two EU laws on security and resilience. DORA, the Digital Operational Resilience Act, covers financial entities and their IT providers. NIS2 is a directive setting cybersecurity and incident reporting duties for essential and important sectors.
+**Usage:** "The bank falls under DORA, so our data platform contract needs exit and incident clauses."
+**Related:** third-party risk (vendor risk management), ISO 27001, incident reporting, GDPR
+**Plain:** EU rules that require banks and other important organizations to protect their computer systems and report serious problems.
+**Simple:** Like safety rules for hospitals' backup power: key services must be able to cope when something fails.
+
+### FERPA
+**Meaning:** The Family Educational Rights and Privacy Act, a US law protecting student education records at schools that receive certain federal funding. It controls disclosure and gives parents, and later adult students, access rights.
+**Usage:** "Grades going into the tutoring model means FERPA, check the school's agreement first."
+**Related:** children's data (COPPA), personal data (PII), data processing agreement (DPA)
+**Plain:** A US law that keeps students' school records private.
+**Simple:** A school can't hand your report card to a stranger just because they ask.
+
+### LGPD and PIPL
+**Meaning:** LGPD is Brazil's general data protection law and PIPL is China's Personal Information Protection Law. Both set rights and duties for handling personal data and can apply to organizations outside the country, and PIPL adds strict rules for transfers abroad.
+**Usage:** "Users in Brazil and China are in the dataset, so check LGPD and PIPL before moving it."
+**Related:** GDPR, data residency, standard contractual clauses (SCCs)
+**Plain:** Brazil's and China's main laws about how personal information may be used.
+**Simple:** Driving abroad: your car is the same, but you must follow each country's traffic rules.
+
+### data ethics
+**Meaning:** Judging whether collecting or using data is right, beyond whether it is legal: who benefits, who could be harmed, whether people would expect it and whether some groups are treated unfairly.
+**Usage:** "It's legal to infer that from shopping data, but data ethics says ask whether we should."
+**Related:** responsible AI, algorithmic fairness, purpose limitation, profiling (automated decision-making)
+**Plain:** Asking whether using information in a certain way is fair and decent, not just allowed.
+**Simple:** You may be able to hear your neighbors through the wall, but that doesn't make it right to take notes.
+
+### responsible AI
+**Meaning:** The practice of turning principles such as fairness, safety, privacy, transparency and accountability into concrete checks, owners and sign-offs across the life of an AI system.
+**Usage:** "Responsible AI here means a bias test, a named owner and a rollback plan before launch."
+**Related:** data ethics, AI policy (acceptable use policy), model card, human-in-the-loop
+**Plain:** Building and using AI carefully, so that it is fair and safe and someone answers for it.
+**Simple:** Before a new playground opens, someone tests the swings, signs the report and is responsible for repairs.

@@ -442,3 +442,87 @@ Classic algorithms and complexity terms every developer meets.
 **Related:** entropy coding, lossless compression, binary tree, greedy algorithm
 **Plain:** Shrinking data by giving common signs shorter codes.
 **Simple:** Morse code gives the everyday letter E a single dot.
+
+### Dijkstra's algorithm
+**Meaning:** A method for finding the cheapest paths from a start point to other points in a graph whose edge costs are never negative. It keeps settling the closest not yet finished node and updating its neighbors, usually with a priority queue.
+**Usage:** "Delivery costs can't be negative here, so plain Dijkstra is all we need for the cheapest route."
+**Related:** A* search (A-star), priority queue, graph, shortest path
+**Plain:** A step-by-step way to find the cheapest or shortest route through a network, such as roads between towns.
+**Simple:** Water poured at one spot spreads outward and reaches the nearest places first, so the first time it arrives is the shortest way.
+
+### A* search (A-star)
+**Meaning:** A shortest-path search that ranks each node by the cost so far plus an estimate of the remaining cost. The estimate, called a heuristic, steers it toward the goal. The path is optimal if the heuristic never overestimates, though versions that never revisit finished nodes need the stricter property called consistency.
+**Usage:** "A* with straight-line distance as the heuristic explores a fraction of what Dijkstra did."
+**Related:** Dijkstra's algorithm, heuristic, priority queue, pathfinding
+**Plain:** A smarter route finder that first tries the directions that seem to lead toward the destination.
+**Simple:** Driving north to a city, you try the northbound roads first and don't explore every southbound lane just in case.
+
+### bucket sort
+**Meaning:** A sorting method that distributes items into ranges called buckets, sorts each bucket and then joins them in order. It is very fast when values are spread evenly, and degrades when most items land in the same bucket.
+**Usage:** "The scores all fall between 0 and 100, so bucket sort by tens and sort within each one."
+**Related:** counting sort, radix sort, sorting algorithm
+**Plain:** Sorting by first making rough piles and then tidying each pile on its own.
+**Simple:** Exam papers go into one stack per starting letter, each small stack gets ordered, and then the stacks are put together.
+
+### minimax algorithm (alpha-beta pruning)
+**Meaning:** A way to choose moves in two-player games by looking ahead and assuming each side picks what is best for itself: you maximize the score, the opponent minimizes it. Alpha-beta pruning skips branches that cannot change the decision.
+**Usage:** "Our checkers bot runs minimax six moves deep, and alpha-beta pruning made that fast enough."
+**Related:** game tree, heuristic evaluation, recursion vs iteration
+**Plain:** A computer player thinks "if I do this, what is the worst my opponent can answer?" and picks the move with the best worst case.
+**Simple:** Cutting a cake when the other person chooses first: you cut evenly, because you expect them to take the bigger piece.
+
+### convex hull algorithm
+**Meaning:** An algorithm that finds the smallest convex shape containing a set of points, given as the outermost points in order. Common methods include Graham scan and monotone chain. It is used in collision checks, mapping, image analysis and robot planning.
+**Usage:** "Compute the convex hull of the GPS points to draw each delivery area."
+**Related:** computational geometry, collision detection, bounding box
+**Plain:** Finding the tightest outline without dents that goes around a group of dots.
+**Simple:** Stretch a rubber band around nails in a board and let go. The nails it touches form the hull.
+
+### Turing machine
+**Meaning:** An abstract machine with an unlimited tape, a read and write head, and a finite set of states and rules. It is the standard model of what can be computed at all, and it shows that some problems, such as the halting problem, have no general algorithm.
+**Usage:** "No linter can decide for every program whether it finishes, a Turing machine can't solve that either."
+**Related:** halting problem, Turing completeness, state machine (finite state machine, FSM)
+**Plain:** An imaginary, very simple computer on paper, used to reason about what any computer could ever do.
+**Simple:** A clerk with a fixed rule card and an endless paper strip, reading one box, changing it and stepping left or right.
+
+### in-place algorithm
+**Meaning:** An algorithm that transforms its input using only a small, fixed or slowly growing amount of extra memory, overwriting the data instead of building a full copy. It saves memory, but the original is gone afterwards.
+**Usage:** "That sort is in place, so copy the list first if the caller still needs the old order."
+**Related:** space complexity, quicksort, heapsort
+**Plain:** A method that rearranges data where it already is, instead of making a second copy.
+**Simple:** Reordering books by swapping them on the same shelf, without setting up a second shelf.
+
+### recursion vs iteration
+**Meaning:** Recursion solves a problem by having a function call itself on smaller parts until a base case. Iteration repeats steps in a loop. Recursion fits trees and nested data naturally, but very deep recursion can overflow the call stack.
+**Usage:** "The recursive version reads nicer, but these folders can nest deep, so use a loop with an explicit stack."
+**Related:** base case, stack overflow, call stack, tail call
+**Plain:** Two ways to repeat work: a task that hands a smaller version of itself to itself, or a loop that goes round and round.
+**Simple:** Opening a box that holds a smaller box that holds another is recursion. Stamping a pile of envelopes one by one is iteration.
+
+### memoization vs tabulation
+**Meaning:** Two forms of dynamic programming. Memoization keeps the recursive, top-down structure and caches each result the first time it is computed. Tabulation fills a table bottom-up in a loop, avoiding recursion but often computing entries that are never needed.
+**Usage:** "Memoization was a two-line change, but we switched to tabulation when the recursion got too deep."
+**Related:** dynamic programming, recursion vs iteration, cache
+**Plain:** Both avoid solving the same small problem twice: one writes down answers as they come up, the other works them all out in order first.
+**Simple:** Noting a times-table result when someone asks for it, versus writing the whole table before anyone asks.
+
+### compression algorithm (run-length encoding, LZ)
+**Meaning:** A method that stores data in fewer bytes by exploiting redundancy. Run-length encoding replaces repeats with a value and a count, while the LZ family points back to sequences seen earlier. Lossless compression restores the original exactly, lossy compression discards detail.
+**Usage:** "Run-length encoding is perfect for the mostly empty tile map, but use an LZ-based codec for the save file."
+**Related:** lossless compression, lossy compression, Huffman coding, gzip
+**Plain:** A trick for making files smaller by not writing the same thing out again and again.
+**Simple:** Instead of writing "blue, blue, blue, blue, blue" on a list, you write "5 times blue".
+
+### PageRank
+**Meaning:** An algorithm that scores the pages of a link graph by how many pages link to them and how highly those linking pages score themselves. It is computed repeatedly until the values settle, and also ranks nodes in other networks.
+**Usage:** "Run PageRank over the dependency graph to see which packages everything really rests on."
+**Related:** graph, random walk, search engine
+**Plain:** A way of ranking web pages: a page counts as important if other important pages link to it.
+**Simple:** A recommendation from someone everybody trusts counts for more than ten from strangers nobody knows.
+
+### genetic algorithm (evolutionary algorithm)
+**Meaning:** A search method that keeps a population of candidate solutions, scores them, and builds the next generation by combining and randomly changing the better ones. It finds good, not provably best, answers to problems with huge search spaces.
+**Usage:** "A genetic algorithm found a timetable with far fewer clashes than our hand-written rules."
+**Related:** fitness function, heuristic, local search, optimization
+**Plain:** Improving answers the way breeding works: keep the better ones, mix them, change small things and repeat.
+**Simple:** Folding many paper planes, keeping the ones that fly furthest and copying them with small changes, round after round.

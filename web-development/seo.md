@@ -183,3 +183,185 @@ Terms for search engine optimization and how pages get found.
 **Related:** status code, crawl budget, SPA, crawlability and indexability
 **Plain:** A "not found" page that tells computers everything is fine.
 **Simple:** A shop with empty shelves and an "open" sign on the door.
+
+### search engine crawler (Googlebot)
+**Meaning:** A program that fetches web pages and follows links so a search engine can index them. Googlebot is Google's. Sites guide crawlers with robots.txt, sitemaps and status codes, and anyone can fake the user agent.
+**Usage:** "Check the logs, Googlebot is spending its visits on endless filter URLs."
+**Related:** indexing (Google index), robots.txt, sitemap, crawl budget
+**Plain:** An automatic visitor that reads websites so that search engines know what is on them.
+**Simple:** A librarian's helper walking through every room, noting titles and which doors lead further.
+
+### indexing (Google index)
+**Meaning:** The step where a search engine analyzes a crawled page and stores it so it can be shown in results. Being crawled doesn't guarantee it, and noindex or a duplicate elsewhere keeps a page out.
+**Usage:** "The page is crawled but not indexed, check for noindex and the canonical."
+**Related:** search engine crawler (Googlebot), canonical URL, noindex, Google Search Console
+**Plain:** A search engine adds your page to its giant catalog. Only pages in the catalog can show up in searches.
+**Simple:** A book must be entered in the library catalog before anyone can find it by searching.
+
+### organic traffic
+**Meaning:** Visitors who arrive by clicking unpaid search results, as opposed to ads, direct visits, social media or links from other sites. Analytics tools report it as its own channel.
+**Usage:** "Organic traffic dropped after the redesign, did we change the URLs?"
+**Related:** click-through rate (CTR), technical SEO, paid search, referrer
+**Plain:** People who found your website through a normal search, without you paying for an ad.
+**Simple:** Customers who walk into a shop because a friend-like guide pointed there, not because of a bought billboard.
+
+### keyword (search intent)
+**Meaning:** A word or phrase people type into a search engine. Search intent is what they want from it, such as learning, finding a particular site or buying, and a page ranks better when it answers that.
+**Usage:** "The keyword gets traffic, but the intent is a how-to and we're showing a sales page."
+**Related:** organic traffic, title tag, Semrush and Ahrefs, long-tail keyword
+**Plain:** The words someone searches with, and what they are actually hoping to get.
+**Simple:** "Pizza oven" might mean "how do they work" or "where can I buy one", and the shop should know which.
+
+### title tag
+**Meaning:** The HTML title element in a page's head, shown in the browser tab and often as the headline of a search result. Each page should have a unique, descriptive one, though search engines may rewrite it.
+**Usage:** "Every product page has the same title tag, include the product name."
+**Related:** meta description, heading structure, link preview (Twitter Card)
+**Plain:** The name of a web page, which you see on the browser tab and in search results.
+**Simple:** The label on the spine of a book, the first thing you read on the shelf.
+
+### meta description
+**Meaning:** A meta tag summarizing a page. Search engines may show it under the title in results, or pick other text from the page. It mainly affects whether people click, not ranking.
+**Usage:** "Write a meta description for the pricing page, Google is quoting the cookie banner."
+**Related:** title tag, click-through rate (CTR), snippet
+**Plain:** A short description of a page that may appear below its link in search results.
+**Simple:** The blurb on a book's back cover that helps you decide whether to pick it up.
+
+### duplicate content
+**Meaning:** The same or nearly the same content reachable at several URLs, for example through tracking parameters or www variants. Search engines pick one version, so canonical tags or redirects should say which.
+**Usage:** "The sort parameter creates duplicate content, add a canonical to the base URL."
+**Related:** canonical URL, 301 redirect for SEO (link equity), indexing (Google index)
+**Plain:** The same page showing up under more than one address, which confuses search engines about which to list.
+**Simple:** One shop with three different addresses on flyers, so the directory doesn't know which to print.
+
+### 301 redirect for SEO (link equity)
+**Meaning:** A permanent redirect from an old URL to its new one. It passes visitors and the ranking value earned through links, known as link equity, to the new address. A 308 is also permanent.
+**Usage:** "Map every old URL with a 301 before the migration, not all to the homepage."
+**Related:** HTTP status codes, broken link (dead link, link rot), site migration, redirect chain
+**Plain:** A forwarding note saying a page has moved for good, so visitors and search engines follow it.
+**Simple:** A mail forwarding order after moving house: letters and old contacts still reach you.
+
+### internal linking
+**Meaning:** Links between pages of the same site. They help visitors and crawlers find content and signal which pages matter and what they are about.
+**Usage:** "Link the new guide from the docs index, right now nothing points to it."
+**Related:** anchor text, orphan page, sitemap, breadcrumbs
+**Plain:** Links from one page of your website to another page of the same website.
+**Simple:** Signs inside a museum guiding you from room to room.
+
+### anchor text
+**Meaning:** The clickable text of a link. Search engines and screen reader users rely on it to understand the target, so "pricing plans" is more useful than "click here".
+**Usage:** "Change the 'read more' anchor text to name the article."
+**Related:** internal linking, backlink, accessibility
+**Plain:** The words you click on in a link.
+**Simple:** A door sign reading "Toilets" helps far more than one reading "Through here".
+
+### broken link (dead link, link rot)
+**Meaning:** A link whose target no longer exists or fails to load, often returning 404. Link rot is the gradual decay of links over time. It annoys visitors and wastes crawler visits.
+**Usage:** "Run a link checker in the pipeline so dead links don't ship."
+**Related:** 404 page, 301 redirect for SEO (link equity), HTTP status codes
+**Plain:** A link that leads nowhere because the page was moved or removed.
+**Simple:** A signpost pointing to a bakery that closed long ago.
+
+### JavaScript SEO
+**Meaning:** Making sure content built by JavaScript can be crawled and indexed: real links with href, server-rendered or pre-rendered content, correct status codes and titles per page. Some crawlers run scripts late or not at all.
+**Usage:** "The links are click handlers on divs, that's a JavaScript SEO problem."
+**Related:** server-side rendering, search engine crawler (Googlebot), static site generation, dynamic rendering
+**Plain:** Making sure search engines can read a website that builds itself in the browser.
+**Simple:** A menu printed on the wall is readable at once, one you must assemble from cards may be skipped.
+
+### dynamic rendering
+**Meaning:** Serving crawlers a pre-rendered HTML version while users get the JavaScript version of the same content. Google calls it a workaround and recommends server-side rendering, static generation or hydration instead.
+**Usage:** "Dynamic rendering was our stopgap, let's replace it with proper SSR."
+**Related:** JavaScript SEO, server-side rendering, prerendering, user agent
+**Plain:** Handing search robots a finished copy of a page, while people get the normal interactive one.
+**Simple:** Giving an inspector a printed booklet while other visitors use the touchscreen with the same information.
+
+### mobile-first indexing
+**Meaning:** Google's practice of using the mobile version of a site for indexing and ranking. Content, links and structured data missing on phones may therefore be missed.
+**Usage:** "We hide the spec table on mobile, and with mobile-first indexing that hurts."
+**Related:** responsive design, search engine crawler (Googlebot), viewport
+**Plain:** Google mainly looks at how your website appears on a phone when deciding what to list.
+**Simple:** A judge who only ever tastes the takeaway version of your dish, so that one must be complete.
+
+### technical SEO
+**Meaning:** The engineering side of search optimization: crawlability, indexing, site structure, redirects, canonical tags, structured data, mobile usability and page speed, as opposed to writing content or getting links.
+**Usage:** "The content is fine, this is technical SEO, half the pages are blocked by robots.txt."
+**Related:** robots.txt, sitemap, Core Web Vitals, structured data
+**Plain:** Fixing how a website is built so search engines can read and understand it well.
+**Simple:** Making sure a shop has an unlocked door, clear aisles and readable signs before advertising what it sells.
+
+### domain authority
+**Meaning:** A score from SEO tool vendors estimating how strongly a domain might rank, mostly based on its backlinks. Search engines like Google don't use these scores.
+**Usage:** "Don't chase the domain authority number, look at which pages actually get clicks."
+**Related:** backlink, Semrush and Ahrefs, organic traffic
+**Plain:** A rating made by outside companies that guesses how much weight a website carries in search.
+**Simple:** A tipster's rating of a football team: maybe informative, but it has no effect on the match.
+
+### black hat SEO
+**Meaning:** Tactics that break search engine rules to gain ranking, such as keyword stuffing, hidden text, link schemes or cloaking. Detection can bring lower rankings or removal from results.
+**Usage:** "That agency buys link networks, that's black hat SEO and a penalty risk."
+**Related:** cloaking, keyword stuffing, backlink, manual action
+**Plain:** Cheating to appear higher in search results, which can get a website punished.
+**Simple:** Filling a restaurant's review wall with fake notes: it may work briefly, then the place loses all trust.
+
+### click-through rate (CTR)
+**Meaning:** The share of impressions that lead to a click, for example how often people who see your search result or ad actually open it.
+**Usage:** "We rank third but the CTR is tiny, try a clearer title."
+**Related:** meta description, title tag, conversion rate, Google Search Console
+**Plain:** Out of everyone who saw your link, the portion who clicked it.
+**Simple:** If a hundred people pass your shop window and five step in, that's five out of a hundred.
+
+### bounce rate
+**Meaning:** The share of visits that end without meaningful engagement, classically after viewing one page. Definitions differ between analytics tools, and a high value isn't bad if the page answered the question.
+**Usage:** "Bounce rate is high on the docs, but people probably found the answer and left."
+**Related:** conversion rate, web analytics, dwell time
+**Plain:** The portion of visitors who leave a website almost right away without doing anything else.
+**Simple:** People who open a shop door, take one look and leave.
+
+### conversion rate
+**Meaning:** The share of visitors or sessions that complete a chosen goal, such as buying, signing up or downloading. Web teams measure it per page or funnel step and test changes against it.
+**Usage:** "The one-page checkout lifted conversion rate in the A/B test."
+**Related:** A/B testing, conversion funnel, click-through rate (CTR), guest checkout
+**Plain:** Out of all visitors, the portion who do what the website hopes they will do.
+**Simple:** Of fifty people who try a free sample, ten buy the cheese.
+
+### link preview (Twitter Card)
+**Meaning:** The title, image and text shown when a URL is shared in a chat or social network. Sites control it with Open Graph meta tags and, for X, formerly Twitter, card tags.
+**Usage:** "The preview shows the old image, the platform cached it."
+**Related:** OG image generation, Open Graph, title tag, meta description
+**Plain:** The little box with a picture and headline that appears when you paste a link into a message.
+**Simple:** The window display of your page, shown before anyone opens the door.
+
+### OG image generation
+**Meaning:** Creating the share picture for each page automatically, typically by rendering a template with its title into an image at build time or on request, and referencing it in the og:image tag.
+**Usage:** "Generate the OG images from the post title so nobody has to design them."
+**Related:** link preview (Twitter Card), Open Graph, headless browser, caching
+**Plain:** The website draws its own preview picture for each page that gets shared.
+**Simple:** A badge printer that puts each guest's name onto the same design.
+
+### local SEO (Google Business Profile)
+**Meaning:** Optimizing to appear for searches in a geographic area, including map results. It involves a Google Business Profile, consistent name, address and phone number, reviews and local structured data.
+**Usage:** "The opening hours on the site don't match the Business Profile, fix that for local SEO."
+**Related:** structured data, organic traffic, keyword (search intent)
+**Plain:** Helping a business show up when people nearby search for what it offers.
+**Simple:** Making sure the town map lists your café with the right door and hours.
+
+### Semrush and Ahrefs
+**Meaning:** Commercial SEO platforms that estimate keyword search volume, track rankings, analyze backlinks and audit sites. Their traffic and authority figures are estimates from their own data.
+**Usage:** "Pull the keyword gaps from Ahrefs and see what competitors rank for."
+**Related:** keyword (search intent), backlink, domain authority, technical SEO
+**Plain:** Paid tools that help you research what people search for and how websites compare.
+**Simple:** A market researcher who counts foot traffic from outside: useful estimates, not the shop's own till records.
+
+### IndexNow
+**Meaning:** An open protocol for telling participating search engines, such as Bing, that URLs were added, changed or removed, so they can crawl them sooner. A key file on the site proves ownership.
+**Usage:** "Ping IndexNow from the publish hook when a page changes."
+**Related:** sitemap, search engine crawler (Googlebot), webhook, indexing (Google index)
+**Plain:** A way for a website to notify some search engines that something changed, instead of waiting for them to notice.
+**Simple:** Ringing the directory to say your hours changed, rather than hoping someone walks past and sees.
+
+### orphan page
+**Meaning:** A page that no other page on the site links to. Visitors and crawlers can only reach it through a direct URL, sitemap or outside link, so it often gets little traffic.
+**Usage:** "The old campaign page is an orphan, link it or remove it."
+**Related:** internal linking, sitemap, technical SEO
+**Plain:** A page on a website that you can't get to by clicking around the site.
+**Simple:** A room with no door from the hallway: it exists, but nobody wanders in.

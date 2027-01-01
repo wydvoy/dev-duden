@@ -368,3 +368,199 @@
 **Related:** ring buffer, virtual memory, streaming memory, memory-mapped file
 **Plain:** A trick that makes a circular store look like one long straight one, so nothing appears cut at the end.
 **Simple:** Two identical wall calendars hung side by side, so a week that crosses New Year reads straight through.
+
+### memory allocator (allocator)
+**Meaning:** The code that hands out blocks of memory and takes them back, keeping track of what is free. Engines often use several specialized ones, such as pools and frame arenas, because the general-purpose one can be slow, contended or fragmenting.
+**Usage:** "Give particles their own pool allocator so they stop churning the general heap."
+**Related:** custom allocator, pool allocator (fixed-size pool), arena allocator (linear allocator, bump allocator), fragmentation
+**Plain:** The part of a program that lends out pieces of memory and collects them when they're done with.
+**Simple:** A coat check attendant who assigns free hooks and marks them free again when you leave.
+
+### memory allocation (malloc, new)
+**Meaning:** Requesting a block of memory at runtime, for example with malloc or new. General allocation takes variable time and may lock, so engine code preallocates or uses arenas in hot per-frame paths.
+**Usage:** "There's a new inside the inner loop, reserve the buffer once outside."
+**Related:** memory allocator (allocator), frame allocator, per-frame allocation (GC pressure), stack allocation vs heap allocation
+**Plain:** The program asking the computer for some space to store data while it runs.
+**Simple:** Booking a room takes time at the desk, so a busy team reserves one for the week instead of every hour.
+
+### per-frame allocation (GC pressure)
+**Meaning:** Creating new heap objects every frame, often through string building, closures or temporary lists. In garbage-collected scripting this steadily fills the heap and triggers collections that show up as hitches.
+**Usage:** "That score label allocates a new string every frame, only update it when the score changes."
+**Related:** garbage collection spike (GC pause), object pooling (entity reuse), allocation profiling, scratch memory (temporary memory)
+**Plain:** The game keeps making small throwaway items many times a second, and cleaning them up causes stutters. GC means garbage collection.
+**Simple:** Using a new paper cup for every sip fills the bin fast, and someone has to stop and empty it.
+
+### garbage collection spike (GC pause)
+**Meaning:** A frame that takes far longer because the garbage collector stops script execution to find and free unused objects. Reducing allocations, pooling objects and incremental or scheduled collection make it smaller.
+**Usage:** "Every few seconds there's a forty millisecond GC pause right in the boss fight."
+**Related:** garbage collector (incremental GC), per-frame allocation (GC pressure), engine object garbage collection (object GC), frame pacing
+**Plain:** The game freezes for a blink while it clears out memory that is no longer used.
+**Simple:** The dance floor stops for a moment so staff can sweep up the broken glass.
+
+### garbage collector (incremental GC)
+**Meaning:** The runtime component that finds objects nothing references anymore and reclaims their memory. An incremental one splits the work into slices over several frames, lowering the longest pause but not the total cost.
+**Usage:** "Incremental GC smooths the spikes, but we still need to allocate less."
+**Related:** garbage collection spike (GC pause), reference counting (RefCounted), script memory management, engine object garbage collection (object GC)
+**Plain:** An automatic cleaner that frees memory the game no longer needs, a bit at a time if it can.
+**Simple:** Tidying a few items each time you pass through, rather than stopping everything for a big clean-up.
+
+### memory leak
+**Meaning:** Memory that is no longer needed but never released, so usage keeps growing. In games it often comes from unfreed resources or lingering references after level changes, and shows up in long play sessions or repeated reloads.
+**Usage:** "Reload the level twenty times and watch memory climb, something keeps the old textures alive."
+**Related:** leak detection, heap snapshots (memory visualizer), cyclic reference (reference cycle), out of memory (OOM crash)
+**Plain:** The game keeps taking memory and never gives it back, until it slows down or crashes.
+**Simple:** Borrowing library books and never returning them: sooner or later the shelves at home overflow.
+
+### out of memory (OOM crash)
+**Meaning:** The failure when an allocation can't be satisfied or the platform terminates the game for using too much. Consoles and phones have hard limits, so engines track budgets and record usage in crash reports.
+**Usage:** "It only OOMs on the oldest phones, right after the third cutscene."
+**Related:** memory budget, memory leak, memory pressure (OOM policy), memory tracking (allocation tracking)
+**Plain:** The device runs out of working space, and the game closes. OOM means out of memory.
+**Simple:** A desk so full that the next sheet has nowhere to go, and the whole pile slides off.
+
+### CPU cache (L1, L2, L3)
+**Meaning:** Small, fast memory levels between the processor cores and main memory, with L1 the smallest and quickest and L3 usually shared. Hot loops run far faster when their data is compact and accessed in order.
+**Usage:** "The update loop fits its data in L2 now and got several times faster."
+**Related:** cache line, cache miss, data locality, prefetch (software prefetching)
+**Plain:** Tiny, very quick storage right next to the processor, holding what it is likely to need next. L1, L2 and L3 are its levels.
+**Simple:** A cook keeps salt by the stove, spices on a nearby shelf and bulk supplies in the cellar.
+
+### cache miss
+**Meaning:** A memory access where the data isn't in the CPU cache, so the core waits while it is fetched from a lower level or main memory. Pointer chasing through scattered game objects is a common cause.
+**Usage:** "Every enemy is a separate heap object, we're taking a cache miss per update."
+**Related:** CPU cache (L1, L2, L3), data locality, struct of arrays (SoA), prefetch (software prefetching)
+**Plain:** The processor doesn't have what it needs close by and has to wait for it to arrive from farther away.
+**Simple:** The tool you need isn't on your belt, so you climb down the ladder and walk to the van.
+
+### prefetch (software prefetching)
+**Meaning:** Hinting the CPU to load data into cache before it is needed, used when access patterns are predictable to the code but not to the hardware. Badly placed prefetches do nothing or evict useful data, so measure.
+**Usage:** "Prefetch a few nodes ahead in the traversal and check the profiler before keeping it."
+**Related:** cache miss, CPU cache (L1, L2, L3), data locality, cache line
+**Plain:** Asking for information a little early, so it has arrived by the time it's needed.
+**Simple:** Ordering the next ingredient while still cooking the first, so you don't stand waiting for it.
+
+### memory bandwidth
+**Meaning:** The amount of data per second that can move between memory and the processors. On consoles and phones the CPU and GPU share it, so large render targets and wasteful copies can slow both.
+**Usage:** "The handheld is bandwidth bound, drop that extra full-screen pass."
+**Related:** unified memory (shared memory), render target view (RTV) and depth-stencil view (DSV), texture streaming pool, write-combined memory (WC memory, uncached upload memory)
+**Plain:** How much information can flow to and from memory each second. Too much traffic and everything waits.
+**Simple:** A highway with a fixed number of lanes: adding more trucks slows the cars too.
+
+### unified memory (shared memory)
+**Meaning:** A hardware design where CPU and GPU use the same physical memory, as on current consoles, phones and many laptops. It can avoid copies, but both compete for capacity and bandwidth and still need synchronization.
+**Usage:** "It's unified memory, so every megabyte of textures comes out of the same pool as the game code."
+**Related:** video memory (VRAM), memory bandwidth, memory budget, resource barrier (barrier)
+**Plain:** The main processor and the graphics processor share one common store of memory.
+**Simple:** Two roommates share one fridge: no need to carry food between kitchens, but space runs out for both.
+
+### video memory (VRAM)
+**Meaning:** Memory used by the graphics processor for textures, meshes, render targets and other GPU data, physically separate on most graphics cards. Exceeding it makes the system shuffle data into slower memory, causing stutter or failed allocations.
+**Usage:** "Ultra textures overflow eight gigs of VRAM and the frame time goes all over the place."
+**Related:** GPU memory budget (VRAM budget), texture streaming pool, unified memory (shared memory), GPU resource lifetime (gpu resource life)
+**Plain:** The graphics card's own memory, where pictures and shapes are kept ready for drawing. VRAM means video random access memory.
+**Simple:** A painter's palette holds the colors in use, and if it's too small you keep running to the cupboard.
+
+### ownership (resource ownership)
+**Meaning:** The rule stating which object or system is responsible for keeping a resource alive and freeing it. Clear single ownership with non-owning handles elsewhere prevents leaks, double frees and dangling references.
+**Usage:** "The asset manager owns the textures, materials only hold handles."
+**Related:** smart pointer (unique_ptr, shared_ptr), weak reference (weak pointer), handle-based references, double free
+**Plain:** Deciding who is in charge of each thing the program creates, including throwing it away.
+**Simple:** At a shared picnic, agreeing who takes the blanket home means it's neither left behind nor claimed twice.
+
+### RAII (scope-based cleanup)
+**Meaning:** A C++ idiom where an object acquires a resource when constructed and releases it in its destructor, so leaving the scope cleans up even on early returns. Engines use it for locks, profiler markers and GPU objects.
+**Usage:** "Use a scoped lock, RAII unlocks it even when the function bails early."
+**Related:** smart pointer (unique_ptr, shared_ptr), ownership (resource ownership), lock (locking), memory leak
+**Plain:** Cleanup is tied to an object's lifetime, so it happens automatically. RAII stands for resource acquisition is initialization.
+**Simple:** A door with a spring closer shuts behind you, whichever way you leave.
+
+### smart pointer (unique_ptr, shared_ptr)
+**Meaning:** A C++ object that wraps a pointer and frees the target automatically: unique_ptr has one owner, shared_ptr counts several and frees with the last. Engines often restrict shared_ptr in hot code because counting has a cost.
+**Usage:** "Make it a unique_ptr, only the system that creates it should own it."
+**Related:** weak reference (weak pointer), reference counting (RefCounted), RAII (scope-based cleanup), ownership (resource ownership)
+**Plain:** A helper that remembers to release memory for the programmer once nobody owns it anymore.
+**Simple:** A light that switches itself off when the last person leaves the room.
+
+### weak reference (weak pointer)
+**Meaning:** A reference that doesn't keep its target alive and can be checked for whether the object still exists. Games use it for targets, listeners and caches, where holding a strong reference would block destruction.
+**Usage:** "Hold the target weakly, and check it's still valid before the turret fires."
+**Related:** reference counting (RefCounted), cyclic reference (reference cycle), dangling object reference (stale reference), smart pointer (unique_ptr, shared_ptr)
+**Plain:** A way of pointing at something without insisting that it stays around.
+**Simple:** Having a shop's address doesn't keep it open, so you check it's still there before going in.
+
+### reference counting (RefCounted)
+**Meaning:** Memory management where each object tracks how many owners refer to it and is freed when the count reaches zero. Godot's RefCounted works this way, cleanup is immediate, and cycles need weak references to break.
+**Usage:** "Resources are RefCounted in Godot, you don't free them yourself."
+**Related:** smart pointer (unique_ptr, shared_ptr), cyclic reference (reference cycle), weak reference (weak pointer), garbage collector (incremental GC)
+**Plain:** The program counts who is still using something and throws it away when the count hits zero.
+**Simple:** The last person to leave the meeting room turns off the projector.
+
+### cyclic reference (reference cycle)
+**Meaning:** Objects that strongly reference each other, directly or through a chain, so their reference counts never reach zero and they are never freed. Making one link weak or clearing it explicitly breaks the cycle.
+**Usage:** "The item holds the inventory and the inventory holds the item, make the back pointer weak."
+**Related:** reference counting (RefCounted), weak reference (weak pointer), memory leak, ownership (resource ownership)
+**Plain:** Two things keep each other alive, so neither is ever cleaned up even when nothing else needs them.
+**Simple:** Two friends each wait to leave until the other leaves, so both stay at the party forever.
+
+### use-after-free
+**Meaning:** Accessing memory or an object after it has been released, through a leftover pointer. It may crash immediately or corrupt whatever now uses that memory, and debug allocators, sanitizers and generational handles help catch it.
+**Usage:** "The crash is a use-after-free, a sound callback still points at the destroyed actor."
+**Related:** dangling object reference (stale reference), debug fill patterns (0xCDCDCDCD, 0xDEADBEEF), debug allocator (guard bytes), generational index (handle versioning)
+**Plain:** The program uses something it already threw away, which often leads to crashes that seem random.
+**Simple:** Returning to a hotel room after checking out and using the things now belonging to the next guest.
+
+### double free
+**Meaning:** Releasing the same memory block twice, which can corrupt the allocator's records and crash much later in unrelated code. It usually means ownership is unclear, and single-owner types or debug allocators expose it.
+**Usage:** "Both the component and the manager delete that mesh, classic double free."
+**Related:** ownership (resource ownership), use-after-free, smart pointer (unique_ptr, shared_ptr), debug allocator (guard bytes)
+**Plain:** The program gives the same piece of memory back twice, which confuses its bookkeeping.
+**Simple:** A cloakroom hook listed as free twice gets handed to two guests, and their coats get mixed up.
+
+### buffer overflow (out-of-bounds write)
+**Meaning:** Writing beyond the end or start of an array, damaging neighboring data. In engines the crash often appears far from the faulty code, and bounds checks, guard bytes and address sanitizers help locate it.
+**Usage:** "Something writes past the bone array and trashes the transform next to it."
+**Related:** memory stomp (stomp allocator), debug allocator (guard bytes), use-after-free, debug fill patterns (0xCDCDCDCD, 0xDEADBEEF)
+**Plain:** The program writes more than fits in the space set aside and overwrites whatever sits next to it.
+**Simple:** Writing past the box on a form spills your answer over the next question.
+
+### heap corruption
+**Meaning:** Damage to the memory allocator's bookkeeping or to neighboring blocks, usually from writing past the end of a buffer or using freed memory. The game often crashes much later, in unrelated code, which is why engines offer debug allocators that check for it early.
+**Usage:** "The crash is inside the audio mixer, but I bet it's heap corruption from the particle code writing past its array."
+**Related:** address sanitizer (ASan), uninitialized memory, static buffer (fixed array), null pointer crash (null reference)
+**Plain:** One part of the game scribbles over memory that belongs to something else. The crash shows up later and somewhere else, so it is hard to trace back.
+**Simple:** Someone writes past the edge of their page onto the next one in a shared notebook. The trouble only appears when another person reads that next page.
+
+### null pointer crash (null reference)
+**Meaning:** A crash or script error from using an object that is not there, typically an enemy that was already destroyed, a reference never assigned in the editor, or a lookup by name that found nothing. Engines check for it in different ways, but game code still has to handle missing objects.
+**Usage:** "The turret throws a null reference every time its target dies, so check the target before you aim."
+**Related:** heap corruption, uninitialized memory, lifecycle callback (ready, update, destroy hooks)
+**Plain:** The game tries to use something that doesn't exist, such as a character that was already removed. It stops with an error or crashes.
+**Simple:** You reach for a light switch in a spot where no switch was ever installed. Your hand finds only bare wall.
+
+### uninitialized memory
+**Meaning:** Memory that is read before anything was written to it, so it holds whatever happened to be there. Debug builds often fill memory with fixed patterns or zeros while release builds may not, so a forgotten value can behave fine in the editor and break in the shipped game.
+**Usage:** "Enemies spawn with random health in release only. Something in that struct is never initialized."
+**Related:** heap corruption, address sanitizer (ASan), null pointer crash (null reference)
+**Plain:** The game reads a value that nobody ever set, so it gets random leftovers. The same mistake can act differently on each computer or version.
+**Simple:** You use a borrowed calculator without pressing clear first. The result includes whatever number the last person left in it.
+
+### static buffer (fixed array)
+**Meaning:** A block whose size is set when the game is built, so it needs no memory allocation while running. Engines use it where the maximum is known, such as the number of controller slots, and must decide what happens when it is full.
+**Usage:** "Use a fixed array of 64 active sounds and steal the quietest one when it's full."
+**Related:** growth strategies (resizable buffers), heap corruption, swap and pop (swap-remove)
+**Plain:** It is storage with a set number of places, decided before the game runs. It is fast and predictable, but it can fill up.
+**Simple:** A car with five seats. You always know how many fit, and a sixth person needs a rule for what happens.
+
+### swap and pop (swap-remove)
+**Meaning:** Removing an item from an array by moving the last item into its place and shrinking the array by one. It takes the same short time at any size, but changes the order, so it suits lists such as active particles where order does not matter.
+**Usage:** "Don't shift the whole array when a bullet dies, just swap and pop it."
+**Related:** growth strategies (resizable buffers), static buffer (fixed array), 2D renderer (sprite batcher)
+**Plain:** To delete something from a list quickly, you put the last entry into the gap. Nothing else has to move, but the order changes.
+**Simple:** A book leaves the middle of a shelf and you fill its spot with the book from the end, without sliding all the others over.
+
+### address sanitizer (ASan)
+**Meaning:** A compiler feature that adds checks around memory accesses and stops the game at the moment of an out-of-bounds read or write or a use after free. It slows the build down and uses much more memory, so teams run it in test builds.
+**Usage:** "Run the level in the ASan build, it'll point at the exact line that writes past the buffer."
+**Related:** heap corruption, uninitialized memory, null pointer crash (null reference)
+**Plain:** A special test version of the game that catches memory mistakes the instant they happen and says where. It is too slow for players.
+**Simple:** A smoke detector in every room. You learn where the fire starts instead of finding ashes later.

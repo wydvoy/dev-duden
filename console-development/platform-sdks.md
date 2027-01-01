@@ -412,3 +412,94 @@
 **Related:** graphics API, GNM and GNMX, platform backend, pipeline state object
 **Plain:** The name of a graphics interface built specially for the Nintendo Switch.
 **Simple:** A steering wheel designed for exactly one car, so it fits better than a universal one.
+
+### game engine
+**Meaning:** A reusable base for rendering, physics, audio, input and tools, such as Unreal or Unity. Console support comes through licensed platform modules, but saves, sign-in, performance and certification still need the team's own work.
+**Usage:** "The engine supports the console, but you only get that module after platform approval."
+**Related:** platform abstraction layer, middleware license, platform backend, access-controlled repository (console source access)
+**Plain:** A game engine is ready-made software that handles the common jobs of a game.
+**Simple:** A rented film studio with lights and cameras: you still write and shoot your own movie.
+
+### API (application programming interface)
+**Meaning:** On a console, the functions and data types the platform SDK offers to games for things like graphics, saves, users and networking. Using them as documented, including error results, is often what certification tests.
+**Usage:** "The save API returns an error when storage is full, and we ignore it."
+**Related:** API reference, API surface, deprecation (API deprecation), system call (syscall)
+**Plain:** An API (application programming interface) is the list of things a program may ask the console's system to do, and how to ask.
+**Simple:** The buttons on a vending machine: you use those, without reaching into the machinery.
+
+### compiler (console compiler)
+**Meaning:** The tool that turns source code into machine code for a console, usually a platform-supplied version of Clang or Microsoft's compiler pinned to an SDK. Differences from the PC compiler often surface as build errors in ports.
+**Usage:** "It builds with MSVC, but the console's Clang rejects that template."
+**Related:** compiler version pinning, cross-compilation, toolchain pairing (SDK/toolchain pairing), linker (console linker)
+**Plain:** A compiler translates what programmers write into instructions the console can run.
+**Simple:** A translator the console maker sends you: a slightly different one may object to phrases others let pass.
+
+### linker (console linker)
+**Meaning:** The tool that combines compiled objects, engine and middleware libraries and platform stubs into the title's executable. Library version mismatches and missing platform libraries typically show up here.
+**Usage:** "Unresolved symbol at link time, the physics library was built for the old SDK."
+**Related:** compiler (console compiler), static linking (static libraries), stub library (stub SDK), library version skew
+**Plain:** A linker joins all the separately built pieces of a program into one file that can run.
+**Simple:** A bookbinder who sews chapters into a book and complains when a referenced chapter is missing.
+
+### executable format (ELF, SELF, NSO, XEX)
+**Meaning:** The file layout of program code. PlayStation uses signed ELF variants called SELF, Switch uses NSO, Xbox 360 used XEX, and current Xbox uses the Windows PE format.
+**Usage:** "The symbol tool wants the unsigned ELF, not the SELF from the package."
+**Related:** package signing (signing the package), symbol file (debug symbols), ABI (application binary interface), linker (console linker)
+**Plain:** These are different file types that hold a program, each understood by its own machine.
+**Simple:** Music on vinyl, cassette or CD: each player accepts only its own kind.
+
+### cross-compilation
+**Meaning:** Building on a development PC for hardware with a different system, which is the normal case for consoles. Build tools that run on the PC must be kept apart from code that runs on the console.
+**Usage:** "The asset generator is being cross-compiled for the console, but it has to run on the host."
+**Related:** host tools, target libraries, CMake console toolchain file, deploy (deployment)
+**Plain:** You build the program on one computer so that it runs on a different machine.
+**Simple:** Writing a recipe and preparing the dough at home, to be baked in a very different oven elsewhere.
+
+### build configuration (debug, profile, retail)
+**Meaning:** A named set of compiler settings, defines and libraries. Debug helps find bugs, profile is optimized but keeps measurement hooks, and retail is what ships, with debug features stripped out.
+**Usage:** "Don't measure frame time in debug, use the profile configuration."
+**Related:** debug code in retail build (retail build hygiene), devkit extra memory (debug memory mode), symbol file (debug symbols), release candidate (RC)
+**Plain:** The same game can be built in different ways: one for finding mistakes, one for measuring speed and one for players.
+**Simple:** A car in the workshop with panels off, on the test track with sensors, and in the showroom.
+
+### access-controlled repository (console source access)
+**Meaning:** A code repository or folder, often holding engine platform support, that only accounts verified as licensed for that console may read. It protects confidential SDK material, so such code must not be copied into shared repositories.
+**Usage:** "You'll see the console folder once the platform holder confirms your account to the engine vendor."
+**Related:** non-disclosure agreement (NDA), confidentiality (confidential information), developer account, game engine
+**Plain:** Some program code is kept behind a lock, and only approved people may see it.
+**Simple:** A staff-only room: you get a key after someone confirms you work there.
+
+### FMOD and Wwise
+**Meaning:** Two common audio middleware systems where sound designers build events and mixes and code triggers them. Console builds use licensed platform versions and must respect memory, voice and loudness budgets.
+**Usage:** "The designer updated the Wwise bank, but we didn't rebuild it for the Switch."
+**Related:** middleware license, audio budget (audio memory and CPU), voice budget (voice channels), console loudness target (integrated loudness target)
+**Plain:** These are ready-made sound systems that games use to play music and effects at the right moments.
+**Simple:** A sound desk where the designer sets up every effect, and the game just presses the right button.
+
+### Havok and Jolt Physics
+**Meaning:** Physics libraries for collisions, rigid bodies and characters: Havok is commercial, Jolt is open source. Console teams care about their multithreading, memory use and whether results stay deterministic.
+**Usage:** "Give Jolt its own job threads and check the memory it takes in the big brawl."
+**Related:** third-party middleware (platform middleware), CPU budget (processor budget), thread model (console threading), middleware license
+**Plain:** These are ready-made software packages that make things fall, bump and roll believably in games.
+**Simple:** Hiring a specialist to handle all the collisions so you don't have to work out each bounce.
+
+### SDL (Simple DirectMedia Layer on consoles)
+**Meaning:** An open library for windows, input, audio and more. Public releases cover desktop and mobile, while ports for closed consoles are shared privately with licensed developers because they contain confidential SDK details.
+**Usage:** "The game is built on SDL, so ask for the console port once our developer access is approved."
+**Related:** SDL gamepad support (SDL controller mapping), platform abstraction layer, non-disclosure agreement (NDA), Steamworks (Steamworks SDK)
+**Plain:** SDL is a free toolkit that helps one game work on many machines. Its console versions are only for approved studios.
+**Simple:** A universal remote whose settings for a few private brands are handed out only to authorized dealers.
+
+### Bink Video
+**Meaning:** A video format and playback library widely used in games for cutscenes and intro movies, with versions for consoles. It decodes efficiently and can spread work across cores or the GPU.
+**Usage:** "Convert the intro movies to Bink and check the audio sync on each console."
+**Related:** third-party middleware (platform middleware), middleware license, CPU decode cost (decompression cost), splash screen requirements
+**Plain:** It is a ready-made system for playing movie clips inside games.
+**Simple:** A built-in film projector made to run smoothly while the rest of the game stands by.
+
+### CMake console toolchain file
+**Meaning:** A CMake file that tells a build which compiler, SDK paths, flags and target system to use for a console. It is supplied by the SDK or written by the team and passed at configure time.
+**Usage:** "Delete the build folder and reconfigure, CMake cached the PC compiler before the toolchain file."
+**Related:** cross-compilation, compiler (console compiler), toolchain (development toolchain), build farm (build lab)
+**Plain:** It is a settings file that tells the build tool which machine to make the program for.
+**Simple:** A shipping label: the same goods get different packing depending on the destination written on it.

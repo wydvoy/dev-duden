@@ -517,3 +517,185 @@
 **Related:** transcoding, transmuxing, hardware encoding
 **Plain:** Your own small streaming service at home, using films and music you already have.
 **Simple:** A private cinema in the cellar that sends each film to whichever room asks for it.
+
+### playback controls
+**Meaning:** The player interface for play and pause, volume, the timeline, captions, quality and fullscreen. Custom controls must work with keyboard, touch and screen readers, and hide during playback without becoming hard to bring back.
+**Usage:** "Our custom playback controls can't be reached with Tab, fix that before launch."
+**Related:** scrubbing, quality selector (quality menu), subtitle and audio menu, fullscreen mode (Fullscreen API)
+**Plain:** The buttons and bar you use to run a video: play, pause, sound and jumping around.
+**Simple:** The buttons on an old tape recorder, moved onto the screen.
+
+### scrubbing
+**Meaning:** Dragging the playhead along a player timeline to find a moment, ideally with preview pictures following. Smoothness depends on keyframe spacing and what is buffered, so players often show thumbnail sprites and seek properly only on release.
+**Usage:** "Scrubbing is laggy because keyframes are ten seconds apart."
+**Related:** contact sheet, playback controls, buffer (media buffer)
+**Plain:** Sliding the little dot on the video bar back and forth to find the part you want.
+**Simple:** Flicking through a book's pages with your thumb until the picture you remember flashes by.
+
+### fullscreen mode (Fullscreen API)
+**Meaning:** Showing the player across the whole screen. Web code calls requestFullscreen on the player container, after a user gesture, to keep custom controls. Phone browsers differ, and iPhone Safari has long favored its native fullscreen video player.
+**Usage:** "Our overlay vanishes in fullscreen on iPhone because the system player takes over."
+**Related:** playback controls, picture-in-picture (PiP), embed (embedded player)
+**Plain:** Making the video fill your whole screen, hiding everything else.
+**Simple:** Stepping up to a window until you see only the view and none of the room.
+
+### picture-in-picture (PiP)
+**Meaning:** A small floating video window that keeps playing on top while the viewer uses other apps or pages. Browsers offer it for video elements through the Picture-in-Picture API, and mobile apps must opt in and supply controls.
+**Usage:** "Pause analytics counts PiP viewers as gone, but they're still watching."
+**Related:** fullscreen mode (Fullscreen API), playback controls, facecam
+**Plain:** The video shrinks into a little window in the corner so you can keep watching while doing something else.
+**Simple:** A small TV on the kitchen counter that you glance at while cooking.
+
+### subtitle and audio menu
+**Meaning:** The player control listing available caption tracks, audio languages and audio description. It reads the tracks declared in the manifest, needs clear language labels and should remember the viewer's choice across episodes.
+**Usage:** "The subtitle and audio menu shows 'und' twice, set language and name on those tracks."
+**Related:** EXT-X-MEDIA, SDH (subtitles for the deaf and hard of hearing), playback controls
+**Plain:** The menu where you pick the spoken language and whether text appears on screen.
+**Simple:** The language buttons on a museum audio guide, plus a switch for the written version.
+
+### skip intro and next episode markers
+**Meaning:** Time ranges attached to an episode that tell the player where the opening, recap and closing credits begin and end, so it can offer skip or next buttons. They are set by hand or detected from repeating audio and picture.
+**Usage:** "The skip intro button shows up mid-scene, the markers are from the old cut."
+**Related:** metadata (media metadata), playback controls, timestamp
+**Plain:** Hidden time notes that tell the app when to show "Skip intro" or "Next episode".
+**Simple:** Bookmarks slipped into a book where the preface ends and where the next chapter starts.
+
+### preload attribute (none, metadata, auto)
+**Meaning:** An HTML attribute on video and audio that hints how much to fetch before play: nothing, just information such as duration and size, or as much as the browser likes. Browsers may ignore it, especially on mobile data.
+**Usage:** "Set preload=\"none\" on that list, ten videos are downloading before anyone clicks."
+**Related:** time to first frame (TTFF), poster frame (video poster), data saver mode
+**Plain:** A hint telling the web browser whether to start fetching a video before you ask to watch it.
+**Simple:** Telling a waiter: bring nothing yet, just the menu, or start cooking now.
+
+### NotAllowedError (play() failed)
+**Meaning:** The error with which the promise from video.play() is rejected when the browser's autoplay rules block it, typically sound without a prior user gesture. Code should catch it and show a play button or retry muted.
+**Usage:** "play() threw NotAllowedError, start muted and offer an unmute button."
+**Related:** NotSupportedError (no supported source), MediaError codes, playback controls
+**Plain:** The browser refused to start a video with sound because you hadn't clicked anything yet.
+**Simple:** A library rule: no radio may switch itself on. Someone has to press the button.
+
+### NotSupportedError (no supported source)
+**Meaning:** The rejection from play() when the element has no source it can use, because of an unsupported codec or container, a wrong MIME type, a broken URL or an error page returned instead of media.
+**Usage:** "NotSupportedError on Firefox only, check which codecs that file actually has."
+**Related:** canPlayType and isTypeSupported, source element and type attribute, format not supported (unsupported codec)
+**Plain:** The browser tried to play and found nothing it is able to open.
+**Simple:** You put a disc in the player and it says it can't read any of it, whether the disc is wrong or empty.
+
+### MediaError codes
+**Meaning:** The numeric code on a media element's error property: 1 aborted by the user, 2 network failure, 3 decoding failure and 4 source not supported. The accompanying message text differs between browsers, so log both with the source URL.
+**Usage:** "We get MediaError code 3 on a handful of files, so it's decoding, not the CDN."
+**Related:** NotSupportedError (no supported source), NotAllowedError (play() failed), streaming analytics
+**Plain:** A short number the browser gives to say what kind of thing went wrong with a video.
+**Simple:** Warning lights in a car: one for fuel, one for the engine, so you know where to look first.
+
+### source element and type attribute
+**Meaning:** Child source elements let one video or audio tag list several files, and the browser takes the first it thinks it can play. A type with MIME type and codecs string lets it skip unplayable ones without downloading them.
+**Usage:** "List the AV1 source first with its codecs in type, then the H.264 fallback."
+**Related:** canPlayType and isTypeSupported, NotSupportedError (no supported source), MIME type for streaming (application/vnd.apple.mpegurl)
+**Plain:** A web page can offer the same video in several formats, and the browser picks one it understands.
+**Simple:** A leaflet rack with several languages: you take the first one you can read.
+
+### canPlayType and isTypeSupported
+**Meaning:** Two capability checks. canPlayType on a media element answers "probably", "maybe" or an empty string for a MIME type. MediaSource.isTypeSupported returns true or false for feeding that type through Media Source Extensions. Include the codecs string for a useful answer.
+**Usage:** "Call isTypeSupported with the full codec string before picking the HEVC ladder."
+**Related:** source element and type attribute, NotSupportedError (no supported source), HLS support in browsers (native HLS)
+**Plain:** Questions a web page can ask the browser: "can you play this kind of video?"
+**Simple:** Asking a guest about food before cooking: "yes", "I think so" or a silent shake of the head.
+
+### QuotaExceededError (SourceBuffer full)
+**Meaning:** The exception from appendBuffer when the browser's memory allowance for a SourceBuffer is used up. Players remove already watched ranges and limit how far ahead they buffer, which matters most at high bitrates and on TVs.
+**Usage:** "On 4K the TV throws QuotaExceededError, trim the back buffer more aggressively."
+**Related:** buffer (media buffer), smart TV app (Tizen, webOS), dash.js
+**Plain:** The browser's holding space for upcoming video is full, and old pieces must be cleared out before more fit.
+**Simple:** A dish rack with no free slot: put away the dry plates before adding wet ones.
+
+### HLS support in browsers (native HLS)
+**Meaning:** Safari and Apple platforms play HLS playlists directly in a video element. Browsers without native support need a JavaScript player such as hls.js on top of Media Source Extensions. Native support has been spreading, so detect the capability instead of guessing from the browser name.
+**Usage:** "Use native HLS where canPlayType says yes and load hls.js only elsewhere."
+**Related:** canPlayType and isTypeSupported, Video.js, CORS for video (cross-origin segments)
+**Plain:** HLS, HTTP Live Streaming, is a common way of sending video. Some browsers understand it on their own, others need a helper script.
+**Simple:** Some phones open a file type out of the box, others need you to add a small app first.
+
+### Video.js
+**Meaning:** A long-standing open-source JavaScript web video player that wraps the video element with its own skin and controls, supports HLS and DASH streaming and can be extended with plugins for ads, analytics and quality menus.
+**Usage:** "We're on Video.js, so add the quality menu with a plugin instead of writing it."
+**Related:** dash.js, Plyr and Vidstack, playback controls
+**Plain:** A free ready-made video player that website builders drop into their pages and customize.
+**Simple:** A flat-pack kitchen: the main units are done, and you bolt on the extras you want.
+
+### dash.js
+**Meaning:** The open-source JavaScript player developed by the DASH Industry Forum, now part of the SVTA, as a reference implementation for playing MPEG-DASH through Media Source Extensions, including adaptive bitrate logic, DRM and low-latency live.
+**Usage:** "Reproduce it in the dash.js reference player to see whether the bug is ours or in the manifest."
+**Related:** Video.js, SegmentTemplate ($Number$ and $Time$), QuotaExceededError (SourceBuffer full)
+**Plain:** A free script that lets web pages play video sent in the DASH format, which adjusts quality as you watch.
+**Simple:** An official sample machine built to the standard: if your tape fails there too, suspect the tape.
+
+### Plyr and Vidstack
+**Meaning:** Web player libraries centered on a clean, themeable and accessible interface over HTML video, audio and embeds. Plyr is a lightweight skin over the native element, and Vidstack offers components for building custom player layouts. Streaming formats rely on libraries such as hls.js.
+**Usage:** "Design wants a custom look, try Vidstack components before building controls from scratch."
+**Related:** Video.js, playback controls, embed (embedded player)
+**Plain:** Free building kits that give a website's video player a tidy, consistent look.
+**Simple:** A new faceplate for a car radio: same radio underneath, nicer buttons on top.
+
+### mpv
+**Meaning:** A free command line based media player with high-quality video output, FFmpeg decoding, detailed configuration and scripting in Lua or JavaScript. Developers use it to test streams and inspect stats, and other apps embed it through libmpv.
+**Usage:** "Open the playlist URL in mpv and press i to see the codec and dropped frames."
+**Related:** ffplay, subtitle formats (SRT, VTT, ASS), decoder
+**Plain:** A small, very adjustable video player that people who like to tinker are fond of.
+**Simple:** A manual camera: not many buttons on show, but nearly everything can be set the way you like.
+
+### Chromecast and Google Cast
+**Meaning:** Google's system for playing media on a TV or speaker from a phone or browser. The sender passes a request to a receiver app on the device, which loads the stream itself, so URLs, tokens, codecs and CORS must work from there.
+**Usage:** "Casting fails because the signed URL is locked to the phone's IP address."
+**Related:** AirPlay, DLNA, token (playback token), CORS for video (cross-origin segments)
+**Plain:** You tap a button on your phone and the TV plays the video, fetching it on its own while the phone acts as remote.
+**Simple:** You don't carry the pizza to your friend, you phone in the order and it is delivered straight to their door.
+
+### AirPlay
+**Meaning:** Apple's protocol for sending video, audio or a screen mirror to Apple TV, speakers and compatible TVs. With video, the receiver can often fetch the stream itself. Web and app players must allow it and test DRM and subtitles there.
+**Usage:** "AirPlay shows audio only, check how the player sets up the protected stream."
+**Related:** Chromecast and Google Cast, HLS support in browsers (native HLS), set-top box (streaming stick)
+**Plain:** Apple's way of throwing what's on your phone or computer onto a TV or speaker without a cable.
+**Simple:** Passing the song from your headphones to the living room stereo with one tap.
+
+### DLNA
+**Meaning:** An older home network standard, built on UPnP, for devices to discover media servers and play their files on TVs and consoles. Format support varies a lot between devices, so servers often transcode. Its certification body has since wound down.
+**Usage:** "The TV sees the DLNA server but refuses the MKV, enable transcoding."
+**Related:** Chromecast and Google Cast, AirPlay, format not supported (unsupported codec)
+**Plain:** A way for gadgets on your home network to find each other's videos and music. It stands for Digital Living Network Alliance.
+**Simple:** A shared shelf at home that the TV can browse, though it may not be able to read every book on it.
+
+### smart TV app (Tizen, webOS)
+**Meaning:** A streaming app running on the TV itself, on Samsung's Tizen, LG's webOS and similar systems, usually as a web app. Older models have old browser engines, little memory, remote-only navigation and their own DRM and codec limits.
+**Usage:** "The smart TV app crashes on older webOS sets, transpile further down and shrink the buffer."
+**Related:** set-top box (streaming stick), QuotaExceededError (SourceBuffer full), HbbTV
+**Plain:** The video app that lives inside a television. Older TVs are slow and need extra care.
+**Simple:** Cooking in a tiny old kitchen: the dish is possible, but not everything fits on the counter at once.
+
+### set-top box (streaming stick)
+**Meaning:** A separate device plugged into a TV to add streaming apps, such as a Roku or Fire TV stick or an operator's box. Each platform has its own SDK, certification rules, remote input and hardware decoding limits.
+**Usage:** "It works in the browser, but the streaming stick needs its own build and store review."
+**Related:** smart TV app (Tizen, webOS), HDMI-CEC, Chromecast and Google Cast
+**Plain:** A small gadget you plug into a TV so it can play online video.
+**Simple:** Adding a new brain to an old TV through one of its sockets.
+
+### HbbTV
+**Meaning:** Hybrid Broadcast Broadband TV, a standard common in Europe that lets a broadcast channel launch web-based apps on the TV, often from the red button, for catch-up video, extra information or targeted ads over the internet.
+**Usage:** "The HbbTV app has to start from a signal in the broadcast and survive a very old browser engine."
+**Related:** smart TV app (Tizen, webOS), FAST channel (free ad-supported streaming TV), set-top box (streaming stick)
+**Plain:** A system that mixes normal TV with internet extras, often opened with the red button on the remote.
+**Simple:** A magazine article with a code that takes you to the online video about it.
+
+### media key errors (EME key status)
+**Meaning:** States the browser's Encrypted Media Extensions report per decryption key, such as usable, expired, output-restricted or internal-error. A key that isn't usable stops or limits playback, so players watch keystatuseschange and renew licenses or drop to allowed renditions.
+**Usage:** "The HD key reports output-restricted on that monitor, fall back to the SD rendition."
+**Related:** HD only in some browsers (software DRM limits), token (playback token), MediaError codes
+**Plain:** Messages saying why the digital key that unlocks a protected video isn't working, for example because it has run out.
+**Simple:** A hotel key card flashing red: expired, wrong door or faulty, and each needs a different fix.
+
+### HD only in some browsers (software DRM limits)
+**Meaning:** Studios and services often restrict high resolutions to devices with hardware-backed DRM. Browsers that only have software protection, such as typical desktop Chrome or Firefox with Widevine L3, get a lower cap even on a fast connection and a sharp screen.
+**Usage:** "It's not our encoder, that browser has software DRM so the license only unlocks the lower renditions."
+**Related:** media key errors (EME key status), bitrate cap (quality cap), black screen with audio
+**Plain:** Some browsers can't protect films well enough against copying, so services only give them a less sharp picture.
+**Simple:** A museum lends the real painting only to halls with proper locks. Others get a smaller print.

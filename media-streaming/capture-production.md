@@ -706,3 +706,556 @@
 **Related:** SMPTE ST 2110, router (broadcast routing), AES67
 **Plain:** Common rules that help studio devices find each other on a network and connect.
 **Simple:** The phone book and switchboard for a building where the phone lines are already laid.
+
+### camera sensor (image sensor)
+**Meaning:** The chip behind the lens that turns light into electrical signals for each pixel. Larger sensors generally collect more light, which lowers noise in dim rooms and allows a shallower depth of field.
+**Usage:** "That webcam has a tiny sensor, so give it more light or it'll look grainy."
+**Related:** image noise, aperture, exposure time, focal length
+**Plain:** The sensor is the part of a camera that actually catches the picture, like film did in older cameras.
+**Simple:** A wide bucket catches more rain than a cup in the same shower. A bigger sensor catches more light.
+
+### aperture (f-stop)
+**Meaning:** The adjustable opening in a lens, given as an f-number. A smaller number means a wider opening, more light and a shallower depth of field. Each full stop doubles or halves the light.
+**Usage:** "Open up to f/2.8, the room is dark and we want the background soft."
+**Related:** exposure time, ND filter, bokeh, depth of field
+**Plain:** The aperture is the hole in the lens that lets light in. Confusingly, a smaller number means a bigger hole.
+**Simple:** Like the pupil of your eye, it widens in a dim room and narrows in bright sun.
+
+### exposure time (shutter speed)
+**Meaning:** How long the sensor collects light for each frame, written as a fraction of a second. Longer times brighten the picture and blur motion, and video often uses about half the frame interval, such as 1/60 at 30 fps.
+**Usage:** "The hands look choppy because your shutter is at 1/1000, slow it down."
+**Related:** motion blur, aperture, flicker, ND filter
+**Plain:** It is how long the camera "keeps its eye open" for every single picture in a video.
+**Simple:** Holding a bucket under a tap for longer fills it more, but anything moving in front of the camera smears.
+
+### motion blur
+**Meaning:** The streak a moving subject leaves within one frame because it moved while the shutter was open. Some blur makes video look natural, while too much loses detail and too little looks stuttery.
+**Usage:** "We want a bit of motion blur on the dancer, don't crank the shutter."
+**Related:** exposure time, frame rate, slow motion, image stabilization
+**Plain:** Motion blur is the smear you see on fast moving things in a picture.
+**Simple:** Wave your hand quickly before your eyes and it looks like a soft fan instead of five sharp fingers.
+
+### ND filter (neutral density filter)
+**Meaning:** A darkening filter on the lens that cuts light evenly across colors. Outdoors it lets you keep a wide aperture and a natural shutter speed without overexposing.
+**Usage:** "Screw on the ND filter, we're at noon and I still want the background blurred."
+**Related:** aperture, exposure time, motion blur, exposure histogram
+**Plain:** An ND filter is like dark glass for the camera lens that lets in less light without tinting the picture.
+**Simple:** Sunglasses for a camera: the beach looks the same, only less blinding.
+
+### focal length
+**Meaning:** A lens property in millimeters that, together with sensor size, sets how wide the view is and how large subjects appear. Short values suit small rooms and wide shots, long ones give close-ups from a distance.
+**Usage:** "Use a shorter focal length, the desk and both hosts don't fit in the frame."
+**Related:** prime lens vs zoom lens, camera sensor, aperture, shot size
+**Plain:** Focal length, in millimeters, tells whether a lens sees a wide area or only a small part up close.
+**Simple:** Looking through a doorway shows the whole room, looking through a rolled-up paper tube shows one chair.
+
+### prime lens vs zoom lens
+**Meaning:** A prime has one fixed focal length, while a zoom covers a range. Primes are often sharper or brighter for the price, zooms let an operator reframe without moving or changing lenses.
+**Usage:** "For the static interview take a fast prime, for the concert we need the zoom."
+**Related:** focal length, aperture, bokeh, shot size
+**Plain:** One kind of lens has a single fixed view, the other can go from wide to close-up with a twist.
+**Simple:** A prime is like one good chef's knife, a zoom is the multitool that does several jobs.
+
+### autofocus (focus hunting)
+**Meaning:** The camera adjusting the lens to keep the subject sharp, using contrast, phase or face detection. Focus hunting is when it keeps shifting back and forth, often in low light or when a hand or product enters the shot.
+**Usage:** "Lock focus manually, it keeps hunting every time I hold something up."
+**Related:** focus peaking, aperture, depth of field, face tracking
+**Plain:** Autofocus makes the picture sharp by itself. Sometimes it can't decide and the image pulses in and out of focus.
+**Simple:** Like someone squinting and moving a page nearer and farther, unsure where it reads best.
+
+### bokeh
+**Meaning:** The visual quality of the out-of-focus areas, shaped by the lens design and aperture. Creators favor a soft background to separate themselves from a busy room, which also tends to be easier to compress.
+**Usage:** "Move further from the wall and you'll get nicer bokeh behind you."
+**Related:** aperture, focal length, depth of field, camera sensor
+**Plain:** Bokeh is how the blurry background looks in a photo or video, for example lights turning into soft circles.
+**Simple:** Holiday lights behind a person become glowing dots while the face stays sharp.
+
+### image noise (video noise)
+**Meaning:** Random grain and color speckles, strongest in dim scenes with high ISO or gain. Because it changes every frame, encoders spend bitrate on it or smear it away, hurting quality of the rest.
+**Usage:** "Add a lamp before you raise the bitrate, that noise is eating the whole stream."
+**Related:** camera sensor, complexity, noise reduction, ISO
+**Plain:** Image noise is the dancing grain you see in video shot in poor light.
+**Simple:** Like snow falling in front of the scene, every picture differs, so the video can't be packed as tightly.
+
+### moiré
+**Meaning:** False wavy or rainbow patterns that appear when fine regular detail, such as a striped shirt or LED wall, interferes with the sensor's pixel grid. Changing distance, angle, focus or clothing reduces it.
+**Usage:** "Ask the presenter to swap that pinstripe shirt, the moiré is crawling all over it."
+**Related:** camera sensor, aliasing, depth of field, scaling
+**Plain:** Moiré is the strange rippling pattern that shows up when a camera films very fine stripes or screens.
+**Simple:** Look through two fences one behind the other and you see large waves that neither fence has.
+
+### flicker (light flicker, 50 Hz and 60 Hz)
+**Meaning:** Pulsing brightness or rolling bands caused by lights or screens that vary with the mains or their dimmer while the camera exposes. Matching shutter speed and frame rate to the local mains frequency usually removes it.
+**Usage:** "We're in a 50 Hz country, set the shutter to 1/50 or the lamps will flicker."
+**Related:** exposure time, frame rate, refresh rate, rolling shutter
+**Plain:** Some lamps blink too fast to see, but a camera can catch it, and the video seems to pulse.
+**Simple:** Two turn signals blinking at different speeds drift in and out of step. Camera and lamp do the same.
+
+### three-point lighting (key, fill and back light)
+**Meaning:** A standard setup with a main key light, a softer fill that lifts the shadows and a back light that separates the subject from the background. Creators scale it from studios down to desk streams.
+**Usage:** "Your face is fine but you melt into the wall, add a back light."
+**Related:** softbox, color rendering index (CRI), exposure histogram, chroma key
+**Plain:** Three lamps with different jobs make a person on camera look clear and rounded instead of flat.
+**Simple:** One lamp does the lighting, a second softens the shadows, and a third outlines your hair from behind.
+
+### softbox
+**Meaning:** A lamp enclosure with reflective sides and a white diffusing front that turns a small bright source into a larger soft one. It gives gentle shadow edges on faces.
+**Usage:** "Bring the softbox closer, the light gets softer and you can dim it."
+**Related:** three-point lighting, diffuser, ring light, color rendering index (CRI)
+**Plain:** A softbox spreads a lamp's light so faces look smoother and shadows aren't harsh.
+**Simple:** Like sunlight on a cloudy day compared with the hard shadows at a clear noon.
+
+### color rendering index (CRI)
+**Meaning:** A score up to 100 for how faithfully a light source shows colors compared with a reference light. Low-CRI lamps can make skin look dull or greenish on camera, which is hard to fix later.
+**Usage:** "Cheap LED panels with low CRI make everyone look ill, get ones rated 95 or so."
+**Related:** white balance, softbox, color correction, three-point lighting
+**Plain:** CRI tells how natural colors look under a lamp. The closer to 100, the better.
+**Simple:** A red apple that looks brownish under a parking lot lamp looks red again by a window.
+
+### color correction
+**Meaning:** The technical pass that fixes exposure, contrast and white balance and matches shots from different cameras, done before creative grading gives the video a style.
+**Usage:** "Correct both cameras so the skin tones match before anyone talks about a look."
+**Related:** color grading, white balance, waveform monitor, LUT
+**Plain:** Color correction fixes pictures that came out too dark, too orange or different from one another.
+**Simple:** Cleaning and straightening a room before you decorate it.
+
+### histogram (exposure histogram)
+**Meaning:** A graph counting pixels by brightness from black on the left to white on the right. A pile against either edge warns that shadow or highlight detail is being clipped.
+**Usage:** "The histogram is slammed to the right, drop the exposure before the shirt burns out."
+**Related:** zebra pattern, waveform monitor, exposure time, aperture
+**Plain:** It is a small chart on the camera showing how much of the picture is dark, medium or bright.
+**Simple:** Like sorting all the pixels into boxes from black to white. An overflowing end box means detail got lost.
+
+### zebra pattern
+**Meaning:** Diagonal stripes that a camera or monitor overlays on areas above a chosen brightness level. Operators use it to spot overexposure or to set skin tones while shooting, and it is not recorded.
+**Usage:** "Set zebras high and back off until the stripes on the forehead disappear."
+**Related:** exposure histogram, focus peaking, waveform monitor, clipping
+**Plain:** Zebra stripes on the camera screen warn you that parts of the picture are too bright.
+**Simple:** Like a teacher hatching the spots on your page that need attention, on a copy only you can see.
+
+### focus peaking
+**Meaning:** A monitoring aid that highlights high-contrast edges with a bright color to show which parts of the image are sharpest. It helps manual focusing on small screens and is not part of the recording.
+**Usage:** "Turn on peaking and roll focus until the eyes light up red."
+**Related:** autofocus, zebra pattern, depth of field, clean HDMI
+**Plain:** The camera screen draws colored outlines around whatever is sharp.
+**Simple:** Like a highlighter that marks only the crisp edges, so you know where the focus landed.
+
+### ACES (Academy Color Encoding System)
+**Meaning:** A standardized color management framework that converts footage from different cameras into a common wide color space and then renders it for each kind of display. It keeps grading consistent across facilities and deliveries.
+**Usage:** "We have three camera brands on this film, so the grade runs in ACES."
+**Related:** color primaries, gamut mapping, color correction, LUT
+**Plain:** ACES is an agreed way to handle color so footage from different cameras fits together and looks right on different screens.
+**Simple:** Translating every speaker into one common language first, then from that into each audience's own.
+
+### color primaries
+**Meaning:** The exact chromaticities of the red, green and blue that a video color space mixes from, such as BT.709 or BT.2020. Interpreting footage with the wrong primaries makes colors look dull or oversaturated.
+**Usage:** "The reds are off because the file has BT.2020 primaries and you treated it as 709."
+**Related:** gamut mapping, color metadata tags, BT.709, BT.2020
+**Plain:** They define which exact shades of red, green and blue a video uses to mix all its colors.
+**Simple:** The same paint recipe made with a different red gives a different orange.
+
+### gamut mapping
+**Meaning:** Converting colors from a wider color space to a narrower one so that out-of-range colors are brought inside without obvious clipping or hue shifts. It matters when wide-gamut masters go to standard screens.
+**Usage:** "The neon signs turn into flat blobs in the SDR version, fix the gamut mapping."
+**Related:** color primaries, tone mapping, ACES, SDR
+**Plain:** Some screens can't show the richest colors, so those are adjusted to the closest ones the screen can manage.
+**Simple:** Copying a painting with a smaller box of crayons: you pick near matches and keep the shading visible.
+
+### nits (candela per square meter)
+**Meaning:** The common name for candela per square meter, a unit of screen luminance. HDR masters and displays are described by their peak and average nit levels, and a display that cannot reach them must tone map.
+**Usage:** "It was mastered at 1000 nits, but this TV tops out far lower."
+**Related:** MaxCLL and MaxFALL, SDR, tone mapping, HDR
+**Plain:** Nits measure how bright a screen glows. More nits means it can show more dazzling highlights.
+**Simple:** A phone that stays readable in sunshine puts out more nits than one that fades away.
+
+### MaxCLL and MaxFALL
+**Meaning:** HDR10 static metadata values. MaxCLL is the brightest single pixel in the whole video and MaxFALL the highest average brightness of any one frame, both in nits. Displays may use them to plan tone mapping.
+**Usage:** "The delivery spec wants MaxCLL and MaxFALL filled in, run the analysis on the final render."
+**Related:** nits, HDR10, tone mapping, mastering display metadata
+**Plain:** Two numbers attached to a bright-range video: how bright the brightest dot gets and how bright the brightest whole picture gets.
+**Simple:** Like telling a mover the heaviest single item and the heaviest full box before they plan the job.
+
+### SDR (standard dynamic range)
+**Meaning:** Conventional video brightness and contrast, typically BT.709 color with a reference display around 100 nits. It remains the safe default that nearly every player shows correctly, and HDR content is often tone mapped down to it.
+**Usage:** "Export an SDR version too, half our viewers won't see HDR."
+**Related:** nits, tone mapping, HDR, BT.709
+**Plain:** SDR, or standard dynamic range, is ordinary video, without the extra bright highlights of newer HDR screens.
+**Simple:** A regular lamp rather than one that can also flare like sunlight.
+
+### color metadata tags (primaries, transfer, matrix)
+**Meaning:** Fields in a video stream or container that declare its color primaries, transfer function and YUV matrix. Players rely on them to convert correctly, and missing or wrong values make them guess and shift the colors.
+**Usage:** "The upload looks faded, check what ffprobe reports for transfer and matrix."
+**Related:** color primaries, washed-out colors, color range, ffprobe
+**Plain:** These are labels in a video file that tell the player how to turn the stored numbers back into the right colors.
+**Simple:** A recipe that says whether "cup" means the American or the metric one. Guess wrong and the cake changes.
+
+### washed-out colors
+**Meaning:** A symptom where video looks gray, flat or pale. Common causes are limited and full range mismatches, HDR shown on an SDR path without tone mapping, and wrong color tags.
+**Usage:** "The blacks are gray on stream, it's probably full versus limited range."
+**Related:** color range, color metadata tags, tone mapping, SDR
+**Plain:** The video looks faded, as if seen through fog, usually because two settings disagree about how to read the colors.
+**Simple:** A photocopy of a photocopy, where black has turned into gray.
+
+### pan, tilt and zoom (camera moves)
+**Meaning:** Pan rotates the camera left or right, tilt rotates it up or down, and zoom changes the focal length to enlarge or widen the view. PTZ cameras do all three by remote control.
+**Usage:** "Start wide, then slowly pan to the guest and zoom in."
+**Related:** PTZ camera, focal length, shot size, gimbal
+**Plain:** These are the three basic camera moves: turning sideways, looking up or down, and getting closer with the lens.
+**Simple:** Shaking your head "no" is a pan, nodding "yes" is a tilt, and using binoculars is a zoom.
+
+### shot size (wide, medium, close-up)
+**Meaning:** How large the subject appears in the frame, from a wide shot showing the setting through a medium shot from about the waist to a close-up of the face. Directors call them to control emphasis and variety.
+**Usage:** "Give me a close-up on the guest, camera two stays on the wide."
+**Related:** focal length, lead room, rule of thirds, 180-degree rule
+**Plain:** It means how near the picture seems: the whole room, a person from the waist up, or just a face.
+**Simple:** Seeing a friend across the park, across the table or nose to nose.
+
+### rule of thirds
+**Meaning:** A framing guideline that divides the picture into a three by three grid and places eyes, horizons or subjects on the lines or their crossings. It is a starting point, not a fixed law.
+**Usage:** "Move the camera so your eyes sit on the top third line."
+**Related:** lead room, shot size, framing grid, 180-degree rule
+**Plain:** Imagine the screen cut into nine boxes and put the important things where the lines are, not dead center.
+**Simple:** Like drawing a tic-tac-toe grid over the view and placing the person on one of the lines.
+
+### lead room (looking room)
+**Meaning:** Space left in the frame in the direction a person looks or moves, often discussed together with headroom above them. Without it the subject seems to crowd the edge of the picture.
+**Usage:** "They're looking left, so shift them right and give them some lead room."
+**Related:** rule of thirds, shot size, headroom, 180-degree rule
+**Plain:** Leave some empty space in front of where someone is looking, so they don't seem squashed against the side.
+**Simple:** A runner in a photo looks better with track ahead of them than with their nose touching the border.
+
+### 180-degree rule
+**Meaning:** Keeping all cameras on one side of an imaginary line between two subjects, so each stays on the same side of the screen across cuts. Crossing the line makes people appear to swap places.
+**Usage:** "Don't put camera three behind the host, you'll break the 180 rule."
+**Related:** shot size, jump cut, multicam editing, rule of thirds
+**Plain:** Film two people talking from one side only, so the person on the left stays on the left.
+**Simple:** Watching a soccer match from one stand, a team attacks the same direction. Jump to the opposite stand and it flips.
+
+### gimbal
+**Meaning:** A motorized mount that senses movement and rotates the camera on up to three axes to keep it level and steady while the operator walks. It must be balanced, and it does not remove up-and-down bounce completely.
+**Usage:** "Balance the camera on the gimbal first or the motors will overheat."
+**Related:** image stabilization, pan, tilt and zoom, action camera
+**Plain:** A gimbal is a handheld holder with motors that keeps the camera steady when you move.
+**Simple:** A chicken's head stays still while you move its body. A gimbal does that for a camera.
+
+### image stabilization (OIS, EIS)
+**Meaning:** Reducing camera shake in video. Optical stabilization moves a lens element or sensor to counter motion, while electronic stabilization shifts and crops the image in software, losing some field of view.
+**Usage:** "Turn off EIS on the tripod shot, it's cropping and making the picture wobble."
+**Related:** gimbal, camera sensor, action camera, motion blur
+**Plain:** Stabilization makes shaky handheld video look calmer, either with moving parts or by trimming the edges cleverly.
+**Simple:** Carrying a full cup while your hand adjusts to every step so it doesn't slosh.
+
+### action camera (GoPro)
+**Meaning:** A small rugged camera with a wide-angle lens, mounted on a helmet, bike or board, often with strong stabilization and live streaming support. Heat and battery life limit long sessions.
+**Usage:** "Run the action cam on external power or it'll die halfway through the ride stream."
+**Related:** image stabilization, webcam, focal length, mobile streaming
+**Plain:** A tiny tough camera you strap to your head or bike to film while your hands are busy.
+**Simple:** Like an extra pair of eyes stuck to your helmet that doesn't mind rain or bumps.
+
+### webcam
+**Meaning:** A small camera connected to or built into a computer for calls and streams, usually controlled through standard USB video drivers. Automatic exposure and white balance may need locking to stop the picture shifting mid-stream.
+**Usage:** "Disable auto exposure on the webcam, it pumps every time the game screen changes."
+**Related:** UVC, DSLR and mirrorless as webcam, camera sensor, autofocus
+**Plain:** A webcam is the little camera on or above a computer screen used for video calls.
+**Simple:** The peephole through which people on the other end see you at your desk.
+
+### DSLR and mirrorless as webcam (clean HDMI)
+**Meaning:** Using a photo camera as a video source, through a capture card or vendor software. Clean HDMI means the output carries only the picture, without focus boxes or menus. Overheating, auto power-off and battery life need checking.
+**Usage:** "Enable clean HDMI, viewers can see your shutter speed in the corner."
+**Related:** webcam, capture card, focal length, aperture
+**Plain:** A good photo camera can serve as a webcam, if you can get its picture out without the on-screen symbols.
+**Simple:** Showing guests the window view without the stickers on the glass.
+
+### UVC (USB Video Class)
+**Meaning:** The USB standard for video devices that lets operating systems use webcams and many capture cards with built-in drivers. It also defines common controls such as exposure and white balance.
+**Usage:** "It's a UVC capture card, so it should just appear as a camera on any laptop."
+**Related:** webcam, capture card, MJPEG, UAC
+**Plain:** UVC is a shared rule that lets cameras plugged in by USB work without installing anything extra.
+**Simple:** Like a standard wall socket: any lamp that follows it simply works.
+
+### IP camera (network camera)
+**Meaning:** A camera with its own network address that encodes video itself and serves or pushes it over the network, commonly with RTSP. Streamers and security systems pull its feed into recording or production software.
+**Usage:** "Add the IP camera as a media source using its RTSP address."
+**Related:** RTSP, ONVIF, NVR and DVR, Power over Ethernet
+**Plain:** A network camera sends its pictures over your network, like a small computer with a lens. IP means internet protocol.
+**Simple:** Instead of a cable to one screen, it has its own address that other devices can visit to watch.
+
+### ONVIF
+**Meaning:** An open industry standard, developed by the ONVIF forum, for how network video devices are discovered, configured, controlled and streamed across vendors. Support is split into profiles, so check which one a device implements.
+**Usage:** "The recorder finds the camera over ONVIF, but pan and tilt need the right profile."
+**Related:** IP camera, RTSP, NVR and DVR, PTZ camera
+**Plain:** ONVIF is a common language that lets security cameras and recorders from different makers work together.
+**Simple:** Like a universal remote agreement, so one recorder can talk to cameras of many brands.
+
+### NVR and DVR (surveillance recorders)
+**Meaning:** An NVR records video from network cameras that already encode it. A DVR takes analog or coaxial camera signals and encodes them itself. Both store, search and play back footage.
+**Usage:** "Those old coax cameras need a DVR, the NVR only talks to IP ones."
+**Related:** IP camera, ONVIF, RTSP, retention period
+**Plain:** These are boxes that save security camera footage. NVR is for network cameras, DVR for older cable cameras.
+**Simple:** One clerk files letters that arrive already typed, the other has to type up handwritten ones first.
+
+### HDMI
+**Meaning:** High-Definition Multimedia Interface, a connector carrying uncompressed or lightly compressed digital video and audio between consumer devices. It is short-range, non-locking and may enforce HDCP copy protection.
+**Usage:** "That HDMI run is too long, use SDI or an extender."
+**Related:** DisplayPort, SDI, HDCP, capture card
+**Plain:** HDMI is the common cable that carries picture and sound to a TV or screen.
+**Simple:** The garden hose between camera and screen: fine across a room, weak over a very long distance.
+
+### DisplayPort
+**Meaning:** A digital display interface common on computers and monitors, carrying video and audio with high resolutions and refresh rates. It can drive several monitors from one port and also runs over USB-C.
+**Usage:** "Use DisplayPort for the high refresh monitor and keep HDMI for the capture card."
+**Related:** HDMI, refresh rate, USB-C alternate mode, multi-stream transport
+**Plain:** DisplayPort is a computer screen cable, a cousin of HDMI, often used for fast gaming monitors.
+**Simple:** Two kinds of plug for the same job, like two bottle caps with different threads.
+
+### HDMI splitter
+**Meaning:** A device that duplicates one HDMI input to several outputs, for example a monitor and a capture card. All outputs may be limited to the format the weakest display supports, depending on how it negotiates.
+**Usage:** "Since adding the splitter we only get 60 Hz, it's matching the capture card."
+**Related:** HDMI, handshake, capture card, EDID
+**Plain:** A splitter sends the same picture from one cable to two or more screens or devices.
+**Simple:** A headphone splitter for video: two people get the same show from one player.
+
+### converter box (SDI to HDMI converter)
+**Meaning:** A small device that changes a video signal from one interface to another, such as professional SDI to HDMI or back. Some also scale or change frame rate, and a plain one passes only formats both sides support.
+**Usage:** "Put a converter at the monitor end so we can run SDI across the hall."
+**Related:** SDI, HDMI, capture card, video format detection
+**Plain:** A converter box lets professional video gear and ordinary screens understand each other.
+**Simple:** Like a travel plug adapter: the electricity is the same, the shape of the connection changes.
+
+### video format detection (signal lock)
+**Meaning:** A device sensing the resolution, frame rate and scan type of an incoming signal and locking to it. Lock is lost when the source changes format or the cable is marginal, which shows as a black frame or restart.
+**Usage:** "The switcher shows no lock because the camera is outputting 25 fps and we're set to 60."
+**Related:** no signal, handshake, frame rate, SDI
+**Plain:** The equipment works out what kind of picture is coming in before it can show it.
+**Simple:** Like tuning a radio until the station comes in clearly. Until then you get nothing useful.
+
+### no signal
+**Meaning:** The message or blank state shown when an input receives no usable picture. Check source power and output, cable, selected input, supported resolution and frame rate, and copy protection.
+**Usage:** "Capture card says no signal, set the console to 1080p and reseat the HDMI."
+**Related:** video format detection, handshake, HDCP, capture card
+**Plain:** The screen or recorder is saying that no picture it can use is arriving.
+**Simple:** A doorbell that stays silent: nobody pressed it, the wire is broken, or you're listening at the wrong door.
+
+### handshake (HDMI handshake)
+**Meaning:** The exchange when HDMI devices connect, where the source reads the display's capabilities and they authenticate HDCP if content is protected. A failed or repeated exchange causes black screens, flicker or wrong resolution.
+**Usage:** "Power cycle the receiver, the HDMI handshake got stuck after sleep."
+**Related:** HDCP, EDID, HDMI splitter, no signal
+**Plain:** When two devices are connected by HDMI, they first agree on what picture to send. If they don't agree, the screen stays dark.
+**Simple:** Two strangers working out which language they share before the conversation can start.
+
+### refresh rate (Hz)
+**Meaning:** How many times per second a display redraws, in hertz. It differs from the video's frame rate, and when the two don't divide evenly, frames are held unevenly and motion judders.
+**Usage:** "24 fps footage judders on a 60 Hz screen, switch the output refresh rate to match."
+**Related:** frame rate, judder, variable refresh rate, DisplayPort
+**Plain:** Refresh rate is how often a screen updates its picture each second, measured in hertz (Hz).
+**Simple:** A flipbook viewer that turns 60 pages a second, even if the artist only drew 30 different ones.
+
+### embedded timecode (LTC and VITC)
+**Meaning:** Time labels for each frame carried with the material. LTC is encoded as an audio-like signal on a wire or track, while VITC sits in the vertical blanking lines of the video. Editors use them to align sources.
+**Usage:** "Feed LTC into the camera's spare audio channel so post can sync it."
+**Related:** timecode, jam sync, clapperboard, dual-system sound
+**Plain:** Every frame gets a time stamp that travels with the recording, either as a sound signal or hidden in the picture.
+**Simple:** Like page numbers printed on each sheet, so two copies can be lined up exactly.
+
+### jam sync
+**Meaning:** Setting a device's timecode generator from a master source, after which it runs on its own. Several cameras and recorders then share matching time, though they drift and need re-jamming during long days.
+**Usage:** "Re-jam all the cameras after lunch."
+**Related:** embedded timecode, genlock, dual-system sound, clapperboard
+**Plain:** All cameras and recorders get their clocks set to the same time from one source.
+**Simple:** Friends setting their watches together in the morning, and checking again later because watches wander.
+
+### clapperboard (slate)
+**Meaning:** A board showing scene, take and roll, with a hinged stick that is snapped in view of the camera. The visible closing and the sharp sound give editors a common point to line up picture and audio.
+**Usage:** "You forgot to clap on take four, I had to sync it by lip movement."
+**Related:** dual-system sound, embedded timecode, jam sync, waveform
+**Plain:** The striped board that snaps at the start of a shot helps match the sound to the picture later.
+**Simple:** The editor finds the frame where the stick hits and the spike of the clap, and slides them together.
+
+### dual-system sound
+**Meaning:** Recording audio on a separate recorder while the camera records picture, then syncing them in post. It allows better microphones and levels, at the cost of keeping files, clocks and naming organized.
+**Usage:** "We shoot dual-system, so keep the camera's scratch audio on for syncing."
+**Related:** clapperboard, embedded timecode, jam sync, ADR
+**Plain:** The picture and the good sound are recorded on two different devices and joined afterward.
+**Simple:** One person films a speech while another records it up close, and later the two are matched.
+
+### outside broadcast (OB van, OB truck)
+**Meaning:** Producing live television away from the studio from a truck or van fitted with switching, audio, replay and transmission gear. Crews plug venue cameras and microphones into it and send out the finished program.
+**Usage:** "The OB truck arrives at six, cabling has to be done by then."
+**Related:** remote production, vision mixer, satellite uplink, intercom
+**Plain:** A TV control room on wheels that drives to stadiums and events to broadcast from there.
+**Simple:** A food truck for television: the whole kitchen comes to the event.
+
+### remote production (REMI, at-home production)
+**Meaning:** Producing a live event where cameras and microphones are on site but switching, mixing and graphics happen at a central facility, linked by contribution feeds. It saves travel but depends on reliable, low-latency links.
+**Usage:** "We're doing this match REMI, only the camera crew goes to the venue."
+**Related:** outside broadcast, cloud production, contribution feed, intercom
+**Plain:** The cameras are at the event, but the people choosing and mixing the shots sit somewhere else.
+**Simple:** A conductor leading musicians in another building through screens and headphones, with no time to lose on the line.
+
+### cloud production
+**Meaning:** Running switching, audio mixing, graphics and recording as software on cloud servers, operated from browsers or control panels. Capacity is rented per event, and latency, sync and uplink quality need planning.
+**Usage:** "Spin up the cloud production stack an hour early and stop it after the show."
+**Related:** remote production, SRT, vision mixer, virtual machine
+**Plain:** The control room runs on rented computers over the internet instead of on equipment in a building.
+**Simple:** Renting a fully equipped kitchen for one evening instead of building your own.
+
+### run of show (rundown)
+**Meaning:** The ordered, timed list of segments, clips, graphics and speakers for a live program. The whole crew follows it, and the director or producer updates timings as the show runs long or short.
+**Usage:** "The sponsor slot moved up, update the rundown so graphics sees it."
+**Related:** cue, teleprompter, intercom, technical rehearsal
+**Plain:** It is the minute-by-minute plan of a live show, so everyone knows what comes next.
+**Simple:** Like a wedding timetable: speeches at seven, cake at eight, and one person keeping everyone on it.
+
+### cue
+**Meaning:** A signal or marker that tells a person or system to start something, such as a countdown to the presenter, a go on a video clip, or a cue point in playback software.
+**Usage:** "Wait for my cue before you roll the intro."
+**Related:** run of show, intercom, tally light, IFB
+**Plain:** A cue is the "now" signal that tells someone or something to begin.
+**Simple:** The starting whistle at a race: nothing happens until it sounds.
+
+### teleprompter
+**Meaning:** A screen that scrolls the script in front of the camera lens, reflected on angled glass so the speaker reads while looking into the camera. Scroll speed is set by an operator, pedal or app.
+**Usage:** "Slow the teleprompter down, they sound like they're racing."
+**Related:** run of show, voice-over, IFB, cue
+**Plain:** A teleprompter shows the words right where the camera is, so the presenter can read while looking at you.
+**Simple:** Like song lyrics scrolling at karaoke, placed exactly where your eyes should be.
+
+### intercom (talkback)
+**Meaning:** The closed voice system crew members use during a production, with channels or party lines for director, cameras, audio and others. It is separate from the program audio so the audience never hears it.
+**Usage:** "Camera two, check your intercom, you're not answering."
+**Related:** IFB, tally light, cue, run of show
+**Plain:** The headsets the crew use to talk to each other during a show without viewers hearing.
+**Simple:** Walkie-talkies backstage while the play goes on out front.
+
+### IFB (interruptible foldback)
+**Meaning:** An earpiece feed to on-air talent that carries program or mix-minus audio and lets the director or producer talk over it. Without mix-minus, remote presenters would hear their own voice delayed.
+**Usage:** "I'll count you down on the IFB."
+**Related:** intercom, mix-minus, cue, sidetone
+**Plain:** It is the small earpiece through which a TV presenter hears instructions while live. IFB stands for interruptible foldback.
+**Simple:** Like a prompter whispering in your ear during a speech, with the audience none the wiser.
+
+### clean feed (program without graphics)
+**Meaning:** A version of the program output without logos, captions and on-screen text, supplied so another broadcaster or editor can add their own. It may also omit commentary, depending on the agreement.
+**Usage:** "Record a clean feed as well, the highlights team doesn't want our lower thirds."
+**Related:** downstream keyer, bug, lower third, program and preview bus
+**Plain:** The same show, but without any logos or writing on top.
+**Simple:** Getting the photo before anyone stuck captions on it, so you can write your own.
+
+### program and preview bus (PGM/PVW)
+**Meaning:** The two rows on a vision mixer. Program holds the source on air now, preview holds the next one for checking, and a cut or transition swaps it onto program.
+**Usage:** "Line up camera three on preview and take it on my count."
+**Related:** vision mixer, tally light, studio mode, video transition
+**Plain:** One screen shows what viewers see, the other what will be shown next.
+**Simple:** A DJ plays one record to the room while cueing the next in headphones.
+
+### downstream keyer (DSK)
+**Meaning:** A switcher stage that overlays graphics such as logos, clocks or lower thirds after the scene transitions, so they stay in place while the pictures underneath change.
+**Usage:** "Put the sponsor logo on the DSK so it doesn't vanish on every cut."
+**Related:** alpha channel, luma key, bug, vision mixer
+**Plain:** A DSK lays text or logos on top of the finished picture, and they stay there when cameras change.
+**Simple:** A sticker on the TV screen: the program changes behind it, the sticker doesn't.
+
+### alpha channel (key and fill)
+**Meaning:** Per-pixel transparency information for graphics. In broadcast hardware it is often sent as two signals, fill with the colors and key as a grayscale matte telling the switcher how opaque each pixel is.
+**Usage:** "The lower third has a black box behind it, the key signal isn't connected."
+**Related:** downstream keyer, luma key, ProRes 4444, lower third
+**Plain:** It records which parts of a graphic are see-through, so only the title shows over the video.
+**Simple:** A stencil: one sheet says what color to paint, the cut-out says where the paint goes.
+
+### luma key
+**Meaning:** Keying that makes pixels transparent according to brightness, for example dropping a black background behind white text or a light flare. It fails when the subject shares the brightness being removed.
+**Usage:** "The smoke clip is on black, just luma key it over the shot."
+**Related:** chroma key, alpha channel, downstream keyer, luma
+**Plain:** It removes the very dark or very bright parts of one picture so another shows through.
+**Simple:** White chalk writing on a blackboard: make everything black vanish and only the words float over your video.
+
+### picture-in-picture layout (PiP layout)
+**Meaning:** A composition with a small video window inset over a full-screen source, such as a face camera over gameplay or a slide. Placement should avoid covering interface elements, captions and platform overlays.
+**Usage:** "Move the PiP to the top right, it's hiding the game's health bar."
+**Related:** OBS scene, facecam, split screen, safe area
+**Plain:** A small picture sits in a corner of a bigger one, so you see both at once.
+**Simple:** Like a postage stamp on an envelope, showing the presenter while the slides fill the rest.
+
+### stinger transition
+**Meaning:** A short animated video with transparency that wipes across the screen while the switcher cuts between sources underneath. The cut point has to be set to the moment the animation covers the whole frame.
+**Usage:** "The old scene flashes through, move the stinger's transition point later."
+**Related:** video transition, alpha channel, OBS scene, motion graphics
+**Plain:** A quick animation, often with a logo, flies across the screen to hide the switch between two views.
+**Simple:** A magician sweeps a cloth past, and when it's gone the scene behind has changed.
+
+### bug (channel logo)
+**Meaning:** In broadcasting, the small semi-transparent logo kept in a corner of the picture to identify the channel or stream. It is placed inside safe areas, and static bugs can contribute to screen burn-in.
+**Usage:** "Keep the bug clear of where the platform puts its own buttons."
+**Related:** downstream keyer, clean feed, safe area, lower third
+**Plain:** The little logo in the corner of a TV picture is called a bug. It tells you which channel you're watching.
+**Simple:** Like a maker's stamp in the corner of a plate, small and always there.
+
+### ticker (crawl)
+**Meaning:** A line of text scrolling horizontally along the bottom of the picture with headlines, scores or alerts, fed live from a graphics system. It must scroll slowly enough to read and survive small screens.
+**Usage:** "The ticker still shows last night's score, refresh the feed."
+**Related:** lower third, downstream keyer, bug, motion graphics
+**Plain:** The moving strip of news or scores that slides along the bottom of the screen.
+**Simple:** A paper ribbon of headlines pulled steadily past a window.
+
+### slow motion (high frame rate capture)
+**Meaning:** Recording at a higher frame rate than playback, so action is stretched in time, for example 120 fps played at 30 runs at quarter speed. It needs faster shutter speeds and more light, and usually loses live audio.
+**Usage:** "Shoot the pour at 120 so we can slow it down cleanly."
+**Related:** frame rate, exposure time, motion blur, frame interpolation
+**Plain:** The camera takes many more pictures each second, and showing them at normal pace makes the action look slow.
+**Simple:** A drop of water takes a blink to splash. With enough snapshots, you can watch it crown for several seconds.
+
+### time-lapse
+**Meaning:** Capturing frames at long intervals and playing them at normal frame rate, compressing hours into seconds. Fixed exposure and white balance help avoid flicker between frames.
+**Usage:** "Set the camera to one frame every ten seconds for the stage build time-lapse."
+**Related:** slow motion, frame rate, flicker, interval shooting
+**Plain:** One picture is taken every so often, and played together they make slow changes look fast.
+**Simple:** A flower opening over a whole day unfolds before your eyes in a few seconds.
+
+### SMPTE color bars
+**Meaning:** A standard test image of colored and gray bars defined by SMPTE, the Society of Motion Picture and Television Engineers. Used with test tone, it verifies that levels and colors survive a signal chain and helps adjust monitors.
+**Usage:** "Send bars and tone down the link before the show so the far end can line up."
+**Related:** test pattern, waveform monitor, color correction, broadcast quality
+**Plain:** The striped color screen TV crews use to check that equipment shows colors and brightness correctly.
+**Simple:** Like a printer test page: if a stripe looks wrong, something on the way needs adjusting.
+
+### slate (holding slate, standby screen)
+**Meaning:** A still image or loop shown when the live program is not yet on, paused or lost. Encoders and packagers can insert it automatically on signal loss so viewers don't see a dead player.
+**Usage:** "If the venue feed drops, the packager should switch to the slate."
+**Related:** failover, no signal, ingest, ad insertion
+**Plain:** A waiting picture, such as "starting soon", shown when there's nothing live to show.
+**Simple:** The sign hung on a shop door saying "back in five minutes" instead of leaving people puzzled.
+
+### test pattern (test signal)
+**Meaning:** A generated picture, tone or counter fed into a stream or signal chain to check connectivity, levels, sync and scaling without a real source. Moving elements reveal freezes, and flash-and-beep patterns reveal audio offset.
+**Usage:** "Push the FFmpeg test source to ingest first and see if the key works."
+**Related:** SMPTE color bars, lip sync, ingest, glass-to-glass latency
+**Plain:** An artificial picture or beep used to check that everything is connected before the real show.
+**Simple:** Saying "one, two, three" into a microphone before the speech starts.
+
+### MADI
+**Meaning:** Multichannel Audio Digital Interface, standardized as AES10, which carries many channels of digital audio, up to 64 at 48 kHz, over one coaxial or fiber link. It connects stage boxes, consoles and broadcast trucks.
+**Usage:** "One MADI fiber takes all the stage inputs to the truck."
+**Related:** AES3, audio over IP, outside broadcast, SFP and fiber in broadcast
+**Plain:** MADI sends dozens of sound channels down a single professional cable.
+**Simple:** Instead of a thick bundle of wires from the stage, one thin cable carries every microphone.
+
+### AES3 (AES/EBU)
+**Meaning:** A professional standard for carrying two channels of digital audio over one balanced cable, coax or optical link, with the clock embedded in the signal. It is a studio counterpart of consumer S/PDIF.
+**Usage:** "Feed the transmitter over AES3 so there's no extra conversion."
+**Related:** XLR, MADI, word clock, S/PDIF
+**Plain:** A professional way to pass stereo sound as numbers from one studio device to another.
+**Simple:** Handing over the sheet of exact figures instead of reading them aloud and having them retyped.
+
+### SFP and fiber in broadcast
+**Meaning:** SFP modules are small pluggable transceivers that let broadcast gear send SDI or IP video over optical fiber. Fiber covers long distances and is immune to electrical interference, but module type, wavelength and connectors must match.
+**Usage:** "The link is dark because one end has a single-mode SFP and we ran multimode."
+**Related:** SDI, SMPTE ST 2110, MADI, outside broadcast
+**Plain:** Small plug-in parts turn video signals into light, which travels long distances through thin glass cables.
+**Simple:** Flashing a flashlight down a very long glass tube, with a matching reader at the other end.
+
+### broadcast quality
+**Meaning:** Meeting a broadcaster's technical delivery requirements, such as resolution, frame rate, codec, legal video levels, loudness and captions. There is no single universal standard, so the buyer's specification decides.
+**Usage:** "'Broadcast quality' means nothing here, ask the channel for their delivery spec."
+**Related:** EBU R 128, quality control, legal levels, mezzanine file
+**Plain:** The file or feed is good enough, by written technical rules, for a TV channel to air it.
+**Simple:** Like a parcel that must fit the courier's size and weight limits before they'll take it.

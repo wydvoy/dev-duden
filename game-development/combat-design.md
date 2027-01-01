@@ -442,3 +442,367 @@ Terms for combat mechanics, damage, enemies and fighting-game vocabulary.
 **Related:** aim assist, hit detection, hitscan, weak point
 **Plain:** Shots that just miss are quietly nudged onto the target.
 **Simple:** Like a basketball hoop that shifts a finger's width so that your almost-good throw still drops in.
+
+### combat design
+**Meaning:** The part of game design that plans how fights work: the player's moves, enemy behavior, timing, damage and feedback. The goal is fights that are readable, fair and interesting to repeat.
+**Usage:** "Combat design wants a longer wind-up on that slam so players can react."
+**Related:** combat loop, enemy design, game feel, balance
+**Plain:** Deciding how fighting in a game should work and feel, from what the player can do to how enemies respond.
+**Simple:** Like choreographing a stage fight: every swing needs a cue, a response and a moment to breathe.
+
+### combat loop
+**Meaning:** The cycle a player repeats during a fight, typically read the enemy, move into position, attack, defend and recover or reposition. A good loop forces choices at each step and feeds resources back into the next.
+**Usage:** "The combat loop is just hold attack right now, there's no reason to ever back off."
+**Related:** core loop, combat design, recovery window, resource management
+**Plain:** The pattern of actions you go through again and again while fighting in a game.
+**Simple:** Tennis has one too: watch the ball, run there, hit, get back to the middle, and watch again.
+
+### melee combat
+**Meaning:** Close-range fighting with fists, swords or other hand weapons. Developers define each swing's reach and timing and check hits with hitboxes that are active only for certain animation frames.
+**Usage:** "Melee combat feels off because the hitbox turns on before the sword is even moving."
+**Related:** hitbox, active frames, hitstop, ranged combat
+**Plain:** Fighting up close, where you have to be near enough to touch your opponent with your weapon.
+**Simple:** A pillow fight: you only score if you're within arm's reach and swing at the right moment.
+
+### ranged combat (shooting)
+**Meaning:** Attacking from a distance with guns, bows or spells. It is held in check through ammunition, reload time, damage falloff, accuracy and cover, so keeping far away isn't always the best choice.
+**Usage:** "Ranged combat is too safe, give the archers less ammo or add rushing enemies."
+**Related:** hitscan, damage falloff, cover, melee combat
+**Plain:** Fighting from far away, where aim and supplies matter and there are limits so it doesn't get too easy.
+**Simple:** Throwing snowballs from behind a wall: safer than wrestling, but you keep having to stop and make new ones.
+
+### gunplay (gunfeel)
+**Meaning:** How aiming, firing and hitting with guns feels as a whole, shaped by recoil, fire rate, sound, animation, camera kick and hit reactions. Two weapons with identical damage can feel completely different.
+**Usage:** "The stats are fine, it's the gunplay that's weak: no punch in the sound and no hit reaction."
+**Related:** recoil, hit marker, game feel, aim assist
+**Plain:** How satisfying and responsive the shooting is in a game.
+**Simple:** Two staplers hold paper equally well, but the one with a solid clunk is nicer to use.
+
+### attack pattern
+**Meaning:** A recognizable set or sequence of enemy attacks with consistent timing and warnings. Players learn to read and answer it, and designers vary order or add feints so it doesn't become automatic.
+**Usage:** "The boss's attack pattern is too predictable after one try, shuffle the order a bit."
+**Related:** telegraphing, boss fight, recovery window, enemy design
+**Plain:** The habits of an enemy: which moves it makes and in what rhythm, so you can learn to dodge them.
+**Simple:** A skipping rope turned steadily: after a few rounds you know when to jump, until someone changes the speed.
+
+### boss phase transition
+**Meaning:** The point where a boss switches to new behavior, often when its health crosses a threshold. It usually changes attacks or the arena, and needs rules for leftover damage, ongoing effects and interrupted moves.
+**Usage:** "A big hit can skip the whole phase transition, so clamp the boss's health at the threshold."
+**Related:** boss fight, health threshold, invulnerable phase, checkpoint
+**Plain:** The moment a big enemy changes how it fights, often once you've hurt it enough.
+**Simple:** A board game that adds new rules halfway through, just when you thought you had figured it out.
+
+### invulnerable phase (immunity phase)
+**Meaning:** A stretch of a boss fight during which the boss takes no damage, for example while changing form or until players complete a task. It needs clear visual signals and something to do, or it feels like waiting.
+**Usage:** "During the immunity phase, have the players break the crystals so they aren't just standing around."
+**Related:** boss phase transition, invincibility frames, boss fight, downtime
+**Plain:** A time when attacking the boss does nothing, so players have to focus on something else.
+**Simple:** A goalkeeper can't be scored on during the half-time break. You rest, regroup and wait for play to resume.
+
+### enemy design
+**Meaning:** Deciding each enemy's behavior, look, sound and role so it asks something particular of the player, such as closing distance, dodging or choosing a target. The silhouette and animations should communicate the threat early.
+**Usage:** "Good enemy design here means you can tell the bomber from the grunt by silhouette alone."
+**Related:** telegraphing, silhouette, enemy variety, AI behavior
+**Plain:** Inventing the opponents: what they look like, what they do and what the player has to do about them.
+**Simple:** Casting villains for a play: each one should be recognized at a glance and cause a different kind of trouble.
+
+### enemy variety
+**Meaning:** Having enemies that differ in how they must be fought, through movement, range, defense or priority, and not only in color or health. Variety keeps fights fresh, while too many types at once makes them hard to read.
+**Usage:** "We have twelve skins but three behaviors, that's not real enemy variety."
+**Related:** enemy design, enemy composition, reskin, pacing
+**Plain:** Having different kinds of opponents that make you change your tactics.
+**Simple:** A quiz with only math questions gets dull fast. Mixing in music and geography keeps you on your toes.
+
+### enemy composition (encounter mix)
+**Meaning:** The choice of which enemy types and how many appear together in a fight. Combinations create problems a single type doesn't, such as a shield bearer protecting archers while fast enemies flank.
+**Usage:** "That encounter mix is brutal, the healer hides behind two shield guys."
+**Related:** encounter design, enemy variety, target priority, spawn wave timing
+**Plain:** The lineup of opponents you face at once, chosen so they support each other.
+**Simple:** A band with drums, bass and singer sounds very different from three drummers. The combination makes the effect.
+
+### elite modifiers (enemy affixes)
+**Meaning:** Extra traits attached to ordinary enemies, such as shields, fire trails or faster attacks, often combined at random. They give familiar enemies new challenges and better rewards without building new models.
+**Usage:** "Some affix combos are unfair, block teleporting and frozen from rolling together."
+**Related:** affix, procedural generation, loot, enemy variety
+**Plain:** Special powers given to a regular enemy to make it tougher and worth more when you beat it.
+**Simple:** The usual neighborhood cat, but today on roller skates. Same cat, new problem.
+
+### bullet sponge (damage sponge)
+**Meaning:** An enemy that soaks up a huge amount of damage without adding any new challenge. The fight gets longer but not harder, so designers add weak points, changing behavior or lower health instead.
+**Usage:** "Hard mode just turns every soldier into a bullet sponge, that isn't difficulty."
+**Related:** time to kill, difficulty, weak point, balance
+**Plain:** An opponent that takes forever to beat, even though fighting it is easy and dull.
+**Simple:** Digging a hole with a teaspoon: nothing about it is tricky, it just goes on and on.
+
+### trash mobs (trash pack)
+**Meaning:** Weak, ordinary enemies that fill the space between important fights, especially in dungeons and raids. They set pacing, let players use their abilities and drop minor rewards, but too many feel like padding.
+**Usage:** "There's ten minutes of trash before the first boss, players are going to skip it."
+**Related:** mob, boss fight, pacing, respawn
+**Plain:** The small fry you fight on the way to the big enemy.
+**Simple:** The warm-up bands before the main act: fine in a short dose, tiring if there are eight of them.
+
+### recovery window (punish window)
+**Meaning:** The time after an attack when the attacker can't yet block, move or act again. Designers lengthen it for powerful moves so that missing them gives the opponent a fair chance to hit back.
+**Usage:** "The boss has no punish window after the spin, so when am I supposed to attack?"
+**Related:** recovery frames, whiff punish, startup frames, attack pattern
+**Plain:** A short moment right after an attack when the attacker is still busy and can be hit.
+**Simple:** After a big swing of a heavy hammer, you need a second to lift it again. That second is your opponent's chance.
+
+### whiff punish
+**Meaning:** Hitting an opponent during the recovery of an attack that missed. It rewards good spacing: players stand just out of range, let the swing pass and strike before the opponent can act again.
+**Usage:** "Stop throwing out that heavy kick at range, you keep getting whiff punished."
+**Related:** recovery window, spacing, footsies, counter hit
+**Plain:** Your opponent swings and hits only air, and you strike while they're still off balance.
+**Simple:** Someone reaches for the last cookie and misses the jar. You grab it while their arm is still in the wrong place.
+
+### combo breaker (burst escape)
+**Meaning:** A defensive move that lets a player interrupt the opponent's combo, usually limited by a meter or cooldown. Because it is scarce, attackers can try to bait it and punish a wasted one.
+**Usage:** "Save your burst, if you use the combo breaker on the first string you've got nothing left."
+**Related:** combo, hitstun, burst meter, baiting
+**Plain:** An emergency escape button for when someone is hitting you again and again, which you can't use often.
+**Simple:** A fire extinguisher behind glass: it gets you out of trouble once, and then you're without it for a while.
+
+### damage scaling (combo scaling)
+**Meaning:** Reducing the damage of each further hit in a combo. It stops one opening from removing most of a health bar while still rewarding longer combos with somewhat more damage.
+**Usage:** "Damage scaling isn't kicking in after the wall bounce, that combo does 70 percent."
+**Related:** combo, proration, balance, infinite prevention
+**Plain:** The longer a chain of hits goes on, the less each new hit hurts.
+**Simple:** Each extra slice of pizza at one sitting satisfies you a little less than the one before.
+
+### infinite prevention (hitstun decay)
+**Meaning:** Rules that stop a combo from repeating forever, such as shortening hitstun with each hit, pushing the target farther away or limiting how often a move can be used in one combo.
+**Usage:** "We found a loop with the jab, so hitstun decay has to kick in sooner."
+**Related:** hitstun, combo, damage scaling, training mode
+**Plain:** Safety rules so one player can't keep the other helpless without end.
+**Simple:** A bouncing ball rises a little less each time, so eventually it stops no matter how it started.
+
+### throw and throw tech (grab)
+**Meaning:** A throw is a close-range attack that can't be blocked, used against players who only guard. A throw tech is the defender's escape, usually pressing the throw input within a short window.
+**Usage:** "They block everything, so walk up and throw until they start teching."
+**Related:** block, mix-up, reaction window, frame data
+**Plain:** A grab that goes straight through a defense, and the quick button press that breaks free of it.
+**Simple:** In tag, hiding behind a shield doesn't help if someone can grab your sleeve, unless you pull away at once.
+
+### counter hit
+**Meaning:** A hit that lands while the target is in the middle of their own attack. Fighting and action games often reward it with extra damage or longer stun, which opens combos that wouldn't otherwise connect.
+**Usage:** "On counter hit that poke confirms into the full combo."
+**Related:** startup frames, hitstun, whiff punish, priority
+**Plain:** Catching an opponent just as they try to attack you, which hurts them more than usual.
+**Simple:** Walking into a door hurts. Running into one that someone is swinging toward you hurts much more.
+
+### chip damage
+**Meaning:** A small amount of damage that gets through even when an attack is blocked. It pressures a defender who only blocks, and games differ in whether it can deliver the final blow.
+**Usage:** "They finished me with chip damage while I was holding block."
+**Related:** block, guard break, parry, health bar
+**Plain:** You defend yourself, but a little of the hit still hurts.
+**Simple:** An umbrella keeps most of the rain off, yet your shoes still get wetter the longer you stand out there.
+
+### comeback rage (low-health boost)
+**Meaning:** A bonus that switches on when a character's health is low, such as more damage or a special move. It keeps close matches tense, but if too strong it punishes the player who was winning.
+**Usage:** "Rage mode hits so hard that being ahead feels like a disadvantage."
+**Related:** comeback mechanic, rubber banding, super meter, balance
+**Plain:** A character gets a power boost when they're nearly beaten, giving them a chance to turn things around.
+**Simple:** A runner finds a burst of energy when the finish line is near and they are still behind.
+
+### immunity and resistance
+**Meaning:** Resistance reduces damage or effects of a certain type, while immunity blocks them completely. Players need to see which applies, and designers avoid immunities that make a whole character build useless.
+**Usage:** "Making the final boss immune to fire will ruin every fire mage."
+**Related:** damage type, weakness, status effect, build
+**Plain:** Some enemies are hurt less by certain attacks, and some aren't hurt by them at all.
+**Simple:** A raincoat helps against the wet, though some still gets in. Inside a submarine you stay completely dry.
+
+### crowd control diminishing returns (CC immunity)
+**Meaning:** A rule that shortens each repeated stun, slow or similar control effect on the same target within a time span, often ending in brief immunity. It keeps players from being locked down indefinitely.
+**Usage:** "That third stun barely did anything because diminishing returns already kicked in."
+**Related:** crowd control, stun, cooldown, tenacity
+**Plain:** The more often you freeze the same opponent in a row, the shorter it lasts, until it stops working for a while.
+**Simple:** A loud shout makes you freeze the first time. By the third, you barely look up.
+
+### cleanse and dispel
+**Meaning:** Abilities that remove effects from a target. Cleanse usually strips harmful effects such as poison or stun from an ally, and dispel often removes helpful buffs from an enemy, though games define the words differently.
+**Usage:** "Keep your cleanse for the silence, don't waste it on a tiny slow."
+**Related:** status effect, debuff, buff, support role
+**Plain:** Moves that wash off bad effects from a friend or strip good ones from an opponent.
+**Simple:** Wiping mud off your teammate's glasses helps them. Taking the ladder away from a rival undoes their advantage.
+
+### knockdown
+**Meaning:** A hit reaction that puts a character on the ground, taking away control for a moment. Games decide how long they stay down, whether they can be hit there and how they can get up.
+**Usage:** "After the knockdown give them a short get-up invulnerability, or it's a free second hit."
+**Related:** wake-up, hit reaction, invulnerable reversal, recovery
+**Plain:** An attack knocks someone off their feet, and they need a moment to stand up again.
+**Simple:** Slipping on ice: for a second all you can do is pick yourself up.
+
+### displacement (push and pull abilities)
+**Meaning:** Abilities that move a target against their will, such as knockbacks, hooks and pulls. They break formations or drag enemies into hazards, and need rules for walls, ledges and heavy targets.
+**Usage:** "The hook pulls enemies through the fence, displacement needs a line of sight check."
+**Related:** knockback, crowd control, environmental hazard, combat positioning
+**Plain:** Attacks that shove or drag characters to another spot.
+**Simple:** Pulling a friend by the backpack away from the snack table, or nudging them straight into a puddle.
+
+### attack shapes (line, cone, circle)
+**Meaning:** The geometric areas an ability can hit, such as a straight line, a widening cone, a circle or a ring. Each rewards a different dodge, and the shown shape should match the actual hit check.
+**Usage:** "Make the breath attack a cone so players learn to get behind the dragon."
+**Related:** area of effect, hitbox, telegraph decal, telegraphing
+**Plain:** The outline of the area an attack covers, which tells you which way to run.
+**Simple:** A garden hose sprays a line or a fan, and a sprinkler soaks a ring. You stand somewhere different to stay dry.
+
+### safe spot
+**Meaning:** A position where a particular attack can't hurt the player. Designers place some on purpose as the answer to an attack, while unintended ones let players defeat enemies without any risk.
+**Usage:** "There's a safe spot behind that pillar where the boss can never reach you."
+**Related:** exploit, pathfinding, attack shapes, cheese strategy
+**Plain:** A place where you can stand and an attack won't reach you.
+**Simple:** In a game of dodgeball, the corner the thrower can't see into. Great if planned, unfair if it was an accident.
+
+### tankbuster
+**Meaning:** A very heavy single hit aimed at the tank, usually telegraphed, that must be answered with a defensive cooldown, a tank swap or extra healing. It tests timing and coordination between tank and healer.
+**Usage:** "Tankbuster in five seconds, use your big cooldown now."
+**Related:** tank, defensive cooldown, healer, raid
+**Plain:** A huge blow against the team member whose job is taking hits, which they have to prepare for.
+**Simple:** A catcher braces and puts on extra padding when they know a very fast pitch is coming.
+
+### stack and spread mechanics
+**Meaning:** Raid attacks that dictate positioning. In a stack, players gather so the damage is divided among them, and in a spread, they move apart so each one's blast doesn't hit others.
+**Usage:** "Stack on the healer for the first mark, then spread out for the lightning."
+**Related:** raid, area of effect, combat positioning, telegraph decal
+**Plain:** Sometimes the team has to huddle together to share a hit, and sometimes scatter so they don't hurt each other.
+**Simple:** People carry a heavy sofa close together, but spread out when everyone swings an umbrella.
+
+### DPS check (damage check)
+**Meaning:** A fight requirement that the group deals enough damage within a time limit, or it fails or faces a much harder phase. DPS means damage per second, and the check tests gear and execution.
+**Usage:** "We wipe at two percent every time, it's a tight DPS check."
+**Related:** enrage timer, damage per second, raid, boss fight
+**Plain:** A test of whether the players can hurt the enemy fast enough before time runs out.
+**Simple:** Bailing out a leaking boat: you must scoop faster than the water comes in, or it sinks.
+
+### pulling (pull)
+**Meaning:** Deliberately drawing enemies into a fight, usually by attacking or getting close, and also the word for one boss attempt. Players control how many enemies they pull and where they fight them.
+**Usage:** "Pull them back around the corner so the caster has to follow."
+**Related:** aggro, tank, trash mobs, line of sight
+**Plain:** Starting a fight on purpose by getting an enemy's attention, ideally only as many as you can handle.
+**Simple:** Calling one goose over to you instead of walking into the middle of the whole flock.
+
+### battle resurrection (combat revive)
+**Meaning:** An ability that brings a dead ally back while the fight is still going, typically limited by charges or cooldowns. It lets a group recover from one mistake without removing the cost of dying.
+**Usage:** "Save the battle res for a tank or healer."
+**Related:** revive, cooldown, raid, downed state
+**Plain:** A rare power to bring a fallen teammate back in the middle of a fight.
+**Simple:** A spare tire in the trunk: it gets you going after one flat, but you can't count on a second.
+
+### engagement distance
+**Meaning:** The range at which fights usually begin or take place, shaped by map sightlines, weapon effectiveness and movement. Level and weapon designers tune it together so no single weapon type always wins.
+**Usage:** "The map is all long sightlines, so nobody gets to use shotguns at their engagement distance."
+**Related:** damage falloff, sightline, level design, weapon balance
+**Plain:** How far apart players typically are when they start fighting.
+**Simple:** Talking works across a table, shouting across a field. Which voice is useful depends on how far apart you stand.
+
+### forgiving hitboxes (generous hitbox)
+**Meaning:** Hit areas adjusted in the player's favor, for example making the player's attacks slightly larger than the weapon or their own vulnerable area smaller than the sprite. Near misses then feel fair.
+**Usage:** "Shrink the ship's hitbox to the cockpit, the forgiving version feels much better."
+**Related:** hitbox, hurtbox, coyote time, game feel
+**Plain:** The game quietly gives you the benefit of the doubt when it's close.
+**Simple:** A basketball hoop made a touch wider than it looks: you feel skilled, and nobody notices.
+
+### burst firing (tap firing)
+**Meaning:** Firing an automatic weapon in short groups or single taps instead of holding the trigger, so recoil and spread can settle between shots. It is the usual way to stay accurate at longer range.
+**Usage:** "At that range tap fire, spraying won't hit anything."
+**Related:** recoil pattern, bullet spread, spray control, first-shot accuracy
+**Plain:** Shooting a few quick shots with small pauses, which keeps your aim steadier than firing nonstop.
+**Simple:** Pouring from a full jug in short tips spills less than one long splash.
+
+### first-shot accuracy
+**Meaning:** A rule or weapon stat where the first bullet, fired while steady, goes exactly or nearly where the crosshair points, with spread growing on later shots. It rewards precise, patient aiming.
+**Usage:** "The rifle needs first-shot accuracy, otherwise headshots at range feel random."
+**Related:** bullet spread, recoil, burst firing, crosshair
+**Plain:** Your first shot goes where you aim, and the ones after it scatter more.
+**Simple:** The first stroke with a freshly sharpened pencil is crisp. Keep scribbling fast and the lines wander.
+
+### aim punch (flinch when shot)
+**Meaning:** A jolt to a player's view or aim when they take damage, which makes returning fire harder. Games use it to reward whoever hits first, and armor or perks may reduce it.
+**Usage:** "Aim punch is so strong that whoever shoots second can't hit anything."
+**Related:** screen shake, flinch, time to kill, recoil
+**Plain:** When you get hit, your view jerks and it becomes harder to aim back.
+**Simple:** Try threading a needle while someone keeps bumping your elbow.
+
+### trade (trading hits, trade kill)
+**Meaning:** Both sides damaging or eliminating each other at about the same time. In team shooters it also means a teammate immediately killing whoever just got your ally, which keeps numbers even.
+**Usage:** "Stay close to the entry player so you can trade if they go down."
+**Related:** counter hit, crossfire, team composition, refragging
+**Plain:** You hit them and they hit you, or your team loses one player and takes one right back.
+**Simple:** In chess, swapping your knight for their knight: both lose something, and the count stays level.
+
+### off-screen attack warning
+**Meaning:** A cue that tells the player about threats outside the camera view, such as edge arrows, damage direction markers, sound or limiting off-screen enemies from attacking. It keeps hits from feeling unfair.
+**Usage:** "Add an off-screen warning for the archers, players keep getting shot from nowhere."
+**Related:** damage indicator, spatial audio, game camera, telegraphing
+**Plain:** A signal that someone you can't see on the screen is about to attack.
+**Simple:** A car's blind spot light blinks to tell you about something you aren't looking at.
+
+### glory kill (finisher reward)
+**Meaning:** A short, dramatic finishing move on a weakened enemy that rewards the player with health, ammunition or other resources. It pushes players to stay aggressive, and must be quick enough not to break the flow.
+**Usage:** "Drop ammo on glory kills so players charge in instead of hiding when they run dry."
+**Related:** finisher, combat loop, resource drop, animation lock
+**Plain:** A flashy final blow that also gives you something back, such as health.
+**Simple:** Clearing your last plate at a buffet earns a free refill, so you're glad to go for it.
+
+### ammo types
+**Meaning:** Different kinds of ammunition for weapons, such as armor-piercing, incendiary or stun rounds. Each should have a clear use and a cost, so players choose according to the enemy and the situation.
+**Usage:** "Nobody switches ammo types because the standard round is good against everything."
+**Related:** damage type, armor, inventory, resistance
+**Plain:** Different bullets or arrows with different effects, so you pick the right one for the opponent.
+**Simple:** A toolbox holds screws, nails and hooks. You could force one to do everything, but the right one works better.
+
+### stealth takedown (silent kill)
+**Meaning:** An action that removes an unaware enemy quietly, usually from behind or above, without alerting others. It depends on the detection system and often plays a locked-in animation, and bodies may still be discovered.
+**Usage:** "The takedown prompt shows up even when the guard is looking at you."
+**Related:** stealth, line of sight, alert state, detection
+**Plain:** Sneaking up and knocking out a guard so quietly that no one else notices.
+**Simple:** Like taking the ringing phone off the hook before it wakes the house: you have to reach it unnoticed.
+
+### non-lethal option (pacifist run)
+**Meaning:** Ways to get past enemies without killing them, such as sneaking, knocking out or talking. A pacifist run is a playthrough that uses none of the lethal methods, whether the game supports it or players impose it themselves.
+**Usage:** "The second boss has no non-lethal option, which breaks the pacifist run."
+**Related:** stealth takedown, challenge run, player choice, achievement
+**Plain:** Being able to finish the game without killing anyone.
+**Simple:** Getting past a sleeping dog by tiptoeing or offering a treat instead of fighting it.
+
+### combat positioning
+**Meaning:** Where fighters stand relative to each other, cover, height and hazards, and how that changes what they can do. Games reward it through flanking bonuses, back attacks, range rules and blocked sightlines.
+**Usage:** "Positioning doesn't matter right now because every enemy can hit you from anywhere."
+**Related:** flanking, cover, high ground, zoning
+**Plain:** Choosing a good place to stand in a fight, which can matter as much as the weapon you use.
+**Simple:** In a pillow fight, whoever stands on the bed with their back to the wall has an easier time.
+
+### team composition (team comp)
+**Meaning:** The mix of roles or characters a team brings, such as tank, damage and support. Players pick comps for synergy and to counter opponents, and designers watch for one comp dominating.
+**Usage:** "Our comp has no healer, we'll lose every long fight."
+**Related:** role, synergy, counter pick, meta
+**Plain:** Which kinds of characters are on the team and how well they work together.
+**Simple:** A moving crew needs someone to lift, someone to drive and someone to plan. Three drivers get no boxes moved.
+
+### zoning (keep-away)
+**Meaning:** Using long-range attacks and well-placed moves to control space so the opponent struggles to get close. It needs gaps or movement options, or the other player feels they can't play.
+**Usage:** "Zoning is oppressive, there's no gap between the fireballs to jump in."
+**Related:** projectile, spacing, combat positioning, footsies
+**Plain:** Keeping your opponent at arm's length by attacking the space between you.
+**Simple:** Someone with a water hose doesn't need to get close. You have to find a moment to run past the spray.
+
+### invulnerable reversal (wake-up attack)
+**Meaning:** A move that is briefly invulnerable at its start, often used while getting up to beat an opponent's pressure. It usually has long recovery, so a blocked or baited one gets punished.
+**Usage:** "They always wake up with a reversal, just block and punish."
+**Related:** invincibility frames, knockdown, recovery window, mix-up
+**Plain:** A risky counterattack that can't be stopped at first, but leaves you open if the opponent expects it.
+**Simple:** Flinging a door open to scare off whoever is leaning on it. If they stepped back, you stumble out into the hall.
+
+### spawn wave timing (reinforcements)
+**Meaning:** Deciding when additional enemies join a fight, triggered by time, remaining enemies, boss health or position. It controls intensity and breathing room, and poor timing either overwhelms players or leaves them waiting.
+**Usage:** "Send the next wave when two enemies are left, not on a fixed timer."
+**Related:** encounter design, spawn point, pacing, enemy composition
+**Plain:** Choosing the moment when more opponents show up during a fight.
+**Simple:** A good waiter brings the next course as you finish, not while your plate is still full or an hour later.
+
+### aim training (flick and tracking aim)
+**Meaning:** Practicing the two basic aiming skills: flicking, a fast snap onto a target, and tracking, keeping the crosshair on a moving one. Aim trainers and practice ranges measure accuracy and time for each.
+**Usage:** "Their flicks are great but their tracking is weak, so put them on moving targets."
+**Related:** mouse sensitivity, practice range, reaction time, crosshair
+**Plain:** Exercises for aiming better, either by jumping quickly to a target or by following one as it moves.
+**Simple:** Popping bubbles means quick jabs. Keeping a flashlight beam on a moving moth means smooth following.

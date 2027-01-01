@@ -417,3 +417,94 @@
 **Related:** intent, solver, chain abstraction, liquidity fragmentation
 **Plain:** A common order form for moving or swapping assets between chains. Different companies can compete to fulfil it.
 **Simple:** One standard job slip on a noticeboard that any handyman in town can read and accept.
+
+### EVM equivalence vs EVM compatibility
+**Meaning:** EVM equivalence means a chain behaves like Ethereum down to opcodes, gas and tooling assumptions, so existing bytecode runs unchanged. EVM compatibility is looser: Solidity code mostly works, but some behavior or compilation differs.
+**Usage:** "It's only EVM compatible, not equivalent, so rerun the gas and deployment tests there."
+**Related:** EVM-compatible chain (EVM chain), zkEVM (zero-knowledge EVM), PUSH0 opcode, rollup
+**Plain:** The EVM, or Ethereum Virtual Machine, runs Ethereum apps. Some chains copy it exactly, others only closely enough for most apps.
+**Simple:** One phone charger fits like the original in every way. A cheaper one works too, but not with fast charging.
+
+### batcher (batch submitter)
+**Meaning:** The rollup service that collects ordered L2 transactions, compresses them and posts them to L1 as calldata or blobs. If it stops, L2 blocks may keep appearing but are not yet secured by L1.
+**Usage:** "The batcher ran out of ETH for gas, so nothing has been posted to L1 for an hour."
+**Related:** sequencer, batch / batch commitment, L1 data fee, blob (EIP-4844 blob)
+**Plain:** It is the program that bundles many transactions from a cheaper side network and files them on the main blockchain.
+**Simple:** A clerk collects a day's receipts, packs them into one envelope and mails it to head office.
+
+### L1 data fee
+**Meaning:** The part of a rollup transaction fee that covers publishing its data to Ethereum. It depends on the transaction's compressed size and L1 calldata or blob prices, and is charged in addition to L2 execution gas.
+**Usage:** "Execution is cheap here, almost the whole fee is the L1 data fee because of that huge calldata."
+**Related:** batcher (batch submitter), blob base fee (blob gas price), compression (rollup data compression), gas
+**Plain:** On a side network you also pay a share of the cost of saving your transaction on the main blockchain.
+**Simple:** An online order with a low item price plus a shipping charge that depends on how big your parcel is.
+
+### compression (rollup data compression)
+**Meaning:** Shrinking transaction batches before posting them to L1, using general compression and compact encodings such as replacing repeated addresses with indexes. Less posted data means lower fees for rollup users.
+**Usage:** "Better compression on the batches cut our L1 costs without changing a single contract."
+**Related:** batcher (batch submitter), L1 data fee, blob transaction (EIP-4844), calldata
+**Plain:** The network squeezes transaction records into less space before storing them on the main chain, which makes each one cheaper.
+**Simple:** Vacuum bags let you fit more clothes in one suitcase, so the baggage fee per shirt goes down.
+
+### sequencer downtime (sequencer outage)
+**Meaning:** A period when a rollup's sequencer stops accepting or ordering transactions, so L2 activity stalls. Funds stay recorded, and rollups with forced inclusion let users submit transactions through L1 after a delay.
+**Usage:** "During the sequencer outage oracle prices froze, so the lending app should wait a grace period before liquidating."
+**Related:** sequencer, forced inclusion (censorship escape hatch), sequencer decentralization, liveness
+**Plain:** The single service that lines up transactions on a side network goes offline, and apps there stop responding for a while.
+**Simple:** The only ticket window closes. Your money is safe, but you queue or use the slow counter at head office.
+
+### data availability committee (DAC)
+**Meaning:** A named group of parties that stores a chain's transaction data off chain and signs that it is available. Users trust that enough members will serve the data, which is cheaper than posting it to L1 but weaker.
+**Usage:** "It's a validium with a seven-member DAC, so check how many signatures the contract requires."
+**Related:** validium, data availability (DA), DA layer (data availability layer), volition
+**Plain:** A few known organizations promise to keep the records and hand them out on request, in place of the main blockchain.
+**Simple:** Several trusted neighbors each keep a copy of your spare key and promise to answer the door when you need it.
+
+### security council
+**Meaning:** A group of signers, usually acting through a multisig, that can upgrade or pause a rollup's contracts in emergencies, such as a bug in the proof system. Its power and signing threshold are a trust assumption users should check.
+**Usage:** "The security council can upgrade instantly, so the fraud proofs aren't the last word yet."
+**Related:** rollup stages (Stage 0, Stage 1, Stage 2), multisig (multi-signature), timelock (governance delay), emergency pause (guardian, pause guardian)
+**Plain:** A small trusted committee that can step in and change or freeze the system if something goes badly wrong.
+**Simple:** Building managers hold a master key for emergencies. That helps in a flood, but you must trust who holds it.
+
+### bridged token vs native token (USDC.e)
+**Meaning:** A bridged token is a representation minted by a bridge against funds locked on another chain, while a natively issued one comes from the asset's issuer on that chain. USDC.e commonly labels bridged USDC, which is a separate contract from native USDC.
+**Usage:** "The pool uses USDC.e, but the user is holding native USDC, so the swap needs an extra hop."
+**Related:** canonical bridge (native bridge), lock-and-mint (lock-mint), wrapped token (token representation), CCTP (Cross-Chain Transfer Protocol)
+**Plain:** Two coins can look alike but come from different sources: one is a stand-in made by a transfer service, the other comes from the issuer.
+**Simple:** A voucher for a brand's gift card, handed out by a reseller, is not the same as the card the brand itself sells.
+
+### wrong network error
+**Meaning:** The state where a wallet is connected to a different chain than the app requires, so contract reads or transactions would fail or hit the wrong addresses. Apps compare chain IDs and prompt the user to switch.
+**Usage:** "Users keep hitting the wrong network error, show a switch button instead of just a red banner."
+**Related:** chain ID (EIP-155), add network (wallet_addEthereumChain), connect wallet (wallet connection), EIP-1193 provider (window.ethereum)
+**Plain:** Your wallet is set to one blockchain while the website expects another. Switching the setting usually fixes it.
+**Simple:** Trying to use a transit card from one city on another city's buses.
+
+### rollup-as-a-service (RaaS)
+**Meaning:** A provider that deploys and runs a rollup for a project, typically covering the sequencer, batcher, bridge contracts and explorer on an existing rollup framework. The client trades control and independence for faster setup.
+**Usage:** "We went with a RaaS provider, but we need to know who holds the upgrade keys."
+**Related:** rollup, OP Stack (Optimism rollup framework), appchain (application-specific chain), sequencer
+**Plain:** RaaS, short for rollup-as-a-service, means paying a company to set up and run your own side network for you.
+**Simple:** Renting a fully staffed food truck instead of buying one and learning to keep the engine running.
+
+### interactive fraud proof (bisection game)
+**Meaning:** A dispute protocol where challenger and proposer repeatedly halve a disputed computation until they reach a single step. Only that step is then executed on L1 to decide who was wrong, and the loser forfeits a bond.
+**Usage:** "The bisection game narrows millions of instructions down to one, so L1 barely has to compute anything."
+**Related:** fraud proof, optimistic rollup, challenge period (dispute window), output root proposer (state proposer)
+**Plain:** Two sides who disagree about a long calculation keep cutting it in half until they find the exact step in question, which a judge checks.
+**Simple:** Two people disagree about a long sum. They compare halfway totals again and again until one single addition is left to check.
+
+### ZK proving cost (proof generation time)
+**Meaning:** The hardware, money and time needed to generate validity proofs for batches of transactions. It affects L2 fees and how quickly state finalizes on L1, and is far higher than the cost of verifying the proof.
+**Usage:** "Proving cost dominates our bill at low traffic, so we batch longer and accept slower finality."
+**Related:** validity proof, ZK-rollup, GPU proving (proof acceleration), recursive proof and proof aggregation (proof recursion, folding)
+**Plain:** Producing a mathematical proof that transactions were handled correctly takes a lot of computing, which users partly pay for.
+**Simple:** Writing out a full audited report takes days, while a reviewer can check its signature page in a minute.
+
+### output root proposer (state proposer)
+**Meaning:** The rollup role that periodically submits a commitment to L2 state, called an output root, to a contract on L1. Withdrawals are proven against it, and in optimistic rollups it can be challenged before it counts.
+**Usage:** "Withdrawals can't be proven yet because the proposer hasn't posted an output root past that block."
+**Related:** state root, challenge period (dispute window), exit / withdrawal (L2 to L1), batcher (batch submitter)
+**Plain:** It is the participant that regularly reports to the main blockchain a fingerprint of the side network's current balances.
+**Simple:** A branch manager sends head office a signed closing balance each evening, which auditors can dispute for a while.

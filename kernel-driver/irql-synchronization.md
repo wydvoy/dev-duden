@@ -375,3 +375,80 @@
 **Related:** DPC (Deferred Procedure Call), DISPATCH_LEVEL, PASSIVE_LEVEL, DPC_WATCHDOG_VIOLATION
 **Plain:** A Windows way to postpone driver work so it runs in a high-priority helper thread instead of blocking everything else.
 **Simple:** Instead of stopping the whole kitchen to wash dishes, you hand them to a fast helper who works alongside.
+
+### lock contention
+**Meaning:** Delay caused when several CPUs want the same driver lock at once. With spinlocks the waiters burn processor time, and on busy interrupt paths throughput can stop scaling with more cores. Shorter critical sections and per-CPU or per-queue data reduce it.
+**Usage:** "perf shows half the time spinning on our queue lock, that's pure contention."
+**Related:** lock granularity (coarse, fine-grained), MESI protocol, per-CPU data
+**Plain:** Several processor cores keep waiting in line for the same lock, so adding more of them hardly helps.
+**Simple:** One narrow bridge for all lanes of traffic: more cars only make a longer queue.
+
+### lock granularity (coarse, fine-grained)
+**Meaning:** How much data one lock protects. A coarse lock guards the whole device and is easy to get right but serializes everything. Fine-grained locks per queue or object allow more parallel work at the price of ordering rules and deadlock risk.
+**Usage:** "Start with one coarse lock per device and split it only when profiling says so."
+**Related:** lock contention, lock ordering, spinlock
+**Plain:** Whether you lock a whole thing or only the small part you need. Smaller locks allow more at once but are harder to manage.
+**Simple:** One key for the entire gym, or a separate key for every locker.
+
+### deadlock by self-recursion (recursive spinlock)
+**Meaning:** A CPU trying to acquire a spinlock it already holds, through a nested call or an interrupt handler that takes the same lock. Ordinary kernel spinlocks are not recursive, so it spins forever. Interrupt-safe lock variants prevent the interrupt case.
+**Usage:** "The ISR takes the same lock as the write path, so use the irqsave variant or we self-deadlock."
+**Related:** KeAcquireSpinLock and KeReleaseSpinLock, reentrancy, interrupt masking (interrupt enable bit)
+**Plain:** A processor waits for a lock that it is holding itself, so the wait never ends.
+**Simple:** Waiting outside a single restroom for the occupant to leave, while the occupant's key is in your own pocket.
+
+### livelock
+**Meaning:** A state where CPUs or drivers keep executing but make no useful progress, such as a receive path that is interrupted so often it never processes packets, or two sides that repeatedly back off and retry in step. Polling with budgets is a common cure.
+**Usage:** "Under flood the box livelocks in interrupts, switch to NAPI polling with a budget."
+**Related:** interrupt storm, starvation (CPU starvation), polling vs interrupts, NAPI
+**Plain:** Everything is busy but nothing gets done, because each reaction just triggers another.
+**Simple:** Answering a phone that rings again the moment you hang up, so you never write down a single message.
+
+### IRQL mismatch (sleeping at DISPATCH_LEVEL)
+**Meaning:** Calling a function that may wait, or touching pageable memory, while running at DISPATCH_LEVEL or above, where the scheduler cannot switch threads. It ends in a bugcheck, sometimes only when memory happens to be paged out.
+**Usage:** "We wait on an event while holding a spinlock, that's a sleep at DISPATCH_LEVEL."
+**Related:** IRQL, paged vs nonpaged memory, Driver Verifier, blocking call in a driver
+**Plain:** A driver tries to pause and wait at a moment when Windows strictly forbids pausing.
+**Simple:** A goalkeeper who sits down for a coffee during a penalty kick.
+
+### CLOCK_LEVEL and IPI_LEVEL
+**Meaning:** Very high Windows interrupt request levels used by the system itself. The clock interrupt runs at CLOCK_LEVEL, and interprocessor interrupts at IPI_LEVEL, above device interrupts. Drivers rarely run there, but code that holds a CPU high too long disturbs timing and other processors.
+**Usage:** "The broadcast callback runs at IPI_LEVEL, so keep it tiny and touch only nonpaged memory."
+**Related:** IRQL, IPI, DPC latency (audio dropouts)
+**Plain:** Two of the highest priority levels in Windows, reserved for the system clock and for processors signaling each other.
+**Simple:** The fire alarm and the emergency announcement: they interrupt nearly anything, so they had better be short.
+
+### acquire and release semantics
+**Meaning:** Ordering guarantees attached to taking and freeing a lock or to special loads and stores. Acquire keeps later accesses from moving before it, release keeps earlier ones from moving after it, so data written before a release is visible after the matching acquire.
+**Usage:** "Publish the index with a release store and read it with an acquire load."
+**Related:** memory ordering (weak ordering on ARM), memory barrier, producer and consumer index (head, tail)
+**Plain:** Rules that make sure work done before handing over is visible to whoever takes over.
+**Simple:** Finish writing the note before raising the flag, and whoever sees the flag reads the note only afterwards.
+
+### memory ordering (weak ordering on ARM)
+**Meaning:** The order in which one CPU's memory accesses become visible to other CPUs and devices. ARM may reorder far more than x86, so driver code without proper barriers or acquire and release operations can work on a PC and fail on ARM.
+**Usage:** "We see the ready flag before the data on ARM, we need a barrier between the two writes."
+**Related:** acquire and release semantics, AArch64, memory-mapped register access order
+**Plain:** Processors may let others see changes in a different order than they were made, unless told not to.
+**Simple:** You mail the "parcel is on its way" postcard after the parcel, but the postcard arrives first.
+
+### wait-wake race (lost wakeup)
+**Meaning:** A bug where a wakeup arrives after a thread checked a condition but before it went to sleep, so it sleeps although the event already happened. Wait helpers that recheck the condition, completions and events set up before the operation starts prevent it.
+**Usage:** "The interrupt fires before we reach the wait, use a completion so the signal isn't lost."
+**Related:** race condition (driver race), completion, blocking call in a driver
+**Plain:** The signal to wake up comes just before someone falls asleep, so they never hear it and sleep on.
+**Simple:** The doorbell rings while you're still walking to the couch to nap, and you then wait all day for the parcel.
+
+### KeAcquireSpinLock and KeReleaseSpinLock
+**Meaning:** The basic Windows kernel routines for spinlocks. Acquire raises the IRQL to DISPATCH_LEVEL, returns the previous level and spins until the lock is free, and release restores it. Data touched inside must be nonpaged, and interrupt service routines need different routines.
+**Usage:** "Keep the section between KeAcquireSpinLock and KeReleaseSpinLock short and free of waits."
+**Related:** spinlock, IRQL, paged vs nonpaged memory
+**Plain:** The two commands a Windows driver uses to grab a lock and to let it go again.
+**Simple:** Taking the only marker in a meeting, writing quickly while others hover, then putting it back.
+
+### draining (flush_work, KeFlushQueuedDpcs)
+**Meaning:** Waiting until already queued or running callbacks have finished, typically before freeing memory or unloading. It must follow stopping the source, otherwise new work keeps appearing. Draining while holding a lock the callback needs deadlocks.
+**Usage:** "Disable the interrupt, then drain the work items, and only then free the context."
+**Related:** work item, DPC, object lifetime, driver unload routine
+**Plain:** Before cleaning up, the driver waits for all tasks it had already scheduled to finish.
+**Simple:** A shop locks the entrance first, serves everyone still inside, and only then switches off the lights.

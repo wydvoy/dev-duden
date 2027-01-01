@@ -706,3 +706,332 @@
 **Related:** dangerous capability, release gate, capability evaluation, system card
 **Plain:** A company's written rules on what protection is needed as its AI becomes more powerful.
 **Simple:** A lab that needs thicker doors for each more dangerous class of germ.
+
+### unit test eval (execution-based evaluation)
+**Meaning:** Judging model-generated code by running it against tests and counting the share that passes, instead of comparing text with a reference solution. It must run in a sandbox, and weak or leaked tests can make scores misleading.
+**Usage:** "Text similarity told us nothing, so the eval now runs each answer against unit tests."
+**Related:** sandbox, HumanEval and MBPP, coding benchmark, pass@k
+**Plain:** Checking code written by AI by actually running it and seeing whether it does what it should.
+**Simple:** You judge a paper airplane by throwing it, not by comparing its folds with someone else's.
+
+### macro average vs micro average
+**Meaning:** Two ways to combine a metric across classes. The macro average computes it per class and takes the plain mean, so rare classes count as much as common ones. The micro average pools all counts first, so frequent classes dominate.
+**Usage:** "Micro F1 looks great, but macro F1 shows we fail on the rare intents."
+**Related:** F1 score, class imbalance, precision, recall
+**Plain:** Two ways to get one overall score: give every category an equal say, or every single example an equal say.
+**Simple:** Averaging each school's score equally, or pooling all pupils together, where the biggest school decides the result.
+
+### Cohen's kappa (Fleiss' kappa)
+**Meaning:** A measure of agreement between labelers that corrects for agreement expected by chance: 1 is perfect and 0 is chance level. Cohen's kappa compares two raters, and Fleiss' kappa handles a fixed number of ratings per item from several raters.
+**Usage:** "Kappa between our two annotators is low, so the guideline is ambiguous, not the model."
+**Related:** inter-annotator agreement, annotation guideline, ground truth, data labeling
+**Plain:** A score for how much people who sort the same items really agree, beyond what lucky guessing would give.
+**Simple:** Two people who both say "yes" to nearly everything will often match, even without looking. Kappa discounts that.
+
+### log loss as a metric (Brier score)
+**Meaning:** Metrics for the quality of predicted probabilities, not only the final class. Log loss punishes confident mistakes very heavily, and the Brier score is the mean squared gap between probability and outcome. Lower is better for both.
+**Usage:** "Accuracy is unchanged, but log loss got worse, the model is now overconfident."
+**Related:** calibration, cross-entropy loss, probability estimate, accuracy
+**Plain:** Scores that check whether a model's stated chances were sensible, not just whether its final guess was right.
+**Simple:** A forecaster who says "90% rain" is judged differently from one who says "55%" when the day stays dry.
+
+### lift chart (gain chart)
+**Meaning:** Charts for ranking models. Sorting cases by predicted score, a gain chart shows what share of all positives is captured by contacting the top share, and a lift chart shows how many times better than random that is.
+**Usage:** "The lift chart says the top tenth holds far more churners than average, so target those first."
+**Related:** ROC curve, precision at k, classification, propensity model
+**Plain:** A chart showing how much better it is to follow the model's ranking than to pick people at random.
+**Simple:** A good metal detector finds most coins after searching a small part of the beach.
+
+### slice-based evaluation (subgroup metrics)
+**Meaning:** Reporting quality separately for meaningful subsets, such as languages, devices, user groups or question types, in addition to the overall score. A model can look good on average while failing badly on one slice.
+**Usage:** "Overall accuracy is fine, but break it down by language before we ship."
+**Related:** fairness metrics, evaluation set, data drift, macro average
+**Plain:** Checking how well a model works for each kind of person or case, not just on average.
+**Simple:** A class average can look fine while one group of pupils is failing every test.
+
+### edge case (corner case)
+**Meaning:** An unusual or extreme input that a model or prompt handles badly, such as an empty message, mixed languages or a question with a false premise. Evaluation sets include them deliberately, and new failures get added as regression cases.
+**Usage:** "Add that empty-attachment edge case to the eval set so it doesn't come back."
+**Related:** regression eval, golden dataset, adversarial example, out-of-distribution
+**Plain:** A rare or odd situation that can trip up an AI even though it works well normally.
+**Simple:** A chatbot answers normal orders fine but gets confused when someone asks for half a sandwich, negative two times.
+
+### vibe check (vibe eval)
+**Meaning:** Informally judging a model or prompt change by trying a handful of inputs and reading the answers. It is fast and can reveal tone or obvious failures, but it misses rare problems and cannot reliably compare versions.
+**Usage:** "The vibe check looks good, but run the real eval set before we switch models."
+**Related:** evaluation set, human evaluation, regression eval, prompt engineering
+**Plain:** Trying an AI with a few questions and going by how the answers feel. Quick, but not proof.
+**Simple:** Tasting one spoonful of soup tells you something, not whether every bowl for the whole party is fine.
+
+### private benchmark (held-back benchmark)
+**Meaning:** An evaluation set kept unpublished so that models cannot have seen it in training and developers cannot tune to it. Teams build their own from real tasks, and results are harder for outsiders to verify.
+**Usage:** "It tops the public leaderboard, but on our private benchmark it's middle of the pack."
+**Related:** benchmark contamination, held-out set, leaderboard, golden dataset
+**Plain:** A secret set of test questions, so a model cannot have practiced the exact answers beforehand.
+**Simple:** A teacher writes a fresh exam and keeps it locked away, because last year's paper is all over the internet.
+
+### data drift (input drift)
+**Meaning:** A change over time in the distribution of inputs a deployed model receives compared with its training or reference data, for example new products or a new user group. It can degrade quality, and is tracked by comparing feature statistics.
+**Usage:** "Drift alerts fired on the device field, a new phone model is flooding the traffic."
+**Related:** concept drift, prediction drift, population stability index, model monitoring
+**Plain:** The information a model gets in real life slowly stops looking like what it learned from.
+**Simple:** A shop assistant trained on winter stock struggles when customers start asking about swimwear.
+
+### prediction drift
+**Meaning:** A change in the distribution of a model's outputs over time, such as suddenly approving far more applications. It can be watched immediately, without waiting for true labels, and may point to drifting inputs, a pipeline bug or a real change.
+**Usage:** "The share of spam verdicts doubled overnight, check for a broken feature before blaming the world."
+**Related:** data drift, concept drift, model monitoring, delayed labels
+**Plain:** The model's answers start coming out in different proportions than before, which is a sign to look closer.
+**Simple:** If a ticket inspector suddenly fines half the passengers instead of a few, something has changed, even before anyone appeals.
+
+### population stability index (PSI)
+**Meaning:** A number measuring how far a distribution has moved from a reference, computed by comparing the share of records in each bin. Zero means identical shares. It is common in credit risk monitoring, with alert thresholds chosen by convention.
+**Usage:** "PSI on the income feature jumped, someone changed the units upstream."
+**Related:** data drift, KL divergence, binning, model monitoring
+**Plain:** A single score for how much a mix of values has changed compared with before.
+**Simple:** Compare the share of each shoe size sold this month with last year. The bigger the differences, the higher the score.
+
+### evaluation harness (lm-evaluation-harness, Inspect)
+**Meaning:** Software that runs benchmarks in a consistent way: loading tasks, formatting prompts, calling the model, scoring and logging. EleutherAI's lm-evaluation-harness and Inspect from the UK AI Security Institute are open-source examples.
+**Usage:** "Run both models through the same harness, otherwise the prompt format skews the scores."
+**Related:** benchmark, prompt template, eval set, reproducibility
+**Plain:** A program that gives different AI models the same tests under the same conditions and records the results.
+**Simple:** A driving test course with fixed tasks and one score sheet, so every driver is judged alike.
+
+### promptfoo
+**Meaning:** An open-source command-line tool and library for testing prompts, models and LLM apps from a config file of test cases and assertions. It compares outputs side by side, runs in CI and includes red teaming features.
+**Usage:** "Add a promptfoo case for that bug so CI catches it if the prompt changes."
+**Related:** regression eval, assertion, red teaming, prompt versioning
+**Plain:** A free tool that checks automatically whether an AI still answers test questions properly after changes.
+**Simple:** A checklist that is run after every recipe tweak to see that each dish still tastes right.
+
+### LangSmith and Langfuse (LLM observability)
+**Meaning:** Platforms that record traces of LLM applications, including prompts, tool calls, latency, token costs and quality scores, and support datasets and evaluations. LangSmith is LangChain's commercial service, and Langfuse is open source and can be self-hosted.
+**Usage:** "Pull up the trace in Langfuse and see which tool call returned garbage."
+**Related:** tracing, token usage, online evaluation, agent
+**Plain:** Tools that keep a record of everything an AI app did to produce each answer, so mistakes and costs can be found. LLM means large language model.
+**Simple:** A flight recorder for a chatbot: when something goes wrong, you replay each step.
+
+### Ragas
+**Meaning:** An open-source Python library for evaluating retrieval-augmented generation and other LLM apps, with metrics such as faithfulness to the retrieved context, answer relevancy and context precision and recall. Many of its metrics use a model as judge.
+**Usage:** "Ragas shows good context recall but weak faithfulness, so the model is making things up."
+**Related:** RAG, faithfulness, LLM-as-judge, context precision
+**Plain:** A tool that grades AI systems that look things up before answering: did they find the right text and stick to it?
+**Simple:** Checking a student's open-book answer: right pages consulted, and nothing claimed that isn't on them.
+
+### HumanEval and MBPP
+**Meaning:** Two small benchmarks for Python code generation scored by unit tests. HumanEval has 164 hand-written function problems, and MBPP, Mostly Basic Python Problems, has around a thousand entry-level ones. Strong models now nearly max them out.
+**Usage:** "HumanEval is saturated, it can't tell these two models apart anymore."
+**Related:** unit test eval, coding benchmark, benchmark saturation, pass@k
+**Plain:** Two sets of small programming exercises used to test whether an AI can write working code.
+**Simple:** Like beginner exam questions: once nearly everyone gets full marks, they no longer show who is better.
+
+### GSM8K and AIME (math benchmarks)
+**Meaning:** GSM8K is a set of grade school word problems needing several arithmetic steps. AIME, the American Invitational Mathematics Examination, supplies much harder competition problems with integer answers. Older questions may appear in training data.
+**Usage:** "GSM8K no longer separates them, look at a recent AIME set instead."
+**Related:** reasoning model, benchmark contamination, chain of thought, benchmark saturation
+**Plain:** Math question sets used to see how well AI can reason, from school sums to contest puzzles.
+**Simple:** One is a primary school worksheet, the other the final round of a math contest.
+
+### HellaSwag and TruthfulQA
+**Meaning:** Two older language model benchmarks. HellaSwag asks for the most plausible continuation of an everyday situation, and TruthfulQA checks whether a model avoids repeating common misconceptions. Both are largely outgrown or contaminated now.
+**Usage:** "Reporting HellaSwag in the model card is fine, but don't choose a model by it."
+**Related:** benchmark contamination, hallucination, multiple-choice benchmark, benchmark saturation
+**Plain:** Early tests of whether an AI has common sense and avoids repeating popular false beliefs.
+**Simple:** Asking "what happens next when someone pours tea?" and "does cracking knuckles cause arthritis?" to probe the model.
+
+### tau-bench and OSWorld (agent benchmarks)
+**Meaning:** Benchmarks for agents. Tau-bench simulates customer service conversations where the agent must use tools and follow company policy, and OSWorld gives tasks to complete on a real desktop operating system, checked by the resulting state.
+**Usage:** "It chats well, but on tau-bench it often breaks the refund policy."
+**Related:** AI agent, tool use, computer use, agent evaluation
+**Plain:** Tests of whether an AI can actually get jobs done, such as helping a customer or using computer programs.
+**Simple:** Judging a trainee by whether the booking got changed correctly, not by how politely they talked about it.
+
+### BrowseComp (web research benchmark)
+**Meaning:** A benchmark from OpenAI of questions with short, checkable answers that are deliberately hard to find, requiring an agent to search many pages and combine clues. It measures persistence and reasoning in web research rather than report writing.
+**Usage:** "The new search agent does better on BrowseComp but burns many more tool calls."
+**Related:** deep research agent, web search tool, agent benchmark, multi-hop question
+**Plain:** A set of tricky fact hunts that tests whether an AI can keep searching the web until it finds the right answer.
+**Simple:** A scavenger hunt where each clue leads elsewhere and only the final answer counts.
+
+### MTEB (embedding benchmark)
+**Meaning:** The Massive Text Embedding Benchmark, which compares embedding models across many tasks and languages, including retrieval, classification and clustering, with a public leaderboard. The average can hide weak results on your own kind of data.
+**Usage:** "Shortlist from MTEB, then test the top few on our own search queries."
+**Related:** embedding model, retrieval, recall at k, leaderboard
+**Plain:** A big public test for models that turn text into numbers so computers can compare meanings.
+**Simple:** A decathlon table: a high total is nice, but if you need a swimmer, check the swimming score.
+
+### verbosity bias (length bias)
+**Meaning:** The tendency of human raters and model judges to score longer answers higher even when the extra text adds nothing. It skews preference data and evaluations, so rubrics, length-controlled comparisons or separate conciseness criteria are used.
+**Usage:** "The new model wins mostly because it writes twice as much, control for verbosity bias."
+**Related:** LLM-as-judge, position bias, rubric, reward hacking
+**Plain:** Graders often think a longer answer is a better one, even when it just repeats itself.
+**Simple:** A thick report can look more impressive than a one-page one that actually answers the question.
+
+### judge prompt (grader prompt)
+**Meaning:** The instructions given to a model that scores other outputs: the criteria, the rating scale, examples and the required output format. Small wording changes shift scores, so it should be versioned and checked against human ratings.
+**Usage:** "We changed the judge prompt, so old and new scores aren't comparable."
+**Related:** LLM-as-judge, rubric, verbosity bias, inter-annotator agreement
+**Plain:** The written instructions that tell an AI how to grade another AI's answers.
+**Simple:** A marking scheme handed to a substitute teacher: what earns points, how many, and how to write the grade.
+
+### AI safety
+**Meaning:** The field concerned with preventing AI systems from causing harm, through accidents, misuse or goals that diverge from what people intend. It covers evaluation, alignment research, safeguards, monitoring and policy.
+**Usage:** "Safety review is part of the launch checklist, not something we bolt on after."
+**Related:** alignment, red teaming, guardrails, interpretability
+**Plain:** The work of making sure artificial intelligence behaves as intended and does not hurt people.
+**Simple:** Like crash tests, seat belts and traffic rules for cars, but for AI systems.
+
+### superalignment (scalable oversight)
+**Meaning:** Scalable oversight means methods for supervising AI on tasks too large or hard for people to check directly, such as AI-assisted critique or debate. Superalignment is the broader goal of aligning systems that may exceed human abilities, a term popularized by OpenAI.
+**Usage:** "Nobody can review a million-line diff by hand, that's the scalable oversight problem in miniature."
+**Related:** AI safety, alignment, weak-to-strong generalization, AI debate
+**Plain:** Finding ways for people to keep AI in check even when it becomes better than them at the task.
+**Simple:** You can't redo your accountant's work, but a second checker pointing out doubtful lines helps you judge it.
+
+### chain-of-thought monitoring
+**Meaning:** Reading or automatically scanning a reasoning model's intermediate thinking for signs of problems, such as plans to cheat a test. It helps only while that reasoning reflects what drives behavior, which training pressure on the reasoning can weaken.
+**Usage:** "The monitor flagged a trace where the agent planned to edit the test instead of the code."
+**Related:** chain of thought, unfaithful reasoning, reward hacking, AI safety
+**Plain:** Checking the notes an AI writes while it thinks, to catch bad plans before or after it acts.
+**Simple:** Reading a student's scratch paper can reveal they planned to copy, though some things never get written down.
+
+### unfaithful reasoning
+**Meaning:** A model's written reasoning not matching what actually produced its answer, for example using a hint it never mentions or justifying a conclusion after the fact. So a plausible explanation is not proof of how the decision was made.
+**Usage:** "It followed the hint in the prompt but never said so, classic unfaithful reasoning."
+**Related:** chain of thought, chain-of-thought monitoring, interpretability, hallucination
+**Plain:** The explanation an AI gives is not always the real reason for its answer.
+**Simple:** Someone picks the cake because it was nearest, then tells you it had the best ingredients.
+
+### many-shot jailbreak
+**Meaning:** An attack that fills a very long prompt with many fabricated examples of an assistant complying with requests it should refuse, steering the model to continue the pattern. Defenses include input classifiers, safety training against it and monitoring unusual prompts.
+**Usage:** "Long-context support means we need to screen for many-shot jailbreaks too."
+**Related:** jailbreak, context window, guardrails, few-shot prompting
+**Plain:** A trick that shows an AI a huge number of fake examples of breaking its rules, hoping it goes along. Filters and training guard against it.
+**Simple:** Like peer pressure by script: "everyone else said yes, over and over", which is why someone checks the script first.
+
+### layered safeguards (defense in depth for AI)
+**Meaning:** Combining several independent protections around a model, such as safety training, input and output filters, limited tool permissions, human approval and monitoring, so a failure in one does not lead straight to harm.
+**Usage:** "The filter will miss things, so the agent also has read-only access and an approval step."
+**Related:** guardrails, least privilege, human in the loop, prompt injection
+**Plain:** Several safety nets on top of each other, so if one fails, another can still catch the problem.
+**Simple:** A house has a lock, an alarm and a neighbor watching, not just one of them.
+
+### Llama Guard (guardrail model)
+**Meaning:** A family of open-weight safety classifier models from Meta that label a prompt or response as safe or unsafe according to a set of hazard categories. Applications run them beside the main model to filter inputs and outputs.
+**Usage:** "Run Llama Guard on both the user message and the reply, and log what it blocks."
+**Related:** guardrails, content moderation, classifier, layered safeguards
+**Plain:** A smaller AI whose only job is to check whether messages to and from a chatbot are harmful.
+**Simple:** A doorkeeper who checks people both going in and coming out.
+
+### NeMo Guardrails (guardrail framework)
+**Meaning:** An open-source toolkit from NVIDIA for adding programmable rules around LLM applications, covering inputs, outputs, dialog flow, retrieval and tool use. Rules are written in configuration and its Colang language, and can call safety models.
+**Usage:** "We use NeMo Guardrails to keep the support bot off topics it shouldn't discuss."
+**Related:** guardrails, Llama Guard, prompt injection, dialog management
+**Plain:** A free toolkit for setting rules about what a chatbot may talk about and do.
+**Simple:** Bumpers in a bowling lane: the ball still rolls freely but is kept out of the gutter.
+
+### OWASP Top 10 for LLM applications
+**Meaning:** A community list from the Open Worldwide Application Security Project of major security risks in LLM-based software, including prompt injection, sensitive information disclosure, supply chain issues and excessive agency. Teams use it as a review checklist.
+**Usage:** "Walk through the OWASP LLM list before we give the agent access to email."
+**Related:** prompt injection, excessive agency, threat modeling, guardrails
+**Plain:** A widely used checklist of the main ways apps built on AI language models can be attacked or go wrong.
+**Simple:** Like a home safety checklist: doors, wiring, smoke alarms, so the usual dangers aren't forgotten.
+
+### data leakage by chatbots (sensitive information disclosure)
+**Meaning:** An assistant revealing information it should not, such as another user's data, secrets in its system prompt or documents or memorized training text. Prevention relies on access control before retrieval, keeping secrets out of context, and output filtering and logging.
+**Usage:** "The bot quoted a salary sheet, so retrieval has to check the user's permissions first."
+**Related:** prompt injection, access control, PII redaction, system prompt
+**Plain:** A chatbot tells someone private things they were never supposed to see.
+**Simple:** An assistant handed every filing cabinet may read out the wrong folder. Better to give only what the asker may see.
+
+### demographic parity and equalized odds
+**Meaning:** Two fairness criteria for classifiers. Demographic parity asks that each group receives positive decisions at the same rate. Equalized odds asks that groups have equal true positive and false positive rates. When the true rates differ between groups, a useful model generally cannot meet both.
+**Usage:** "Approval rates match now, but equalized odds shows more false rejections for one group."
+**Related:** fairness, disparate impact, confusion matrix, protected attribute
+**Plain:** Two different meanings of "fair": everyone gets a yes equally often, or the model makes mistakes equally often for everyone.
+**Simple:** Admit the same share from two towns, or make sure qualified people from both are equally likely to get in.
+
+### protected attribute (proxy variable)
+**Meaning:** A trait such as gender, ethnicity or age that law or policy protects from discriminatory use. A proxy variable is a feature that correlates with it, such as postal code, so removing the attribute alone does not remove bias.
+**Usage:** "We dropped gender, but first name is basically a proxy for it."
+**Related:** bias, disparate impact, feature engineering, fairness
+**Plain:** Some personal traits must not be used to treat people differently, and other details can secretly stand in for them.
+**Simple:** A club that never asks your age but only accepts people with school ID is still filtering by age.
+
+### disparate impact
+**Meaning:** A seemingly neutral decision process that disadvantages one group substantially more than others, regardless of intent. Teams check it by comparing outcome rates across groups, and legal definitions and thresholds vary by jurisdiction.
+**Usage:** "No protected fields in the model, yet the disparate impact check still fails."
+**Related:** protected attribute, demographic parity, bias, slice-based evaluation
+**Plain:** A rule that looks the same for everyone but ends up hurting some groups much more.
+**Simple:** A height requirement applies to all applicants, yet excludes far more of one group than another.
+
+### counterfactual test (attribute swap)
+**Meaning:** Changing only one attribute in an input, such as a name or pronoun that signals gender, and checking whether the model's output changes. Consistent differences indicate bias, though a clean result does not rule out other proxies.
+**Usage:** "Swap the names in the resumes and see if the scores move."
+**Related:** bias, fairness, protected attribute, perturbation test
+**Plain:** Asking the same question twice with one personal detail changed, to see if the AI treats people differently.
+**Simple:** Send two identical job applications with different names and compare the replies.
+
+### LIME
+**Meaning:** Local Interpretable Model-agnostic Explanations: it explains one prediction by perturbing the input, observing the outputs and fitting a simple model that mimics the black box near that point. Results can vary with sampling and settings.
+**Usage:** "LIME says this review was marked negative mainly because of two words."
+**Related:** SHAP, interpretability, feature importance, permutation importance
+**Plain:** A method that explains one particular decision of a complex model by nudging the input and watching what changes.
+**Simple:** To learn why a friend dislikes a dish, offer it without onions, then without cheese, and watch their face.
+
+### partial dependence plot (PDP)
+**Meaning:** A chart of the model's average prediction as one or two features are set to different values while the others keep their observed values. It shows the overall direction of an effect but can mislead when features are strongly correlated.
+**Usage:** "The partial dependence plot shows risk flattening out above a certain income."
+**Related:** interpretability, permutation importance, SHAP, feature correlation
+**Plain:** A graph showing how the model's answer typically changes when one piece of information is turned up or down.
+**Simple:** Keep everything about each house the same, change only its size, and plot the average estimated price.
+
+### permutation importance
+**Meaning:** Measuring a feature's importance by randomly shuffling its values in held-out data and recording how much the model's score drops. It works with any model, but correlated features can each look less important than they are.
+**Usage:** "Shuffling account age barely changes the score, so we can probably drop it."
+**Related:** feature importance, SHAP, feature selection, partial dependence plot
+**Plain:** To see whether a piece of information matters, scramble it and check how much worse the model gets.
+**Simple:** Mix up the labels in your spice rack. If dinner still tastes fine, that label didn't matter much.
+
+### circuit analysis (activation patching)
+**Meaning:** Interpretability work that finds which attention heads, neurons or features jointly produce a behavior. Activation patching copies activations from a run on one input into a run on another and checks which ones change the output.
+**Usage:** "Patching that one head restores the right answer, so it's part of the circuit."
+**Related:** mechanistic interpretability, hook, steering vector, ablation
+**Plain:** Tracing which inner parts of an AI model are responsible for something it does.
+**Simple:** Swapping fuses one at a time between a working and a broken lamp to find which one matters.
+
+### steering vector (activation steering)
+**Meaning:** A direction in a model's internal activation space that, added during inference, pushes behavior toward or away from a trait such as a tone or topic. It is often derived from the difference between activations on contrasting examples.
+**Usage:** "Add the formality steering vector at a middle layer and turn down the strength if it gets weird."
+**Related:** interpretability, activations, representation engineering, hook
+**Plain:** Nudging the numbers inside a running AI to change how it behaves, without retraining it.
+**Simple:** Like turning a tone knob on a radio: the same song, shifted warmer or sharper.
+
+### refusal message
+**Meaning:** The response a model gives when it declines all or part of a request. Good ones say what it won't help with, avoid lecturing and point to a safe alternative, and evaluations track both missed and unnecessary refusals.
+**Usage:** "The refusal message fires on harmless questions about killing a process, that's over-refusal."
+**Related:** over-refusal, safety training, guardrails, system prompt
+**Plain:** The way an AI says no when asked for something it shouldn't do.
+**Simple:** A pharmacist who won't hand over a medicine but explains what you can do instead.
+
+### p(doom)
+**Meaning:** Informal shorthand for a person's subjective probability that advanced AI leads to a catastrophe such as human extinction. The definition and time frame vary from speaker to speaker, so numbers are rarely comparable.
+**Usage:** "Over lunch someone asked for everybody's p(doom) and nobody agreed on what it even counted."
+**Related:** AI safety, existential risk, alignment, AGI
+**Plain:** Slang for how likely someone thinks it is that AI ends very badly for humanity. The p stands for probability.
+**Simple:** Like friends naming their odds that a storm hits, except each one means a different kind of storm.
+
+### AI incident
+**Meaning:** An event where an AI system caused harm, or nearly did, such as a wrong automated denial or an agent deleting data. Teams record and review incidents, and public databases such as the AI Incident Database collect reported cases.
+**Usage:** "The agent emailed the wrong customers, so log an AI incident and do a blameless review."
+**Related:** postmortem, model monitoring, AI safety, human in the loop
+**Plain:** A time when an AI system did damage or came close to it, written down so others can learn from it.
+**Simple:** Like a near-miss report at a factory: nobody may be hurt, but it is noted so it doesn't happen again.
+
+### external evaluator (third-party audit)
+**Meaning:** An organization independent of the developer that tests a model or system for capabilities, risks or compliance, before or after release. Its conclusions depend on how much access and time it was given.
+**Usage:** "The external evaluators need API access well before launch, not the night before."
+**Related:** red teaming, model card, dangerous capability eval, compliance
+**Plain:** Outside experts who check an AI system instead of trusting only the people who built it.
+**Simple:** A building inspector who doesn't work for the builder.

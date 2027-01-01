@@ -743,3 +743,367 @@ How executables and libraries are laid out on disk and in memory: PE, ELF, Mach-
 **Related:** DOS header, PE header, compiler fingerprinting, imphash
 **Plain:** A hidden note in Windows programs that records which tools built them.
 **Simple:** The maker's marks under a table that show which workshop's tools were used.
+
+### binary file
+**Meaning:** A file made of raw bytes that aren't meant to be read as text, such as a program, image or save game. Reversers open it in a hex editor and work out its layout from magic numbers, strings and repeating patterns.
+**Usage:** "It's a binary file with no docs, start with the first few bytes."
+**Related:** file structure (binary layout), hexadecimal, executable file (EXE)
+**Plain:** A file written for computers, not people. Opened as text, it looks like random symbols.
+**Simple:** A music box cylinder: the bumps mean something to the machine, not to a reader.
+
+### executable file (EXE)
+**Meaning:** A file the operating system can load and run, such as a Windows PE file with the .exe extension or an ELF program on Linux. Its headers say where code, data and imports are, which is where analysis starts.
+**Usage:** "Check the executable's headers to see whether it's 32 or 64 bit before loading it."
+**Related:** binary file, import table, ELF header (e_type, e_machine)
+**Plain:** A file that is a program: opening it makes the computer do something.
+**Simple:** A document is something you read, while an EXE is a machine that starts when you press it.
+
+### file structure (binary layout)
+**Meaning:** The order and sizes of headers, tables and data blocks inside a file, including the offsets that point between them. Recovering it for an unknown format lets you extract, edit or generate such files.
+**Usage:** "Once we know the binary layout, extracting the textures is easy."
+**Related:** offset, chunk-based format (RIFF, PNG chunks), parser (writing a parser)
+**Plain:** The plan of how a file is arranged inside: what comes first, how big each part is and where to find things.
+**Simple:** The floor plan of a building tells you which room is where.
+
+### offset
+**Meaning:** A distance in bytes from the start of a file, section or structure to a piece of data. Reversers note field positions this way, since offsets stay the same while absolute addresses change between runs.
+**Usage:** "The item count is at offset 0x0C in the header."
+**Related:** file offset versus memory address, file structure (binary layout), pointer chain
+**Plain:** How far into something you have to count to find a particular piece.
+**Simple:** "The third seat from the aisle" works in any row you sit down in.
+
+### file offset versus memory address
+**Meaning:** A file offset is a position in the file on disk, while a memory address is where that data sits once loaded. Loaders place sections with different alignment and base addresses, so you convert between them using the section headers.
+**Usage:** "That's a memory address, convert it to a file offset before patching in the hex editor."
+**Related:** offset, relative versus absolute address, PIE (position-independent executable)
+**Plain:** The same piece of data is found at one spot in the stored file and at another once the program is running.
+**Simple:** A book is on shelf 3 in storage, but on table 12 when laid out for reading.
+
+### symbols
+**Meaning:** Names stored in or alongside a binary that belong to addresses of functions and variables. Release builds often strip most of them, leaving exports and dynamic symbols, so a reverser's work is partly to recreate the names.
+**Usage:** "The binary still has symbols, that saves us days."
+**Related:** debug information, nm, c++filt and undname
+**Plain:** The readable names attached to parts of a program. Without them you only see numbers.
+**Simple:** A street map with street names, compared with one showing only blank lines.
+
+### debug information
+**Meaning:** Extra data that links machine code to source files, line numbers, variables and types, stored as DWARF in ELF files or in PDB files on Windows. When it was left in or can be obtained, decompilation becomes far more readable.
+**Usage:** "They shipped one library with debug information, so we get the structure layouts for free."
+**Related:** symbols, PDB path, GUID and age
+**Plain:** Extra notes that connect a finished program back to the code its authors wrote.
+**Simple:** An assembled shelf that still has every part labeled with its number from the manual.
+
+### PDB path
+**Meaning:** The path to the debug symbol file that many Windows builds record inside the program. It may reveal project names, folder layouts or user names from the build machine, which helps group related samples.
+**Usage:** "Check the PDB path, it names the project and hints at how it was built."
+**Related:** debug information, GUID and age, string encoding in binaries (ASCII, UTF-8, UTF-16)
+**Plain:** A leftover note inside a Windows program saying where its helper file was when it was built.
+**Simple:** A price sticker from the original shop still stuck under a gift.
+
+### GUID and age
+**Meaning:** A unique identifier plus a counter stored both in a Windows program and in its PDB file. Debuggers and symbol servers compare them to load exactly the matching symbols, so a PDB from another build is rejected.
+**Usage:** "The symbols won't load because the GUID and age don't match this build."
+**Related:** symbol path (loading symbols, .sympath), PDB path, build ID (GNU build-id)
+**Plain:** A matching tag on a program and its helper file, so a tool knows the two belong together.
+**Simple:** The numbered stubs of a coat check ticket: only the matching pair gets you the coat.
+
+### build ID (GNU build-id)
+**Meaning:** A unique value the linker can place in an ELF file, typically a hash of its contents. It survives stripping, so debuggers use it to find the matching separate debug file and analysts use it to identify exact builds.
+**Usage:** "Use the build ID to fetch the matching debug file for that system library."
+**Related:** GUID and age, debug information, symbols
+**Plain:** A fingerprint inside a Linux program that tells exactly which version of it you have.
+**Simple:** A batch number on a food package points to exactly the right production record.
+
+### .init_array and constructors
+**Meaning:** An ELF section listing functions the loader or startup code calls before main, such as C++ global constructors. Analysts check it because setup, decryption or anti-debugging code can hide there.
+**Usage:** "The strings are already decrypted in main, so look at the .init_array constructors."
+**Related:** ELF header (e_type, e_machine), ELF interpreter (PT_INTERP), anti-debug
+**Plain:** A list of tasks a Linux program carries out before its official starting point.
+**Simple:** The preparations backstage before the curtain rises, which the audience never sees.
+
+### .rodata
+**Meaning:** The read-only data section of an ELF file, holding string literals, constant tables and jump tables. Browsing its strings and following the references to them is a common way to find interesting code.
+**Usage:** "The error message is in .rodata, follow the cross-reference to the check."
+**Related:** string encoding in binaries (ASCII, UTF-8, UTF-16), file structure (binary layout), symbols
+**Plain:** The part of a Linux program that stores fixed texts and numbers that never change.
+**Simple:** The printed signs in a building: they are read often and never rewritten.
+
+### .eh_frame
+**Meaning:** An ELF section with unwind information that tells how to restore the stack at each point of each function, used for exceptions and stack traces. It usually survives stripping, so disassemblers use it to find function boundaries.
+**Usage:** "The binary is stripped, but .eh_frame still gives us where every function starts."
+**Related:** frame pointer omission (FPO), symbols, return address
+**Plain:** Bookkeeping inside a Linux program for retracing its steps after an error, which also shows where its parts begin.
+**Simple:** A trail of markers for finding the way back, which also shows a hiker where each section starts.
+
+### ELF header (e_type, e_machine)
+**Meaning:** The block at the start of an ELF file giving the word size, byte order, file type in e_type, processor in e_machine and the entry point. It tells you how to load the file before anything else.
+**Usage:** "Check e_machine in the ELF header, it's a MIPS binary from the router."
+**Related:** executable file (EXE), instruction set architecture (ISA), ELF interpreter (PT_INTERP)
+**Plain:** The label at the start of a Linux program file saying what it is and which kind of processor it needs.
+**Simple:** The label on a parcel tells you what's inside and how to handle it before you open it.
+
+### ELF interpreter (PT_INTERP)
+**Meaning:** The path, stored in a PT_INTERP program header, of the dynamic loader that the kernel starts to prepare a program and its libraries. An unusual path hints at a different C library or a tampered file.
+**Usage:** "The interpreter path points to musl, so run it with that loader."
+**Related:** static versus dynamic linking, RPATH and RUNPATH, LD_DEBUG
+**Plain:** A note in a Linux program naming the helper that must set everything up before it can start.
+**Simple:** A ticket that says which guide will show you in before the tour begins.
+
+### SONAME
+**Meaning:** The name a shared library records for itself, usually including a major version. Programs linked against it store that name, so it identifies the library and its interface version even if the file was renamed.
+**Usage:** "The file is called lib.bin, but its SONAME shows which library it really is."
+**Related:** static versus dynamic linking, ldd, PLT (procedure linkage table)
+**Plain:** The official name written inside a shared code file, whatever the file is called on disk.
+**Simple:** A name stitched inside a jacket stays even if someone changes the tag on the hanger.
+
+### RPATH and RUNPATH
+**Meaning:** Entries in an ELF file listing extra folders where the dynamic loader searches for libraries. RPATH is the older form, searched before LD_LIBRARY_PATH and ignored if a RUNPATH exists. RUNPATH is searched after LD_LIBRARY_PATH and only for direct dependencies.
+**Usage:** "It picks up their bundled library because of the RUNPATH in the binary."
+**Related:** LD_DEBUG, SONAME, ELF interpreter (PT_INTERP)
+**Plain:** A note inside a Linux program naming extra places to look for the code files it needs.
+**Simple:** A note on the recipe: "the spices are in the top cupboard, check there".
+
+### PIE (position-independent executable)
+**Meaning:** An executable built so it can load at any base address, which address space randomization changes between runs. Reversers add the current base to the offsets from static analysis, or rebase the disassembler to match the debugger.
+**Usage:** "It's PIE, so set the breakpoint as module base plus offset."
+**Related:** relative versus absolute address, file offset versus memory address, RELRO
+**Plain:** A program that can be placed anywhere in memory and usually lands somewhere new each time it starts.
+**Simple:** A food truck parks in a different spot daily, but the menu board is always two steps left of the window.
+
+### RELRO
+**Meaning:** Relocation read-only, a hardening option that makes ELF link tables read-only after the loader has filled them. Full RELRO resolves everything at startup and protects the whole global offset table, which also prevents patching those entries at run time.
+**Usage:** "With full RELRO the write to the GOT just crashes."
+**Related:** PLT (procedure linkage table), PIE (position-independent executable), static versus dynamic linking
+**Plain:** A safety setting that locks a Linux program's connection table once it has been filled in.
+**Simple:** Filling in the phone list in pen and then sealing it behind glass.
+
+### static versus dynamic linking
+**Meaning:** Static linking copies library code into the program, and dynamic linking loads libraries as separate files. A static binary is larger and mixes library and own code, while a dynamic one shows imported names that guide analysis.
+**Usage:** "It's statically linked, so run signature matching first to label the library functions."
+**Related:** import table, LD_PRELOAD, COFF import library (.lib)
+**Plain:** A program can carry all its helper code inside itself or borrow it from separate files.
+**Simple:** Packing your own tools in your suitcase, or borrowing the ones at the place you visit.
+
+### .NET assembly
+**Meaning:** A DLL or EXE containing intermediate language code and rich metadata about types and methods. Because so much is kept, decompilers can rebuild readable C#, unless the assembly was obfuscated or compiled ahead of time to native code.
+**Usage:** "It's a plain .NET assembly, just open it in a decompiler."
+**Related:** CLR header (COR20 header), dotPeek, bytecode versus machine code
+**Plain:** A file with a program made on Microsoft's .NET platform. It keeps many names, so it is fairly easy to read back.
+**Simple:** A flat-pack box with the parts still labeled and the plan inside.
+
+### CLR header (COR20 header)
+**Meaning:** A structure inside a PE file, referenced by the COM descriptor data directory entry, that marks it as .NET and points to the metadata and entry point. Triage tools check it to choose .NET tooling.
+**Usage:** "There's a CLR header, so don't load it as native code."
+**Related:** .NET assembly, executable file (EXE), .NET single-file application
+**Plain:** A marker inside a Windows program file showing that it was made with Microsoft's .NET platform.
+**Simple:** A symbol on a plastic bottle tells the sorter which bin and process it needs.
+
+### .NET single-file application
+**Meaning:** A .NET app published as one executable: a native host with the managed DLLs and other files bundled inside. A decompiler pointed at the host may show little, so you extract the bundle first or use a tool that reads it.
+**Usage:** "The EXE looks native, but it's a single-file application, extract the bundle."
+**Related:** .NET assembly, self-extracting archive (SFX), CLR header (COR20 header)
+**Plain:** A program delivered as one file that secretly holds many smaller files inside.
+**Simple:** A nesting doll: the outer figure is all you see until you open it.
+
+### Java class file (CAFEBABE)
+**Meaning:** The compiled form of a Java or other JVM language class, starting with the bytes CA FE BA BE and holding a version, constant pool, fields, methods and bytecode. Decompilers recover source-like code from it.
+**Usage:** "The blob starts with CAFEBABE, save it as a class file and decompile it."
+**Related:** constant pool, Recaf and Bytecode Viewer, bytecode versus machine code
+**Plain:** A file with one compiled piece of a Java program. It begins with a recognizable signature.
+**Simple:** A stamp on the first page that says at once what kind of document this is.
+
+### constant pool
+**Meaning:** The numbered table in a Java class file holding strings, numbers and the names of classes, fields and methods that the bytecode refers to by index. Skimming it shows quickly what a class talks to.
+**Usage:** "The constant pool already shows the server address, no need to decompile."
+**Related:** Java class file (CAFEBABE), DEX file, string encoding in binaries (ASCII, UTF-8, UTF-16)
+**Plain:** A list inside a compiled Java file of all the names and fixed values it uses.
+**Simple:** The glossary at the back of a manual, where the text only refers to entry numbers.
+
+### APK
+**Meaning:** The Android app package, a ZIP archive with the binary manifest, DEX bytecode, resources, native libraries and signing data. Reversers unpack it to read permissions, decompile the code and inspect native parts.
+**Usage:** "Pull the APK off the test phone and open it in the decompiler."
+**Related:** DEX file, apktool, IPA
+**Plain:** The file an Android app comes in, with all its parts zipped together.
+**Simple:** A moving box holding the app's instructions, pictures and a signed packing slip.
+
+### DEX file
+**Meaning:** The file holding an Android app's bytecode in Dalvik Executable format, with shared tables of strings, types and methods. An APK may contain several, and tools turn them into smali or Java-like code.
+**Usage:** "The class you want is in the second DEX file."
+**Related:** APK, OAT, ODEX and VDEX, constant pool
+**Plain:** The file inside an Android app that contains its program instructions.
+**Simple:** The sheet music inside the album box: this is the part the phone actually plays.
+
+### OAT, ODEX and VDEX
+**Meaning:** Files the Android runtime creates on a device from an app's DEX code. ODEX and OAT files hold code compiled ahead of time, and VDEX keeps verification data and sometimes the DEX itself. Analysts meet them when pulling system apps.
+**Usage:** "The system app has no DEX in its APK, check the VDEX next to it."
+**Related:** DEX file, APK, bytecode versus machine code
+**Plain:** Ready-prepared versions of app code that an Android phone makes to start apps faster.
+**Simple:** Meal prep: ingredients chopped in advance so dinner is quicker later.
+
+### IPA
+**Meaning:** The iOS app package, a ZIP archive containing a Payload folder with the app bundle. App Store copies have an encrypted main binary, so analysis needs a decrypted copy obtained in a lawful way, such as your own build.
+**Usage:** "Unzip the IPA and look at Info.plist and the linked frameworks first."
+**Related:** APK, app bundle (Info.plist), property list (plist)
+**Plain:** The file an iPhone or iPad app comes in, which is really a zipped folder.
+**Simple:** A gift box that, once unwrapped, holds one folder with everything the app needs.
+
+### app bundle (Info.plist)
+**Meaning:** The folder structure of a macOS or iOS application, holding the executable, frameworks, resources and an Info.plist with its identifier, version, URL schemes and permission texts. Info.plist is a good first stop in analysis.
+**Usage:** "Info.plist inside the app bundle lists the URL schemes it registers."
+**Related:** IPA, property list (plist), System Integrity Protection (SIP, hardened runtime)
+**Plain:** An Apple app is really a folder that looks like one item, with a description card inside.
+**Simple:** A lunch box that looks like one thing but holds separate compartments and a label listing them.
+
+### MSI
+**Meaning:** A Windows Installer package, a database in a compound file with tables for files, registry entries, custom actions and conditions. Analysts extract it and check the custom actions, which can run arbitrary code during installation.
+**Usage:** "Open the MSI tables and look at the custom actions before running it."
+**Related:** OLE compound file (CFBF), self-extracting archive (SFX), file system activity
+**Plain:** A Windows installation file that lists what to copy and what to do while installing.
+**Simple:** A moving company's work order: which boxes go where, plus any extra jobs to do.
+
+### self-extracting archive (SFX)
+**Meaning:** An executable that carries compressed files and unpacks them when run, sometimes launching one afterwards. Analysts open it with an archive tool instead of running it, then check the script that says what gets started.
+**Usage:** "It's just an SFX, extract it with an archive tool and read the setup script."
+**Related:** packer, MSI, Resource Hacker
+**Plain:** A program whose main job is to unzip the files stored inside it.
+**Simple:** A suitcase that unpacks itself and then switches on one of the things inside.
+
+### OLE compound file (CFBF)
+**Meaning:** A Microsoft container format that works like a small file system with storages and streams, used by legacy Office documents and MSI packages. Analysts list the streams to find macros and embedded objects.
+**Usage:** "List the streams in the compound file, one of them holds the macros."
+**Related:** RTF and Office Open XML files, MSI, file structure (binary layout)
+**Plain:** An older Microsoft file type that holds many smaller pieces inside one file, like folders within a file.
+**Simple:** A ring binder: one object from outside, with labeled sections inside.
+
+### RTF and Office Open XML files
+**Meaning:** Document formats often examined in suspicious attachments. RTF is a text markup that can embed objects, and Office Open XML files such as .docx are ZIP archives of XML parts, where analysts check links to remote content and embedded files.
+**Usage:** "Unzip the .docx and look at the relationship files for external links."
+**Related:** OLE compound file (CFBF), PDF structure (PDF objects), LNK file
+**Plain:** Common document file types. Investigators look inside them because they can carry hidden extras.
+**Simple:** Checking a greeting card for anything slipped between the pages before you trust it.
+
+### PDF structure (PDF objects)
+**Meaning:** A PDF is built from numbered objects, some holding compressed streams, located through a cross-reference table. Analysts inspect the objects for scripts, automatic actions and embedded files without opening the document in a normal viewer.
+**Usage:** "Check the PDF objects for JavaScript and open actions before anyone clicks it."
+**Related:** compressed stream (zlib header), RTF and Office Open XML files, parser (writing a parser)
+**Plain:** A PDF is made of many numbered building blocks, and some can do more than show text.
+**Simple:** Examining each envelope in a mail bundle without following any instructions written inside.
+
+### LNK file
+**Meaning:** A Windows shortcut file storing the target path, command-line arguments, working folder, icon and often timestamps and details of the machine that made it. Analysts read them because a harmless icon can launch a command.
+**Usage:** "Parse the LNK file, its arguments start a hidden PowerShell command."
+**Related:** program arguments and working directory, RTF and Office Open XML files, self-extracting archive (SFX)
+**Plain:** A shortcut on Windows. It can point to something quite different from what its picture suggests.
+**Simple:** A door sign saying "Library" on a door that leads to the boiler room.
+
+### SQLite database file
+**Meaning:** A single-file database that many desktop and mobile apps use for local storage, recognizable by its header text. Standard tools open it unless it's encrypted, which often reveals how an app organizes its data.
+**Usage:** "The app keeps its cache in a SQLite database file, open it and check the tables."
+**Related:** binary file, property list (plist), registry hive
+**Plain:** One file that holds organized tables of an app's data, which free tools can open.
+**Simple:** A single workbook with several labeled sheets that you can leaf through.
+
+### registry hive
+**Meaning:** A file that stores one part of the Windows registry, such as the SYSTEM, SOFTWARE or per-user hive. Analysts load copies offline or compare them before and after running a sample to see what it changed.
+**Usage:** "Export the user hive before and after the install and diff them."
+**Related:** Autoruns, file system activity, clean snapshot (revert the VM)
+**Plain:** A file that holds part of the big settings database of Windows.
+**Simple:** One drawer of a large filing cabinet, which you can take out and examine on its own.
+
+### property list (plist)
+**Meaning:** Apple's format for settings and metadata, stored as XML or as a compact binary form. Reversers read them for app identifiers, permissions and saved preferences, converting binary ones with the plutil tool.
+**Usage:** "That plist is binary, run plutil to convert it to XML first."
+**Related:** app bundle (Info.plist), IPA, binary file
+**Plain:** A file in which Apple devices keep settings and descriptions as pairs of names and values.
+**Simple:** A form with labeled fields: "Name", "Version", "Allowed to use the camera".
+
+### string encoding in binaries (ASCII, UTF-8, UTF-16)
+**Meaning:** The way text is stored as bytes in a program. Windows programs often use UTF-16 with two bytes for common letters, so a search for plain ASCII misses them unless the tool looks for both.
+**Usage:** "Run strings again for UTF-16, the messages aren't in the ASCII output."
+**Related:** length-prefixed string (Pascal string), .rodata, little-endian in memory dumps
+**Plain:** Computers can write the same words as numbers in different ways, and a search must use the right one.
+**Simple:** Looking for a name in a list written in another alphabet finds nothing, although it's there.
+
+### length-prefixed string (Pascal string)
+**Meaning:** Text stored with its length in front instead of a zero byte at the end. In binaries and file formats, a small number followed by exactly that many characters is a sign of it, and the disassembler may need a custom type.
+**Usage:** "Those aren't garbage bytes, it's a length-prefixed string with a two-byte count."
+**Related:** string encoding in binaries (ASCII, UTF-8, UTF-16), file structure (binary layout), data type manager
+**Plain:** A piece of text that starts with a number saying how many letters follow.
+**Simple:** A note that begins "5:" tells you to read exactly five letters and stop.
+
+### chunk-based format (RIFF, PNG chunks)
+**Meaning:** A file layout made of blocks, each with a type tag and a size, as in RIFF audio files or PNG images. A reader can skip unknown blocks, which lets a reverser map a format piece by piece.
+**Usage:** "It's a chunk-based format, so dump every tag and size first."
+**Related:** file structure (binary layout), parser (writing a parser), unknown field (unk, reserved)
+**Plain:** A file built from labeled boxes, each saying what it is and how big it is.
+**Simple:** A moving truck of labeled boxes: you can skip the ones you don't care about.
+
+### compressed stream (zlib header)
+**Meaning:** Packed data inside a file, often recognizable by its first bytes, such as 78 9C for a common zlib setting. Finding and decompressing these streams exposes content that looked random.
+**Usage:** "There's a 78 9C at offset 32, try inflating from there."
+**Related:** binary visualization (entropy graph, byte plot), PDF structure (PDF objects), self-extracting archive (SFX)
+**Plain:** Data squeezed to take less space. A few telltale numbers at its start give away how it was packed.
+**Simple:** A vacuum bag with a printed label telling you how to open it.
+
+### bit field in a header
+**Meaning:** Several small values or flags packed into one integer in a file or protocol header. You separate them with shifts and masks, and the code that reads the header shows which bits mean what.
+**Usage:** "The low four bits of that word are the version, it's a bit field."
+**Related:** bit mask, unknown field (unk, reserved)
+**Plain:** One number that secretly holds several small settings side by side.
+**Simple:** A single row of switches on a panel, where different groups control different things.
+
+### unknown field (unk, reserved)
+**Meaning:** A part of a structure or file format whose purpose you haven't worked out yet, often named unk with its offset, or reserved if it seems unused. Keeping it as a placeholder preserves the layout until more evidence appears.
+**Usage:** "Leave it as unk_10 for now, it's always zero in our samples."
+**Related:** file structure (binary layout), bit field in a header, watching a structure change (struct view)
+**Plain:** A piece of data whose meaning nobody has figured out yet, marked so it isn't forgotten.
+**Simple:** A blank spot on a hand-drawn map labeled "not explored yet".
+
+### checksum recalculation (fixing the checksum)
+**Meaning:** Computing a file's checksum or hash again after editing it, so the program that reads it accepts the change. First you find which algorithm and which byte range are used, usually from the verification code.
+**Usage:** "The game rejects our edited save until we fix the checksum."
+**Related:** firmware signature check, file structure (binary layout), parser (writing a parser)
+**Plain:** After changing a file, you update its built-in control number so it still looks consistent.
+**Simple:** If you change one price on a receipt, you have to redo the total at the bottom.
+
+### parser (writing a parser)
+**Meaning:** A script or program that reads a file format field by field into usable data. Writing one and running it on many samples tests your understanding of the format, because wrong assumptions show up quickly.
+**Usage:** "Write a parser and run it over all the files, see which ones break it."
+**Related:** Python struct module, Construct, file structure (binary layout)
+**Plain:** A small program that reads a file piece by piece and turns it into information you can use.
+**Simple:** Following your own key to a secret code: if every message makes sense, the key is right.
+
+### Python struct module
+**Meaning:** A standard Python module that converts between bytes and values using short format strings that state sizes and byte order. Reversers use it in quick scripts to read headers and write patched fields.
+**Usage:** "Just unpack the header with the struct module and print the offsets."
+**Related:** parser (writing a parser), Construct, little-endian in memory dumps
+**Plain:** A built-in Python tool that turns raw file data into ordinary numbers and back.
+**Simple:** A stencil laid over a row of bytes that says "this is a number, and so is this".
+
+### Construct
+**Meaning:** A Python library in which you describe a binary format once as a structure and get both parsing and building from it. It handles nested, repeated and conditional fields that become messy with manual unpacking.
+**Usage:** "Describe the format in Construct and we can both read and rewrite the files."
+**Related:** Python struct module, parser (writing a parser), chunk-based format (RIFF, PNG chunks)
+**Plain:** A Python add-on where you describe how a file is laid out and it reads or writes it for you.
+**Simple:** One blueprint used both to take a model apart and to put it back together.
+
+### binary visualization (entropy graph, byte plot)
+**Meaning:** Drawing a file's bytes or their randomness as a picture, so text, code, padding and compressed or encrypted regions become visible at a glance. It guides where to look first in unknown files and firmware.
+**Usage:** "The entropy graph is flat and high in the middle, that part is encrypted or compressed."
+**Related:** firmware encryption, packer detection, compressed stream (zlib header)
+**Plain:** Turning a file's raw data into a picture so different kinds of content stand out.
+**Simple:** An X-ray of a suitcase shows the dense parts without unpacking anything.
+
+### COFF import library (.lib)
+**Meaning:** A Windows library file that tells the linker which functions a DLL exports, without containing their code. Reversers can generate one from a DLL's export list to call its functions from their own test program.
+**Usage:** "There's no .lib for that DLL, so build one from its exports."
+**Related:** import table, static versus dynamic linking, debugging a DLL
+**Plain:** A small index file that lets a program being built know what another code file offers.
+**Simple:** A takeout menu: it lists the dishes and where to order them, but contains no food.
+
+### side-by-side assembly (WinSxS)
+**Meaning:** The Windows mechanism and WinSxS folder that keep several versions of system libraries, chosen according to an application's manifest. Analysts check it to learn which copy of a DLL a program really loads.
+**Usage:** "It loads the DLL from WinSxS because of the manifest, not the one next to the EXE."
+**Related:** import table, debugging a DLL, file system activity
+**Plain:** Windows keeps several editions of shared code files so each program gets the one it expects.
+**Simple:** A bookshelf with several editions of one textbook, and each class uses its own.

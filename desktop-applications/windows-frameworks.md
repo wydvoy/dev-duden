@@ -734,3 +734,808 @@
 **Related:** console window, WSL, terminal emulator, pseudo-terminal
 **Plain:** Lets a modern program show and control old-style text windows inside itself.
 **Simple:** A translator booth that lets an old radio play talk to a modern studio.
+
+### .NET Framework vs modern .NET
+**Meaning:** .NET Framework is the older Windows-only platform that ends at the 4.8 line and gets maintenance. Modern .NET, formerly .NET Core, is cross-platform, actively developed and can ship with the app. WPF and WinForms run on both.
+**Usage:** "The plugin host is still on .NET Framework 4.8, so we can't move that part to modern .NET yet."
+**Related:** CLR, self-contained deployment, WPF, Windows Forms
+**Plain:** Two generations of Microsoft's base for running apps. The old one is only kept working, new features go into the new one.
+**Simple:** An old building that still gets repairs, and a new one next door where all extensions happen.
+
+### CLR (Common Language Runtime)
+**Meaning:** The .NET engine that loads assemblies, compiles their intermediate language to machine code, manages memory with garbage collection and handles exceptions. .NET desktop apps on Windows run inside it.
+**Usage:** "The CLR failed to start, that machine is probably missing the desktop runtime."
+**Related:** JIT compilation, garbage collection, assembly, .NET runtime
+**Plain:** The behind-the-scenes engine that runs apps written with Microsoft's .NET and cleans up their memory.
+**Simple:** A stage manager who sets up each scene, clears away props nobody needs and handles mishaps.
+
+### JIT compilation (.NET startup)
+**Meaning:** The runtime turns each method's intermediate code into machine code the first time it is used. In desktop apps this adds to cold start time, which precompilation options such as ReadyToRun reduce.
+**Usage:** "The first click is slow because of JIT compilation, the second is instant."
+**Related:** ReadyToRun, CLR, Native AOT, cold start
+**Plain:** The program translates parts of itself into the computer's language just before first using them. JIT means "just in time".
+**Simple:** Translating a manual page the first time someone needs it: slow once, then it's ready.
+
+### ReadyToRun (R2R)
+**Meaning:** A .NET publish option that compiles assemblies to machine code ahead of time while keeping the intermediate code. Startup needs less JIT work, at the cost of larger files and a build per target platform.
+**Usage:** "Publish with ReadyToRun, we trade some disk space for a faster launch."
+**Related:** JIT compilation, Native AOT, publish profile
+**Plain:** A way of preparing much of a program in advance, so it opens faster.
+**Simple:** Pre-chopping vegetables before guests arrive: the fridge is fuller, dinner comes sooner.
+
+### .NET MAUI (Multi-platform App UI)
+**Meaning:** Microsoft's framework for building apps for Windows, macOS, Android and iOS from one C# and XAML project, using native controls. On Windows it uses WinUI and on the Mac it builds on Mac Catalyst; Linux is not officially supported.
+**Usage:** "MAUI covers Windows and Mac for us, but Linux would need something else."
+**Related:** WinUI, Mac Catalyst, Xamarin, XAML
+**Plain:** A Microsoft toolkit for writing one app that runs on computers and phones.
+**Simple:** One script performed in several theaters, each using its own stage and lights.
+
+### Blazor Hybrid (BlazorWebView)
+**Meaning:** Running Blazor's Razor components inside a BlazorWebView in a WPF, WinForms or MAUI app. The C# runs natively in the app process, not in the browser, and the webview only draws the interface.
+**Usage:** "Reuse the web components through Blazor Hybrid and call the file system directly from C#."
+**Related:** Blazor, WebView2, .NET MAUI, webview
+**Plain:** A way to build an installed app's screens with web page techniques while the logic stays ordinary app code.
+**Simple:** A web page in a picture frame inside your app, with full access to the machine behind it.
+
+### code-behind (.xaml.cs)
+**Meaning:** The C# file paired with a XAML file, sharing one partial class. It holds event handlers and view-specific logic; in MVVM apps, business logic moves to view models and code-behind stays small.
+**Usage:** "Keep only the drag handling in code-behind, the save logic belongs in the view model."
+**Related:** XAML, MVVM, event handler, partial class
+**Plain:** The code file that sits behind a screen's layout file and reacts to what you do there.
+**Simple:** The layout is the front of a vending machine; this file is the mechanism behind the buttons.
+
+### XAML designer (WinForms designer)
+**Meaning:** The visual design surface in Visual Studio for laying out windows. The XAML designer edits markup, while the WinForms designer writes C# into a .Designer.cs file that should not be edited carelessly by hand.
+**Usage:** "The WinForms designer won't load the form because the constructor calls the database."
+**Related:** XAML, code-behind, Visual Studio
+**Plain:** A screen in the programming tool where you drag buttons and boxes into place.
+**Simple:** Moving stickers around on a page, while the tool writes down each position for you.
+
+### Visual Studio (Windows IDE)
+**Meaning:** Microsoft's full development environment for Windows apps in C#, C++ and other languages, with project system, designers, debugger and profiler. It is a separate product from Visual Studio Code.
+**Usage:** "Install the desktop development workload in Visual Studio and the WPF templates appear."
+**Related:** MSVC, XAML designer, Windows SDK, MSBuild
+**Plain:** Microsoft's big program for writing, testing and building Windows apps.
+**Simple:** A fully equipped garage where you can build the car, test it and find the rattle.
+
+### MSVC (Microsoft C++ compiler, cl.exe)
+**Meaning:** Microsoft's C and C++ toolchain for Windows, with the compiler cl.exe, linker and runtime libraries. Native apps and many native add-ons for other platforms are built with it, and its runtime must be present on users' machines unless linked statically.
+**Usage:** "The native module needs MSVC, install the build tools before running the package install."
+**Related:** Visual Studio, Windows SDK, Visual C++ Redistributable, linker
+**Plain:** The Microsoft tool that turns C++ code into Windows programs.
+**Simple:** A press that turns your written design into the actual part, shaped to fit Windows.
+
+### Windows SDK (windows.h)
+**Meaning:** The headers, import libraries and tools needed to call Windows APIs, with windows.h as the main C and C++ header. Building against a newer SDK does not by itself raise the minimum Windows version you support.
+**Usage:** "That constant isn't defined because we build against an older Windows SDK."
+**Related:** Win32 API, MSVC, Windows build number
+**Plain:** The official kit that tells programmers' tools what Windows can do. SDK means software development kit.
+**Simple:** The catalog and order forms for everything Windows offers to programs.
+
+### WinMain (wWinMain)
+**Meaning:** The conventional entry point of a Windows graphical program in C or C++, receiving the instance handle, command line and show setting. wWinMain is the Unicode version. It typically creates the window and runs the message loop.
+**Usage:** "Call the DPI setup at the very top of wWinMain, before any window exists."
+**Related:** message loop, HINSTANCE, CreateWindowEx
+**Plain:** The place where a Windows program with windows begins running.
+**Simple:** The front door of the program: everything that happens starts by walking through it.
+
+### CreateWindowEx
+**Meaning:** The Win32 function that creates a window or a child control from a registered window class, with styles, extended styles, position and parent. It returns a window handle, or null on failure.
+**Usage:** "CreateWindowEx returns null because the class was never registered."
+**Related:** window class, HWND, window styles, DefWindowProc
+**Plain:** The basic command that asks Windows to make a new window, button or text box.
+**Simple:** Ordering a window frame: you state type, size and where it goes, and get back a ticket for it.
+
+### DefWindowProc
+**Meaning:** The Windows function that gives messages their default handling. A window procedure passes it every message it does not process itself, so moving, resizing and closing keep working.
+**Usage:** "The title bar stopped responding because we return zero instead of calling DefWindowProc."
+**Related:** window procedure, message loop, WM_CLOSE
+**Plain:** The Windows fallback that takes care of everything your program doesn't want to handle itself.
+**Simple:** You answer the letters you care about and hand the rest to an assistant who knows the routine.
+
+### GetMessage (PeekMessage, DispatchMessage)
+**Meaning:** The calls at the heart of a Windows message loop. GetMessage waits for the next message, PeekMessage checks without waiting, and DispatchMessage delivers it to the window's procedure.
+**Usage:** "The game-style loop uses PeekMessage so it can keep rendering when no messages are waiting."
+**Related:** message loop, window procedure, WM_CLOSE, UI thread
+**Plain:** How a Windows program picks up its incoming events, one by one, and hands each to the right window.
+**Simple:** Waiting at the mailbox for a letter, or just glancing in and getting back to work.
+
+### WM_CLOSE (WM_DESTROY, WM_QUIT)
+**Meaning:** Three stages of shutting a Windows window. WM_CLOSE asks it to close and can be refused, WM_DESTROY says it is being removed, and WM_QUIT, usually posted by PostQuitMessage, ends the message loop.
+**Usage:** "The window closes but the process stays, we never call PostQuitMessage on WM_DESTROY."
+**Related:** message loop, DefWindowProc, GetMessage
+**Plain:** The notes Windows and a program pass around when a window is being closed and the app is ending.
+**Simple:** First "may I leave?", then "I'm packing up", and finally "lock the building".
+
+### WM_TIMER (SetTimer)
+**Meaning:** SetTimer asks Windows to send a WM_TIMER message at an interval. It is a low-priority, imprecise timer handled by the message loop, fine for periodic interface updates but not for exact timing.
+**Usage:** "Blink the cursor with SetTimer, but don't measure audio timing with WM_TIMER."
+**Related:** message loop, DispatcherTimer, WinForms Timer
+**Plain:** A simple alarm clock for a window: Windows reminds it every so often, though not to the split second.
+**Simple:** A kitchen timer you only hear once you've finished the task in your hands.
+
+### HINSTANCE (HMODULE, module handle)
+**Meaning:** A value identifying an executable or DLL loaded into a process, in practice its base address. Win32 calls use it to find resources and window classes; HINSTANCE and HMODULE are interchangeable today.
+**Usage:** "Load the icon from the DLL's HINSTANCE, not from the exe's."
+**Related:** WinMain, LoadLibrary, window class
+**Plain:** A reference number that says which loaded program file you mean.
+**Simple:** The shelf mark of one book among several open on the desk, so you look up the icon in the right one.
+
+### kernel object handle (HANDLE)
+**Meaning:** An opaque value a process uses to refer to a Windows kernel object such as a file, process, thread or event. It is only meaningful in that process, carries access rights and must be closed when no longer needed.
+**Usage:** "The handle count keeps climbing, something opens processes and never closes the HANDLE."
+**Related:** CloseHandle, handle leak, Process Explorer
+**Plain:** A ticket Windows gives a program so it can refer to something it has opened.
+**Simple:** A coat check ticket: you hold the number, not the coat, and you hand it back when done.
+
+### CloseHandle
+**Meaning:** The Windows function that closes a kernel object handle. The object itself is destroyed only when all handles and references to it are gone. Forgetting the call leaks handles and can keep files locked.
+**Usage:** "Call CloseHandle on both the process and thread handles after CreateProcess."
+**Related:** kernel object handle, CreateProcess, handle leak
+**Plain:** Telling Windows you are finished with something you opened.
+**Simple:** Returning your ticket at the coat check; the coat goes only when every ticket for it is back.
+
+### device context (HDC)
+**Meaning:** The Windows GDI object that represents a drawing surface, such as a window, bitmap or printer, with its current pen, brush and font. Code gets one, draws and releases it with the matching call.
+**Usage:** "We leak a GDI handle per repaint because the HDC from GetDC is never released."
+**Related:** GDI, WM_PAINT, handle leak
+**Plain:** The thing a Windows program draws on, together with the tools currently picked up.
+**Simple:** A sheet of paper with a chosen pen and color, which could be headed for the screen or the printer.
+
+### user32.dll
+**Meaning:** The core Windows library for the user interface: windows, messages, input, menus, cursors and dialogs. Native apps link against it, and managed apps call it through P/Invoke for things the framework does not expose.
+**Usage:** "Import SetForegroundWindow from user32.dll to bring the existing instance forward."
+**Related:** kernel32.dll, Win32 API, DllImport, shell32.dll
+**Plain:** A built-in Windows file of code that handles windows, mouse and keyboard.
+**Simple:** The front-of-house team of Windows: everything you see and click goes through them.
+
+### kernel32.dll
+**Meaning:** A core Windows library exposing basic services such as processes, threads, memory, files and loading other libraries. It sits in user mode and passes much of the work on to lower layers; it is not the kernel itself.
+**Usage:** "That import is from kernel32.dll, it's just the standard file and memory functions."
+**Related:** user32.dll, ntdll.dll, LoadLibrary
+**Plain:** A basic Windows file of code that almost every program uses for files and memory.
+**Simple:** The building's utilities: water and power that every room relies on without thinking.
+
+### shell32.dll (Windows Shell API)
+**Meaning:** The Windows library behind Explorer-related features: opening files and links, known folders, file operations, tray icons and drag and drop of files.
+**Usage:** "Use the shell32 known folder call to find Documents, users often redirect it."
+**Related:** ShellExecute, known folders, system tray, Explorer.exe
+**Plain:** The Windows file of code for desktop conveniences, such as finding your folders or putting an icon by the clock.
+**Simple:** A concierge: ask where Documents is, or to open this file with the usual program.
+
+### DLL (dynamic-link library)
+**Meaning:** A Windows file of compiled code and resources that programs load at run time and that several can share. A desktop app ships its own DLLs and uses system ones, and loading them from safe locations matters for security.
+**Usage:** "Ship the native DLL next to the exe, or set the search path explicitly."
+**Related:** LoadLibrary, DLL not found, DllMain, DLL search order
+**Plain:** A file of ready-made code that a Windows program borrows while it runs.
+**Simple:** A shared toolbox: several programs take the same wrench from it instead of each carrying one.
+
+### DLL not found (missing DLL error)
+**Meaning:** The startup or load failure when Windows cannot find a required library or one of its dependencies. Common causes are a missing Visual C++ runtime, an incomplete installer or a 32-bit and 64-bit mismatch in what was shipped.
+**Usage:** "Clean VM says a VCRUNTIME DLL is missing, add the redistributable to the installer."
+**Related:** DLL, Visual C++ Redistributable, DLL search order, Process Monitor
+**Plain:** The app won't start because a file of code it depends on is not on the computer.
+**Simple:** A toy that says "batteries not included": without that extra part, nothing happens.
+
+### DllImport (P/Invoke, LibraryImport)
+**Meaning:** How C# calls functions in native libraries, known as Platform Invoke. DllImport generates the bridging at run time, and the newer LibraryImport generates it at compile time, which suits trimmed and ahead-of-time builds.
+**Usage:** "Replace the DllImport with LibraryImport so it survives Native AOT."
+**Related:** marshaling, user32.dll, Native AOT, source generator
+**Plain:** A way for C# code to use functions from code written in other, lower-level languages.
+**Simple:** A phone extension to another department: you dial the function's name and they do the work.
+
+### marshaling (.NET interop marshalling)
+**Meaning:** Converting data between .NET's managed representation and what native code expects, such as strings, structs, arrays and callbacks. A wrong declaration can corrupt memory or return garbage.
+**Usage:** "The struct comes back scrambled, the marshaling layout doesn't match the C header."
+**Related:** DllImport, StructLayout, COM interop, character encoding
+**Plain:** Repacking information so that two kinds of code can understand each other's data.
+**Simple:** Converting a recipe from cups to grams before handing it to a cook who only has a scale.
+
+### COM interop (RCW, Marshal.ReleaseComObject)
+**Meaning:** Using COM objects from .NET through a Runtime Callable Wrapper that stands in for the native object. The wrapper releases it eventually; code that needs it sooner calls Marshal.ReleaseComObject, carefully.
+**Usage:** "Excel stays in Task Manager because some COM interop wrappers are still holding references."
+**Related:** IUnknown, Office automation, garbage collection, marshaling
+**Plain:** The bridge that lets .NET programs use older Windows components, such as parts of Office.
+**Simple:** A stand-in who passes your requests to the real person, and who must hang up when the call is over.
+
+### Office automation (Excel interop)
+**Meaning:** Controlling Word, Excel or Outlook from your own program through their COM object models. It needs Office installed on that machine and is not suited to unattended server use.
+**Usage:** "If all we do is write a spreadsheet, use a file library instead of Excel interop."
+**Related:** COM interop, Office add-in, VBA, Open XML
+**Plain:** Your program operates Word or Excel for you, like a user would, but through code.
+**Simple:** A script opens Excel, fills in the monthly numbers, saves the file and closes it again.
+
+### Office add-in (VSTO, Office JS)
+**Meaning:** An extension that adds features inside Office apps. VSTO add-ins are .NET code for Windows desktop Office, while Office JS add-ins are web apps that also run on Mac and in the browser.
+**Usage:** "Mac users need it too, so it has to be an Office JS add-in, not VSTO."
+**Related:** Office automation, COM interop, ribbon, manifest
+**Plain:** An extra tool that appears inside Word, Excel or Outlook.
+**Simple:** A new button on Excel's toolbar that pulls in today's sales figures.
+
+### ActiveX control (OCX)
+**Meaning:** A COM component with its own user interface that can be embedded in host apps, often shipped as an .ocx file. Found in older business software and once in Internet Explorer pages; new projects avoid it.
+**Usage:** "The legacy form depends on a 32-bit OCX, so the whole app has to stay 32-bit."
+**Related:** COM, regsvr32, WebBrowser control, CLSID
+**Plain:** An old style of plug-in block for Windows programs, such as a calendar or grid inside a window.
+**Simple:** A built-in appliance from an old kitchen: it still works, but only fits that old cabinet.
+
+### IUnknown (QueryInterface, AddRef, Release)
+**Meaning:** The base interface of every COM object. QueryInterface asks for another interface it supports, AddRef and Release count references, and the object frees itself when the count reaches zero.
+**Usage:** "Somewhere we call QueryInterface and never Release, so the object lives forever."
+**Related:** COM, reference counting, IDispatch, smart pointer
+**Plain:** The three basic things every Windows component of this kind can do: say what it offers, count its users and leave when nobody needs it.
+**Simple:** A shared meeting room: everyone signs in and out, and the lights go off when the last one leaves.
+
+### CLSID (GUID, class ID)
+**Meaning:** A 128-bit unique identifier naming a COM class. The registry maps it to the DLL or EXE that implements it, so a program can create the object without knowing where the code lives.
+**Usage:** "Class not registered means Windows found no entry for that CLSID on this machine."
+**Related:** COM, Windows Registry, regsvr32, ProgID
+**Plain:** A very long unique number that tells Windows which component a program wants.
+**Simple:** An order number so long that no two products anywhere would share it.
+
+### regsvr32
+**Meaning:** A Windows command that registers or unregisters a COM DLL or OCX by calling its registration function, which writes the needed registry entries. Machine-wide registration needs administrator rights, and the bitness must match.
+**Usage:** "Run regsvr32 from an elevated prompt, or let the installer register the OCX."
+**Related:** CLSID, ActiveX control, Windows Registry
+**Plain:** A command that introduces a component to Windows, so other programs can find it.
+**Simple:** Adding a new plumber to the office phone list so colleagues can call them.
+
+### IDispatch (COM automation)
+**Meaning:** A COM interface that lets callers look up methods and properties by name and invoke them at run time. Scripting languages and VBA rely on it to control apps such as Excel without compile-time knowledge.
+**Usage:** "The object supports IDispatch, so we can drive it from a script."
+**Related:** IUnknown, COM, VBA, Office automation
+**Plain:** A way for scripts to ask a Windows component to do something just by naming it.
+**Simple:** Ordering by saying the dish's name, without needing to know where it is on the menu.
+
+### OLE (Object Linking and Embedding)
+**Meaning:** A COM-based technology for putting content from one app into another's document, either embedded as a copy or linked to the source file, editable with the original app. Also the basis of much Windows drag and drop.
+**Usage:** "The report has an embedded OLE chart, so the reader needs Excel to edit it."
+**Related:** COM, Office automation, drag and drop
+**Plain:** Putting a working piece of one program, such as a spreadsheet, inside a document from another.
+**Simple:** Double-click the table in your letter and the spreadsheet tools appear right there.
+
+### C++/CLI (managed C++)
+**Meaning:** Microsoft's extension of C++ that compiles to .NET and can mix managed and native code in one assembly. Mainly used as a bridge to wrap existing C++ libraries for C# apps; it targets Windows.
+**Usage:** "We wrap the old C++ engine in a thin C++/CLI layer and call it from WPF."
+**Related:** marshaling, DllImport, CLR, assembly
+**Plain:** A special form of C++ that can talk both to older native code and to Microsoft's .NET.
+**Simple:** A bilingual colleague sitting between two teams and translating in both directions.
+
+### Registry Editor (regedit, .reg file)
+**Meaning:** The Windows tool for browsing and changing the registry. A .reg file is a text export of keys and values that can be imported to apply them; back up before editing, since mistakes can break apps or Windows.
+**Usage:** "Export the key to a .reg file first, then try your change in regedit."
+**Related:** Windows Registry, REG_SZ and REG_DWORD, registry hive
+**Plain:** A Windows tool for looking at and changing the central settings database.
+**Simple:** Opening the control cupboard of a building: useful, but label things before flipping switches.
+
+### Microsoft.Win32.Registry (registry API in .NET)
+**Meaning:** The .NET classes for opening, reading, writing and deleting registry keys and values, with Registry and RegistryKey as the main types. They are Windows only, and 32-bit processes may see a redirected view.
+**Usage:** "Read the install path with Registry.LocalMachine and handle the case where the key is missing."
+**Related:** Windows Registry, RegistryKey, WOW64, Registry Editor
+**Plain:** Ready-made C# tools for reading and saving entries in the Windows settings database.
+**Simple:** Instead of opening the settings cabinet by hand, your program asks for a drawer by name.
+
+### REG_SZ and REG_DWORD (registry value types)
+**Meaning:** Two common data types of registry values: REG_SZ holds a text string and REG_DWORD a 32-bit number. Writing the wrong type can make the reading program ignore or misread a setting.
+**Usage:** "The policy is ignored because you created it as REG_SZ, it has to be REG_DWORD."
+**Related:** Windows Registry, Registry Editor, REG_EXPAND_SZ
+**Plain:** Two kinds of entries in Windows settings: one stores words, the other stores a number.
+**Simple:** A form with a text box and a number box: writing "one" where 1 belongs doesn't count.
+
+### application manifest (app.manifest)
+**Meaning:** XML embedded in or beside an exe that tells Windows how to run it: requested privilege level, DPI awareness, supported OS versions and side-by-side dependencies.
+**Usage:** "Set requireAdministrator in the app manifest only if the whole app truly needs elevation."
+**Related:** UAC elevation, DPI awareness, Windows build number
+**Plain:** A small note attached to a program telling Windows what it needs and can handle.
+**Simple:** The tag in a shirt: before washing, Windows reads how this one wants to be treated.
+
+### integrity level (low, medium, high)
+**Meaning:** A Windows security label on processes and objects that limits writing from lower to higher levels. Normal apps run at medium, elevated ones at high, and sandboxed processes such as browser renderers at low or lower.
+**Usage:** "Drag and drop fails because the editor runs at high integrity and Explorer at medium."
+**Related:** UAC, UIPI, least privilege, sandbox
+**Plain:** A trust rank Windows gives each program, so a less trusted one can't meddle with a more trusted one.
+**Simple:** Visitors may leave notes at reception but can't rewrite files in the manager's office.
+
+### UIPI (User Interface Privilege Isolation)
+**Meaning:** The Windows rule that stops a process from sending most window messages or simulated input to a window of a higher integrity level. Automation and hotkey tools fail silently against elevated apps because of it.
+**Usage:** "SendInput does nothing when the target runs as administrator, that's UIPI."
+**Related:** integrity level, SendInput, UAC
+**Plain:** Windows stops ordinary programs from clicking or typing into programs running with administrator rights.
+**Simple:** Your remote control works on your own TV, not on the one behind the locked office door.
+
+### WPF Application class (App.xaml)
+**Meaning:** The object representing a running WPF app, usually declared in App.xaml. It holds application-wide resources, startup and exit events, shutdown behavior and the DispatcherUnhandledException event.
+**Usage:** "Hook DispatcherUnhandledException in App.xaml.cs and log whatever reaches it."
+**Related:** XAML, code-behind, resource dictionary, Application.Run
+**Plain:** The central object of a Windows app built with WPF, where startup and shared settings live.
+**Simple:** The head office of the app: house rules, opening and closing time are decided there.
+
+### WPF Window and Page
+**Meaning:** A Window is a top-level frame with title bar and buttons. A Page is content shown inside a Window or Frame and reached by navigation, with back and forward history.
+**Usage:** "Make the settings a Page inside the main Window rather than yet another Window."
+**Related:** UserControl, XAML, navigation
+**Plain:** One is a whole window of its own, the other is a screen you move to inside a window.
+**Simple:** A window is the picture frame; pages are the pictures you swap inside it.
+
+### UserControl (WPF, WinForms)
+**Meaning:** A reusable piece of interface you compose from existing controls, with its own layout and code. Used to split large windows and repeat a block in several places.
+**Usage:** "That address block appears in three dialogs, turn it into a UserControl."
+**Related:** custom control, XAML, data binding
+**Plain:** A group of screen parts bundled into one, so you can use it again.
+**Simple:** A ready-assembled drawer unit: build it once, slot it into any cupboard.
+
+### Style and Setter (WPF styles)
+**Meaning:** A WPF Style is a named or type-wide set of property values applied to controls, and each Setter assigns one property. Styles can build on others and include triggers, usually in resource dictionaries.
+**Usage:** "Add a Setter for Margin to the button Style instead of repeating it everywhere."
+**Related:** resource dictionary, trigger, control template, XAML
+**Plain:** A saved look that many buttons or boxes can share, so you change it in one place.
+**Simple:** A paint recipe for all doors: edit the recipe and every door gets the new color.
+
+### trigger (WPF DataTrigger)
+**Meaning:** A rule in a WPF style or template that applies setters while a condition holds. A DataTrigger watches a bound data value, and a property Trigger watches a property of the control itself.
+**Usage:** "Use a DataTrigger to turn the row red when IsOverdue is true, no code needed."
+**Related:** Style and Setter, data binding, control template
+**Plain:** A rule like "while this is true, look like that".
+**Simple:** A warning lamp that glows while the fuel is low and goes off once you fill up.
+
+### ObservableCollection
+**Meaning:** A .NET list that raises a notification when items are added, removed or moved, so bound controls update. Changes inside an item still need that item to report them, and updates usually belong on the UI thread.
+**Usage:** "The list doesn't refresh because it's a plain List, use an ObservableCollection."
+**Related:** INotifyPropertyChanged, data binding, UI thread
+**Plain:** A list that tells the screen whenever something is added or removed.
+**Simple:** A shopping list on a shared screen: add milk and everyone sees it appear at once.
+
+### binding error (BindingExpression path error)
+**Meaning:** A WPF data binding that cannot find its source property, often from a typo or wrong DataContext. The app keeps running with an empty or default value and only writes a message to the debugger output.
+**Usage:** "The label is blank, check the output window for a BindingExpression path error."
+**Related:** DataContext, data binding, Live Visual Tree
+**Plain:** The screen is connected to a piece of data that isn't there, and nothing loudly complains.
+**Simple:** A sign wired to the wrong sensor just stays blank; only the maintenance log mentions it.
+
+### DataContext (binding source)
+**Meaning:** The object that bindings on a WPF element use by default. Child elements inherit it from their parent, so setting a view model on a window makes its properties available throughout.
+**Usage:** "Inside the template the DataContext is the row item, not the window's view model."
+**Related:** data binding, MVVM, binding error
+**Plain:** The source of information a part of the screen reads from, passed down to everything inside it.
+**Simple:** Open a customer's file on the desk, and every form on that desk is filled from that file.
+
+### VirtualizingStackPanel
+**Meaning:** A WPF panel that creates visual elements only for items in or near view, used by list controls by default. Wrapping the list in an outer ScrollViewer or changing the items panel can silently switch the benefit off.
+**Usage:** "Ten thousand rows freeze the window because the outer ScrollViewer defeats the VirtualizingStackPanel."
+**Related:** UI virtualization, ListBox, container recycling
+**Plain:** It only builds the rows you can see, so long lists stay fast.
+**Simple:** Looking at a long paper roll through a small window: only the lines in the window get written, and new ones appear as you scroll.
+
+### Freezable (Freeze)
+**Meaning:** A WPF base class for objects such as brushes and bitmaps that can be made read-only with Freeze. Frozen objects stop tracking changes, which saves work, and can be used from other threads.
+**Usage:** "Freeze the bitmap on the background thread before handing it to the UI."
+**Related:** UI thread, Dispatcher, brush
+**Plain:** Locking a picture or color so it can't change, which makes it cheaper to use and safe to share.
+**Simple:** Laminating a notice: nobody can edit it, so anyone can safely read it.
+
+### DispatcherTimer
+**Meaning:** A timer in WPF and WinUI whose Tick runs on the UI thread through the dispatcher, so it can update controls directly. Long work in Tick freezes the interface, and timing is not exact.
+**Usage:** "Use a DispatcherTimer for the clock label and you skip the cross-thread exception."
+**Related:** Dispatcher, UI thread, WinForms Timer
+**Plain:** A repeating alarm that rings on the part of the program that draws the screen.
+**Simple:** Every second the clock on screen is redrawn by the same hand that draws everything else.
+
+### WebBrowser control (legacy IE control)
+**Meaning:** The old WinForms and WPF control that embeds the Internet Explorer engine. Modern websites often break in it; WebView2, based on Microsoft Edge, is the usual replacement.
+**Usage:** "The login page is blank in the WebBrowser control, switch that window to WebView2."
+**Related:** WebView2, ActiveX control, webview
+**Plain:** An outdated way of showing web pages inside a Windows app, using the old Internet Explorer.
+**Simple:** An old TV in the app that can't receive today's channels.
+
+### WinForms Timer
+**Meaning:** The System.Windows.Forms.Timer component, which raises Tick on the UI thread through the message loop. Handy for simple periodic updates, not precise, and it stalls while the thread is busy.
+**Usage:** "A WinForms Timer is enough to refresh the status bar every few seconds."
+**Related:** DispatcherTimer, WM_TIMER, message loop
+**Plain:** A simple repeating alarm for a Windows form that lets you update the screen safely.
+**Simple:** A reminder that pops up between your tasks, so it waits if you're in the middle of something.
+
+### SuspendLayout and ResumeLayout
+**Meaning:** WinForms methods that pause a container's layout calculations while many controls or properties are changed, then apply them once. This reduces flicker and startup work.
+**Usage:** "Wrap the loop that adds the checkboxes in SuspendLayout and ResumeLayout."
+**Related:** layout pass, double buffering, XAML designer
+**Plain:** Telling a window to stop rearranging itself until you've finished adding everything.
+**Simple:** Move all the furniture in first, then arrange the room once, not after every chair.
+
+### Application.Run
+**Meaning:** The call that starts the message loop of a WinForms or WPF app on the current thread and shows the main window if one is passed. It returns when the application exits.
+**Usage:** "Do the single-instance check before Application.Run, not in the form's load event."
+**Related:** message loop, STAThread attribute, UI thread
+**Plain:** The line that starts the app's waiting-and-reacting cycle. The program stays there until it closes.
+**Simple:** Opening the shop: you stay behind the counter serving until closing time.
+
+### STAThread attribute ([STAThread])
+**Meaning:** An attribute on Main that puts the main thread into a single-threaded COM apartment. Windows UI features such as the clipboard, drag and drop and file dialogs expect this.
+**Usage:** "The clipboard call throws because someone removed [STAThread] from Main."
+**Related:** COM apartment, Application.Run, UI thread
+**Plain:** A label that tells Windows the main part of the program handles certain features one at a time.
+**Simple:** A single clerk for one desk: requests to that desk are handled in turn, never simultaneously.
+
+### DataSet and DataTable (ADO.NET)
+**Meaning:** In-memory table structures in .NET. A DataTable holds rows and columns and tracks changes, and a DataSet groups tables with relations. Older business apps bind them to grids and save changes back through data adapters.
+**Usage:** "The grid is bound to a DataTable, so edits are tracked until we call Update on the adapter."
+**Related:** ADO.NET, data binding, DataGridView, ORM
+**Plain:** Copies of database tables held in the program's memory, where they can be shown and edited.
+**Simple:** A photocopy of a ledger page you scribble on, then carry back to update the real book.
+
+### ODBC (data source name, DSN)
+**Meaning:** A standard interface for reaching databases through drivers. A data source name stores the connection settings on the machine, so older desktop apps refer to it by name; 32-bit and 64-bit entries are separate.
+**Usage:** "The report tool is 32-bit, so create the DSN in the 32-bit ODBC administrator."
+**Related:** database driver, connection string, ADO.NET
+**Plain:** A common plug for connecting programs to databases. A DSN is a saved nickname for one connection.
+**Simple:** A speed-dial entry: the app presses "Accounting" and ODBC knows which number to call.
+
+### Visual Basic 6 (VB6)
+**Meaning:** Microsoft's older programming language and IDE for Windows apps, no longer developed or sold. Many business tools still run on it, and teams maintain, wrap or migrate them.
+**Usage:** "The warehouse program is VB6, we'll replace it screen by screen."
+**Related:** VBA, ActiveX control, VB.NET, legacy code
+**Plain:** An old tool for making Windows programs that many companies still depend on.
+**Simple:** An old delivery truck: nobody makes it anymore, but it still does the rounds every day.
+
+### VBA (Visual Basic for Applications)
+**Meaning:** The macro language built into Office apps for automating documents and spreadsheets. Because macros can do harm, Office restricts them, especially in files from the internet.
+**Usage:** "The whole monthly report lives in VBA inside one workbook, which worries me."
+**Related:** macro, Office automation, Office add-in, IDispatch
+**Plain:** A small programming language inside Excel and Word for automating repetitive work.
+**Simple:** One button that sorts, totals and formats the sheet, instead of twenty clicks every Friday.
+
+### Delphi (VCL, Lazarus)
+**Meaning:** A development environment using Object Pascal for native desktop apps, with the VCL component library on Windows. Lazarus is a free, cross-platform alternative built on Free Pascal.
+**Usage:** "That inventory tool was written in Delphi, most screens are plain VCL forms."
+**Related:** Object Pascal, Free Pascal, RAD, native app
+**Plain:** A tool for quickly building desktop programs by dragging parts onto windows and writing Pascal code.
+**Simple:** A building kit with ready windows and buttons: snap them together, then add the behavior.
+
+### Microsoft Access database (.mdb, .accdb)
+**Meaning:** A file-based database used by Microsoft Access, with .accdb the newer format. Small office apps often rely on one; sharing it over a network by many users risks slowness and corruption.
+**Usage:** "The Access database on the shared drive keeps locking up, time to move to a server database."
+**Related:** ODBC, SQL Server, record locking, VBA
+**Plain:** A database kept in a single file, often behind small office programs.
+**Simple:** One filing box the whole office reaches into: fine for a few people, messy for many.
+
+### Power Automate Desktop (RPA)
+**Meaning:** Microsoft's tool for building desktop flows that click, type and read data across Windows apps and websites, often by recording. RPA means robotic process automation, used when systems offer no API.
+**Usage:** "The old system has no API, so a desktop flow types the orders in."
+**Related:** UI automation, AutoHotkey, macro recorder
+**Plain:** A tool that repeats computer chores for you by operating programs like a person would.
+**Simple:** Show it once how to copy invoices into the form, and it does the next hundred.
+
+### AutoHotkey (AHK)
+**Meaning:** A free Windows scripting language for custom hotkeys, text expansion and automating windows, keyboard and mouse. Scripts can be compiled to standalone executables.
+**Usage:** "I have an AutoHotkey script that pastes the ticket template with one shortcut."
+**Related:** global hotkey, SendInput, macro, Power Automate Desktop
+**Plain:** A small scripting tool that lets you make your own keyboard shortcuts on Windows.
+**Simple:** Type "brb" and it turns into "I'll be right back" by itself.
+
+### PowerShell (desktop administration)
+**Meaning:** Microsoft's shell and scripting language that works with objects, not just text. Administrators use it to install and configure desktop software, query the system and manage services; script execution policy affects what runs.
+**Usage:** "Write a PowerShell script that silently installs the app and sets the registry policy."
+**Related:** execution policy, WMI, silent install, Windows Terminal
+**Plain:** A typed command tool for setting up and managing Windows computers automatically.
+**Simple:** Instead of clicking through setup on fifty PCs, you write the steps once and run them everywhere.
+
+### Windows Terminal
+**Meaning:** Microsoft's tabbed terminal app that hosts shells such as PowerShell, Command Prompt and WSL distributions, with profiles and settings. It is the window around the shell, not a shell itself.
+**Usage:** "Add a profile in Windows Terminal that opens straight in the project folder."
+**Related:** PowerShell, WSL, ConPTY, command prompt
+**Plain:** A modern window for typing commands on Windows, with tabs like a web browser.
+**Simple:** One TV with several channels: each tab shows a different command tool.
+
+### Task Manager (Windows)
+**Meaning:** The built-in Windows tool listing processes with CPU, memory, disk and network use, and managing startup apps and services. It can end tasks and create a dump file of a hung process.
+**Usage:** "When it freezes, right-click it in Task Manager and create a dump file before ending it."
+**Related:** Process Explorer, dump file, startup apps
+**Plain:** The Windows window that shows what is running and lets you close stuck programs.
+**Simple:** One program stops responding; you find it in the list and press "End task".
+
+### Explorer.exe (Windows Explorer, File Explorer)
+**Meaning:** The Windows shell process that draws the desktop, taskbar and File Explorer windows. Shell extensions load into it, so a faulty one can crash or slow the whole desktop.
+**Usage:** "Explorer.exe crashes on right-click since we installed our context menu handler."
+**Related:** shell extension, taskbar, shell32.dll, context menu
+**Plain:** The Windows program behind your desktop, taskbar and folder windows.
+**Simple:** The stage set of Windows: if it collapses, icons and taskbar vanish until it's rebuilt.
+
+### rundll32
+**Meaning:** A Windows program that loads a DLL and calls a specially shaped exported function from it. Used by some system features and installers; because malware also abuses it, unusual command lines attract scrutiny.
+**Usage:** "That control panel dialog opens through rundll32, check the command line to see which DLL."
+**Related:** DLL, LoadLibrary, Process Explorer
+**Plain:** A small Windows helper that runs code stored in a library file, which can't start on its own.
+**Simple:** A player for a disc: the disc holds the content, the player makes it run.
+
+### svchost.exe (service host)
+**Meaning:** A Windows process that hosts services implemented as DLLs. Several instances run at once, each carrying one or a few services, so Task Manager's services view is needed to see which one is busy.
+**Usage:** "One svchost is eating CPU, expand it in Task Manager to find the actual service."
+**Related:** Windows service, Task Manager, service account
+**Plain:** A container program that Windows uses to run its background helpers.
+**Simple:** A shared office building: from outside it's one address, inside are different tenants.
+
+### service account (LocalSystem, NetworkService)
+**Meaning:** The identity a Windows service runs under, which sets its rights. LocalSystem is very powerful, NetworkService and LocalService are limited, and a service sees none of the logged-in user's drives or settings.
+**Usage:** "Don't run it as LocalSystem if NetworkService has all the access it needs."
+**Related:** Windows service, least privilege, virtual service account
+**Plain:** The user identity a background program runs as, which decides what it is allowed to touch.
+**Simple:** A night cleaner gets a badge for the rooms they clean, not the master key.
+
+### service recovery options (restart on failure)
+**Meaning:** Windows settings that say what to do when a service process ends unexpectedly, such as restart it after a delay or run a program. They can be set in the Services console or with sc.exe.
+**Usage:** "Have the installer set the service to restart on failure, with a delay between attempts."
+**Related:** Windows service, sc.exe, watchdog
+**Plain:** Instructions for Windows on what to do if a background program crashes.
+**Simple:** If the power breaker trips, someone waits a minute and switches it back on.
+
+### Worker Service (BackgroundService)
+**Meaning:** A .NET project template for long-running background apps, built around the BackgroundService class. With the Windows Services hosting package it can run as a Windows service, or as a systemd service on Linux.
+**Usage:** "Start from the Worker Service template and put the polling loop in ExecuteAsync."
+**Related:** Windows service, systemd, dependency injection
+**Plain:** A starting point for programs that work quietly in the background with no window.
+**Simple:** A night shift worker: no shop front, just steady work while others are away.
+
+### sc.exe (New-Service)
+**Meaning:** sc.exe is the Windows command for creating, configuring, starting, stopping and deleting services. New-Service is the PowerShell cmdlet for creating one. Both need administrator rights.
+**Usage:** "Register it with sc.exe create, and note the space after binPath=."
+**Related:** Windows service, PowerShell, service recovery options
+**Plain:** Typed commands for adding and controlling Windows background programs.
+**Simple:** Hiring a worker by command: name them, say where they work and tell them to start.
+
+### WMI (Windows Management Instrumentation, CIM)
+**Meaning:** Windows' management interface for querying and controlling hardware, operating system and process information through classes. PowerShell reaches it with the CIM cmdlets, such as Get-CimInstance.
+**Usage:** "Get the serial number with a WMI query, via Get-CimInstance."
+**Related:** PowerShell, CIM, performance counter
+**Plain:** A built-in Windows question service: programs can ask about the computer's parts and state.
+**Simple:** Asking the building manager "what equipment do we have and how is it doing?"
+
+### performance counter (PerfMon)
+**Meaning:** A named numeric measurement Windows or an app publishes, such as processor time or private bytes. Performance Monitor graphs and records them over time, which helps find leaks in long-running apps.
+**Usage:** "Log the private bytes and handle count counters overnight in PerfMon."
+**Related:** Performance Monitor, memory leak, Task Manager, ETW
+**Plain:** A running number about how the computer or a program is doing, which can be charted.
+**Simple:** A car's dashboard gauges, recorded all night so you can see which needle crept up.
+
+### RawInput (WM_INPUT)
+**Meaning:** A Windows API that delivers input straight from HID devices as WM_INPUT messages, without pointer acceleration, and tells which device sent it. Used for games, drawing tools and setups with several keyboards.
+**Usage:** "Use RawInput if the barcode scanner must be told apart from the real keyboard."
+**Related:** virtual key code, HID, SendInput, mouse acceleration
+**Plain:** A way for an app to get mouse and keyboard signals unpolished, and to know which gadget sent them.
+**Simple:** Two doorbells that sound alike: this tells you whether the front or the back one rang.
+
+### SendInput (keyboard and mouse simulation)
+**Meaning:** A Windows function that inserts synthetic keyboard and mouse events into the input stream, where they go to whatever has focus. It cannot reach windows of higher integrity.
+**Usage:** "Our text expander uses SendInput, so make sure the right window has focus first."
+**Related:** UIPI, virtual key code, AutoHotkey, UI automation
+**Plain:** A way for a program to press keys and move the mouse as if a person did.
+**Simple:** A ghost typist: the letters appear wherever the cursor happens to be.
+
+### virtual key code (VK_ constant)
+**Meaning:** A number Windows uses to identify a keyboard key independently of the hardware, with constants such as VK_RETURN. The character it produces still depends on the keyboard layout and modifiers.
+**Usage:** "Register the hotkey with the virtual key code and show the user the localized key name."
+**Related:** scan code, WM_KEYDOWN and WM_CHAR, global hotkey
+**Plain:** The number Windows gives each key, so programs know which key was pressed.
+**Simple:** Seat numbers in a theater: they identify the seat, not who is sitting in it.
+
+### WM_KEYDOWN and WM_CHAR
+**Meaning:** Two Windows messages for typing. WM_KEYDOWN reports that a key was pressed, as a virtual key code, and WM_CHAR delivers the character produced after layout and modifiers are applied.
+**Usage:** "Handle arrows on WM_KEYDOWN, but read typed text from WM_CHAR."
+**Related:** virtual key code, message loop, TranslateMessage, IME
+**Plain:** One message says which key went down, the other says which letter came out.
+**Simple:** Pressing the A key with Shift: first "that key is down", then "the letter is a capital A".
+
+### GetSystemMetrics (SystemParametersInfo)
+**Meaning:** Windows functions that report system sizes and user preferences, such as border widths, screen size, wheel scroll lines or animation settings. DPI-aware apps use the per-DPI variants.
+**Usage:** "Don't hardcode three lines per wheel notch, ask SystemParametersInfo."
+**Related:** DPI awareness, Win32 API, accessibility settings
+**Plain:** Asking Windows how big things are and how the user likes them.
+**Simple:** Checking how far a guest likes the chair pulled out, instead of assuming.
+
+### SetWindowPos
+**Meaning:** The Win32 function that changes a window's position, size and stacking order in one call, including making it topmost. Flags say which of these to leave unchanged.
+**Usage:** "Call SetWindowPos with the no-activate flag so the overlay doesn't steal focus."
+**Related:** HWND, window styles, always on top, DPI awareness
+**Plain:** The command that moves or resizes a window, or puts it in front.
+**Simple:** Sliding a paper across the desk and deciding whether it goes on top of the pile.
+
+### window styles (WS_OVERLAPPEDWINDOW, WS_EX)
+**Meaning:** Bit flags set on a Windows window that decide its border, title bar, buttons and behavior. WS_OVERLAPPEDWINDOW is the standard main window combination, and WS_EX_ flags add extras such as topmost or tool window.
+**Usage:** "Add the tool window extended style so the palette stays out of the taskbar."
+**Related:** CreateWindowEx, layered window, SetWindowPos
+**Plain:** Switches that decide how a window looks and acts, such as whether it can be resized.
+**Simple:** Checkboxes on an order form: border yes, maximize button no, always in front yes.
+
+### layered window (transparent window)
+**Meaning:** A Windows window with the WS_EX_LAYERED style, which allows whole-window or per-pixel transparency. Used for splash screens, overlays and custom shapes; click-through needs an additional style.
+**Usage:** "The drag preview is a layered window with per-pixel alpha."
+**Related:** window styles, alpha blending, DirectComposition, overlay
+**Plain:** A window you can see through, fully or in parts.
+**Simple:** A sheet of clear film over the desk with a drawing on it: the rest shows what's below.
+
+### message-only window (HWND_MESSAGE)
+**Meaning:** A window created with HWND_MESSAGE as its parent. It is never visible and receives no broadcast messages, and exists to get messages sent or posted to it, for example from a tray or background component.
+**Usage:** "Create a message-only window to receive the callbacks, no hidden form needed."
+**Related:** window procedure, message loop, CreateWindowEx
+**Plain:** An invisible window whose only job is to receive notes from Windows or other code.
+**Simple:** A mailbox with no house behind it: it collects mail, nothing more.
+
+### subclassing (window subclassing)
+**Meaning:** Replacing or chaining a window's procedure to intercept its messages and change how a control behaves, passing the rest to the original. This is unrelated to inheriting a class in object-oriented code.
+**Usage:** "Subclass the edit control to swallow Enter and forward everything else."
+**Related:** window procedure, DefWindowProc, SetWindowSubclass
+**Plain:** Stepping in front of a Windows control to handle some of its messages your own way.
+**Simple:** An assistant opens the boss's mail first, handles a few letters and passes the rest on.
+
+### ShellExecute (ShellExecuteEx)
+**Meaning:** Windows functions that open a file, link or program the way Explorer would, using file associations. The "runas" verb requests elevation through the UAC prompt.
+**Usage:** "Use ShellExecute to open the help link in the user's default browser."
+**Related:** file association, UAC elevation, CreateProcess, verb
+**Plain:** Asking Windows to open something with whatever program is normally used for it.
+**Simple:** Handing a PDF to Windows and saying "open this"; it picks the reader.
+
+### CreateProcess (Process.Start)
+**Meaning:** CreateProcess is the Win32 function that starts a program with a command line, environment, working directory and inherited handles. Process.Start is the .NET way, which can also open documents through the shell.
+**Usage:** "Quote the exe path in CreateProcess, spaces in Program Files will bite you."
+**Related:** ShellExecute, job object, command-line arguments
+**Plain:** The way one program starts another and decides what it is given to work with.
+**Simple:** Calling in a helper and handing them instructions, a desk and a folder to work from.
+
+### job object
+**Meaning:** A Windows kernel object that groups processes so limits and actions apply to all of them. With the kill-on-close limit, child processes end when the parent's last handle to the job closes, even after a crash.
+**Usage:** "Put the helper processes in a job object so they don't linger after a crash."
+**Related:** CreateProcess, kernel object handle, orphan process
+**Plain:** A Windows way to tie programs together so they can be limited or ended as a group.
+**Simple:** A school trip on one bus: when the bus leaves, nobody is left behind at the museum.
+
+### DllMain (loader lock)
+**Meaning:** The optional entry function Windows calls when a DLL is loaded or unloaded and when threads start or stop. It runs under the loader lock, so loading libraries or waiting on threads there can deadlock.
+**Usage:** "Move that initialization out of DllMain, we're deadlocking on the loader lock."
+**Related:** DLL, LoadLibrary, deadlock
+**Plain:** Code that runs at the very moment a library file is loaded, where only tiny tasks are safe.
+**Simple:** Making a phone call while blocking the only doorway: the person you need can't get in.
+
+### LoadLibrary (GetProcAddress)
+**Meaning:** LoadLibrary loads a DLL into the process at run time, and GetProcAddress returns the address of an exported function in it. Used for plugins and optional features; specify safe, full paths.
+**Usage:** "Load the newer API with GetProcAddress so the app still starts on older Windows."
+**Related:** DLL, DllMain, DLL search order, plugin architecture
+**Plain:** Fetching extra code while the program is already running, and finding the function wanted inside it.
+**Simple:** Borrowing a tool only when the job calls for it, and managing without if it isn't there.
+
+### WASAPI (Windows Audio Session API)
+**Meaning:** The Windows low-level audio API for playing and recording streams, in shared mode through the system mixer or exclusive mode directly. Loopback mode captures what the system is playing.
+**Usage:** "Record system sound with WASAPI loopback, no virtual cable needed."
+**Related:** audio latency, exclusive mode, loopback capture
+**Plain:** The part of Windows that programs use for detailed control over playing and recording sound.
+**Simple:** A meeting recorder captures what comes out of your speakers as well as your microphone.
+
+### Media Foundation (DirectShow)
+**Meaning:** Windows frameworks for media playback, capture and conversion. Media Foundation is the newer pipeline, while DirectShow is the older filter-graph API still found in camera and legacy video software.
+**Usage:** "The old capture card only has a DirectShow filter, Media Foundation doesn't see it."
+**Related:** codec, webcam capture, GStreamer, WASAPI
+**Plain:** Built-in Windows toolkits for handling video and sound files and cameras.
+**Simple:** A production line for video: one station reads it, one decodes it, one shows it.
+
+### Windows.Graphics.Capture
+**Meaning:** A Windows API for capturing frames of a window or display, normally after the user picks it in a system picker, with a visible border indicating capture. Frames arrive as GPU textures.
+**Usage:** "Switch the recorder to Windows.Graphics.Capture, the old BitBlt gives black frames."
+**Related:** screen capture, Direct3D swap chain, Media Foundation
+**Plain:** The modern Windows way for an app to record a window or the whole screen.
+**Simple:** You choose which window to film, and a colored frame shows it's being recorded.
+
+### DirectComposition (visual layer)
+**Meaning:** A Windows API for combining bitmaps into visual trees with transforms and animation, composed by the system on the GPU. The WinUI and Windows App SDK visual layer offers similar higher-level composition.
+**Usage:** "Animate it in the composition layer so it stays smooth when the UI thread is busy."
+**Related:** Desktop Window Manager, Direct3D swap chain, visual layer
+**Plain:** A Windows feature that stacks and moves picture layers using the graphics chip.
+**Simple:** Sliding transparent cels over a background, without redrawing any of the drawings.
+
+### Direct3D swap chain (DXGI)
+**Meaning:** The set of buffers through which a window shows GPU-rendered frames: the app draws into a back buffer and presents it. DXGI manages swap chains, and resizing or a lost device must be handled.
+**Usage:** "Resize the swap chain buffers when the window size changes, or the image gets stretched."
+**Related:** Direct3D, DXGI, vsync, device lost
+**Plain:** The way a program prepares the next picture out of sight and then shows it all at once.
+**Simple:** Two whiteboards: you draw on the hidden one, then flip it to face the audience.
+
+### WinUI Gallery (WPF Gallery)
+**Meaning:** Microsoft sample apps that show controls and design patterns live, with code you can copy. WinUI Gallery covers WinUI 3, and WPF Gallery shows WPF controls.
+**Usage:** "Open WinUI Gallery and see how the navigation view behaves before we build ours."
+**Related:** WinUI, WPF, Fluent Design, XAML
+**Plain:** An app that displays the available buttons and screen parts, with the code for each.
+**Simple:** A showroom of kitchen fittings where every item has its installation instructions beside it.
+
+### Windows Template Studio (Template Studio)
+**Meaning:** A Visual Studio extension with a wizard that generates a starting project for WinUI or WPF apps with chosen pages and features. Windows Template Studio is the earlier name.
+**Usage:** "Generate the shell with Template Studio, then delete the pages we don't need."
+**Related:** Visual Studio, WinUI, MVVM, project template
+**Plain:** A step-by-step helper that creates the skeleton of a new Windows app for you.
+**Simple:** Ordering a prefab house frame: pick the rooms, then do the interior yourself.
+
+### Insider build (Windows Insider Program)
+**Meaning:** A preview version of Windows released to program members before general availability. Developers test upcoming changes on one to catch breakage early, ideally on a spare machine or virtual machine.
+**Usage:** "The crash only happens on the Insider build, file it with Microsoft and watch the next one."
+**Related:** Windows build number, virtual machine, compatibility testing
+**Plain:** An early test version of Windows that people can try before everyone else gets it.
+**Simple:** A dress rehearsal: you find out your costume snags before opening night.
+
+### Windows build number (19045, 26100)
+**Meaning:** The number identifying the exact Windows release, for example 19045 for Windows 10 22H2 and 26100 for Windows 11 24H2. Apps check it, or better check for the feature itself, before using newer APIs.
+**Usage:** "That backdrop effect needs a newer build number, so hide the option on 19045."
+**Related:** application manifest, feature detection, Windows SDK
+**Plain:** A detailed version number of Windows that tells developers exactly what it can do.
+**Simple:** A car's exact model code: "the red one" isn't enough to know which parts fit.
+
+### compatibility mode (app compat shim)
+**Meaning:** Windows settings and small fixes, called shims, that change what an old program sees or how some calls behave, such as reporting an earlier Windows version. It does not fix every incompatibility, especially drivers.
+**Usage:** "Try Windows 7 compatibility mode; if that helps, we know it's a version check."
+**Related:** application manifest, Windows build number, WOW64
+**Plain:** An option that makes Windows behave like an older version so an old program will run.
+**Simple:** An old visitor asks which year it is, and you give the answer they expect, so they carry on without trouble.
+
+### WOW64
+**Meaning:** The Windows subsystem that runs 32-bit programs on 64-bit Windows. It redirects certain system folders and registry keys, which explains surprising paths, and 32-bit processes cannot load 64-bit DLLs.
+**Usage:** "Our 32-bit installer writes under WOW6432Node, that's WOW64 redirecting the registry."
+**Related:** system32 folder, registry redirection, x86
+**Plain:** The built-in layer that lets older 32-bit programs run on today's 64-bit Windows.
+**Simple:** An adapter for an old plug: it fits the new socket, but the wiring goes a slightly different way.
+
+### system32 folder (SysWOW64)
+**Meaning:** The Windows folders for system libraries and tools. Despite the names, System32 holds the 64-bit files on 64-bit Windows and SysWOW64 holds the 32-bit ones, and 32-bit processes are redirected automatically.
+**Usage:** "You copied the 64-bit DLL, but the 32-bit app looks in SysWOW64."
+**Related:** WOW64, DLL, DLL search order
+**Plain:** Two important Windows folders whose names seem the wrong way round: "32" holds the newer 64-bit files.
+**Simple:** Like a room labeled "Old Archive" that actually holds this year's papers, for historical reasons.
+
+### PRI file (resources.pri)
+**Meaning:** A compiled index of resources in packaged Windows and Windows App SDK apps, mapping names to strings and files for each language, scale and theme. The build generates it, and a missing one breaks resource loading.
+**Usage:** "The unpackaged build crashes on start because resources.pri wasn't copied next to the exe."
+**Related:** MSIX, WinUI, localization, resw file
+**Plain:** A lookup table that helps a Windows app pick the right text and pictures for your language and screen.
+**Simple:** A book's index: ask for "greeting" and it points to the German or English page.
+
+### ILSpy (dnSpy, .NET decompiler)
+**Meaning:** Tools that turn compiled .NET assemblies back into readable C#. Developers use them to understand third-party behavior or recover lost source; dnSpy can also debug and edit, and its original version is no longer maintained.
+**Usage:** "Open the vendor DLL in ILSpy and see what that method does with a null path."
+**Related:** assembly, intermediate language, obfuscation, decompiler
+**Plain:** Tools that show roughly the original code inside a finished .NET program.
+**Simple:** Tasting a sauce and writing down a very close version of the recipe.
+
+### Costura.Fody (ILMerge)
+**Meaning:** Two ways to turn a .NET app with many DLLs into one file. Costura.Fody embeds the dependencies as resources and loads them at run time, while ILMerge combines assemblies into one. Modern .NET offers single-file publishing instead.
+**Usage:** "The tool ships as one exe because Costura.Fody packs the dependencies inside."
+**Related:** single-file publish, assembly, DLL
+**Plain:** Ways to pack a program's extra files into the program itself, so users get just one file.
+**Simple:** Packing all the camping gear into one backpack instead of carrying loose bags.
+
+### assembly (.NET assembly)
+**Meaning:** The unit of compiled .NET code, a DLL or EXE containing intermediate language, type metadata, version information and references to other assemblies. Not to be confused with assembly language.
+**Usage:** "Two plugins want different versions of the same assembly, that's our load problem."
+**Related:** CLR, NuGet package, strong naming, Global Assembly Cache
+**Plain:** One packaged file of a .NET program's code, with a label saying what it is and what it needs.
+**Simple:** A boxed component with a spec sheet listing its version and the other boxes it relies on.
+
+### strong naming (strong-named assembly)
+**Meaning:** Signing a .NET Framework assembly with a key so its name, version and public key form a unique identity. It helps the loader tell libraries apart and is not proof of who published it.
+**Usage:** "We can't reference that library from our signed assembly unless it's strong named too."
+**Related:** Global Assembly Cache, assembly, Authenticode, assembly binding redirect
+**Plain:** Giving a library a full, unique name so it isn't mixed up with another. It is not a security seal.
+**Simple:** Using full name and birth date to tell two people called Alex apart, which doesn't prove honesty.
+
+### Global Assembly Cache (GAC)
+**Meaning:** A machine-wide store for strong-named .NET Framework assemblies that several apps share, holding different versions side by side. Modern .NET does not use it.
+**Usage:** "It works on the server only because an old copy sits in the GAC."
+**Related:** strong naming, assembly, assembly binding redirect
+**Plain:** A central shelf on Windows for shared code libraries used by older .NET apps.
+**Simple:** A shared office bookshelf where two editions of the same manual can stand next to each other.
+
+### assembly binding redirect
+**Meaning:** An entry in a .NET Framework app's config file that tells the loader to use a particular assembly version when code asks for another. It resolves version clashes between dependencies and is not used by modern .NET.
+**Usage:** "Add a binding redirect in app.config, two packages disagree on the JSON library version."
+**Related:** assembly, app.config, Global Assembly Cache, NuGet
+**Plain:** A note telling an older .NET app: when something asks for the old version, hand it the newer one.
+**Simple:** Mail forwarding: letters to the old address are delivered to the new one.
+
+### could not load file or assembly
+**Meaning:** The .NET exception message when a required assembly is missing, has a different version than expected, or was built for the wrong architecture. Its inner details and binding logs show which one.
+**Usage:** "Could not load file or assembly: check that the DLL shipped and that its version matches."
+**Related:** assembly binding redirect, assembly, FileNotFoundException, BadImageFormatException
+**Plain:** The app needs one of its code files and either can't find it or finds the wrong one.
+**Simple:** Assembly instructions call for part B, but the box has no part B or a slightly different one.

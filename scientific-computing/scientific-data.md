@@ -1000,3 +1000,353 @@
 **Related:** coordinate systems / grid mapping, Zarr, chunking, object storage
 **Plain:** An image file that also knows which place on Earth it shows.
 **Simple:** A holiday photo with exact map coordinates written on the back of every corner.
+
+### array (n-dimensional array)
+**Meaning:** A block of values of one type arranged along one or more axes, with a shape and a data type. It is the basic data structure of scientific computing, and storing it contiguously allows fast whole-array operations.
+**Usage:** "Print the array shape, I think time and latitude are swapped."
+**Related:** NumPy, shape, broadcasting, strides
+**Plain:** A neatly organized grid of numbers, which can have rows, columns and further directions.
+**Simple:** A stack of egg cartons: each egg is found by carton, row and position.
+
+### DataFrame (pandas)
+**Meaning:** A two-dimensional table with labeled columns, possibly of different types, and a row index. In research analysis pandas DataFrames hold measurements and run summaries, with filtering, grouping, joining and handling of missing values.
+**Usage:** "Load all the run logs into one DataFrame and group by mesh size."
+**Related:** pandas, CSV, Parquet, groupby
+**Plain:** A table inside a program, with named columns, that you can sort, filter and summarize.
+**Simple:** A spreadsheet you control by writing instructions instead of clicking.
+
+### CSV
+**Meaning:** A plain text table with one row per line and values separated by commas. It is readable everywhere, but stores no types or units, can lose numeric precision depending on how it is written and is slow for large data.
+**Usage:** "Export a CSV for your collaborator, but keep the Parquet file as the real data."
+**Related:** Parquet, DataFrame (pandas), delimiter, binary vs text data
+**Plain:** A simple text file holding a table, with commas between the columns. CSV means comma-separated values.
+**Simple:** A list typed on a typewriter: anyone can read it, but nothing says what the numbers mean.
+
+### Parquet
+**Meaning:** A compressed binary file format that stores tables column by column, with types and statistics. Analysis tools can read only the needed columns and skip blocks, which makes it much smaller and faster than CSV for large results.
+**Usage:** "Convert the sweep results to Parquet, loading two columns takes a second instead of minutes."
+**Related:** Apache Arrow, CSV, DataFrame (pandas), HDF5
+**Plain:** A compact file type for big tables that lets programs read just the columns they need.
+**Simple:** A filing cabinet with one drawer per topic, so you open only the drawer you need.
+
+### JSON and YAML for configs
+**Meaning:** Two readable text formats used in research code for run settings and metadata. JSON is strict and has no comments. YAML is easier to write and allows comments, but indentation and automatic type guessing can surprise.
+**Usage:** "Put the solver settings in a YAML file and save a copy next to each run's output."
+**Related:** metadata, configuration file, reproducibility, TOML
+**Plain:** Two simple ways of writing settings in a text file that both people and programs can read.
+**Simple:** An order form filled in before a run, so you can later see exactly what was asked for.
+
+### Apache Arrow
+**Meaning:** A standard columnar memory layout for tabular data, with libraries for many languages. Tools such as Python and R libraries can hand data to each other through it with little or no conversion or copying.
+**Usage:** "Pass the table to R through Arrow instead of writing a temporary CSV."
+**Related:** Parquet, DataFrame (pandas), zero-copy, columnar storage
+**Plain:** A shared way of laying out tables in memory so different programs can use the same data directly.
+**Simple:** Everyone agreeing on one plug shape, so devices connect without adapters.
+
+### SQLite for results
+**Meaning:** Keeping run parameters and summary results in a single-file SQL database that needs no server. It is handy for querying many runs, but many jobs writing at once, especially on network filesystems, can cause lock errors or corruption.
+**Usage:** "Each job writes its own file and we merge into SQLite afterwards, no more database is locked."
+**Related:** SQL, file locking on shared filesystem, HDF5, parameter sweep
+**Plain:** A small database kept in one file, handy for collecting and searching the results of many runs.
+**Simple:** A single well-organized logbook you can ask questions, instead of hundreds of loose notes.
+
+### Excel problem (silent date conversion)
+**Meaning:** Spreadsheet software automatically turning text into dates or numbers when data is typed or imported, for instance converting gene symbols or sample codes into dates. Importing columns as text and checking values guards against it.
+**Usage:** "Half the sample IDs became dates, someone opened the CSV and saved it again."
+**Related:** CSV, data validation, data type, metadata
+**Plain:** A spreadsheet may quietly change what you typed because it thinks it is a date or a number.
+**Simple:** A phone that autocorrects a friend's surname into a fruit without telling you.
+
+### binary vs text data
+**Meaning:** Text files store numbers as readable characters, binary files store their bytes. Binary is smaller, faster and keeps full precision, but needs the type and layout to be known, which self-describing formats record for you.
+**Usage:** "Writing those fields as text takes longer than computing them, switch to binary."
+**Related:** HDF5, NumPy file (.npy, .npz), endianness, CSV
+**Plain:** Data can be saved as readable letters and digits or in the computer's own compact form.
+**Simple:** A handwritten letter anyone can read versus a shorthand that is quicker but needs the key.
+
+### endianness
+**Meaning:** The order in which the bytes of a multi-byte number are stored. Reading a raw binary file or an old instrument format with the wrong order gives nonsense values, so the order must be stated or the format must record it.
+**Usage:** "The values look like 1e-310 garbage, read it as big-endian, dtype '>f8'."
+**Related:** binary vs text data, byte, HDF5, NetCDF
+**Plain:** Whether a computer writes the big end or the little end of a number first. Mixing them up scrambles the values.
+**Simple:** Reading a date as day first when the writer put the year first.
+
+### NumPy file (.npy, .npz)
+**Meaning:** NumPy's own binary formats. An .npy file holds one array with its type and shape, and an .npz file is a zip archive of several, written with np.savez. They are quick for intermediate results but carry little metadata.
+**Usage:** "Save the mesh arrays into one npz so the plotting script can load them by name."
+**Related:** HDF5, memory mapping (memmap), pickle file, array (n-dimensional array)
+**Plain:** A quick way to save grids of numbers from Python and load them back exactly.
+**Simple:** Putting a finished puzzle in a flat box so it comes out in one piece.
+
+### pickle file
+**Meaning:** Python's built-in serialization of objects to a file. Loading one can run arbitrary code, so never open pickles from untrusted sources, and they may break across library versions, which makes them poor for long-term storage.
+**Usage:** "Don't archive the model as a pickle, it won't load after the next upgrade."
+**Related:** NumPy file (.npy, .npz), serialization, HDF5, joblib
+**Plain:** A Python file that stores program objects as they are. Opening a stranger's file can be dangerous, and old ones may stop working.
+**Simple:** A sealed box that can spring into action when opened, so only accept it from people you trust.
+
+### MAT-file
+**Meaning:** MATLAB's binary format for saving variables. Python can read older versions with scipy.io.loadmat, while version 7.3 files are based on HDF5 and need an HDF5 reader such as h5py.
+**Usage:** "loadmat refuses it because it's a v7.3 MAT-file, open it with h5py."
+**Related:** HDF5, NumPy file (.npy, .npz), MATLAB
+**Plain:** The file type the MATLAB math program uses to save its data.
+**Simple:** A saved game file: made for one program, though others can learn to read it.
+
+### metadata
+**Meaning:** Information that describes research data: units, coordinates, instrument settings, code version, parameters and who produced it when. Without it, numbers cannot be interpreted or reproduced later, so it is best stored inside the data file.
+**Usage:** "Write the units and git hash into the file attributes as metadata."
+**Related:** HDF5, provenance, FAIR principles, data management plan (DMP)
+**Plain:** Notes about the data: what the numbers mean, how they were made and when.
+**Simple:** The label on a freezer box saying what is inside and when it was cooked.
+
+### timestamp and time zone
+**Meaning:** A recorded moment and the time reference it belongs to. Measurements are best stored in UTC or with an explicit offset, since local times repeat or skip at daylight saving changes and break the merging of data from different places.
+**Usage:** "The two loggers disagree by an hour, one saved local time without a time zone."
+**Related:** UTC, ISO 8601, metadata, clock synchronization
+**Plain:** Noting exactly when something was measured, including which clock region was meant.
+**Simple:** "Call me at three" is useless between friends in different countries unless you say whose three.
+
+### scatter plot
+**Meaning:** A plot that draws each observation as a point at its values of two variables, used to see relationships, clusters and outliers. With very many points, transparency or density binning prevents a solid blob.
+**Usage:** "Make a scatter plot of error against cell size, one run is clearly off."
+**Related:** line of best fit (linear regression), outlier, heatmap, Matplotlib
+**Plain:** A chart of dots showing whether two measured things are connected.
+**Simple:** Marking each person's height and shoe size as a dot, and seeing the dots climb together.
+
+### heatmap
+**Meaning:** A display of a two-dimensional array where color encodes the value, used for matrices, parameter sweeps and gridded fields. The colormap and value range strongly affect what the reader sees, so always include a color bar.
+**Usage:** "Plot the sweep as a heatmap over both parameters and the stable region jumps out."
+**Related:** contour plot, jet colormap problem (rainbow colormap), color bar, imshow
+**Plain:** A grid of colored squares where the color shows how big each number is.
+**Simple:** A weather map where warmer places are painted in stronger colors.
+
+### contour plot
+**Meaning:** A plot of a field of two variables using lines or filled bands of equal value. Closely spaced lines mean steep change. It interpolates between grid points, so coarse data can look smoother than it is.
+**Usage:** "Overlay pressure contour lines on the velocity colors."
+**Related:** isosurface, heatmap, vector plot (quiver plot, streamlines), level set
+**Plain:** A map with lines joining places that have the same value.
+**Simple:** Height lines on a hiking map: where they crowd together, the slope is steep.
+
+### vector plot (quiver plot, streamlines)
+**Meaning:** A visualization of a field that has direction and strength, such as velocity. Quiver plots draw arrows at sample points, while streamlines trace curves that follow the field and show its overall pattern.
+**Usage:** "Arrows are too cluttered here, use streamlines to show the recirculation."
+**Related:** contour plot, isosurface, ParaView, vector field
+**Plain:** A picture with arrows or flowing lines showing which way something moves.
+**Simple:** Wind arrows on a weather map, or trails of leaves drifting on a river.
+
+### isosurface
+**Meaning:** A surface in 3D data connecting all points where a field has one chosen value, the three-dimensional counterpart of a contour line. Marching cubes is a standard way to extract it for viewing.
+**Usage:** "Show an isosurface at density 0.5 to see the shape of the interface."
+**Related:** contour plot, volume rendering, marching cubes, level set
+**Plain:** A 3D shape showing everywhere a quantity has the same value.
+**Simple:** The skin around all the parts of a cake that have reached exactly the same temperature.
+
+### volume rendering
+**Meaning:** Visualizing a 3D field directly by assigning color and opacity to values and accumulating them along viewing rays, without extracting surfaces first. It shows interior structure, and the chosen transfer function determines what becomes visible.
+**Usage:** "Volume render the scan and tune the transfer function until the soft tissue fades out."
+**Related:** isosurface, transfer function, ray casting, ParaView
+**Plain:** A see-through 3D picture where you can look inside the data.
+**Simple:** Looking at fruit set in jelly, where clear parts let you see what is deeper inside.
+
+### jet colormap problem (rainbow colormap)
+**Meaning:** The distortion caused by rainbow colormaps such as jet, whose brightness changes unevenly and creates bands that look like real boundaries. It also fails in grayscale and for many color-blind readers. Perceptually uniform maps such as viridis avoid this.
+**Usage:** "That sharp edge is just the jet colormap, plot it in viridis."
+**Related:** heatmap, viridis, perceptually uniform colormap, publication-quality figure
+**Plain:** Rainbow coloring can make smooth data look as if it had sudden jumps.
+**Simple:** A gentle ramp painted in stripes of different colors looks like a staircase.
+
+### logarithmic scale
+**Meaning:** An axis where equal distances stand for equal ratios, so values spanning many orders of magnitude stay visible. Power laws become straight lines on log-log axes and exponentials on semi-log axes. Zero and negative values cannot be shown.
+**Usage:** "Put the residuals on a logarithmic scale, on a linear one everything after step ten looks like zero."
+**Related:** order of magnitude, log-log plot, power law, convergence plot
+**Plain:** A scale where each step multiplies by the same amount, such as 1, 10, 100, so tiny and huge values fit together.
+**Simple:** A ruler whose marks count zeros instead of single units.
+
+### publication-quality figure
+**Meaning:** A figure fit for a paper: labeled axes with units, text readable at printed size, distinguishable colors and line styles, and vector format for line art. It is best generated by a script so it can be remade when data changes.
+**Usage:** "For a publication-quality figure, set the size to the column width and export as PDF."
+**Related:** Matplotlib, vector graphics, jet colormap problem (rainbow colormap), LaTeX
+**Plain:** A chart clean and clear enough to appear in a scientific article.
+**Simple:** The difference between a scribbled shopping map and a printed one with names and a scale.
+
+### seaborn and Plotly
+**Meaning:** Two Python plotting libraries. Seaborn builds on Matplotlib and draws statistical plots from DataFrames with little code. Plotly produces interactive figures with zooming and hover values that work in notebooks and web pages.
+**Usage:** "Seaborn for the paper's box plots, Plotly when people need to hover over points."
+**Related:** Matplotlib, DataFrame (pandas), Jupyter notebook, scatter plot
+**Plain:** Two toolkits for drawing charts in Python, one good for statistics, one for charts you can click and zoom.
+**Simple:** A printed poster versus a touchscreen map, each made with its own toolkit.
+
+### Jupyter notebook
+**Meaning:** A document of cells mixing code, its output, plots and explanatory text, run interactively against a live kernel. Scientists use it to explore data and show analyses, though hidden state and messy diffs make it weak for production code.
+**Usage:** "Explore in the notebook, but move the solver into a proper module."
+**Related:** JupyterLab, notebook kernel, out-of-order cell execution, IPython
+**Plain:** A page where you write small pieces of program, run them and see results and notes right underneath.
+**Simple:** A lab notebook where the calculations actually run on the page.
+
+### JupyterLab
+**Meaning:** The web-based workspace of Project Jupyter that arranges notebooks, a file browser, terminals and editors in tabs and panes, with extensions. On clusters it often runs on a compute node and is viewed through a browser.
+**Usage:** "Start JupyterLab inside a job and tunnel the port to your laptop."
+**Related:** Jupyter notebook, notebook kernel, SSH tunnel, interactive job
+**Plain:** A work area in your web browser for writing and running code, browsing files and typing commands.
+**Simple:** A desk with the notebook, folders and calculator all laid out side by side.
+
+### Google Colab
+**Meaning:** A hosted Jupyter notebook service that runs in the browser with no installation and offers limited free access to GPUs. Sessions disconnect and local files are lost, and the available hardware is not guaranteed, so save results elsewhere.
+**Usage:** "Share a Colab link so the students can run the demo without installing anything."
+**Related:** Jupyter notebook, notebook kernel, GPU, reproducibility
+**Plain:** A website where you write and run Python code on Google's computers instead of your own.
+**Simple:** A practice room you can use for a while, but must clear out when you leave.
+
+### notebook kernel
+**Meaning:** The separate process that executes a notebook's cells and holds its variables. Restarting it clears all state. Its Python environment may differ from the terminal's, a frequent cause of missing packages.
+**Usage:** "Installed it but still ImportError? Your notebook kernel uses a different environment."
+**Related:** Jupyter notebook, kernel died, conda environment vs virtualenv, IPython
+**Plain:** The program running behind a notebook that does the actual calculating and remembers your values.
+**Simple:** The cook in the back who keeps everything you have handed over until they go home.
+
+### kernel died
+**Meaning:** The message that a notebook's kernel process ended unexpectedly, losing all variables. Typical causes are running out of memory or a crash in compiled code. The server log or running the code as a script reveals more.
+**Usage:** "The kernel died as soon as I loaded the full array, it's almost certainly memory."
+**Related:** notebook kernel, out-of-core algorithm, segmentation fault
+**Plain:** The engine behind your notebook crashed, and everything it held in memory is gone.
+**Simple:** A calculator switching off mid-sum, taking everything stored in it along.
+
+### out-of-order cell execution
+**Meaning:** Running notebook cells in a different order from how they appear, or editing and deleting cells after running them. Results then depend on hidden state, and the notebook may fail or differ when run top to bottom.
+**Usage:** "Restart and run all before sharing, I smell out-of-order cell execution."
+**Related:** Jupyter notebook, notebook kernel, reproducibility
+**Plain:** The notebook shows results that came from steps done in a different order than written, so others cannot repeat them.
+**Simple:** A recipe whose steps you actually did in another order, so following it as written fails.
+
+### Anaconda and Miniforge
+**Meaning:** Two installers that provide Python with the conda package manager. Anaconda ships many scientific packages and has licensing terms for some organizations. Miniforge is minimal and uses the community conda-forge channel by default.
+**Usage:** "Install Miniforge on the cluster and create one environment per project."
+**Related:** conda environment vs virtualenv, conda-forge, mamba
+**Plain:** Two ways to set up Python and science add-ons: a large ready-made bundle or a small starter kit.
+**Simple:** Buying a fully stocked toolbox versus an empty one plus a good hardware shop.
+
+### conda environment vs virtualenv
+**Meaning:** Both isolate a project's packages. A virtualenv or venv holds Python packages on top of an existing interpreter. A conda environment can also install the interpreter and non-Python dependencies such as compilers, MPI or CUDA libraries.
+**Usage:** "Use a conda environment here, pip in a venv won't give you the right GDAL libraries."
+**Related:** Anaconda and Miniforge, lockfile (pinned dependencies), dependency hell (version conflict), pip
+**Plain:** Two ways to keep each project's add-ons separate. One of them can also bring along non-Python software.
+**Simple:** Separate toolboxes per project, where one kind also carries its own power supply.
+
+### dependency hell (version conflict)
+**Meaning:** A situation where the packages a project needs require incompatible versions of each other or of compiled libraries. Installs fail or break existing code. Separate environments and recorded versions keep it manageable.
+**Usage:** "The new solver wants a newer NumPy than our plotting stack allows. Dependency hell."
+**Related:** lockfile (pinned dependencies), conda environment vs virtualenv, package manager
+**Plain:** Software add-ons that each demand a different version of the same thing, so they cannot live together.
+**Simple:** Two guests insisting on the thermostat at different temperatures in the same room.
+
+### lockfile (pinned dependencies)
+**Meaning:** A file recording the exact version, and often the checksum, of every package in an environment. It lets others rebuild the same setup later, which helps reproduce published results, though hardware and system libraries can still differ.
+**Usage:** "Commit the lockfile with the paper's code so reviewers get the same versions."
+**Related:** reproducibility, conda environment vs virtualenv, container, dependency hell (version conflict)
+**Plain:** An exact list of every software add-on and version used, so the setup can be rebuilt.
+**Simple:** A recipe naming the exact brand and amount of every ingredient, not just "some flour".
+
+### RStudio
+**Meaning:** A widely used development environment for the R language, with editor, console, plot and variable panes, and support for R Markdown and Quarto documents. A server edition runs in the browser on shared machines.
+**Usage:** "Open the project in RStudio and knit the report."
+**Related:** R, R Markdown, Quarto, tidyverse
+**Plain:** A program that makes it comfortable to write and run statistics code in the R language.
+**Simple:** A well-arranged workbench for statistics, with notes, tools and results in view.
+
+### LaTeX
+**Meaning:** A typesetting system where documents are written as plain text with markup and compiled to PDF. It handles equations, cross-references and bibliographies well, which makes it standard in mathematics, physics and computer science.
+**Usage:** "Write the method section in LaTeX, the journal gives us a template."
+**Related:** BibTeX, Overleaf, preprint (arXiv), publication-quality figure
+**Plain:** A system for producing neat scientific documents by writing text with formatting commands.
+**Simple:** Giving instructions to a skilled printer instead of arranging every letter yourself.
+
+### preprint (arXiv)
+**Meaning:** A version of a research paper made public before formal peer review. Servers such as arXiv, common in physics, mathematics and computing, timestamp it and keep later revisions, so findings spread quickly but are not yet vetted.
+**Usage:** "The method is only out as a preprint on arXiv, treat the benchmarks with care."
+**Related:** peer review, DOI, Zenodo, supplementary material
+**Plain:** A scientific article shared online before other experts have checked it.
+**Simple:** Showing a draft to everyone before the editor has marked it up.
+
+### Zenodo
+**Meaning:** An open research repository, operated by CERN, where datasets, software and papers can be deposited and receive a DOI. Published versions are archived, so a paper can cite the exact data and code it used.
+**Usage:** "Make a release, archive it on Zenodo and cite the DOI in the paper."
+**Related:** DOI, data management plan (DMP), supplementary material, FAIR principles
+**Plain:** A free online archive where researchers store data and code with a permanent reference number.
+**Simple:** Depositing a copy in a public archive with a catalog number anyone can look up.
+
+### data management plan (DMP)
+**Meaning:** A document describing what data a project will produce and how it will be stored, documented, protected, shared and kept after the project ends. Many funders require one with a proposal.
+**Usage:** "The funder wants a DMP, so estimate how many terabytes we'll keep."
+**Related:** FAIR principles, metadata, Zenodo, scratch purge
+**Plain:** A written plan for looking after the information a research project creates.
+**Simple:** Deciding before a trip where the photos will be saved, who may see them and which to keep.
+
+### Git LFS and DVC
+**Meaning:** Tools for versioning large files alongside Git. Git LFS stores small pointers in the repository and the contents on a separate server. DVC also tracks data in external storage and can describe pipelines that produce it.
+**Usage:** "Don't commit the HDF5 files to plain Git, track them with DVC."
+**Related:** Git, version control, provenance, reproducibility
+**Plain:** Add-ons that keep track of versions of very large files without stuffing them into the code history.
+**Simple:** A coat check: the logbook holds the ticket, the bulky coat hangs elsewhere.
+
+### README for research code
+**Meaning:** The front document of a research repository, stating what the code computes, how to install it, which data it needs and the commands that reproduce the reported results, plus license and citation.
+**Usage:** "Add to the README which script makes which figure."
+**Related:** reproducibility, lockfile (pinned dependencies), Zenodo, license
+**Plain:** The instruction page that tells others how to run the program and get the same results.
+**Simple:** The assembly leaflet in a furniture box.
+
+### image reduction (astronomical data reduction)
+**Meaning:** Turning raw telescope frames into calibrated data: subtracting bias and dark signal, dividing by flat fields, removing cosmic ray hits and aligning and combining exposures before measuring positions and brightness.
+**Usage:** "Run the reduction pipeline, last night's flats are already in."
+**Related:** flat field, dark frame, Astropy, FITS
+**Plain:** Cleaning up raw sky photos to remove the camera's own marks before measuring anything.
+**Simple:** Wiping the smudges and tint from a window photo so only the view remains.
+
+### satellite remote sensing data
+**Meaning:** Measurements of Earth or other bodies recorded from orbit, as optical, thermal or radar data. Raw signals are processed into levels with calibration and geolocation, and users must handle clouds, resolution and revisit time.
+**Usage:** "Filter out the cloudy scenes before you compute the vegetation index."
+**Related:** geographic information system (GIS), NetCDF, GeoTIFF, atmospheric correction
+**Plain:** Pictures and measurements of the ground taken by spacecraft.
+**Simple:** A regular photo visit from high above, which sometimes only catches clouds.
+
+### Astropy
+**Meaning:** The core community Python library for astronomy, providing physical units, coordinate and time conversions, FITS file access, tables and cosmology calculations. Many other astronomy packages build on it.
+**Usage:** "Let Astropy convert the coordinates and units, don't hand-code the precession."
+**Related:** FITS, NumPy, image reduction (astronomical data reduction), SciPy
+**Plain:** A free Python toolbox with the common jobs astronomers need, such as sky positions and units.
+**Simple:** A star chart, unit converter and file reader packed into one kit.
+
+### ROOT (CERN ROOT)
+**Meaning:** A C++ framework from CERN, also usable from Python, for particle physics data analysis, with histograms, fitting and its own compressed file format for storing huge numbers of collision events column-wise.
+**Usage:** "The events are in a ROOT file, read the branches you need with uproot."
+**Related:** histogram, uproot, TTree, HDF5
+**Plain:** A software kit physicists use to store and analyze the enormous data from particle experiments.
+**Simple:** A combined warehouse and workshop for billions of collision records.
+
+### DICOM and NIfTI
+**Meaning:** Two medical imaging formats. DICOM is the clinical standard, storing images with extensive patient and scanner metadata, usually one slice per file. NIfTI, common in brain research, typically holds a whole volume in one file.
+**Usage:** "Anonymize the DICOM headers, then convert to NIfTI for the analysis."
+**Related:** metadata, voxel, anonymization, volume rendering
+**Plain:** Two file types for medical scans, one used in hospitals and one popular in research.
+**Simple:** One is a folder of labeled slices, the other the whole loaf in a single package.
+
+### LabVIEW
+**Meaning:** A graphical programming environment from National Instruments for measurement and instrument control, where programs are drawn as blocks connected by wires and have front panels with dials and charts.
+**Usage:** "The old setup is driven by a LabVIEW program, we log its output to files."
+**Related:** data acquisition system (DAQ), instrument control, dataflow programming
+**Plain:** A program for running lab equipment by connecting boxes on screen instead of typing code.
+**Simple:** Wiring up a model train layout on screen, with switches and gauges you can see.
+
+### data acquisition system (DAQ)
+**Meaning:** The hardware and software that read sensors, condition and digitize their signals and record them with timing information. Sampling rate, resolution, triggering and synchronization have to suit the experiment.
+**Usage:** "The DAQ is dropping samples at 100 kHz, lower the rate or increase the buffer."
+**Related:** sampling (signal sampling), analog-to-digital converter, LabVIEW, trigger
+**Plain:** The equipment that turns real-world measurements, such as temperature or voltage, into recorded numbers. DAQ means data acquisition.
+**Simple:** A tireless assistant reading all the gauges many times a second and writing it down.
+
+### supplementary material
+**Meaning:** Extra content published alongside a paper, such as derivations, additional figures, parameter tables, data or code, that does not fit in the main text. Deposits in a repository with a DOI tend to last better.
+**Usage:** "Move the mesh study to the supplementary material."
+**Related:** preprint (arXiv), Zenodo, reproducibility, DOI
+**Plain:** Bonus details attached to a scientific article for readers who want to check or repeat the work.
+**Simple:** The bonus disc with the scenes that did not fit in the film.

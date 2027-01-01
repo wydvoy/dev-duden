@@ -529,3 +529,199 @@
 **Related:** stealth address, xpub, Taproot, address clustering
 **Plain:** You can publish one address, yet every payment lands at a different hidden one.
 **Simple:** A single published phone number that rings a different secret phone for each caller.
+
+### derivation path
+**Meaning:** A string such as m/44'/60'/0'/0/0 that tells a hierarchical deterministic wallet which child key to compute from the seed. The same seed with a different path gives different addresses.
+**Usage:** "The balance shows zero after restore, the other wallet used a different derivation path."
+**Related:** HD wallet (hierarchical deterministic), BIP-32, BIP-44, seed phrase
+**Plain:** One backup phrase can produce many accounts. The path says which one you mean.
+**Simple:** A building, floor and door number: the same building holds many flats, and a wrong number opens a different one.
+
+### entropy (wallet entropy)
+**Meaning:** The randomness used to create a seed or private key, measured in bits. A BIP-39 phrase of 12 words encodes 128 bits, and weak random number generators make keys that can be guessed.
+**Usage:** "Never roll your own entropy for key generation, use the system's secure random source."
+**Related:** seed phrase, BIP-39, private key, brain wallet
+**Plain:** It is how unpredictable the secret behind a wallet is. More real randomness means nobody can guess it.
+**Simple:** A lock code picked by shuffling cards well is safe. One based on your birthday is not.
+
+### key pair
+**Meaning:** A private key together with the public key derived from it. The private key signs, anyone can check signatures with the public key, and blockchain addresses are usually derived from the public key.
+**Usage:** "Generate a fresh key pair for the deployer and fund only what it needs."
+**Related:** private key, public key, address derivation, ECDSA (Elliptic Curve Digital Signature Algorithm)
+**Plain:** Two linked keys: a secret one for approving actions and a shareable one for checking them.
+**Simple:** A personal seal you keep locked away, and a printed sample that lets anyone confirm a stamp is yours.
+
+### MetaMask
+**Meaning:** A widely used wallet, available as a browser extension and mobile app, for Ethereum and other EVM chains, with support expanded to some non-EVM networks. It injects a provider that web apps use to request accounts and signatures.
+**Usage:** "Test the flow in MetaMask and one mobile wallet, they handle chain switching differently."
+**Related:** browser extension wallet (injected wallet), EIP-1193 provider (window.ethereum), WalletConnect, self-custody
+**Plain:** A popular app that holds your crypto keys and lets websites ask you to approve actions.
+**Simple:** A key ring in your browser: a site can ask you to unlock something, and you decide whether to turn the key.
+
+### Phantom
+**Meaning:** A self-custody wallet, as a browser extension and mobile app, that became popular on Solana and also supports other chains. Web apps connect to it to request signatures.
+**Usage:** "The Solana adapter finds Phantom fine, but we still need a fallback for other wallets."
+**Related:** Solana (SOL), browser extension wallet (injected wallet), signature request, SPL token (Solana Program Library token)
+**Plain:** A well-known wallet app for holding coins and approving actions, especially on the Solana blockchain.
+**Simple:** A card holder first made for one city's transit pass that later got slots for other cities' cards.
+
+### Ledger and Trezor
+**Meaning:** Two well-known makers of hardware wallets, small devices that keep private keys isolated from the computer and require confirmation on the device to sign. Users should check transaction details on its screen.
+**Usage:** "Each signer on the multisig uses a Ledger or Trezor, no hot keys."
+**Related:** hardware wallet, blind signing (blind sign), clear signing, cold wallet / cold storage
+**Plain:** These are brands of pocket devices that guard your crypto keys away from your computer.
+**Simple:** A separate stamp that stays in your pocket: the computer prepares the paper, but only your device stamps it.
+
+### seed phrase backup (metal backup)
+**Meaning:** An offline copy of recovery words, on paper or stamped into metal, kept where fire, water or loss are unlikely to destroy it. Anyone who reads it can take the funds, so it is never photographed or typed into websites.
+**Usage:** "Put the metal backup in a separate location from the hardware wallet."
+**Related:** seed phrase, wallet recovery (restore wallet), Shamir's Secret Sharing, passphrase (BIP-39 optional)
+**Plain:** A safe written copy of the secret words that can bring your wallet back if the device is gone.
+**Simple:** A spare house key in a fireproof box: it saves you when the first is lost, and opens the door for whoever finds it.
+
+### wallet recovery (restore wallet)
+**Meaning:** Rebuilding access on a new device, usually by entering the seed phrase, which regenerates the same keys. Passphrase and derivation path must also match, and smart accounts may use guardians instead.
+**Usage:** "Do a test restore before moving real funds into that wallet."
+**Related:** seed phrase, derivation path, social recovery wallet, guardian (recovery guardian)
+**Plain:** Getting your wallet back after losing a phone or computer, using your backup.
+**Simple:** Your coins were never inside the phone. With the backup words, a new phone can cut the same keys again.
+
+### guardian (recovery guardian)
+**Meaning:** A person, device or service that a smart account trusts to help restore access, typically by approving a key change with a threshold of other guardians. Guardians cannot spend funds on their own in a well-designed setup.
+**Usage:** "Add your second device and a colleague as guardians, with two of three to recover."
+**Related:** social recovery wallet, smart contract wallet, account abstraction, key rotation
+**Plain:** A trusted helper who can confirm it's really you when you lose your key.
+**Simple:** Two friends who can both vouch for you to a locksmith, though neither can enter your home alone.
+
+### spending limit (wallet spending policy)
+**Meaning:** A rule in a smart account that caps how much a key or module can spend, per transaction or time window. Larger amounts need more signatures or a delay, which limits the damage from one stolen key.
+**Usage:** "Give the ops key a daily spending limit, anything bigger goes through the multisig."
+**Related:** session key, smart contract wallet, modular smart account (ERC-7579), Safe (Gnosis Safe)
+**Plain:** A cap on how much can go out without extra approval.
+**Simple:** A child's card lets them buy lunch, but a bicycle needs a parent to agree.
+
+### token approval prompt (spending cap request)
+**Meaning:** The wallet dialog shown when an app asks to let a contract spend your tokens, showing the spender and amount. Check both, since an unlimited or unfamiliar approval can be used to take the tokens later.
+**Usage:** "Users abandon at the approval prompt, ask for the exact amount instead of unlimited."
+**Related:** allowance (approval), infinite approval (unlimited allowance), approval revocation (revoke approvals), Permit2
+**Plain:** Your wallet asks whether a program may take some of your coins, and up to how much.
+**Simple:** Signing a direct debit form: read who may withdraw and what the maximum is before signing.
+
+### signature request
+**Meaning:** A wallet popup asking the user to sign a message or transaction with their key. Signing a message costs no gas but can still authorize orders or token spending, so its content matters.
+**Usage:** "Use typed data for the signature request so users can actually read what they're approving."
+**Related:** EIP-712 (typed structured data signing), EIP-191 (personal_sign), blind signing (blind sign), wallet drain / signature drain (permit phishing)
+**Plain:** Your wallet asks you to approve something with your secret key. Even a free signature can have costly effects.
+**Simple:** Someone hands you a paper to sign. It costs nothing to sign, but it could be a contract.
+
+### user rejected request (error 4001)
+**Meaning:** The provider error defined by EIP-1193 that a wallet returns when the user declines a connection, signature or transaction. Apps should treat it as a normal outcome, not a failure to retry automatically.
+**Usage:** "Don't log 4001 as an incident, the user just clicked reject."
+**Related:** EIP-1193 provider (window.ethereum), signature request, connect wallet (wallet connection)
+**Plain:** The code a website gets when you press "no" in your wallet.
+**Simple:** A guest declines dessert: note it and move on instead of offering it again and again.
+
+### account switching (accountsChanged event)
+**Meaning:** The wallet provider's accountsChanged event fires when the user changes or disconnects accounts. The app must refresh balances, permissions and sessions, or it may act on the previous account's data.
+**Usage:** "The UI still shows the old balance after switching, we're not listening to accountsChanged."
+**Related:** EIP-1193 provider (window.ethereum), connect wallet (wallet connection), Sign-In with Ethereum (SIWE, EIP-4361), wrong network error
+**Plain:** When you pick a different account in your wallet, the website has to notice and update what it shows.
+**Simple:** A hotel desk should check your new room key, not keep charging the previous guest's room.
+
+### add network (wallet_addEthereumChain)
+**Meaning:** A wallet method, defined by EIP-3085, through which an app asks to add an EVM chain with its chain ID, RPC URL, name and currency. The user approves it, and a malicious RPC URL can show false data.
+**Usage:** "If switching fails with unknown chain, fall back to wallet_addEthereumChain."
+**Related:** chain ID (EIP-155), wrong network error, RPC node provider (node-as-a-service), EIP-1193 provider (window.ethereum)
+**Plain:** A website asks your wallet to learn about a new blockchain, and you say yes or no.
+**Simple:** Adding a new radio station by its frequency: check who gave you the number before trusting what you hear.
+
+### ENS reverse record (primary name)
+**Meaning:** An ENS setting that maps an address back to a name, which apps show instead of the hex string. The app should verify that the name also resolves forward to the same address.
+**Usage:** "Set your primary name so the leaderboard shows it instead of 0x followed by noise."
+**Related:** ENS (Ethereum Name Service), address (blockchain address), checksum address (EIP-55), phishing / address poisoning
+**Plain:** ENS gives wallet addresses readable names. This setting picks which name is shown for your address.
+**Simple:** Caller ID: the phone shows a name for a number, and you confirm that calling the name reaches that number.
+
+### memo (destination tag)
+**Meaning:** An extra identifier required on some chains when sending to an exchange, which uses one shared address for many customers. Leaving it out can delay or lose the credit until support intervenes.
+**Usage:** "The deposit arrived without a destination tag, so the exchange can't tell whose it is."
+**Related:** deposit address, CEX (centralized exchange), custodial vs non-custodial wallet
+**Plain:** A reference number that tells the exchange which customer the money is for.
+**Simple:** Sending a bank transfer to a big company: without your invoice number, they can't tell who paid.
+
+### deposit address
+**Meaning:** An address an exchange or service shows you for incoming funds, controlled by the service. It is specific to an asset and network, and sending something unsupported there can lose it.
+**Usage:** "Double check the network on the deposit address page before you send."
+**Related:** memo (destination tag), address (blockchain address), custodial vs non-custodial wallet, BEP-20 and TRC-20
+**Plain:** The place you send coins to add them to your account at a company. They hold the key, not you.
+**Simple:** A bank's night deposit slot: you drop money in, and the bank credits your account.
+
+### hot, warm and cold wallet split (treasury custody)
+**Meaning:** A custody setup that keeps small operating balances in online hot wallets, a buffer in warm wallets needing extra approval, and most funds in offline cold storage. A compromise then reaches only part of the funds.
+**Usage:** "Keep two days of withdrawals hot and sweep the rest to cold."
+**Related:** hot wallet, cold wallet / cold storage, multisig (multi-signature), DAO treasury
+**Plain:** Money is split by how quickly it must be reachable. The more there is, the harder it is to get at.
+**Simple:** Cash in your pocket, some in a locked drawer and savings in a bank vault.
+
+### qualified custodian (institutional custody)
+**Meaning:** A regulated institution, as defined by local law, that safeguards client assets with required controls and segregation. Funds and institutions may be obliged to use one, and clients depend on it rather than holding keys.
+**Usage:** "Legal says the fund's assets have to sit with a qualified custodian, not in our multisig."
+**Related:** custodial vs non-custodial wallet, self-custody, HSM (hardware security module), proof of reserves (PoR)
+**Plain:** A licensed company that looks after crypto for others under official rules.
+**Simple:** Storing valuables in a supervised safe deposit company instead of under your own floorboards.
+
+### HSM (hardware security module)
+**Meaning:** A tamper-resistant device that generates and holds keys and signs inside its boundary, so services never handle the raw key. Exchanges and custodians add policies on what it may sign, and must check that it supports the curve their chain uses.
+**Usage:** "The hot wallet signs through the HSM, which refuses anything above the limit."
+**Related:** cloud KMS signing, MPC wallet (multi-party computation), secp256k1, trusted execution environment (TEE, SGX)
+**Plain:** An HSM, or hardware security module, is a locked machine that uses secret keys without ever handing them out.
+**Simple:** A stamping machine sealed in a case: you pass in documents, but you can never take the stamp out.
+
+### cloud KMS signing
+**Meaning:** Signing transactions with a key held in a cloud key management service, where the application sends a digest and gets a signature back. Access rules and audit logs then become the main protection.
+**Usage:** "Move the relayer to KMS signing so the private key isn't in an environment variable."
+**Related:** HSM (hardware security module), relayer, deployer key management (private key management), secp256k1
+**Plain:** KMS, or key management service, keeps the secret key in a provider's system, and your program only asks it to sign.
+**Simple:** Asking a notary to stamp your papers: you get the stamp's mark, never the stamp itself.
+
+### brain wallet
+**Meaning:** A key derived from a phrase a person memorizes, often by hashing it. Human-chosen phrases are predictable, and attackers search for them automatically, so funds are frequently stolen.
+**Usage:** "Don't use a brain wallet from a song lyric, bots drain those."
+**Related:** entropy (wallet entropy), private key, seed phrase, key pair
+**Plain:** A wallet whose secret is a sentence you made up and remember. It is much easier to guess than it feels.
+**Simple:** Using a famous movie quote as the code to your safe: millions of people know it.
+
+### paper wallet
+**Meaning:** A private key or seed printed or written on paper, often with QR codes, as offline storage. It is rarely recommended now because of insecure generation, physical damage and risky spending, where leftover change can be mishandled.
+**Usage:** "Sweep the old paper wallet into the hardware wallet instead of sending part of it."
+**Related:** cold wallet / cold storage, WIF (Wallet Import Format), change address, seed phrase
+**Plain:** Your secret key written on a sheet of paper. It is offline, but fragile and easy to misuse.
+**Simple:** A treasure map on a napkin: nobody can hack it, but coffee, fire or a curious visitor can ruin you.
+
+### WIF (Wallet Import Format)
+**Meaning:** A Base58Check text encoding of a Bitcoin private key, with a version byte, optional compression flag and checksum. Mainnet keys start with 5, K or L, and whoever has the string controls the funds.
+**Usage:** "The tool expects a WIF, not the raw hex key."
+**Related:** private key, paper wallet, Bech32 address (bc1 address), secp256k1
+**Plain:** A compact written form of a Bitcoin secret key that wallet programs can read and check for typos.
+**Simple:** A long code with a built-in check digit, like on a bank card, so a mistyped character gets caught.
+
+### burner wallet (throwaway wallet)
+**Meaning:** A separate wallet holding only small amounts, used for untrusted mints, new apps or testing. If a site tricks it into a bad approval, the main holdings are not exposed.
+**Usage:** "Mint with a burner and move the NFT to cold storage afterwards."
+**Related:** hot wallet, wallet drain / signature drain (permit phishing), self-custody, approval phishing
+**Plain:** A spare wallet with little in it for risky places.
+**Simple:** Taking only a bit of cash into a crowded street fair and leaving your real wallet at home.
+
+### change address
+**Meaning:** In Bitcoin, an address belonging to the sender that receives what is left after paying, since each spent output is consumed whole. Wallets generate fresh ones automatically.
+**Usage:** "The second output isn't another recipient, it's the change address."
+**Related:** UTXO (unspent transaction output), coin selection (UTXO selection, change output), address reuse, HD wallet (hierarchical deterministic)
+**Plain:** When you pay with more than needed, the rest comes back to a new address of yours.
+**Simple:** Paying for a 7 coffee with a 10 note: the 3 returns to your own pocket.
+
+### address reuse
+**Meaning:** Using one Bitcoin address for many payments, which links those transactions and balances to one owner for anyone watching. Wallets avoid it by giving a new address each time.
+**Usage:** "Generate a new invoice address per order, address reuse exposes our whole revenue."
+**Related:** change address, address clustering, silent payments (BIP 352), xpub (extended public key)
+**Plain:** Getting paid at the same address again and again lets others add up what you receive.
+**Simple:** Using one public tip jar with a glass wall: everyone can watch it fill and count your earnings.

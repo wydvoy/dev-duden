@@ -909,3 +909,507 @@
 **Related:** Opus, container, WebM, demuxing
 **Plain:** An open type of file wrapper for sound. Different kinds of compressed audio can sit inside it.
 **Simple:** A plain lunchbox: you recognise the box, but must open it to see the sandwich.
+
+### encoder efficiency (compression efficiency)
+**Meaning:** How much picture or sound quality an encoder delivers per bit, usually compared as the bitrate needed to reach equal quality. It depends on codec, implementation and settings, and better efficiency often costs more compute.
+**Usage:** "The hardware encoder is fast, but the software one is more efficient at this bitrate."
+**Related:** BD-rate, encoding speed, VMAF, preset
+**Plain:** It is how good the video can look for a given file size.
+**Simple:** Two people pack the same suitcase: the better packer fits in more clothes, and often takes longer.
+
+### spatial compression vs temporal compression
+**Meaning:** Spatial compression removes redundancy within a single picture, like JPEG. Temporal compression removes redundancy between pictures by describing changes and motion, which saves far more but makes frames depend on each other.
+**Usage:** "The editing codec only compresses spatially, which is why the files are huge and scrubbing is smooth."
+**Related:** intra prediction, inter coding, keyframe, intra-only codec
+**Plain:** One way shrinks each picture on its own. The other stores mostly what changed since another picture.
+**Simple:** Describing every room of an apartment daily, versus saying "same as yesterday, but the chair moved".
+
+### predictive coding (prediction)
+**Meaning:** The core idea in video and audio codecs of estimating a value from already decoded data and storing only the difference, called the residual. Good predictions leave small residuals that compress well.
+**Usage:** "Confetti kills prediction, so the residual is huge and the bitrate spikes."
+**Related:** intra prediction, motion compensation, residual, quantization
+**Plain:** The computer guesses what comes next and only saves how wrong the guess was.
+**Simple:** Instead of writing each day's temperature, you write "two degrees warmer than yesterday".
+
+### intra prediction
+**Meaning:** Predicting a block from neighboring pixels already decoded in the same frame, for example by extending an edge in a chosen direction or averaging. Keyframes rely on it because they reference no other picture.
+**Usage:** "Keyframes look soft at low bitrate since they only have intra prediction to work with."
+**Related:** inter coding, keyframe, macroblock, residual
+**Plain:** The encoder guesses a patch of a picture from the pixels right next to it.
+**Simple:** If a fence reaches the edge of one puzzle piece, you expect it to carry on into the next.
+
+### luma
+**Meaning:** The brightness component of a video picture, the Y in YUV or YCbCr. It carries most visible detail, so codecs and subsampling schemes keep it at full resolution.
+**Usage:** "The blur is in luma too, so it's not just chroma subsampling."
+**Related:** chroma, chroma subsampling, YUV, luma key
+**Plain:** Luma is the black and white part of the picture, showing how light or dark each spot is.
+**Simple:** A black and white photo of your family still shows who's who. That part is the luma.
+
+### chroma
+**Meaning:** The color-difference components of video, Cb and Cr, stored apart from brightness. Eyes resolve color less finely, so delivery formats often keep it at reduced resolution, which can blur colored text.
+**Usage:** "Red text on the overlay looks fuzzy because chroma is at half resolution."
+**Related:** luma, chroma subsampling, color depth, YUV
+**Plain:** Chroma is the color information in a video, saved separately from light and dark and often in less detail.
+**Simple:** A sharp pencil drawing with loosely brushed watercolor on top still looks detailed.
+
+### color depth (bits per channel)
+**Meaning:** The number of bits used for each color component, which sets how many levels it can take: 256 at 8-bit and 1024 at 10-bit. Higher depth reduces visible banding in gradients and is usual for HDR.
+**Usage:** "The sky has stripes, encode in 10-bit if the players can handle it."
+**Related:** banding, Main 10 profile, HDR, chroma
+**Plain:** It is how many steps there are between the darkest and brightest of each color. More steps give smoother shades.
+**Simple:** A staircase with many small steps looks almost like a ramp, one with few looks blocky.
+
+### frame size (encoded frame size)
+**Meaning:** The number of bytes one compressed picture occupies. Keyframes are far larger than predicted frames, which creates bitrate spikes that buffers and networks have to absorb. It is not the same as resolution.
+**Usage:** "Each keyframe is ten times the usual frame size, no wonder the upload hiccups."
+**Related:** keyframe, VBV buffer, bitrate, GOP
+**Plain:** How much data a single compressed picture takes, which varies a lot from picture to picture.
+**Simple:** Most days you get a thin letter, and now and then a thick parcel that has to fit through the slot.
+
+### B-frame count (bframes setting)
+**Meaning:** The maximum number of consecutive B-frames an encoder may place. More can improve efficiency on steady content but adds reordering delay, and some low-latency or WebRTC setups require none.
+**Usage:** "Set bframes to zero, the WebRTC player stutters with reordered frames."
+**Related:** B-frame, decoding timestamp, reference frame count, low latency
+**Plain:** A setting for how many in-between pictures, which look both backward and forward, may follow one another.
+**Simple:** Like filling gaps in a story from what came before and after: it saves words but you must wait for the "after".
+
+### reference frame count (refs)
+**Meaning:** How many previously decoded pictures the encoder may search and the decoder must keep in memory. More refs give small quality gains at a CPU cost, and codec levels cap them according to resolution.
+**Usage:** "The old TV box refuses the file, lower refs so it fits the level."
+**Related:** inter coding, decoded picture buffer, codec level, B-frame count
+**Plain:** The number of earlier pictures that may be used as material for building new ones.
+**Simple:** A cook may keep only a few recipe cards open on the counter, because the counter is small.
+
+### main, high and baseline profile
+**Meaning:** H.264 profiles, each defining which coding tools a stream may use. Baseline omits B-frames and CABAC for simple devices, Main adds them, and High adds further tools such as 8x8 transforms and is the usual choice today.
+**Usage:** "Encode High profile unless you really have to support ancient hardware."
+**Related:** codec level, CABAC, Main 10 profile, transcoding
+**Plain:** These are feature sets of a common video format. Simpler sets play on more old devices, richer ones compress better.
+**Simple:** A basic, standard and full toolbox: a device can only build what it has the tools for.
+
+### Main 10 profile
+**Meaning:** The HEVC profile that allows up to 10 bits per channel with 4:2:0 color. HDR10 and HLG delivery normally use it, and a decoder limited to the 8-bit Main profile cannot play it.
+**Usage:** "The HDR master has to be HEVC Main 10, plain Main won't carry it."
+**Related:** color depth, HEVC, HDR10, HLG
+**Plain:** A variant of the HEVC video format that stores finer color steps, needed for most high-contrast HDR video.
+**Simple:** A paint set with more shades between each color, which only some easels are built to hold.
+
+### tier (HEVC Main tier, High tier)
+**Meaning:** A second limit alongside the codec level that sets the maximum bitrate and buffer. In HEVC and AV1, Main tier covers ordinary delivery, while High tier allows much higher rates at upper levels for professional use.
+**Usage:** "The file is tagged High tier, that's why the consumer player rejects it."
+**Related:** codec level, HEVC, AV1, maximum bitrate
+**Plain:** A class that says how much data per second a video may use, on top of its picture size and speed class.
+**Simple:** Two trucks of the same size, one licensed to carry a much heavier load.
+
+### quadtree
+**Meaning:** In video coding, a partitioning method that splits a square block into four equal squares, recursively where detail demands it. HEVC coding tree units use it, and newer codecs add other split shapes.
+**Usage:** "Flat wall stays as one big block, the face gets split down the quadtree."
+**Related:** superblock, macroblock, coding tree unit, motion search
+**Plain:** A picture block is cut into four, and busy pieces are cut into four again, while plain areas stay large.
+**Simple:** Folding a map into quarters and zooming further only on the quarter with the crowded city.
+
+### superblock (AV1 superblock)
+**Meaning:** The largest coding unit in VP9 and AV1: 64x64 pixels in VP9, and 64x64 or 128x128 in AV1. The encoder partitions each into smaller blocks to fit the detail.
+**Usage:** "With 128 superblocks the big flat areas cost less, but threading changes a bit."
+**Related:** quadtree, AV1, VP9, macroblock
+**Plain:** The biggest tile a newer video format cuts each picture into before splitting it further.
+**Simple:** A large sheet of dough that gets cut into smaller shapes only where needed.
+
+### loop filter (in-loop filter)
+**Meaning:** Filtering applied inside the encode and decode loop, so the cleaned picture is what later frames predict from. Deblocking is the classic example, and it must behave identically in every decoder.
+**Usage:** "Don't turn off the loop filter to save CPU, the blocks will propagate."
+**Related:** deblocking filter, CDEF, loop restoration filter, inter coding
+**Plain:** A cleanup step built into the video format that smooths rough edges before the picture is reused.
+**Simple:** Correcting a page before photocopying from it, so the smudge doesn't appear in every later copy.
+
+### CDEF (constrained directional enhancement filter)
+**Meaning:** An AV1 in-loop filter that detects the dominant edge direction in small blocks and smooths along it to remove ringing, with limits that keep real detail. It runs after deblocking.
+**Usage:** "The halos around the subtitles are gone once CDEF is enabled."
+**Related:** loop filter, loop restoration filter, AV1, ringing artifacts
+**Plain:** It cleans up faint ripples next to sharp lines in a compressed picture, following the direction of the line.
+**Simple:** Sanding wood along the grain removes splinters without blurring the shape.
+
+### loop restoration filter
+**Meaning:** The last in-loop filtering stage in AV1, applied after deblocking and CDEF. Per region the encoder chooses Wiener or self-guided filtering, or none, and signals the parameters to recover lost detail.
+**Usage:** "Loop restoration costs some decode time, but the fine texture holds up better."
+**Related:** CDEF, loop filter, ALF, AV1
+**Plain:** A final touch-up that tries to bring back some of the fine detail lost when the video was squeezed.
+**Simple:** A photo restorer gently sharpening each area with whatever brush suits it.
+
+### ALF (adaptive loop filter)
+**Meaning:** A VVC in-loop filter whose coefficients the encoder derives to bring the decoded picture closer to the original, choosing them by local texture class. The coefficients are sent in the stream.
+**Usage:** "ALF gives a nice gain in VVC, but it isn't free on the decoder."
+**Related:** loop filter, loop restoration filter, VVC, Wiener filter
+**Plain:** The encoder works out the best touch-up settings for each kind of area and sends them along with the video.
+**Simple:** A tailor who leaves fitting instructions with the suit, different ones for sleeves and pants.
+
+### Huffman coding
+**Meaning:** A lossless method giving frequent symbols short bit patterns and rare ones long patterns. Baseline JPEG, MP3 and AAC use it as the final packing step after lossy processing.
+**Usage:** "Optimizing the Huffman tables shrinks the JPEG without touching quality."
+**Related:** arithmetic coding, run-length encoding, entropy coding, quantization
+**Plain:** Things that happen often get short codes and rare things get long ones, so the file gets smaller without losing anything.
+**Simple:** Morse code gives the common letter E a single dot and the rare Q a long signal.
+
+### arithmetic coding
+**Meaning:** Lossless entropy coding that represents a whole sequence of symbols as a narrowing numeric interval, so likely symbols can cost less than one bit each. CABAC in H.264 and HEVC is an adaptive binary form.
+**Usage:** "Switching from CAVLC to arithmetic coding saves bitrate at the same picture quality."
+**Related:** Huffman coding, CABAC, entropy coding, run-length encoding
+**Plain:** A cleverer packing method than giving each item its own code, which can squeeze very predictable data further.
+**Simple:** Instead of buying a whole ticket per item, you share one ticket and pay only for the fraction each item takes.
+
+### run-length encoding (RLE)
+**Meaning:** Storing a run of identical values as the value or marker plus a count. Codecs apply variants of it to the long runs of zeros left after transform and quantization.
+**Usage:** "After quantization it's mostly zeros, so run-length coding crushes it."
+**Related:** zigzag scan, quantization matrix, Huffman coding, DC and AC coefficients
+**Plain:** RLE means writing "twenty zeros" instead of writing zero twenty times.
+**Simple:** A shopping list saying "6 eggs" rather than "egg, egg, egg, egg, egg, egg".
+
+### zigzag scan (coefficient scan)
+**Meaning:** The order in which a block of transform coefficients is read into a row, starting at low frequencies and moving diagonally toward high ones, so that the trailing zeros cluster. Some codecs use other scan patterns.
+**Usage:** "The zigzag scan puts all those high-frequency zeros at the end of the block."
+**Related:** DC and AC coefficients, run-length encoding, quantization matrix, DCT
+**Plain:** The numbers in a small square are read in a snaking order that puts all the empty ones together at the end.
+**Simple:** Packing a row of boxes so all the full ones come first and one note can say "the rest are empty".
+
+### quantization matrix (scaling list)
+**Meaning:** A table giving a separate quantization step for each frequency position in a transform block, usually rounding fine detail more coarsely than broad shapes because eyes notice it less.
+**Usage:** "A flatter scaling list keeps film grain better at this bitrate."
+**Related:** quantization, DCT, psychovisual optimization, DC and AC coefficients
+**Plain:** A chart that tells the encoder how roughly it may round each part of the picture's detail.
+**Simple:** When budgeting, you count rent to the euro but round snack money generously.
+
+### DC and AC coefficients
+**Meaning:** After a transform such as the DCT, the DC coefficient represents a block's average value and the AC coefficients describe how it varies at increasing frequencies. Heavy quantization zeros many AC values.
+**Usage:** "At that bitrate only the DC survives, so every block turns into a flat square."
+**Related:** DCT, quantization matrix, zigzag scan, blocking artifacts
+**Plain:** One number says how bright a small square is overall, and the others describe the details inside it.
+**Simple:** "The wall is mostly beige" is the DC. "With thin stripes and a small stain" is the AC.
+
+### wavelet transform
+**Meaning:** A transform that separates a signal into coarse and detail bands at several scales, applied to large tiles or whole pictures. JPEG 2000 uses it, so heavy compression looks blurry instead of blocky.
+**Usage:** "Digital cinema packages use JPEG 2000, so it's wavelet rather than DCT."
+**Related:** JPEG 2000, DCT, CineForm, quantization
+**Plain:** It splits a picture into a rough version plus layers of finer detail, which can be trimmed separately.
+**Simple:** A sketch first, then a sheet of finer lines, then the finest. Drop the last sheet and it only looks softer.
+
+### skip block (skip mode)
+**Meaning:** A block coded with almost no data: the decoder predicts its motion from neighbors or references and copies the pixels without any residual. Static backgrounds are mostly skip blocks.
+**Usage:** "The slideshow is nearly all skip blocks, that's why the bitrate is tiny."
+**Related:** inter coding, merge mode, motion vector, residual
+**Plain:** If a patch of picture hasn't changed in a way worth mentioning, the video just says "use what you had".
+**Simple:** On a weekly timetable you only mark changes. Blank slots mean "as usual".
+
+### merge mode
+**Meaning:** An inter prediction mode in HEVC and VVC where a block takes its motion vectors and reference choice from a neighboring or earlier candidate, signaling only an index instead of full motion data.
+**Usage:** "The whole panning background codes as merge, so motion costs next to nothing."
+**Related:** skip block, motion vector, inter coding, HEVC
+**Plain:** A piece of the picture says "move the same way as my neighbor" instead of spelling out its own movement.
+**Simple:** Ordering "same as them" at a table instead of reading out the whole dish again.
+
+### sub-pixel motion (quarter-pel)
+**Meaning:** Motion vectors with precision finer than one pixel, such as half or quarter pixel. The codec interpolates the reference picture to create the in-between samples, which matches real movement better at some compute cost.
+**Usage:** "Turning off subpel refinement makes the encode faster and slow pans noticeably worse."
+**Related:** motion vector, motion search, inter coding, encoding speed
+**Plain:** The video can describe movements smaller than one dot on the screen.
+**Simple:** A ruler with quarter marks between the whole numbers measures a short step more exactly.
+
+### global motion and warped motion
+**Meaning:** AV1 tools that model movement with a transformation, including zoom, rotation and shear, instead of only per-block shifts. Global motion applies a model per reference frame, warped motion derives one locally.
+**Usage:** "Warped motion helps a lot on that drone orbit shot."
+**Related:** motion vector, inter coding, AV1, motion search
+**Plain:** When the camera turns or zooms, the format can describe that one movement instead of many small separate ones.
+**Simple:** Saying "the whole photo was rotated a little" is shorter than giving new positions for every object.
+
+### search range (motion search range)
+**Meaning:** The distance around a starting point within which the encoder looks for a matching block in a reference frame. A wider range catches fast motion but costs more compute.
+**Usage:** "Fast sports at 4K need a larger search range or it misses the ball."
+**Related:** motion vector, inter coding, sub-pixel motion, preset
+**Plain:** How far the encoder looks around when it tries to find where a piece of picture moved from.
+**Simple:** Looking for your keys only on the table is quick. Searching the whole apartment finds more but takes longer.
+
+### complexity (content complexity)
+**Meaning:** How hard a piece of video is to compress, driven by detail, noise and unpredictable motion. Water, confetti and grain need far more bits than a talking head for the same quality.
+**Usage:** "Per-title encoding gives the cartoon fewer bits because its complexity is low."
+**Related:** per-title encoding, CRF, image noise, constant bitrate
+**Plain:** Some scenes are much harder to shrink than others because so much is changing.
+**Simple:** Describing a blank wall takes one sentence. Describing a crowd throwing confetti takes pages.
+
+### constrained quality (CQ mode)
+**Meaning:** Rate control that targets a quality level but limits bitrate with a ceiling, so easy scenes use less and hard scenes cannot exceed the cap. Names differ between encoders, and plain CQP itself fixes the quantizer without a cap.
+**Usage:** "Use CQ with a max rate so the file stays good but never blows past the CDN budget."
+**Related:** CRF, VBV buffer, variable bitrate, maximum bitrate
+**Plain:** The encoder aims for a steady look, spending less where it can, but never more than a set limit.
+**Simple:** Buy whatever the recipe needs, but never spend more than what's in your wallet.
+
+### ABR rate control (average bitrate mode)
+**Meaning:** An encoder mode that aims for a chosen mean bitrate over the whole file while letting it vary locally. It predicts file size well, but in one pass quality can waver. It is unrelated to adaptive bitrate streaming.
+**Usage:** "Use two-pass ABR if the file has to land near a fixed size."
+**Related:** two-pass encoding, CRF, constant bitrate, adaptive bitrate streaming
+**Plain:** You tell the encoder how much data per second to use on average, and it moves it around between easy and hard parts.
+**Simple:** A monthly allowance: you spend more on some days and less on others, but it evens out.
+
+### bit reservoir
+**Meaning:** An MP3 feature, with a counterpart in AAC, letting easy frames leave space that a later demanding frame can borrow, so quality varies less while the average rate stays constant.
+**Usage:** "Even at CBR the bit reservoir lets a drum hit grab extra bits."
+**Related:** psychoacoustic model, constant bitrate, LAME, VBV buffer
+**Plain:** Bits saved during easy moments of a song are used when the sound gets complicated.
+**Simple:** Saving a bit of pocket money in quiet weeks to afford one bigger thing later.
+
+### psychoacoustic model
+**Meaning:** The part of a lossy audio encoder that estimates what human hearing will not notice, from hearing thresholds and masking, and decides where quantization noise can hide.
+**Usage:** "The psychoacoustic model throws away the stuff under the cymbal crash."
+**Related:** auditory masking, LAME, quantization, transparency
+**Plain:** A set of rules about human hearing that tells the program which sound details it can drop without you noticing.
+**Simple:** A packer who leaves behind the things you would never miss on the trip.
+
+### auditory masking
+**Meaning:** The effect where a loud sound makes quieter sounds close in frequency or time inaudible. Lossy codecs use it to spend fewer bits on masked parts and to place quantization noise beneath louder content.
+**Usage:** "The artifacts only show in the quiet passages, masking hides them elsewhere."
+**Related:** psychoacoustic model, quantization, frequency, transparency
+**Plain:** A loud noise can completely cover up a soft one, so the soft one doesn't need to be saved so carefully.
+**Simple:** You can't hear a friend whisper while a train passes.
+
+### spectral band replication (SBR)
+**Meaning:** A technique where the encoder transmits the lower frequencies and a small amount of guidance, and the decoder reconstructs the highs from them. HE-AAC uses it to sound fuller at low bitrates.
+**Usage:** "The radio stream is HE-AAC, so the top end is SBR, not the real thing."
+**Related:** HE-AAC, parametric stereo, AAC, frequency
+**Plain:** The high tones are not stored in full. The player recreates them from the lower ones with a few hints.
+**Simple:** Saving the bottom half of a pattern plus a note on how it continues upward.
+
+### parametric stereo
+**Meaning:** Coding a mono downmix plus compact parameters describing level and phase differences, from which the decoder recreates a stereo image. HE-AAC v2 uses it at very low bitrates.
+**Usage:** "At this tiny bitrate parametric stereo sounds better than forcing real stereo."
+**Related:** spectral band replication, joint stereo, mono and stereo, HE-AAC
+**Plain:** One sound channel is sent along with short notes on how to spread it left and right again.
+**Simple:** Sending one black and white sketch with notes saying "this part goes on the left".
+
+### encoder delay and padding (priming samples)
+**Meaning:** Extra silent or meaningless samples that block-based codecs add at the start, for filter warm-up, and at the end, to fill the last frame. Players need this information to trim them for sync and gapless playback.
+**Usage:** "The loop clicks because the AAC priming samples aren't being trimmed."
+**Related:** gapless playback, AAC, Opus, lip sync
+**Plain:** Compressing sound can add a tiny bit of blank audio at both ends, which the player should skip.
+**Simple:** Like the empty leader on a tape before the music starts.
+
+### transparency (transparent encoding)
+**Meaning:** In lossy coding, the point where viewers or listeners cannot reliably distinguish the encoded version from the source in a fair test. It depends on the content, equipment and audience, so no single bitrate guarantees it.
+**Usage:** "Blind test it, if nobody can pick the original we've hit transparency."
+**Related:** objective vs subjective quality, CRF, psychoacoustic model, visually lossless
+**Plain:** The squeezed copy is so good that people can't tell it from the original.
+**Simple:** A copy of a key that you only recognize as a copy if someone tells you.
+
+### objective vs subjective quality
+**Meaning:** Objective quality is a score computed by a metric such as PSNR, SSIM or VMAF. Subjective quality comes from people rating samples under controlled conditions. Metrics are faster and cheaper but don't always agree with viewers.
+**Usage:** "PSNR says they're equal, but our viewers clearly prefer the second encode."
+**Related:** VMAF, mean opinion score, PSNR, SSIM
+**Plain:** One way measures picture quality by calculation, the other by asking real people.
+**Simple:** A thermometer reads the same in two rooms, yet people say one feels much colder.
+
+### VQA (video quality assessment)
+**Meaning:** The field and methods for estimating how good processed video looks, through human studies and automatic metrics. Streaming teams use it to tune encoding ladders and catch regressions.
+**Usage:** "Run the VQA job on the new ladder before we ship it."
+**Related:** VMAF, objective vs subjective quality, bitrate ladder, BRISQUE and NIQE
+**Plain:** VQA, video quality assessment, means judging how good a video looks after it has been processed.
+**Simple:** Taste testing for video, done both by people and by a measuring tool.
+
+### BRISQUE and NIQE (no-reference metrics)
+**Meaning:** Image quality metrics that score a picture without the original, based on how far its statistics depart from natural images. They suit user uploads and live contribution, but can misjudge stylized or grainy content.
+**Usage:** "We have no source for uploads, so we flag bad ones with NIQE."
+**Related:** VQA, VMAF, quality control, objective vs subjective quality
+**Plain:** These scores guess how bad a picture looks without having a good version to compare with.
+**Simple:** You can tell a soup tastes burnt without first tasting the unburnt pot.
+
+### CAMBI (banding metric)
+**Meaning:** Contrast Aware Multiscale Banding Index, a no-reference metric from Netflix that detects visible color banding in smooth gradients. It complements metrics like VMAF, which can miss banding.
+**Usage:** "VMAF looks fine, but CAMBI flags the sunset scene."
+**Related:** banding, color depth, VMAF, dithering
+**Plain:** A measurement of how much a smooth sky or shadow has broken into visible stripes.
+**Simple:** A checker that counts where a ramp has turned into stairs.
+
+### encoding speed (encode fps)
+**Meaning:** The number of frames an encoder completes per second, often shown as a multiple of real time. A live encode must stay at or above the source frame rate, with margin, or frames drop and delay grows.
+**Usage:** "We're at 0.8x, use a faster preset or the stream falls behind."
+**Related:** preset, encoder efficiency, hardware encoder, dropped frames
+**Plain:** How fast the computer turns raw video into compressed video. For live shows it must keep up with the camera.
+**Simple:** A translator in a live speech who falls behind gets further lost with every sentence.
+
+### MPEG (Moving Picture Experts Group)
+**Meaning:** The ISO and IEC standards group behind MPEG-2, AVC, HEVC, AAC, MP4 and DASH. People also say "an MPEG" for a video file, which says little about the actual codec or container.
+**Usage:** "'It's an MPEG' isn't enough, run ffprobe and tell me the codec."
+**Related:** MPEG-2, HEVC, MP4, MPEG-DASH
+**Plain:** MPEG is a group of experts who write shared rules for video and sound files, and also a loose nickname for such files.
+**Simple:** Like a committee that decides plug shapes so devices from different makers fit together.
+
+### MPEG-2
+**Meaning:** A family of standards from the 1990s whose video codec is used on DVDs and in much digital television, and whose transport stream is still widely used in broadcast and HLS. The codec needs far more bitrate than modern ones.
+**Usage:** "The cable headend still wants MPEG-2 video in a transport stream."
+**Related:** MPEG-TS, H.262, DVD, transcoding
+**Plain:** An older format for digital video, known from DVDs and many TV broadcasts.
+**Simple:** An older delivery truck that still runs on many routes but carries less per liter of fuel.
+
+### MPEG-4 Part 2 (DivX, Xvid)
+**Meaning:** An MPEG-4 video compression standard that DivX and Xvid implement, popular for early internet video files, often in AVI. It is a different codec from H.264, which is MPEG-4 Part 10.
+**Usage:** "That archive is Xvid in AVI, transcode it to H.264 for the web player."
+**Related:** H.264, AVI, MPEG-2, transcoding
+**Plain:** An older way of shrinking video, behind many files shared in the early days of the internet.
+**Simple:** A previous generation of zip bag: it held films small enough to pass around, before better ones came.
+
+### Theora
+**Meaning:** A royalty-free video codec from the Xiph.Org Foundation, derived from VP3 and usually stored in Ogg. Early open web video used it, but VP9 and AV1 have replaced it and major browsers no longer play it.
+**Usage:** "The old .ogv files are Theora, convert them, browsers no longer play them."
+**Related:** Vorbis, Ogg container, VP9, AV1
+**Plain:** An older free video format that is now mostly retired.
+**Simple:** Like a ticket machine that still sits in the station while everyone has moved to the new ones.
+
+### MJPEG (Motion JPEG)
+**Meaning:** Video sent as a sequence of independent JPEG images, with no compression between frames. Webcams and capture devices use it to fit high resolutions through USB with little latency, at a much higher bitrate than inter-frame codecs.
+**Usage:** "Switch the webcam to MJPEG, raw video only gets 5 fps at 1080p over this port."
+**Related:** UVC, spatial compression vs temporal compression, webcam, JPEG
+**Plain:** A video that is simply many separately squeezed photos shown one after another.
+**Simple:** A flipbook where each page is drawn completely, even if only an eyebrow moved.
+
+### VC-1
+**Meaning:** A video codec from Microsoft, standardized by SMPTE, used in Windows Media and supported on Blu-ray. New content rarely uses it, so it mainly matters for archives and disc playback.
+**Usage:** "That disc rip is VC-1, some of our players can't decode it."
+**Related:** Blu-ray, H.264, MPEG-2, transcoding
+**Plain:** An older Microsoft video format, still found on some discs and old files.
+**Simple:** An old cassette size that a few machines still accept but nobody records on anymore.
+
+### EVC (Essential Video Coding, MPEG-5 Part 1)
+**Meaning:** An MPEG video codec with a baseline profile built from older or royalty-free technology and a main profile with more advanced tools, intended to make licensing simpler. Adoption has been limited.
+**Usage:** "EVC is on the radar, but none of our players decode it."
+**Related:** HEVC, VVC, LCEVC, codec licensing
+**Plain:** A newer video format designed so that the fees and rights around it are less complicated.
+**Simple:** A recipe deliberately written with freely available ingredients, plus an optional fancier version.
+
+### AC-4
+**Meaning:** A Dolby audio codec more efficient than AC-3 and E-AC-3, with support for immersive and object audio, dialogue enhancement and alternative language mixes. It is part of some next-generation broadcast standards.
+**Usage:** "The ATSC 3.0 chain carries AC-4, check the receiver handles it."
+**Related:** AC-3, E-AC-3, object-based audio, ATSC 3.0
+**Plain:** A newer Dolby way of packing TV sound, which can let viewers do things like make speech clearer.
+**Simple:** A meal delivered with sauce separate, so each person can add more or less.
+
+### DTS audio codec (Digital Theater Systems)
+**Meaning:** A family of multichannel audio codecs, including DTS core and the lossless DTS-HD Master Audio, common on discs. In video discussions, DTS also means decoding timestamp, which is unrelated.
+**Usage:** "The TV can't play the DTS track, add an AC-3 or AAC fallback."
+**Related:** AC-3, surround channel layout, decoding timestamp, audio passthrough
+**Plain:** A surround sound format found on many films. The same letters are also used for a timing label in video.
+**Simple:** Like two different people called Sam: check whether you mean the sound format or the time stamp.
+
+### LC3
+**Meaning:** Low Complexity Communication Codec, the mandatory audio codec of Bluetooth LE Audio. It gives better quality than the older SBC codec at lower bitrates with little processing and short frames.
+**Usage:** "These earbuds support LE Audio, so the link uses LC3."
+**Related:** Bluetooth LE Audio, SBC, Opus, audio latency
+**Plain:** A newer way of sending sound to wireless earbuds and hearing aids using little battery.
+**Simple:** Folding a letter neatly so the same message fits in a smaller envelope with little effort.
+
+### Speex
+**Meaning:** An open, royalty-free lossy codec designed for speech, used in early voice chat and internet calls. Its developers consider it obsoleted by Opus.
+**Usage:** "The legacy voice app still sends Speex, transcode it to Opus at the gateway."
+**Related:** Opus, Vorbis, G.722, VoIP
+**Plain:** An older free format for sending voices over the internet.
+**Simple:** An old handset that did the job until a better phone took its place.
+
+### G.722 (HD voice)
+**Meaning:** An ITU-T speech codec that samples at 16 kHz and typically runs at 64 kbit/s, carrying roughly twice the audio bandwidth of G.711. Common on VoIP phones and for simple voice contribution.
+**Usage:** "Force G.722 on the call-in line so the guest doesn't sound like a landline."
+**Related:** G.711, Opus, VoIP, SIP
+**Plain:** A telephone sound format that keeps more of the high tones, so voices sound clearer than on old phone lines.
+**Simple:** Opening a window wider: more of the voice gets through, including the crisp "s" and "f".
+
+### Lyra and neural audio codecs
+**Meaning:** Codecs that use trained neural networks to compress speech or audio into very small representations and synthesize it back. Lyra from Google targets speech at very low bitrates. Output can sound natural yet differ subtly from the original.
+**Usage:** "On that satellite link a neural codec keeps speech understandable where Opus struggles."
+**Related:** Opus, speech codec, bitrate, neural video codec
+**Plain:** These use artificial intelligence to send a voice with very little data and rebuild it at the other end.
+**Simple:** A friend who knows your voice well could act out your words from a few short notes.
+
+### neural video codec (learned video compression)
+**Meaning:** A codec where learned networks replace some or all hand-designed tools such as motion estimation, transforms and filters. Research shows strong efficiency, but decoding cost and bit-exact behavior across hardware are obstacles.
+**Usage:** "Neural codecs look great in papers, but our viewers' phones can't decode them yet."
+**Related:** encoder efficiency, Lyra and neural audio codecs, AV1, BD-rate
+**Plain:** A video format where the shrinking and rebuilding is done by trained artificial intelligence instead of fixed rules.
+**Simple:** An artist who redraws the scene from brief notes, which needs a skilled artist at the receiving end too.
+
+### CineForm
+**Meaning:** A wavelet-based intermediate codec designed for editing, with high bit depth and fast decoding. GoPro acquired it and later released it as open source.
+**Usage:** "Transcode the footage to CineForm before the grade."
+**Related:** wavelet transform, ProRes, DNxHR, intermediate codec
+**Plain:** A video format made for editing: files are big, but the computer handles them easily and quality holds up.
+**Simple:** Vegetables washed and chopped in advance take more fridge space but make cooking quick.
+
+### FFV1
+**Meaning:** A lossless, open video codec developed within the FFmpeg project and specified by the IETF. Archives favor it, often in Matroska, because it restores every pixel and can store checksums to detect damage.
+**Usage:** "Digitize the tapes to FFV1 in MKV for the preservation copy."
+**Related:** lossless compression, Matroska, HuffYUV and UT Video, FFmpeg
+**Plain:** A free video format that shrinks files without losing anything, popular for keeping old recordings safe.
+**Simple:** Vacuum-packing a coat: smaller in storage, and exactly the same coat when unpacked.
+
+### HuffYUV and UT Video
+**Meaning:** Lossless video codecs built for speed, used as capture or intermediate formats. They need little CPU but produce very large files, so disk throughput and space become the limit.
+**Usage:** "Record the screen in UT Video, then compress properly after the session."
+**Related:** FFV1, lossless compression, Huffman coding, intermediate codec
+**Plain:** Formats that save video exactly and quickly, at the cost of huge files.
+**Simple:** Tossing clothes into a big box unfolded but complete: very fast, and it takes up half the room.
+
+### H.262, H.263 and H.264 naming (ITU vs MPEG names)
+**Meaning:** ITU-T and ISO/IEC publish some codecs jointly under two names: H.262 is MPEG-2 Video and H.264 is MPEG-4 AVC, Part 10. H.263 is an ITU codec, not identical to MPEG-4 Part 2, though that builds on similar ideas.
+**Usage:** "AVC and H.264 are the same thing, stop listing them as two options."
+**Related:** MPEG, MPEG-2, H.264, MPEG-4 Part 2
+**Plain:** Two standards organizations gave the same video formats their own names, which is why one format can be called two things.
+**Simple:** One book sold under different titles in two countries.
+
+### Alliance for Open Media (AOM)
+**Meaning:** An industry consortium that develops royalty-free media technology, including the AV1 video codec, its successor AV2, the AVIF image format and the IAMF immersive audio format.
+**Usage:** "AV1 comes from AOM, that's why the licensing story differs from HEVC."
+**Related:** AV1, libaom, AVIF, codec licensing
+**Plain:** A group of tech companies that jointly create video and sound formats meant to be free to use.
+**Simple:** Neighbors building a shared road so nobody has to pay a toll to one owner.
+
+### libaom
+**Meaning:** The reference AV1 encoder and decoder library from the Alliance for Open Media. It offers strong compression efficiency and is slow at high quality settings, though faster modes support real-time use.
+**Usage:** "Use libaom with a high cpu-used value or the encode takes all night."
+**Related:** AV1, SVT-AV1, dav1d, rav1e
+**Plain:** The original software for making and playing AV1 video, careful but not quick.
+**Simple:** A master craftsman who produces very neat work and needs patience from the customer.
+
+### dav1d
+**Meaning:** An open-source AV1 software decoder from the VideoLAN community, written with heavy use of assembly and multithreading. Browsers and players use it when hardware decoding is missing.
+**Usage:** "This phone has no AV1 hardware, so it falls back to dav1d and warms up."
+**Related:** AV1, libaom, hardware decoding, FFmpeg
+**Plain:** A fast free program that plays AV1 video on devices without a dedicated chip for it.
+**Simple:** A very quick reader who can manage a difficult script aloud without special equipment.
+
+### rav1e
+**Meaning:** An open-source AV1 encoder written in Rust under the Xiph.Org umbrella, with assembly for speed-critical parts. It is an alternative to libaom and SVT-AV1.
+**Usage:** "Try rav1e on the stills pipeline and compare it against SVT-AV1."
+**Related:** AV1, libaom, SVT-AV1, AVIF
+**Plain:** Another free program for turning video into the AV1 format, built with the Rust programming language.
+**Simple:** A second bakery making the same kind of bread with its own recipe.
+
+### OpenH264
+**Meaning:** Cisco's open-source H.264 encoder and decoder, focused on Constrained Baseline and real-time use. Cisco also offers prebuilt binaries whose patent license fees it covers, which browsers such as Firefox use.
+**Usage:** "Firefox downloads the OpenH264 plugin for H.264 in WebRTC calls."
+**Related:** H.264, WebRTC, x264, codec licensing
+**Plain:** A free piece of software for a very common video format, offered by Cisco with the usual license costs handled.
+**Simple:** A shared ticket someone else paid for, valid if you use it exactly as handed to you.
+
+### libvpx
+**Meaning:** The open-source reference library from the WebM project, led by Google, for encoding and decoding VP8 and VP9. FFmpeg and WebRTC use it, and its speed settings matter greatly for VP9 encode time.
+**Usage:** "Enable row multithreading in libvpx or the VP9 job crawls."
+**Related:** VP9, VP8, WebM, libaom
+**Plain:** The main software toolkit for two free web video formats, VP8 and VP9.
+**Simple:** The one engine that many different cars share to drive this kind of video.
+
+### fdk-aac
+**Meaning:** The Fraunhofer FDK AAC library, a high-quality encoder and decoder supporting profiles such as HE-AAC. Its license is not GPL compatible, so distributing FFmpeg builds with it is restricted.
+**Usage:** "Our FFmpeg build has no libfdk_aac for license reasons, use the native AAC encoder."
+**Related:** AAC, HE-AAC, FFmpeg, codec licensing
+**Plain:** A well regarded tool for making AAC sound files, with terms that limit how it may be shared.
+**Simple:** An excellent borrowed tool that you may use but can't simply pack into a kit you give away.
+
+### JM and HM (reference software)
+**Meaning:** The official reference encoders and decoders for H.264 (JM) and HEVC (HM). They demonstrate correct bitstream behavior and serve as research baselines, but are far too slow for production.
+**Usage:** "Decode the broken stream with HM to see whether the file or our player is at fault."
+**Related:** compliance checking, H.264, HEVC, BD-rate
+**Plain:** Official sample programs that show exactly how a video format is meant to work.
+**Simple:** The standard kilogram weight: not used for daily shopping, but the one others are checked against.

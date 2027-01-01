@@ -685,3 +685,346 @@
 **Related:** EVTX (Windows event log file format), Sigma, Windows Event Logs, Forensic triage (targeted collection)
 **Plain:** Fast tools that search saved Windows logs for known signs of an attack.
 **Simple:** Running a metal detector over the haystack before anyone starts pulling out straw.
+
+### evidence (digital evidence)
+**Meaning:** Data that supports or disproves a finding, such as logs, disk images, memory captures and emails. Record who collected it, when and how, and keep a hash, so it holds up if the case reaches a court.
+**Usage:** "Hash the image and log the handover, this may end up as evidence."
+**Related:** forensic soundness (repeatable method), artifact correlation, forensic report (expert report)
+**Plain:** Digital information that shows what happened, handled carefully so nobody can say it was changed.
+**Simple:** The sealed, labeled bag a detective puts an item in, with a signature for every person who held it.
+
+### artifact correlation
+**Meaning:** Confirming a finding by lining up several independent traces, such as an execution record, a file timestamp and a network log. One artifact can mislead or be faked, while agreement between sources builds confidence.
+**Usage:** "Prefetch says it ran, and the proxy log shows the connection a second later, so now I believe it."
+**Related:** evidence (digital evidence), timestamps in UTC vs local time, Windows forensics
+**Plain:** Checking that different clues tell the same story before drawing a conclusion.
+**Simple:** A receipt, a parking ticket and a friend's photo all placing you downtown at noon.
+
+### forensic workstation (analysis machine)
+**Meaning:** A dedicated, isolated computer for examining evidence and malware, with forensic tools, enough storage and write blockers. Keeping it off the production network stops samples spreading and keeps evidence controlled.
+**Usage:** "Don't open that sample on your laptop, move it to the forensic workstation."
+**Related:** CAINE and SIFT Workstation, Arsenal Image Mounter (image mounting), forensic soundness (repeatable method)
+**Plain:** A special computer set apart for investigating, so nothing dangerous leaks and nothing else gets mixed in.
+**Simple:** A laboratory bench behind glass, used only for examining samples.
+
+### forensic report (expert report)
+**Meaning:** A written account of what was examined, with which methods and tool versions, what was found and what it means. It separates facts from interpretation and states limits, so another examiner can check the conclusions.
+**Usage:** "Write in the report that the logs only start on the third, so we can't say what happened before."
+**Related:** evidence (digital evidence), forensic soundness (repeatable method), attorney-client privilege (incident reports)
+**Plain:** A document explaining what the investigator found, how they found it and what remains uncertain.
+**Simple:** A doctor's test report: what was measured, how, what it suggests and what it cannot tell.
+
+### forensic soundness (repeatable method)
+**Meaning:** Collecting and analyzing data in a way that changes the original as little as possible, is documented step by step and gives the same results when repeated. Any unavoidable change, such as during live collection, is recorded.
+**Usage:** "Running that tool on the live box writes to disk, so note it for forensic soundness."
+**Related:** evidence (digital evidence), logical vs physical acquisition, live response session (remote shell in EDR)
+**Plain:** Doing an investigation carefully enough that others can trust it and get the same answer.
+**Simple:** Photographing a room before touching anything, then noting every object you move.
+
+### logical vs physical acquisition
+**Meaning:** A logical acquisition copies the files and data the system presents. A physical acquisition copies the raw storage, including unallocated space that may hold deleted data. Encryption, phone security and cloud hosting often limit what is possible.
+**Usage:** "We only got a logical acquisition of the phone, so deleted items are mostly out of reach."
+**Related:** dd (dcfldd, ewfacquire), Cellebrite (phone extraction), SSD TRIM (deleted data loss)
+**Plain:** Either copying just the files you can see, or copying every last bit of the storage, including leftovers.
+**Simple:** Photocopying the pages listed in a notebook's contents, versus scanning every sheet, including the crossed-out ones.
+
+### Linux forensics
+**Meaning:** Examining a Linux system for traces of an intrusion: authentication logs, accounts, SSH keys, cron jobs, services, shell history, file timestamps and running processes. Volatile data should be captured before a reboot.
+**Usage:** "For the Linux forensics pass, start with auth logs, new users and anything in cron."
+**Related:** authorized_keys (SSH key persistence), /proc (live Linux process data), /tmp and /dev/shm (suspicious Linux folders)
+**Plain:** Investigating a Linux computer to find out what an intruder did on it.
+**Simple:** A detective going through a house room by room: the visitor book, the spare keys, the alarm timers.
+
+### Windows forensics
+**Meaning:** Examining a Windows system using the registry, event logs, prefetch and other execution traces, file system metadata, browser data and memory, to establish what ran, who logged in and which files were touched.
+**Usage:** "The Windows forensics shows the tool was executed twice before it was deleted."
+**Related:** RegRipper (Registry Explorer), Event Log Explorer (EvtxECmd), artifact correlation
+**Plain:** Investigating a Windows computer using the many traces it leaves behind.
+**Simple:** Reconstructing someone's day from their receipts, their calendar and the door log.
+
+### macOS forensics
+**Meaning:** Examining a Mac using property list files, the unified log, SQLite databases, launch agents, quarantine records and APFS snapshots. Disk encryption and hardware security mean data is often best collected from the running, unlocked system.
+**Usage:** "Check the launch agents and the quarantine database, that's usually where the macOS forensics gets interesting."
+**Related:** macOS telemetry (TCC and XProtect events), file system (NTFS, ext4, APFS), full disk encryption (BitLocker recovery key)
+**Plain:** Investigating an Apple computer to learn what happened on it.
+**Simple:** Reading a flat's sticky notes and appointment books, which are easiest to get while the door is already open.
+
+### container forensics
+**Meaning:** Preserving and examining containers, which may be replaced within minutes. Capture the container's filesystem changes, image, logs, runtime and orchestrator events and, if possible, node memory before it is removed.
+**Usage:** "Don't delete the pod yet, snapshot the node first or the evidence is gone."
+**Related:** container escape, snapshot (cloud disk snapshot, VM snapshot), Linux forensics
+**Plain:** Saving clues from small, short-lived software packages before they disappear.
+**Simple:** Photographing chalk drawings before the rain comes.
+
+### snapshot (cloud disk snapshot, VM snapshot)
+**Meaning:** A point-in-time copy of a virtual disk or machine, taken without logging in to it. Responders take one before cleanup or deletion, analyze a copy elsewhere and restrict access to it. A disk snapshot does not include memory.
+**Usage:** "Snapshot the disk before you terminate the instance."
+**Related:** container forensics, dd (dcfldd, ewfacquire), logical vs physical acquisition
+**Plain:** A frozen copy of a virtual computer's storage at one moment, kept for investigating.
+**Simple:** A photo of a whiteboard taken before someone wipes it.
+
+### file system (NTFS, ext4, APFS)
+**Meaning:** The structure that organizes files on a disk and decides which traces exist, such as timestamps, deleted entries or change journals. NTFS, ext4 and APFS record different things, so investigators choose tools and expectations accordingly.
+**Usage:** "It's NTFS, so pull the master file table and the change journal."
+**Related:** file metadata (file properties), ext4 journal, inode (ext4 inode)
+**Plain:** The way a disk keeps track of files. Different kinds keep different clues about the past.
+**Simple:** Different libraries keep different records: one notes every loan date, another only what is on the shelf now.
+
+### file metadata (file properties)
+**Meaning:** Information about a file rather than its content: names, sizes, timestamps, owner, permissions and sometimes embedded author or origin details. It helps build timelines, but many values can be altered and copying may change them.
+**Usage:** "The created date is newer than the modified date, which usually means the file was copied there."
+**Related:** file system (NTFS, ext4, APFS), download history (HostUrl), artifact correlation
+**Plain:** Details about a file, like when it was made and by whom, not what is written in it.
+**Simple:** The postmark and addresses on an envelope, as opposed to the letter inside.
+
+### inode (ext4 inode)
+**Meaning:** The on-disk record for a file on ext4 that holds its owner, permissions, size, timestamps and data location, but not its name. Comparing the timestamps helps spot tampering, and a deleted file's inode loses much of its block information.
+**Usage:** "The change time in the inode doesn't match the modification time, somebody backdated the file."
+**Related:** ext4 journal, file metadata (file properties), Linux forensics
+**Plain:** Linux's index card for each file, noting its details and where its contents sit on disk.
+**Simple:** A library catalog card that gives the shelf and dates, while the title is listed in a separate index.
+
+### ext4 journal
+**Meaning:** The area where ext4 writes pending changes before applying them, so it can recover after a crash. By default it holds mainly metadata, and older entries can reveal earlier states of deleted or changed files until overwritten.
+**Usage:** "Image it quickly, the ext4 journal may still have the old inode for that deleted file."
+**Related:** inode (ext4 inode), journald (journalctl), SSD TRIM (deleted data loss)
+**Plain:** A short rolling notebook where Linux's file storage jots down changes, which may still mention deleted files.
+**Simple:** A scratch pad by the phone: old notes stay readable until the page is written over.
+
+### SSD TRIM (deleted data loss)
+**Meaning:** A command by which the operating system tells a solid state drive that blocks are no longer used. The drive may then wipe them on its own, so deleted files are often unrecoverable, even while the drive just stays powered.
+**Usage:** "Don't expect to carve that deleted archive back, it's an SSD with TRIM enabled."
+**Related:** logical vs physical acquisition, file system (NTFS, ext4, APFS), dd (dcfldd, ewfacquire)
+**Plain:** Modern drives tidy away deleted data by themselves, which often makes it impossible to get back.
+**Simple:** A bin that is emptied on its own soon after you drop something in, not once a week.
+
+### full disk encryption (BitLocker recovery key)
+**Meaning:** Encryption of a whole drive, so its image is unreadable without a key or password. Responders find the recovery key in the directory or management system, or collect data while the machine is unlocked, before powering it off.
+**Usage:** "Get the BitLocker recovery key from the directory before you image that laptop."
+**Related:** encrypted evidence (password-protected archive), MDM (mobile device management), forensic soundness (repeatable method)
+**Plain:** Everything on the disk is scrambled. Investigators need the key, or the computer still unlocked, to read it.
+**Simple:** A locked safe: you can carry the whole thing to your office, but you still need the combination.
+
+### encrypted evidence (password-protected archive)
+**Meaning:** Files or containers that can't be read without a password or key. Record that they exist, their sizes, names where visible and times, look for the password in commands or memory, and state in the report what could not be examined.
+**Usage:** "The staged archive is encrypted, but the command line that created it may contain the password."
+**Related:** data staging, full disk encryption (BitLocker recovery key), forensic report (expert report)
+**Plain:** Locked files found during an investigation that can't be opened without the password.
+**Simple:** A sealed suitcase at the scene: you can weigh and label it, but not yet say what is inside.
+
+### hex editor
+**Meaning:** A program that shows a file or disk as raw bytes, usually beside a text view. Examiners use it to check file signatures, find hidden or appended data and verify what a tool reported, working on a copy.
+**Usage:** "Open it in a hex editor, the extension says image but the first bytes say executable."
+**Related:** strings command, file metadata (file properties), forensic workstation (analysis machine)
+**Plain:** A viewer that shows the exact numbers a file is made of, so you can see what it really is.
+**Simple:** Looking under a painting's top layer to see whether something else is beneath.
+
+### strings command
+**Meaning:** A tool that prints the readable text sequences found in a binary file or memory dump, revealing addresses, paths, commands or messages. Packed or encrypted samples show little, and wide character text needs the right option.
+**Usage:** "Run strings on the sample and grep for web addresses before we do anything deeper."
+**Related:** hex editor, Process memory dump, handles and mutexes (memory artifacts)
+**Plain:** A command that pulls any readable words out of a file that is otherwise computer gibberish.
+**Simple:** Sifting a bag of shredded material and keeping only the scraps that still show words.
+
+### dd (dcfldd, ewfacquire)
+**Meaning:** Command line tools for copying storage byte for byte into a disk image. dcfldd adds hashing and progress to dd, and ewfacquire writes the E01 evidence format. Double-check source and target, since swapping them destroys evidence.
+**Usage:** "Use ewfacquire so the image carries its hash and case details."
+**Related:** logical vs physical acquisition, Arsenal Image Mounter (image mounting), forensic soundness (repeatable method)
+**Plain:** Tools that make an exact copy of a whole drive, so investigators can work on the copy.
+**Simple:** Photocopying a ledger page by page, blank pages included, so the original can be locked away.
+
+### Arsenal Image Mounter (image mounting)
+**Meaning:** A Windows tool that mounts a disk image as a real disk, with read-only or temporary write modes, so examiners can browse it and run other tools against it without changing the image file.
+**Usage:** "Mount the E01 read-only and point the registry tools at the mounted drive."
+**Related:** dd (dcfldd, ewfacquire), forensic workstation (analysis machine), RegRipper (Registry Explorer)
+**Plain:** A program that opens a saved copy of a disk as if it were plugged in, without altering the copy.
+**Simple:** Viewing a museum piece through a glass case: you can study it from all sides but not mark it.
+
+### CAINE and SIFT Workstation
+**Meaning:** Two free Linux-based forensic environments. CAINE is a bootable distribution aimed at acquisition and analysis, and SIFT Workstation is a toolkit from SANS for incident response and forensics, often run as a virtual machine.
+**Usage:** "Spin up the SIFT virtual machine, it already has the timeline tools."
+**Related:** forensic workstation (analysis machine), EnCase (X-Ways, Magnet AXIOM), dd (dcfldd, ewfacquire)
+**Plain:** Ready-to-use versions of Linux that come packed with tools for digital investigations.
+**Simple:** A detective's kit bag that already has the gloves, brushes and evidence bags inside.
+
+### EnCase (X-Ways, Magnet AXIOM)
+**Meaning:** Commercial forensic suites, EnCase, X-Ways Forensics and Magnet AXIOM, that process disk images and other sources, recover and search data, and produce reports. Important results are still worth confirming with a second tool.
+**Usage:** "Load the image into AXIOM and let it process overnight."
+**Related:** Cellebrite (phone extraction), CAINE and SIFT Workstation, forensic report (expert report)
+**Plain:** Paid software that helps investigators go through the contents of computers and write up findings.
+**Simple:** A full workshop bench with every machine built in, compared with buying hand tools one by one.
+
+### Cellebrite (phone extraction)
+**Meaning:** A company whose tools, such as UFED, extract and analyze data from mobile devices. What can be obtained depends on the phone model, system version and lock state. Use requires proper legal authority or consent.
+**Usage:** "Keep the phone powered and isolated until it can go through Cellebrite."
+**Related:** logical vs physical acquisition, MDM (mobile device management), evidence (digital evidence)
+**Plain:** Specialist equipment for copying messages and other data from phones during investigations.
+**Simple:** A locksmith's specialist kit for phones: it opens many models, not every one, and needs permission.
+
+### RegRipper (Registry Explorer)
+**Meaning:** Tools for examining Windows registry hive files offline. RegRipper runs plugins that pull out known artifacts into text reports, and Registry Explorer lets you browse keys interactively, including some deleted data.
+**Usage:** "Run RegRipper on the hives first, then dig into the odd keys with Registry Explorer."
+**Related:** Windows forensics, ScheduledTasks registry (TaskCache), USB history (USBSTOR)
+**Plain:** Programs that read Windows' settings database and point out the parts useful to an investigation.
+**Simple:** One hands you a summary of a filing cabinet, the other lets you open each drawer yourself.
+
+### Event Log Explorer (EvtxECmd)
+**Meaning:** Two ways to work with exported Windows event logs: Event Log Explorer, a graphical viewer with filtering, and EvtxECmd, a command line parser that converts EVTX files to CSV or JSON for timelines and searching.
+**Usage:** "Convert all the EVTX files with EvtxECmd and load the CSV into the timeline."
+**Related:** Windows Security log, Windows forensics, artifact correlation
+**Plain:** Tools that make saved Windows records easier to read and search.
+**Simple:** One is a magnifying glass for reading the diary, the other types it all into a sortable spreadsheet.
+
+### CyLR and UAC (collection scripts)
+**Meaning:** Collection tools that gather key forensic files from a live machine into an archive. CyLR grabs common artifacts quickly, and UAC, Unix-like Artifacts Collector, is a script for Linux, macOS and other Unix systems.
+**Usage:** "Run UAC on the server and upload the archive to the case folder."
+**Related:** live response session (remote shell in EDR), Linux forensics, forensic soundness (repeatable method)
+**Plain:** Programs that quickly pack up the most useful clues from a computer so they can be studied elsewhere.
+**Simple:** A first responder's checklist that bags the important items in one pass.
+
+### Volatility symbol table (profile)
+**Meaning:** The description of an operating system build's memory structures that Volatility needs to interpret a memory image. Volatility 3 uses symbol tables and older Volatility 2 used profiles. Linux images often need one built for the exact kernel.
+**Usage:** "The plugins return nothing because there's no symbol table for that Linux kernel."
+**Related:** netscan (Volatility network plugin), Process memory dump, cmdline and dlllist (Volatility plugins)
+**Plain:** A map that tells the memory analysis tool Volatility how a particular system arranges its data.
+**Simple:** A seating chart for one specific theater. With another theater's chart, you can't tell who sat where.
+
+### netscan (Volatility network plugin)
+**Meaning:** A Volatility plugin that searches Windows memory for network connection and listening socket objects, with owning processes where available. It can show recently closed connections, though some entries may be stale or partial.
+**Usage:** "netscan ties the outbound connection to a notepad process, that's our lead."
+**Related:** cmdline and dlllist (Volatility plugins), command and control (C2, C&C), Volatility symbol table (profile)
+**Plain:** A tool that finds, inside a copy of a computer's memory, who it was talking to over the network.
+**Simple:** Reading the redial list on a phone to see recent calls, even ones that already ended.
+
+### cmdline and dlllist (Volatility plugins)
+**Meaning:** Volatility plugins for Windows memory: cmdline shows the arguments each process was started with, and dlllist the libraries it has loaded. Odd arguments or a library from a user folder point to abuse.
+**Usage:** "Check cmdline for that rundll32, then dlllist to see where the DLL came from."
+**Related:** netscan (Volatility network plugin), DLL sideloading (DLL search order hijacking), parent and child process
+**Plain:** Two tools that show, from a memory copy, how each program was started and which extra pieces it was using.
+**Simple:** Checking what instructions each worker was given and which borrowed tools are on their bench.
+
+### Process memory dump
+**Meaning:** A copy of one process's memory saved for analysis, which can contain unpacked code, configuration, decrypted strings and sometimes passwords. Treat the file as sensitive and handle it like evidence and possible malware.
+**Usage:** "Dump that process before killing it, the C2 address is probably only in memory."
+**Related:** strings command, process injection, handles and mutexes (memory artifacts)
+**Plain:** A saved snapshot of what one running program had in its memory.
+**Simple:** Photographing everything on one person's desk before they clear it away.
+
+### handles and mutexes (memory artifacts)
+**Meaning:** Handles are a process's open references to files, keys, processes and other objects. Malware often creates a named mutex to avoid running twice, and that name can serve as an indicator when searching other machines.
+**Usage:** "This mutex name matches the sample, so sweep the fleet for it."
+**Related:** Process memory dump, netscan (Volatility network plugin), artifact correlation
+**Plain:** Traces of what a program had open or reserved. Some malware leaves a recognizable name there.
+**Simple:** A "reserved" sign with an unusual name on a table. Spot the same sign elsewhere and you know the same group was there.
+
+### browser history analysis
+**Meaning:** Examining visited pages, searches, downloads and cookies from browser databases to find how a user reached a malicious site or what they sent where. Private browsing and deletion limit it, so compare with proxy and DNS logs.
+**Usage:** "The history shows the search, the ad click and the download, all within a minute."
+**Related:** download history (HostUrl), malvertising (SEO poisoning), artifact correlation
+**Plain:** Looking at which websites were visited and what was downloaded, to understand how a problem started.
+**Simple:** Retracing a walk through town from the stamps collected at each stop.
+
+### download history (HostUrl)
+**Meaning:** Records of where a file came from, in browser databases and in the Zone.Identifier stream that Windows often attaches on NTFS, whose HostUrl field can hold the source address. Some archive tools and copies drop that mark.
+**Usage:** "The Zone.Identifier has a HostUrl pointing to a file sharing site."
+**Related:** browser history analysis, file metadata (file properties), HTML smuggling
+**Plain:** Notes showing which web address a file was downloaded from.
+**Simple:** A luggage tag that says which airport the bag came from, unless someone repacked it into a new bag.
+
+### cloud storage artifacts (OneDrive and Dropbox logs)
+**Meaning:** Local databases, logs and folders left by sync clients such as OneDrive and Dropbox, showing which files were synced, their paths, accounts and times. Combine them with the service's audit logs to establish uploads.
+**Usage:** "The sync database shows a personal account added the week the files went missing."
+**Related:** data exfiltration, insider incident (HR involvement), artifact correlation
+**Plain:** Traces on a computer showing which files were copied to or from online storage.
+**Simple:** The stubs left in your checkbook that show what was sent and to whom.
+
+### Teams and Slack artifacts (chat evidence)
+**Meaning:** Messages, files, edits and sign-in records from workplace chat tools. The reliable source is usually the service's export or compliance features, not local caches, and access needs proper authorization under company policy and privacy law.
+**Usage:** "Request a chat export through legal, don't scrape it from their laptop."
+**Related:** email evidence (PST, EML, MSG), insider incident (HR involvement), evidence (digital evidence)
+**Plain:** Work chat messages and shared files used as clues in an investigation, collected with permission.
+**Simple:** Like asking the office for the official copy of meeting minutes rather than peeking at someone's scribbles.
+
+### email evidence (PST, EML, MSG)
+**Meaning:** Messages preserved in formats such as PST mailbox archives or single EML and MSG files, keeping full headers and attachments. A forwarded copy loses original headers, so ask for an export or attachment instead.
+**Usage:** "Don't forward the phish to me, save it as an EML and attach it."
+**Related:** Received headers, phishing, email recall (message purge, search and purge)
+**Plain:** Emails saved complete, with their hidden delivery details, so they can be checked later.
+**Simple:** Keeping the original envelope with the letter, not just retyping what it said.
+
+### Received headers
+**Meaning:** Lines each mail server adds on top of a message as it passes, read from bottom to top to follow the path. Only headers added by servers you trust are reliable, because a sender can forge the lower ones.
+**Usage:** "The top Received headers show it entered from a server that isn't our vendor's."
+**Related:** email spoofing, email evidence (PST, EML, MSG), phishing
+**Plain:** Hidden lines in an email that list the mail servers it passed through.
+**Simple:** Stamps in a passport. The ones from your own border are trustworthy, earlier ones could have been faked.
+
+### RDP bitmap cache
+**Meaning:** Image tiles that the Windows Remote Desktop client saves on the machine that started the connection. Reassembling them can show fragments of what was on the remote screen, such as window titles or commands.
+**Usage:** "The bitmap cache on the source laptop shows part of a file manager on the server."
+**Related:** RDP attack (exposed Remote Desktop), Event ID 21 / 1149 (RDP session events), Windows forensics
+**Plain:** Small saved pieces of a remote computer's screen, left on the computer that was used to connect.
+**Simple:** Torn bits of photographs left in a pocket. Put together, they show part of the scene.
+
+### TypedPaths and WordWheelQuery
+**Meaning:** Per-user registry keys in Windows. TypedPaths holds paths typed into the File Explorer address bar, and WordWheelQuery holds terms searched in Explorer. Both can show what a user or intruder was looking for.
+**Usage:** "WordWheelQuery shows searches for password and salary from that account."
+**Related:** RegRipper (Registry Explorer), Windows forensics, discovery (internal reconnaissance)
+**Plain:** Windows remembers folder addresses you typed and things you searched for, which can reveal intentions.
+**Simple:** The search suggestions that pop up on a shared computer show what the last person was hunting for.
+
+### USB history (USBSTOR)
+**Meaning:** Registry records under USBSTOR that list USB storage devices connected to a Windows machine, with vendor, product and often serial number. Other keys and logs add times and drive letters. It does not show which files were copied.
+**Usage:** "USBSTOR shows a drive with this serial, ask whether it's company issued."
+**Related:** USB device events (removable media monitoring), Windows forensics, insider incident (HR involvement)
+**Plain:** Windows keeps a list of memory sticks and external drives that were ever plugged in.
+**Simple:** A hotel register of which guests checked in, though not what was in their suitcases.
+
+### network profile history (Wi-Fi history)
+**Meaning:** Windows registry entries listing networks a machine has joined, wired or wireless, with names and first and last connection dates. They help place a laptop at a location or on an unexpected network.
+**Usage:** "The profile list shows a hotel network the same day as the odd login."
+**Related:** Windows forensics, timestamps in UTC vs local time, lost or stolen device
+**Plain:** A computer's memory of which networks it connected to and when.
+**Simple:** Luggage stickers showing which places a suitcase has visited.
+
+### ScheduledTasks registry (TaskCache)
+**Meaning:** The TaskCache registry keys where Windows keeps a copy of scheduled task definitions. Comparing them with the task files on disk can reveal deleted or hidden tasks that an attacker used for persistence.
+**Usage:** "The task file is gone, but TaskCache still has the entry and its ID."
+**Related:** scheduled task persistence (cron job persistence), RegRipper (Registry Explorer), persistence
+**Plain:** A second record of Windows' timed jobs, which can survive after the main file is removed.
+**Simple:** The appointment is erased from the wall calendar but still sits in the office's backup planner.
+
+### timestamps in UTC vs local time
+**Meaning:** Different sources record time in UTC or local time, and some don't say which. Converting everything to UTC before building a timeline prevents events appearing hours apart or in the wrong order, including around daylight saving changes.
+**Usage:** "The firewall logs local time and the SIEM shows UTC, that's your one hour gap."
+**Related:** epoch time (FILETIME, Unix timestamp), artifact correlation, late-arriving events (ingestion delay)
+**Plain:** Records may use different time zones. Put them on one shared clock, or the story comes out in the wrong order.
+**Simple:** Two friends in different countries both say "we spoke at nine". Without time zones, the calls don't line up.
+
+### epoch time (FILETIME, Unix timestamp)
+**Meaning:** Times stored as a count from a fixed starting point. Unix time counts from 1970, and Windows FILETIME counts 100-nanosecond steps from 1601. Converting with the wrong format gives absurd or misleading dates.
+**Usage:** "That huge number is a FILETIME, convert it before adding it to the timeline."
+**Related:** timestamps in UTC vs local time, file metadata (file properties), hex editor
+**Plain:** Computers often store a date as one big number counted from an agreed starting day.
+**Simple:** Counting days on a prison wall: the number means something only if you know when the counting began.
+
+### authorized_keys (SSH key persistence)
+**Meaning:** A file in a user's SSH folder listing public keys allowed to log in without a password. Attackers add their own key there, so compare entries with known keys on every account, including root and service accounts.
+**Usage:** "There's an unknown key in root's authorized_keys, remove it and find when it was added."
+**Related:** persistence, Linux forensics, secrets rotation (key rotation after breach)
+**Plain:** A list of digital keys that may open a Linux account. An intruder can slip their own onto it.
+**Simple:** The list of spare keys that fit your door. Someone quietly had one more cut and added it.
+
+### /tmp and /dev/shm (suspicious Linux folders)
+**Meaning:** Folders any user can usually write to, where intruders often drop and run tools. /dev/shm lives in memory and /tmp may be cleared at reboot, so collect their contents before restarting the machine.
+**Usage:** "There's a hidden executable running out of /dev/shm, capture it before any reboot."
+**Related:** Linux forensics, /proc (live Linux process data), fileless attack
+**Plain:** Shared scratch folders on Linux where anyone may leave files, which makes them a favorite hiding place.
+**Simple:** A public cloakroom shelf: anyone can put something there, and it is cleared out now and then.
+
+### /proc (live Linux process data)
+**Meaning:** A virtual filesystem where the kernel shows each running process: its command line, executable link, open files, memory maps and environment. Responders can even recover a program whose file was deleted while it still runs.
+**Usage:** "The binary was deleted, but copy it out of /proc while the process is alive."
+**Related:** Linux forensics, Process memory dump, /tmp and /dev/shm (suspicious Linux folders)
+**Plain:** A live window into what every program on a Linux computer is doing right now. It vanishes at shutdown.
+**Simple:** A departures board: it shows every train currently in service, and goes blank when the station closes.

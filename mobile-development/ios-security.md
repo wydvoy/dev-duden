@@ -503,3 +503,185 @@
 **Related:** Data Protection classes, pasteboard leakage, FLAG_SECURE, screen capture protection (secure surface)
 **Plain:** An iPhone app noticing when someone takes a screenshot or records the screen, so it can hide private details like card numbers.
 **Simple:** A cashier covering the card machine when they notice someone filming over your shoulder.
+
+### iOS security model
+**Meaning:** The layers that protect an iPhone and its apps: a verified boot chain, mandatory code signing, a sandbox around every app, hardware-backed data encryption and App Store review. Developers work inside these limits and declare extra abilities through entitlements and permission prompts.
+**Usage:** "You can't just read another app's files, the iOS security model keeps every app in its own sandbox."
+**Related:** code signature validation, app sandbox, entitlement, Secure Enclave
+**Plain:** The set of protections that keep an iPhone safe. The phone only runs approved software, keeps apps apart and scrambles stored data.
+**Simple:** Like a building with a guard at the door, a locked room for each tenant and a safe for valuables. Getting past one doesn't open the others.
+
+### passcode (device passcode)
+**Meaning:** The code a user sets to unlock an iPhone, which also feeds into the keys that encrypt protected data. Apps can ask iOS to store secrets that exist only while a passcode is set, and can offer it as a fallback when Face ID or Touch ID fails.
+**Usage:** "That keychain item needs a passcode, so saving fails on a test phone that has none."
+**Related:** data protection, Keychain, biometric authentication, first unlock (BFU and AFU)
+**Plain:** The number or password that unlocks the phone. It also helps scramble your data so others can't read it.
+**Simple:** A diary written in code, where your number is part of the key. Someone who takes the book without the number sees only scrambled letters.
+
+### first unlock (BFU and AFU)
+**Meaning:** The difference between an iPhone that has not been unlocked since restarting (Before First Unlock) and one that has (After First Unlock). Files and Keychain items are readable in one or both states depending on their protection class, which matters for apps that run in the background.
+**Usage:** "The push handler crashes right after a reboot because the token isn't readable before first unlock."
+**Related:** data protection, Keychain accessibility, passcode, background execution
+**Plain:** After a restart, much of the phone's data stays locked until you type your code once. After that, many things stay usable even while the screen is off.
+**Simple:** A shop in the morning: nothing can be sold until the owner opens the safe once. Later the register works even when the owner steps away.
+
+### Lost Mode and Find My
+**Meaning:** Find My is Apple's service for locating devices, and Lost Mode remotely locks a missing one, shows a contact message and suspends Apple Pay. Developers meet their effects when a test or second-hand device is still tied to someone's account through Activation Lock.
+**Usage:** "That old test iPhone is stuck on Activation Lock, whoever had it never turned off Find My."
+**Related:** Activation Lock, Apple Account, passcode, device management
+**Plain:** Find My shows where your Apple device is. Lost Mode locks it and puts a message on the screen for whoever finds it.
+**Simple:** You leave your phone on a train. From a laptop you lock it and have it display "Please call this number".
+
+### Stolen Device Protection
+**Meaning:** An iPhone setting that adds checks when the device is away from familiar places. Some sensitive actions then require Face ID or Touch ID with no passcode fallback, and certain account changes also wait through a security delay.
+**Usage:** "QA says the password screen now insists on Face ID, check whether Stolen Device Protection is on."
+**Related:** biometric authentication, passcode, Keychain, LocalAuthentication
+**Plain:** Extra protection in case a thief has watched you type your code. Away from home, the code alone is no longer enough for important changes.
+**Simple:** A bank that lets you change your details with a PIN at your usual branch, but elsewhere wants to see your face and makes you wait.
+
+### iCloud Keychain
+**Meaning:** Apple's end-to-end encrypted syncing of passwords, passkeys and other Keychain items across a user's devices. An app can mark its own Keychain item as synchronizable so that a sign-in carries over to the user's other devices.
+**Usage:** "Turn on synchronizable for that item and iCloud Keychain brings the login to the user's iPad too."
+**Related:** Keychain, passkey, password autofill, end-to-end encryption
+**Plain:** Apple's service that saves your passwords and keeps them the same on all your Apple devices, locked so only you can read them.
+**Simple:** You save a website password on your iPhone, and later your iPad fills it in without you typing it.
+
+### Advanced Data Protection
+**Meaning:** An optional iCloud setting that extends end-to-end encryption to most data, including device backups and photos, so Apple cannot decrypt it. Users must set up a recovery method, and availability differs by region. Mail, contacts and calendars are not covered.
+**Usage:** "With Advanced Data Protection on, support can't restore that backup for them, they need their recovery key."
+**Related:** end-to-end encryption, iCloud backup, recovery key, CloudKit encrypted fields
+**Plain:** A stronger privacy switch for Apple's online storage. Only your own devices can read most of your data, so you must have a way back in if you lose them.
+**Simple:** A storage locker where the company keeps no spare key. Nobody else can open it, and losing your own keys is a real problem.
+
+### App Privacy Report
+**Meaning:** An iOS settings view that lists when apps used permissions such as location, camera or contacts, and which network domains they contacted. Developers use it to check what their own app and its third-party SDKs actually do.
+**Usage:** "Check the App Privacy Report, I think the ad SDK is calling domains we never declared."
+**Related:** privacy manifest, App Tracking Transparency, third-party SDK, permission prompt
+**Plain:** A list on the iPhone showing which apps looked at things like your location and which internet addresses they talked to.
+**Simple:** Like an itemized phone bill for your apps: you see who was contacted and what was opened, and when.
+
+### limited photo access
+**Meaning:** A permission choice where the user lets an app see only selected photos and videos instead of the whole library. Apps have to handle this state, show only what was shared and offer a way to change the selection. The system photo picker often avoids needing permission at all.
+**Usage:** "The gallery looks empty because they chose limited access. Add a button to pick more photos."
+**Related:** photo picker (PHPickerViewController), permission prompt, PhotoKit, data minimization
+**Plain:** You can let an app see just a few chosen pictures. All your other photos stay hidden from it.
+**Simple:** Instead of handing someone your whole photo album, you pull out three pictures and show only those.
+
+### camera and microphone indicator
+**Meaning:** The small dot or icon iOS shows at the top of the screen while an app is using the camera (green) or microphone (orange). Apps cannot hide it, so starting a capture session earlier than needed makes users think they are being recorded.
+**Usage:** "Don't start the camera session on app launch, the green dot shows up and people get suspicious."
+**Related:** AVCaptureSession, permission prompt, Control Center, App Privacy Report
+**Plain:** A colored dot at the top of the screen tells you that an app is using your camera or microphone right now.
+**Simple:** Like the red light on a TV studio camera. When it's on, you know you may be seen or heard.
+
+### Hide My Email
+**Meaning:** An Apple feature that gives an app or website a random address which forwards to the user's real inbox. With Sign in with Apple, your backend may receive such a relay address, so it must accept it and register its sending domains with Apple to get mail delivered.
+**Usage:** "Their account shows a privaterelay address because they used Hide My Email at sign-up."
+**Related:** Sign in with Apple, private email relay, account linking, transactional email
+**Plain:** Instead of your real email address, an app gets a made-up one. Messages still reach you, and you can switch the address off.
+**Simple:** Like a forwarding box number: a shop writes to the box, you receive the letter, and you can close the box anytime.
+
+### app lock with Face ID
+**Meaning:** Requiring Face ID, Touch ID or the passcode before an app or a sensitive section opens. An app can build this with the LocalAuthentication framework, and newer iOS versions also let users lock apps themselves. A screen check alone does not encrypt the data behind it.
+**Usage:** "Add an optional app lock with Face ID, and ask again when the app returns from the background."
+**Related:** LocalAuthentication, biometric authentication, Keychain access control, app switcher privacy screen
+**Plain:** The app asks to see your face or fingerprint before showing what's inside, even though the phone is already unlocked.
+**Simple:** You hand a friend your unlocked phone to look at a photo, but your banking app still refuses to open for them.
+
+### code signature validation
+**Meaning:** iOS checks that every executable, and the memory pages of code as they load, carry a valid signature from a trusted source and have not been changed. This is why apps cannot download and run new native code, and why a broken signature makes an app fail to launch.
+**Usage:** "The app dies at launch because we changed a binary after signing, so code signature validation fails."
+**Related:** code signing, provisioning profile, entitlement, just-in-time compilation (JIT)
+**Plain:** The iPhone checks a digital seal on a program before and while running it. If anything was altered, the program is stopped.
+**Simple:** Like a medicine bottle with a tamper seal: if the seal is broken, you don't take what's inside.
+
+### developer disk image
+**Meaning:** A package of debugging tools and services that Xcode mounts on an iPhone or iPad so it can run, debug and profile apps there. A mismatch between Xcode and the device's iOS version often shows up as an error that the image cannot be mounted.
+**Usage:** "Xcode says it can't mount the developer disk image, update Xcode to match the iOS on that phone."
+**Related:** Xcode, Developer Mode, debugserver, device support files
+**Plain:** Extra tools that the Mac adds to an iPhone for a while so a developer can test and inspect apps on it.
+**Simple:** Like a mechanic plugging a diagnostic kit into a car. It adds abilities for the repair job that drivers never use.
+
+### unc0ver, checkra1n and palera1n
+**Meaning:** Well-known jailbreak tools that remove iOS restrictions on particular devices and versions. checkra1n and palera1n build on a boot ROM flaw in older chips, while unc0ver relied on flaws in iOS itself. App developers meet them when testing security checks or analyzing an app.
+**Usage:** "Our jailbreak detection passes on stock phones, test it on the old device running palera1n too."
+**Related:** jailbreak, checkm8, jailbreak detection, Sileo and Zebra
+**Plain:** Programs that remove the limits Apple puts on an iPhone. Each one works only on some models and software versions.
+**Simple:** Like different keys cut for different locks: the one that opens an older phone is useless on a newer one.
+
+### Sileo and Zebra
+**Meaning:** Package managers for jailbroken iPhones, used to browse repositories and install tweaks and tools with their dependencies. Developers of tweaks publish Debian-style packages that these apps can install.
+**Usage:** "Build the tweak as a deb and test that both Sileo and Zebra resolve its dependencies."
+**Related:** jailbreak repository (repo), tweak, deb package, APT
+**Plain:** These are like unofficial app stores for iPhones whose limits have been removed. They install add-ons that Apple doesn't allow.
+**Simple:** Two different shopping apps that can order from the same warehouses. Pick whichever you like, the add-ons come from the same sources.
+
+### TrollStore
+**Meaning:** A tool that uses a flaw in how certain iOS versions verify code signatures to install app files permanently, with no seven-day expiry and with extra entitlements. Apple has fixed the flaw in newer versions, so it works only on some devices.
+**Usage:** "It runs without re-signing on that phone because they installed it through TrollStore."
+**Related:** sideloading, code signature validation, entitlement, jailbreak
+**Plain:** An unofficial installer for some older iPhone software. Apps added with it keep working instead of expiring.
+**Simple:** Like a forged permanent visitor pass that one particular guard desk accepts. Once the desk improves its checks, new passes stop working.
+
+### App ID limit (free developer account limits)
+**Meaning:** Restrictions on signing with a free Apple account: only a small number of new App IDs per week and apps per device, many capabilities unavailable, and profiles that expire after seven days. A paid Apple Developer Program membership lifts most of these.
+**Usage:** "I hit the App ID limit, reuse the old bundle identifier or wait until some expire."
+**Related:** bundle identifier, provisioning profile, Apple Developer Program, sideloading
+**Plain:** With a free account you can only try a few of your own apps on your iPhone, and they stop opening after a week.
+**Simple:** Like a free gym trial: a few visits, some rooms closed, and you have to renew the pass very soon.
+
+### jailbreak repository (repo)
+**Meaning:** A server that hosts packages and an index of them for jailbroken devices, added by its address in a package manager. Anyone can run one, so packages from unknown repos may be pirated or malicious and run with very high privileges.
+**Usage:** "Only add the tweak's official repo, random ones ship cracked copies with who knows what inside."
+**Related:** Sileo and Zebra, tweak, deb package, jailbreak
+**Plain:** An online collection of add-ons for jailbroken iPhones. You add its address and can then install what it offers.
+**Simple:** Like stalls at a flea market: you choose which stall to buy from, and nobody official has checked the goods.
+
+### MobileGestalt
+**Meaning:** A private iOS system library that answers questions about the device, such as model identifiers and which hardware features it has. App Store apps should use public APIs instead, and it mostly comes up in system logs, jailbreak tweaks and reverse engineering.
+**Usage:** "The console is full of MobileGestalt warnings, but they come from the system and not from our code."
+**Related:** private API, UIDevice, device capabilities, system logs
+**Plain:** A hidden part of the iPhone's software that keeps facts about the phone, such as which model it is and what it can do.
+**Simple:** Like the spec sheet inside a car that the dashboard consults to know whether heated seats are fitted.
+
+### sysdiagnose
+**Meaning:** A large archive of logs, crash reports and system state that an Apple device generates on request. Developers attach it to bug reports when a problem involves the system, such as Bluetooth, background tasks or battery behavior. It can contain personal data.
+**Usage:** "Reproduce the disconnect, then take a sysdiagnose right away so the Bluetooth logs are still in there."
+**Related:** unified logging (os_log), crash report, Feedback Assistant, Console app
+**Plain:** A big bundle of records about what the phone has been doing, collected to help find out why something went wrong.
+**Simple:** Like a flight recorder you download after a strange incident, so experts can replay what happened just before it.
+
+### spyware (mercenary spyware)
+**Meaning:** Software that secretly watches a phone's messages, microphone or location. Mercenary spyware is sold to customers to target chosen people and often relies on unpatched system flaws. Users and developers reduce the risk with quick updates, Lockdown Mode and watching for Apple's threat notifications.
+**Usage:** "Their users include journalists, so consider how the app behaves under Lockdown Mode and mercenary spyware threats."
+**Related:** zero-click exploit, Lockdown Mode, threat notification, security update
+**Plain:** Hidden software that spies on someone's phone. The most advanced kind is expensive and aimed at particular people.
+**Simple:** Like a hidden microphone slipped into one person's coat, where ordinary scams are flyers stuffed into every mailbox.
+
+### zero-click exploit
+**Meaning:** An attack that takes over a phone without the user tapping anything, typically by sending data that an app or system service processes automatically, such as a message attachment. On mobile it makes automatic parsing of incoming content a risk, answered by updates, isolation and careful input handling.
+**Usage:** "Don't render remote attachments automatically with an old parser, that's classic zero-click exploit territory."
+**Related:** spyware, Lockdown Mode, memory safety, app sandbox
+**Plain:** A break-in that needs no mistake from you. The phone is attacked just by receiving something and reading it on its own.
+**Simple:** Like a letter that causes trouble as soon as the mail-opening machine handles it, before anyone has read a word.
+
+### Secure Enclave key (hardware-bound key)
+**Meaning:** A private key generated inside Apple's Secure Enclave that cannot be exported. The app asks the enclave to sign or decrypt with it, optionally only after Face ID or Touch ID, so the key cannot be copied to another device.
+**Usage:** "Sign the payment challenge with a Secure Enclave key so a copied backup is useless on another phone."
+**Related:** Secure Enclave, CryptoKit, Keychain access control, device attestation
+**Plain:** A secret digital key that stays locked inside a special chip. The app can ask the chip to use it but can never see or copy it.
+**Simple:** Like a notary's seal bolted to the desk: you can bring papers to be stamped, but you can't take the seal home.
+
+### app switcher privacy screen (snapshot blur)
+**Meaning:** Covering or blurring sensitive content when an app leaves the active state, because the system takes a screenshot for the app switcher. Banking and health apps swap in a plain cover view on iOS, or restrict the recents thumbnail on Android.
+**Usage:** "Account numbers show in the app switcher, add a snapshot blur when the scene resigns active."
+**Related:** app lock with Face ID, scene lifecycle, FLAG_SECURE, app switcher (recents screen)
+**Plain:** When you flip between apps, each shows a small preview. This hides private details in that preview.
+**Simple:** Like turning a bank statement face down on the desk when you step away, so passersby can't read it.
+
+### third-party keyboard risk
+**Meaning:** A custom keyboard receives what the user types, and one granted full access can also send it over the network. iOS switches to the system keyboard for secure text fields, and an app can refuse custom keyboards altogether.
+**Usage:** "Because of the third-party keyboard risk, make sure the PIN field is set to secure text entry."
+**Related:** secure text entry, keyboard extension, full access, data minimization
+**Plain:** A keyboard you download could read what you type, including private things. Password boxes normally switch back to the built-in keyboard.
+**Simple:** Like dictating your letters to a hired typist: convenient, but that person hears every word.

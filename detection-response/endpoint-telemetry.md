@@ -608,3 +608,325 @@
 **Related:** web shell (webshell), Baseline, HIDS (host-based intrusion detection system), Hash verification (forensic)
 **Plain:** A system remembers what important files looked like and warns when one changes.
 **Simple:** Photographing your desk every evening and comparing it with the photo each morning.
+
+### endpoint device (workstation, server, phone)
+**Meaning:** Any laptop, server, phone or virtual machine that runs software and can be attacked. Security teams track each one's owner, role and protection status, because an unknown or unprotected device is a blind spot.
+**Usage:** "That IP isn't in the inventory, find out which endpoint it is before we do anything."
+**Related:** telemetry (security telemetry), sensor deployment (agent rollout), device group (sensor grouping)
+**Plain:** A computer or phone at the end of the network that people or services use, and that needs protection.
+**Simple:** Every door and window of a building. Guards need a list of them all, or one stays unwatched.
+
+### telemetry (security telemetry)
+**Meaning:** The stream of recorded activity that systems send to security tools: process starts, logins, network connections, file and registry changes. Detections and investigations can only see what telemetry was collected and kept.
+**Usage:** "We can't tell what ran there, there's no process telemetry from that server."
+**Related:** endpoint device (workstation, server, phone), late-arriving events (ingestion delay), DeTT&CT
+**Plain:** The running record computers send out about what they are doing, which security people search for signs of trouble.
+**Simple:** A flight recorder that keeps logging while you fly. After an incident you can only read what it was set to record.
+
+### workstation vs server telemetry
+**Meaning:** The difference in what normal looks like and what to collect on each machine type. Workstations are noisy with browsers, documents and users, while servers are more predictable, so a new process or an interactive login on a server stands out more.
+**Usage:** "Split the rule: PowerShell is routine on admin laptops but odd on the database server."
+**Related:** telemetry (security telemetry), device group (sensor grouping), base rate fallacy (rare attacks)
+**Plain:** Personal computers and servers behave differently, so the same activity can be normal on one and suspicious on the other.
+**Simple:** Footsteps in a busy shopping street mean nothing. Footsteps in a locked server room at night do.
+
+### process (running process)
+**Meaning:** One running instance of a program, with its own ID, user, command line and parent. Analysts read these details to decide whether it is legitimate: the right path, signed, started by the expected program and doing expected things.
+**Usage:** "The process is a signed Windows binary, but look at its command line and who launched it."
+**Related:** parent and child process, PID (process ID, process GUID), system process (svchost.exe, lsass.exe)
+**Plain:** A program while it is running. Security staff check who started it and what it was told to do.
+**Simple:** A worker in the building: you check their badge, who let them in and what they are carrying.
+
+### PID (process ID, process GUID)
+**Meaning:** The number the operating system gives a running process. PIDs get reused, so tools such as Sysmon add a process GUID that stays unique, which lets investigators join the right network, file and child events to one run.
+**Usage:** "Filter on the process GUID, not the PID, that number was reused after the reboot."
+**Related:** process (running process), parent and child process, logon ID (Logon GUID)
+**Plain:** A ticket number for a running program. Numbers get handed out again, so a longer unique one is also kept.
+**Simple:** A queue ticket number repeats every day. Add the date and time, and you know exactly which customer it was.
+
+### parent and child process
+**Meaning:** The process that started another and the one it started. These chains are among the strongest clues, because a document reader or web server launching a shell is rarely normal, even though each program is legitimate.
+**Usage:** "Outlook is the parent of that script host, so the chain started with an email."
+**Related:** process (running process), PID (process ID, process GUID), Event ID 4688 vs Sysmon Event ID 1
+**Plain:** Programs can start other programs. Knowing who started whom shows how something suspicious began.
+**Simple:** A family tree for programs. A calculator that suddenly has a command line as its child raises eyebrows.
+
+### system process (svchost.exe, lsass.exe)
+**Meaning:** A core Windows process with a fixed expected path, parent and account. lsass.exe handles logins and holds secrets, and svchost.exe hosts services. Attackers imitate or target them, so deviations from the normal pattern matter.
+**Usage:** "That svchost has no services.exe parent and runs from the user profile, it's fake."
+**Related:** masquerading process name (svch0st), credential dumping, process injection
+**Plain:** Built-in programs Windows needs to run. Malware likes to pretend to be them or to attack them.
+**Simple:** The building's own caretakers. Everyone is used to them, which is why an impostor borrows their overalls.
+
+### masquerading process name (svch0st)
+**Meaning:** Malware using a file or process name that resembles a trusted one, such as a zero in place of a letter, or the real name in the wrong folder. Checking path, signature and parent exposes it.
+**Usage:** "Read it again, that's svch0st with a zero, running out of the downloads folder."
+**Related:** system process (svchost.exe, lsass.exe), defense evasion, wildcard matching (contains, startswith)
+**Plain:** A harmful program named to look like a normal system file, so people skim past it.
+**Simple:** A fake banknote with one letter misspelled. At a glance it passes, on a close look it doesn't.
+
+### kernel (kernel-level visibility)
+**Meaning:** The core of the operating system, where security sensors can observe process, file and driver activity that ordinary programs can't easily hide. On Linux, sensors increasingly use eBPF for this. A faulty kernel component can crash the whole machine.
+**Usage:** "The sensor gets process events from the kernel, so renaming the tool won't hide the launch."
+**Related:** API hooking (userland hooks), BYOVD (bring your own vulnerable driver), rootkit
+**Plain:** The innermost part of the computer's software. Security tools that watch from there see much more.
+**Simple:** Watching from the control room where every door signal arrives, not from one hallway.
+
+### API hooking (userland hooks)
+**Meaning:** A sensor placing its own code in front of system library functions inside each process to see calls such as memory writes. It gives rich detail, but the hooks live in the watched process, so malware can try to remove or avoid them.
+**Usage:** "The userland hooks were overwritten, which is why we only have the kernel events."
+**Related:** kernel (kernel-level visibility), process injection, EDR evasion (EDR killer)
+**Plain:** Security software listens in when a program asks the system to do something. Clever malware may try to unplug that listener.
+**Simple:** A microphone inside the room hears every word, but whoever is in the room can also find it and cover it.
+
+### Windows Security log
+**Meaning:** The Windows event log that records logons, privilege use, account and group changes and other audited actions. What appears depends on the audit policy, and it can fill up and overwrite itself, so forward it centrally.
+**Usage:** "The Security log only goes back a few hours, check what the SIEM collected."
+**Related:** Event ID 4634 / 4647 (logoff), failure sub status code (0xC000006A), logon ID (Logon GUID)
+**Plain:** Windows' record of who logged in and who changed accounts or rights.
+**Simple:** The sign-in book at reception. It only records what the receptionist was told to write down, and old pages get thrown out.
+
+### Event ID 4634 / 4647 (logoff)
+**Meaning:** Windows Security events for the end of a session: 4647 when a user starts a logoff and 4634 when a logon session is destroyed. Pairing them with logon events by logon ID estimates how long access lasted, though some are missing.
+**Usage:** "There's no 4647, only a 4634, so this may have been a network session closing."
+**Related:** logon ID (Logon GUID), Windows Security log, Event ID 21 / 1149 (RDP session events)
+**Plain:** Entries that note when someone's login to a Windows computer ended.
+**Simple:** The "time out" column in a visitor book, which people sometimes forget to fill in.
+
+### Event ID 4688 vs Sysmon Event ID 1
+**Meaning:** Both record a new process. 4688 is built into Windows and needs auditing enabled, plus a setting to include command lines. Sysmon Event ID 1 needs Sysmon installed or turned on, and adds file hashes, the parent command line and a process GUID.
+**Usage:** "Without Sysmon we only have 4688, so no hashes, and check that command line logging is on."
+**Related:** parent and child process, PID (process ID, process GUID), SwiftOnSecurity Sysmon config (sysmon-modular)
+**Plain:** Two ways of noting that a program started. The standard one is basic, and Sysmon, a free Microsoft tool you have to switch on, records more detail.
+**Simple:** A basic receipt shows that you bought something. An itemized one shows exactly what, who served you and when.
+
+### Event ID 4657 (registry value modified)
+**Meaning:** A Windows Security event logged when a registry value is changed. It appears only when registry auditing is enabled and the key has an audit entry set, so many teams use Sysmon registry events for the common persistence keys.
+**Usage:** "No 4657 doesn't mean nothing changed, that key may not be audited at all."
+**Related:** persistence, Windows Security log, SwiftOnSecurity Sysmon config (sysmon-modular)
+**Plain:** A Windows log entry saying a system setting was changed, recorded only for settings you chose to watch.
+**Simple:** A seal on selected cupboards. It tells you when one was opened, but only on the cupboards you sealed.
+
+### Event ID 4670 / 4719 (permissions or audit policy changed)
+**Meaning:** 4670 records that permissions on an object were changed, and 4719 that the system audit policy was changed. An unplanned 4719 that turns auditing off is an attempt to stop evidence being recorded and deserves quick review.
+**Usage:** "A 4719 removed process auditing on that server outside any change window."
+**Related:** security tool disabled alert, defense evasion, Windows Security log
+**Plain:** Log entries saying someone changed who may access something, or changed what Windows writes down.
+**Simple:** A note that someone changed a room's lock rules, or told the security camera to stop recording.
+
+### Event ID 4724 / 4723 (password reset and change)
+**Meaning:** 4723 records an attempt to change an account's own password, which needs the old one. 4724 records an attempt to reset a password, typically by an administrator. Unexpected resets of privileged or service accounts need investigation.
+**Usage:** "A 4724 against the backup admin at three in the morning, who did that?"
+**Related:** account takeover (ATO), password reset vs session revocation, Windows Security log
+**Plain:** Log entries showing whether someone changed their own password or somebody else reset it for them.
+**Simple:** Changing your own locker code versus the caretaker overriding it. The second deserves the question "who asked?"
+
+### Event ID 5136 (directory object modified)
+**Meaning:** A domain controller event showing an attribute of an Active Directory object being changed, with old or new values. It needs directory change auditing and helps catch edits to group policies, permissions and account settings.
+**Usage:** "5136 shows someone added a service principal name to an admin account yesterday."
+**Related:** Event ID 4662 (directory service access), privilege escalation, Microsoft Defender for Identity (MDI)
+**Plain:** An entry on the company's login server saying that details of a user, group or computer were altered.
+**Simple:** The personnel office noting every edit to a staff file, including which line was rewritten.
+
+### Event ID 4662 (directory service access)
+**Meaning:** An event logged when an operation is performed on a directory object that is audited. It is used to spot DCSync by looking for replication rights being used by an account that is not a domain controller.
+**Usage:** "Filter 4662 for the replication permission GUIDs and drop the real domain controller accounts."
+**Related:** DCSync, Event ID 5136 (directory object modified), Windows Security log
+**Plain:** A record that someone accessed the company directory in a particular way, useful for catching theft of all passwords.
+**Simple:** The archive notes who requested a full copy of the files. Fine for a branch office, alarming for an intern.
+
+### Event ID 21 / 1149 (RDP session events)
+**Meaning:** Events from the Terminal Services logs on the target machine. 1149 shows that a remote desktop connection passed the authentication stage, and 21 that a session logon succeeded. Both give the user and usually the source address.
+**Usage:** "Event 21 shows a session from an internal server that nobody should be remoting from."
+**Related:** RDP attack (exposed Remote Desktop), RDP bitmap cache, Event ID 4634 / 4647 (logoff)
+**Plain:** Windows entries that show someone connected to the computer from elsewhere and logged in.
+**Simple:** A gate log showing that a car was checked at the barrier, then that the driver actually entered the building.
+
+### logon ID (Logon GUID)
+**Meaning:** A value Windows assigns to a logon session and stamps on related events, so actions can be tied to one login. The logon ID is meaningful on one machine until reboot, while the logon GUID can help link events across computers.
+**Usage:** "Take the logon ID from the 4624 and pull every event that carries it."
+**Related:** Windows Security log, PID (process ID, process GUID), Event ID 4634 / 4647 (logoff)
+**Plain:** A tag attached to everything done during one login, so investigators can group it together.
+**Simple:** The number on your wristband that appears on every drink you order that evening.
+
+### SID (security identifier)
+**Meaning:** The unique value Windows uses for a user, group or computer. It stays the same when the account is renamed, and logs sometimes show only the SID. Well-known ones identify built-in accounts and groups.
+**Usage:** "The log shows a bare SID that no longer resolves, so that account was probably deleted."
+**Related:** logon ID (Logon GUID), Windows Security log, account compromise investigation
+**Plain:** A permanent ID code for each Windows account, which doesn't change when the name does.
+**Simple:** Your national ID number stays yours even if you change your last name.
+
+### failure sub status code (0xC000006A)
+**Meaning:** The code in a failed Windows logon event that gives the reason. 0xC000006A means the user name exists but the password is wrong, while 0xC0000064 means no such user. The mix helps tell guessing from a stale saved password.
+**Usage:** "All the failures are 0xC000006A on one account, probably a phone with the old password."
+**Related:** brute force attack, Windows Security log, credential stuffing
+**Plain:** A code in the log that says why a login was refused, such as a wrong password or a name that doesn't exist.
+**Simple:** A returned letter stamped "no such person" tells you something different from "signature didn't match".
+
+### Sysmon for Linux
+**Meaning:** Microsoft's open source port of Sysmon that records process, network and file events on Linux into the system log, using eBPF. It is configured with rules similar to the Windows version, with fewer event types.
+**Usage:** "We rolled out Sysmon for Linux so the web hosts report process creation like our Windows boxes do."
+**Related:** Syscall monitoring (execve events), Linux syslog files (/var/log), SwiftOnSecurity Sysmon config (sysmon-modular)
+**Plain:** A free Microsoft tool that keeps a detailed diary of what happens on a Linux computer.
+**Simple:** Adding a dashboard camera to a car that before only counted the miles.
+
+### SwiftOnSecurity Sysmon config (sysmon-modular)
+**Meaning:** Two popular community starting points for Sysmon: a single commented configuration file known as SwiftOnSecurity's, and sysmon-modular, which builds a configuration from separate modules. Both need tuning to your own noise.
+**Usage:** "Start from sysmon-modular and drop the modules that drown us in events."
+**Related:** Event ID 4688 vs Sysmon Event ID 1, Sysmon for Linux, telemetry (security telemetry)
+**Plain:** Ready-made settings that tell the Sysmon logging tool what to record and what to ignore.
+**Simple:** A preset on a camera: a good first setting that you still adjust for your own lighting.
+
+### Linux syslog files (/var/log)
+**Meaning:** Text logs that a syslog service writes, usually under /var/log, such as authentication and system messages. Names differ between distributions, rotated copies matter for older events, and an attacker with root can edit them, so forward them off the host.
+**Usage:** "Grab the auth log and its rotated files before they age out."
+**Related:** journald (journalctl), ausearch (aureport), Linux forensics
+**Plain:** The folder where a Linux computer writes down what happened, including who logged in.
+**Simple:** A stack of notebooks in one drawer, with full ones moved to the back and the oldest thrown away.
+
+### journald (journalctl)
+**Meaning:** The systemd logging service, which stores structured, binary logs, and journalctl, the command that queries them by unit, time or user. On some systems the journal is kept only in memory, so a reboot loses it.
+**Usage:** "Run journalctl for the SSH unit around that time, and check the journal is persistent."
+**Related:** Linux syslog files (/var/log), Linux forensics, ext4 journal
+**Plain:** A Linux service that collects messages from programs, with a command for searching them.
+**Simple:** A searchable digital diary. Depending on the settings, it may be wiped every time the computer restarts.
+
+### ausearch (aureport)
+**Meaning:** Commands for the Linux Audit system: ausearch finds specific records by user, key, time or event type, and aureport prints summaries. They only show what audit rules were set to record before the event.
+**Usage:** "Use ausearch with our key for the passwd file and see who touched it."
+**Related:** Syscall monitoring (execve events), Linux syslog files (/var/log), SELinux denial (AppArmor denied log)
+**Plain:** Two tools for looking through Linux's detailed security records, one to search and one to summarize.
+**Simple:** One asks the archivist for a specific file, the other asks for the monthly totals.
+
+### Syscall monitoring (execve events)
+**Meaning:** Recording requests programs make to the Linux kernel, such as execve for starting a program, with auditd or eBPF sensors. It shows what actually ran and with which arguments, even when shell history was wiped.
+**Usage:** "The history file is empty, but the execve events show every command."
+**Related:** ausearch (aureport), Sysmon for Linux, kernel (kernel-level visibility)
+**Plain:** Watching each time a program asks the operating system to do something, especially to start another program.
+**Simple:** The kitchen ticket printer keeps every order, even if the waiter throws away their own notepad.
+
+### SELinux denial (AppArmor denied log)
+**Meaning:** A log message saying the mandatory access control system blocked, or would have blocked, an action outside a program's policy. Most are misconfiguration, but a web service denied while reading password files or running shells deserves a look.
+**Usage:** "There's an AVC denial for the web server trying to open an outbound connection, why would it?"
+**Related:** Linux forensics, ausearch (aureport), container escape
+**Plain:** A message that Linux stopped a program from doing something it isn't allowed to do. That can be a mistake or a sign of abuse.
+**Simple:** A badge reader noting that the gardener's card was refused at the server room. Probably a wrong turn, worth a question.
+
+### macOS telemetry (TCC and XProtect events)
+**Meaning:** Security signals from Macs, including changes in privacy permissions managed by TCC (camera, disk access and similar) and malware blocks by the built-in XProtect. Collect them through an endpoint agent or the system's logs.
+**Usage:** "An unknown app just got full disk access, check how that TCC permission was granted."
+**Related:** macOS forensics, telemetry (security telemetry), infostealer (stealer malware)
+**Plain:** Records from Apple computers about apps asking for private access and about blocked malware.
+**Simple:** A note each time someone asks for the key to your diary, and each time the doorman turns away a known troublemaker.
+
+### Microsoft Defender for Endpoint (MDE)
+**Meaning:** Microsoft's endpoint detection and response product for Windows, macOS, Linux and mobile devices. It collects device activity, raises alerts and lets analysts hunt with queries, isolate machines and run live response.
+**Usage:** "Isolate the device from MDE and start collecting an investigation package."
+**Related:** live response session (remote shell in EDR), attack surface reduction rules (ASR rules), custom detection rule (Defender custom detection)
+**Plain:** Microsoft's security software that watches computers for attacks and lets the security team act on them remotely.
+**Simple:** A guard stationed in every office who reports to one desk and can lock a door on command.
+
+### Microsoft Defender for Identity (MDI)
+**Meaning:** A Microsoft service with sensors on domain controllers and other identity servers that detects attacks on Active Directory, such as replication abuse, ticket misuse and reconnaissance, and shows the accounts involved.
+**Usage:** "MDI raised a DCSync alert with the source machine already named."
+**Related:** DCSync, pass-the-ticket, Event ID 5136 (directory object modified)
+**Plain:** Microsoft software that watches the company's login servers for signs that someone is stealing or misusing accounts.
+**Simple:** A guard who sits at the key cabinet itself and notices odd requests for keys.
+
+### SentinelOne
+**Meaning:** A commercial endpoint security platform whose agent detects threats on the device and can respond automatically by killing processes, quarantining files or isolating the machine, with rollback of some changes on Windows.
+**Usage:** "SentinelOne already killed the process, but we still need to find how it got there."
+**Related:** quarantine (file quarantine), Microsoft Defender for Endpoint (MDE), Carbon Black
+**Plain:** A security program for company computers that can stop suspicious software on its own.
+**Simple:** A sprinkler system that reacts at once. Someone still has to find out what started the fire.
+
+### Elastic Defend
+**Meaning:** The endpoint protection integration in Elastic Security. Installed through Elastic Agent, it collects process, file and network events into Elasticsearch and can prevent malware and isolate hosts.
+**Usage:** "Add Elastic Defend to that agent policy so we get process events from those servers."
+**Related:** Elastic detection rules (elastic/detection-rules), sensor deployment (agent rollout), telemetry (security telemetry)
+**Plain:** The part of the Elastic security product that sits on computers, records activity and blocks malware.
+**Simple:** The sensors of a home alarm, feeding the same central panel where you read the history.
+
+### Carbon Black
+**Meaning:** A family of endpoint security products, now owned by Broadcom, known for continuously recording process, file, registry and network activity on each device. Analysts search that history, follow process trees and isolate hosts. It comes in cloud and self-hosted versions.
+**Usage:** "The acquired company still runs Carbon Black, so get us access to that console before we scope the incident."
+**Related:** Microsoft Defender for Endpoint (MDE), SentinelOne, Elastic Defend
+**Plain:** Security software that keeps a running record of what happens on company computers, so a team can look back and see how an attack unfolded.
+**Simple:** A security camera that records all the time. After a break-in you can rewind and watch every step, not just the moment the alarm rang.
+
+### live response session (remote shell in EDR)
+**Meaning:** A remote command session to a managed device through the EDR sensor, used to list processes, fetch files and run approved scripts, even while the device is isolated. Actions are logged and should be planned so evidence isn't altered.
+**Usage:** "Open a live response session and pull that file before the user shuts the lid."
+**Related:** Microsoft Defender for Endpoint (MDE), forensic soundness (repeatable method), Process memory dump
+**Plain:** The security team types commands on a far-away computer through its security software to investigate it.
+**Simple:** A doctor examining a patient by video link while the patient stays in quarantine at home.
+
+### quarantine (file quarantine)
+**Meaning:** Moving a malicious or suspicious file into a locked store where it can't run, while keeping it for analysis or restore. It handles that file only, so check what it already did and whether copies exist elsewhere.
+**Usage:** "The file is quarantined, but it ran for ten minutes first, so keep investigating."
+**Related:** VLAN quarantine (network access control, NAC), SentinelOne, encrypted evidence (password-protected archive)
+**Plain:** Security software locks a dangerous file away so it can't do harm, without destroying it.
+**Simple:** Putting a suspicious parcel in a sealed box: it can't hurt anyone, and experts can still look at it.
+
+### device group (sensor grouping)
+**Meaning:** A set of endpoints that receive the same protection policy, exclusions, update timing or access permissions, such as servers, executives or a pilot ring. Wrong membership can leave a machine with weaker settings than intended.
+**Usage:** "That server landed in the default group, so it isn't getting the server policy."
+**Related:** sensor deployment (agent rollout), sensor update outage (bad content update), allowlist (whitelist)
+**Plain:** Computers sorted into bunches so each bunch can get suitable security settings.
+**Simple:** A school sorts pupils into classes, and each class gets its own timetable.
+
+### sensor deployment (agent rollout)
+**Meaning:** Installing the security agent across all devices and keeping it updated, healthy and reporting. Compare the sensor list with asset inventory and directory data, because unprotected machines are where attackers work unseen.
+**Usage:** "The rollout says complete, but the inventory shows thirty servers that never checked in."
+**Related:** endpoint device (workstation, server, phone), device group (sensor grouping), EDR evasion (EDR killer)
+**Plain:** Putting the security program onto every company computer and making sure it keeps working.
+**Simple:** Fitting smoke detectors in every room, then checking that none are missing or have dead batteries.
+
+### sensor update outage (bad content update)
+**Meaning:** An availability incident caused by a faulty agent or detection content update that crashes or blocks many machines at once. Staged rollouts, control over update timing and a tested recovery method limit the damage.
+**Usage:** "Machines are boot looping right after the content push, treat it as a sensor update outage, not an attack."
+**Related:** sensor deployment (agent rollout), business continuity plan (BCP), full disk encryption (BitLocker recovery key)
+**Plain:** A broken update to security software that stops computers from working.
+**Simple:** A faulty batch of new locks installed overnight, and in the morning nobody can get into the building.
+
+### attack surface reduction rules (ASR rules)
+**Meaning:** Microsoft Defender settings that block risky behaviors often used by malware, such as Office apps creating child processes or credential theft from LSASS. Run them in audit mode first to find legitimate software they would break.
+**Usage:** "Put that ASR rule in audit for two weeks and review the hits before blocking."
+**Related:** malicious macro (Office macro malware), Microsoft Defender for Endpoint (MDE), application control (application allowlisting, WDAC, AppLocker)
+**Plain:** Switches in Windows security that stop programs from doing things attackers often make them do.
+**Simple:** A house rule that the delivery person may hand over parcels but never walk into the kitchen.
+
+### application control (application allowlisting, WDAC, AppLocker)
+**Meaning:** Allowing only approved programs, scripts or drivers to run and logging or blocking the rest. Windows offers App Control for Business, formerly WDAC, and the older AppLocker. Its block events are useful alerts.
+**Usage:** "AppLocker blocked an unsigned executable in a temp folder, who was trying to run that?"
+**Related:** allowlist (whitelist), attack surface reduction rules (ASR rules), RMM tool abuse (AnyDesk, ScreenConnect abuse)
+**Plain:** Only programs on an approved list may start. Anything else is refused and noted.
+**Simple:** A stage door with a cast list: if your name isn't on it, you don't go on, and the porter writes it down.
+
+### USB device events (removable media monitoring)
+**Meaning:** Records of drives and other devices being plugged in and of files copied to them. They help investigate data theft and malware arriving on sticks, and device control policies can block unapproved hardware.
+**Usage:** "The logs show a new USB drive and a large copy the evening before they resigned."
+**Related:** USB history (USBSTOR), data exfiltration, insider incident (HR involvement)
+**Plain:** Noting when someone plugs in a memory stick or drive and what goes onto it.
+**Simple:** A guard writing down every bag brought in and carried out of the archive.
+
+### MDM (mobile device management)
+**Meaning:** A system that enrolls phones and laptops, enforces settings, and can lock or wipe them. For responders it supplies compliance signals such as encryption and system version, plus the remote actions needed for lost devices.
+**Usage:** "Check in MDM whether the lost phone was encrypted, then send the wipe."
+**Related:** lost or stolen device, mobile threat defense (MTD), full disk encryption (BitLocker recovery key)
+**Plain:** Software that lets a company set up, check and, if needed, erase work phones and laptops from a distance.
+**Simple:** A car rental firm that can see whether its cars are locked and disable one that goes missing.
+
+### mobile threat defense (MTD)
+**Meaning:** A security app for phones and tablets that detects malicious apps, dangerous networks, phishing links and signs of tampering. Its risk signal can be fed to MDM or sign-in policies to block a compromised phone.
+**Usage:** "MTD marked the phone as high risk, so conditional access cut off its mail."
+**Related:** MDM (mobile device management), quishing (QR code phishing), smishing and vishing
+**Plain:** A protective app that warns about dangers on a phone, like harmful apps or fake websites.
+**Simple:** A smoke detector for your phone: it doesn't manage the house, it just notices trouble and tells someone.
+
+### IoT and OT monitoring (agentless monitoring)
+**Meaning:** Watching cameras, printers, sensors and industrial controllers that can't run a security agent, mainly by observing their network traffic. These devices behave predictably, so a new connection or protocol is a strong signal. OT means operational technology.
+**Usage:** "The PLC started talking to an office laptop, and the passive sensor caught it."
+**Related:** VLAN quarantine (network access control, NAC), botnet, telemetry (security telemetry)
+**Plain:** Keeping an eye on smart gadgets and factory machines from the outside, because you can't install security software on them.
+**Simple:** You can't ask a pet how it feels, so you watch its habits and worry when they change.

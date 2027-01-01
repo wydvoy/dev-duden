@@ -410,3 +410,101 @@
 **Related:** KYC (Know Your Customer), OFAC sanctions screening (crypto compliance), custodial vs non-custodial wallet, blockchain analytics (chain analysis)
 **Plain:** The Travel Rule requires crypto companies to pass along who sent and who receives a transfer, just like banks must for wire transfers, to fight money laundering.
 **Simple:** Like a parcel that must carry both sender and recipient addresses, so customs knows who it is from and to.
+
+### smart contract audit (security audit)
+**Meaning:** A review of contract code by security specialists who look for vulnerabilities and logic flaws, then report findings by severity. It covers a specific version of the code and lowers risk without proving the contracts safe.
+**Usage:** "The audit covered last month's commit, and we've changed the vault math since, so get that diff reviewed."
+**Related:** audit contest (competitive audit), bug bounty (smart contract), formal verification (contracts), invariant testing
+**Plain:** Experts read a program that handles money to find weaknesses before real funds go in.
+**Simple:** A building inspector checks a house before you move in, but can't promise that nothing will ever break.
+
+### audit contest (competitive audit)
+**Meaning:** A time-boxed review where many independent researchers examine the same codebase and share a prize pool according to the valid findings they report, with duplicates usually splitting the reward.
+**Usage:** "We're running an audit contest after the private review to get more eyes on the liquidation logic."
+**Related:** smart contract audit (security audit), bug bounty (smart contract), audit terms: critical/high/medium/low/info
+**Plain:** Many outside experts hunt for flaws in the same code at once and get paid for what they find.
+**Simple:** A treasure hunt with a fixed prize pot: hunters who dig up the same item have to share its value.
+
+### exploit (protocol exploit)
+**Meaning:** The actual use of a flaw in a protocol's contracts, economic design or operations to take or lock funds, often within a single transaction. Teams watch for unusual outflows and respond by pausing what they can.
+**Usage:** "The monitor flagged a protocol exploit, the lending pool lost most of its reserves in one block."
+**Related:** post-mortem (exploit post-mortem), emergency pause (guardian, pause guardian), flash loan attack, reentrancy attack
+**Plain:** Someone finds a weakness in a crypto service and uses it to take money that was not meant for them.
+**Simple:** A vending machine that gives change twice, and a person who keeps pressing until it is empty.
+
+### post-mortem (exploit post-mortem)
+**Meaning:** A public write-up after a security incident that lays out the timeline, root cause, affected funds, response and fixes. Users and other teams use it to judge the protocol and check their own code for the same flaw.
+**Usage:** "Read their post-mortem, it was a rounding bug in share minting, and our vault does something similar."
+**Related:** exploit (protocol exploit), smart contract audit (security audit), emergency pause (guardian, pause guardian)
+**Plain:** After money is lost, the team explains what went wrong, what they did and how they will prevent it next time.
+**Simple:** An accident report after a crash tells other drivers which bend is dangerous and why.
+
+### signature expiry (deadline parameter)
+**Meaning:** A timestamp included in signed data after which the contract refuses the signature. It limits how long a permit or order can be held and submitted later under conditions the signer no longer wants.
+**Usage:** "Don't set the deadline to the maximum value, give the permit signature an expiry of a few minutes."
+**Related:** signature replay, permit (ERC-2612) abuse, EIP-712 (typed structured data signing), domain separator
+**Plain:** A digital signature can be given an end date, so nobody can use your approval long after you gave it.
+**Simple:** A discount coupon with a printed last day of validity is worthless to whoever finds it next year.
+
+### domain separator
+**Meaning:** In EIP-712, a hash of fields such as the app name, version, chain ID and verifying contract that is mixed into the signed message. It stops a signature for one deployment from being accepted by another contract or chain.
+**Usage:** "The domain separator was cached at deploy time, so after the fork old signatures would replay."
+**Related:** EIP-712 (typed structured data signing), signature replay, chain ID (EIP-155), permit (ERC-2612) abuse
+**Plain:** It labels a signature with where it is meant to be used, so it can't be reused somewhere else.
+**Simple:** A concert ticket names the venue and date, so the door staff at another hall turn it away.
+
+### frozen funds (locked ether)
+**Meaning:** Assets that sit in a contract with no working way to move them, for example because it accepts ether but has no withdrawal function, or a required dependency is broken. Without an upgrade path they are usually lost.
+**Usage:** "The contract has a receive function but nothing that sends ether out, that's locked ether waiting to happen."
+**Related:** immutable contract (non-upgradeable contract), payable (Solidity payable), receive function, uninitialized proxy / implementation
+**Plain:** Money goes into a program that has no door for getting it back out.
+**Simple:** Coins dropped into a piggy bank with a slot but no plug, made of something that cannot be broken.
+
+### griefing attack
+**Meaning:** An attack meant to harm users or a protocol without direct profit to the attacker, such as making a batch payout revert or keeping a function blocked. It is noticed through repeated failures and prevented by isolating each user's effects.
+**Usage:** "One address that rejects ether can grief the whole refund loop, switch to pull payments."
+**Related:** denial of service (DoS) in contracts, pull over push (withdrawal pattern), dust attack / address poisoning (second sense)
+**Plain:** Someone deliberately gets in the way of others, even if they gain nothing from it.
+**Simple:** A person parks across a shared driveway just so the neighbors can't leave.
+
+### slow rug (soft rug)
+**Meaning:** A gradual exit in which a project's team keeps up appearances while selling its tokens and doing less and less. Warning signs include steady insider selling, stalled development and vague updates.
+**Usage:** "No big liquidity pull, just team wallets selling every week. Classic slow rug."
+**Related:** rug pull (liquidity pull), pump and dump, token unlock, vesting
+**Plain:** The people behind a project quietly cash out over time and then let it fade away.
+**Simple:** A shop owner stops restocking and sells off the fittings piece by piece while the "open" sign stays up.
+
+### Ponzi scheme (crypto Ponzi)
+**Meaning:** A fraud where returns to earlier investors come from newer investors' money rather than real earnings. In crypto it often appears as a promise of fixed high yields with no clear source, and collapses when new deposits slow.
+**Usage:** "Where does the yield come from? If the answer is new deposits, it's a Ponzi."
+**Related:** APY (Annual Percentage Yield), yield farming, rug pull (liquidity pull), proof of reserves (PoR)
+**Plain:** Old members are paid with new members' money. It looks profitable until too few newcomers arrive.
+**Simple:** Filling one bucket by scooping from another: the level looks fine only while someone keeps pouring water in.
+
+### fake token (scam token)
+**Meaning:** A token that copies the name, symbol or logo of a known asset but lives at a different contract address. Since anyone can choose these labels, wallets and users identify real tokens by their address.
+**Usage:** "That isn't the real one, check the contract address, there are a dozen tokens with the same symbol."
+**Related:** symbol / name (token metadata), honeypot token, phishing / address poisoning, contract verification (source code verification)
+**Plain:** A worthless coin dressed up with a well-known name to trick buyers.
+**Simple:** A stall sells sneakers with a famous logo printed on them. The logo proves nothing about who made them.
+
+### pig butchering (crypto romance scam)
+**Meaning:** A long-running fraud in which scammers build friendship or romance with a target, then steer them to a fake investment platform showing invented gains. It is often spotted when withdrawals are blocked behind new fees or taxes.
+**Usage:** "Support flagged it as pig butchering: a new online friend, a lookalike trading site and now a withdrawal fee."
+**Related:** phishing / address poisoning, fake token (scam token), Ponzi scheme (crypto Ponzi), blockchain analytics (chain analysis)
+**Plain:** A stranger wins someone's trust over weeks and then talks them into putting money into a fake investment.
+**Simple:** An online sweetheart shows you an app where your savings seem to grow, but the money can never be taken out.
+
+### SIM swap (crypto accounts)
+**Meaning:** Takeover of a victim's phone number by getting a mobile carrier to move it to the attacker's SIM, then using text codes to reset exchange or email logins. Authenticator apps or security keys instead of SMS reduce the risk.
+**Usage:** "We turned off SMS recovery on all treasury exchange accounts because of SIM swap risk."
+**Related:** key compromise / private key leak, custodial vs non-custodial wallet, WebAuthn / passkey wallet
+**Plain:** A thief takes over your phone number and receives the login codes meant for you. Sudden loss of signal can be a warning.
+**Simple:** Someone persuades the post office to forward your mail to them, including the letters with your new passwords.
+
+### emergency pause (guardian, pause guardian)
+**Meaning:** A function that lets a designated role halt parts of a protocol, such as deposits or borrowing, while an incident is handled. It limits damage but means users must trust whoever holds the role.
+**Usage:** "Have the pause guardian freeze borrowing now, we can sort out the root cause afterwards."
+**Related:** pausable token, security council, pause / circuit breaker abuse, centralization risk (admin key)
+**Plain:** A trusted account can hit a stop button when something goes wrong, so no more money leaves while people investigate.
+**Simple:** The red button beside an escalator stops it at once, and only a few people hold the key to restart it.

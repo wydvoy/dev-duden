@@ -902,3 +902,66 @@
 **Related:** virtual machine (VM), Sandbox (App Sandboxing), clean install testing, Hyper-V
 **Plain:** A built-in Windows feature that opens a fresh, throwaway copy of Windows in a window. Anything you do there is erased when you close it.
 **Simple:** A sandbox at the beach: build anything, then the tide washes it all away.
+
+### permission (OS permission)
+**Meaning:** Approval the operating system requires before a desktop app may use protected things such as the camera, microphone, screen contents, keystrokes or certain folders. macOS prompts per app and lets the user revoke it, and the app must cope with refusal.
+**Usage:** "Screen capture returns a blank image until the user grants the screen recording permission."
+**Related:** entitlements, sandbox, privacy settings, administrator rights (admin vs standard user)
+**Plain:** The system asks you before a program may see your camera, files or screen. You can say no or change your mind later.
+**Simple:** A visitor who has to ask before opening each cupboard, instead of getting the run of the house.
+
+### administrator rights (admin vs standard user)
+**Meaning:** The account privilege needed to change the whole machine, such as writing to Program Files or installing drivers and services. Apps should run with standard user rights and ask for elevation only for the specific task that needs it.
+**Usage:** "Don't require admin just to save settings, write them to the user's profile instead."
+**Related:** UAC, elevation, per-user install, least privilege
+**Plain:** An administrator may change things for everyone on the computer. A standard user can work normally but not alter the system itself.
+**Simple:** A tenant may rearrange their own apartment, but only the building manager can rewire the whole house.
+
+### unknown publisher warning
+**Meaning:** The Windows elevation prompt or download warning shown when a program has no signature from a trusted certificate, so Windows can't confirm who made it. Code signing puts a verified publisher name there, though SmartScreen may still warn about new downloads.
+**Usage:** "Users are scared off by the unknown publisher warning, we need to sign the installer."
+**Related:** code signing certificate, SmartScreen, UAC, Smart App Control
+**Plain:** Windows is telling you it can't check who made this program. Be careful unless you know where it came from.
+**Simple:** A parcel at your door with no sender written on it: it may be fine, but you look twice.
+
+### Microsoft Defender Antivirus
+**Meaning:** The antivirus built into Windows. For desktop developers it matters because it scans new and unsigned executables, which can delay startup or installs, and may wrongly flag a build. False positives can be submitted to Microsoft for review.
+**Usage:** "Defender quarantined our new installer, submit it as a false positive."
+**Related:** false positive, SmartScreen, code signing certificate, quarantine
+**Plain:** The virus scanner that comes with Windows. It sometimes mistakes a harmless new program for a threat.
+**Simple:** A door guard who checks every newcomer and now and then stops an honest one because they have never seen the face.
+
+### Smart App Control
+**Meaning:** A Windows 11 security feature that checks each app with Microsoft's cloud service and blocks it if it looks malicious. If the service can't tell, the app runs only with a valid trusted signature. Unsigned installers, DLLs and tools from a new project can be stopped by it.
+**Usage:** "The tester can't launch it at all, Smart App Control is blocking our unsigned DLL."
+**Related:** code signing certificate, SmartScreen, WDAC and AppLocker (App Control for Business), unknown publisher warning
+**Plain:** An optional Windows guard that only lets programs run if they are known to be safe or come from a verified maker.
+**Simple:** A club with a guest list: you get in if you're known or can show proper ID, otherwise not at all.
+
+### WDAC and AppLocker (App Control for Business)
+**Meaning:** Two Windows features companies use to control which programs may run, based on rules such as publisher signature, path or file hash. App Control for Business is the current name of WDAC. Signed binaries make an app far easier for IT to allow.
+**Usage:** "The customer's AppLocker policy blocks anything run from AppData, so our per-user install fails there."
+**Related:** allowlisting, code signing certificate, per-user install, Microsoft Intune (endpoint management)
+**Plain:** A company can set a list of which programs are allowed on its work computers. Everything else is refused.
+**Simple:** An office building where only people on the approved list get a working key card.
+
+### OAuth in desktop apps (loopback redirect, PKCE)
+**Meaning:** The app opens the system browser for sign-in and receives the authorization code on a temporary localhost port or through a custom URL scheme. PKCE ties the code to the app that started the login, and no client secret is relied on.
+**Usage:** "Don't show the login page in an embedded web view, open the browser and use a loopback redirect with PKCE."
+**Related:** localhost (loopback, 127.0.0.1), custom URL scheme, access token, embedded secrets (API key in app)
+**Plain:** To sign in, the app sends you to your normal browser. The browser then hands a one-time code back, so the app never sees your password.
+**Simple:** You leave half a torn ticket at the counter and later match it with your half, so nobody else can collect your coat.
+
+### embedded secrets (API key in app)
+**Meaning:** Keys or passwords compiled or bundled into a shipped app. Anyone with the installed files can extract them, even if obfuscated, so shared secrets belong on a server that calls the service for authenticated users.
+**Usage:** "That API key is sitting in plain text in our bundle, revoke it and proxy the calls through our backend."
+**Related:** code obfuscation (.NET obfuscator), reverse engineering, credential storage, client-server desktop app
+**Plain:** A secret password hidden inside a program isn't really secret, because people who have the program can dig it out.
+**Simple:** Taping the office key under the doormat of every branch: whoever looks will find it.
+
+### threat model (desktop app)
+**Meaning:** A written view of what attackers could do to a desktop app and what defends against it: malicious documents, crafted links, untrusted web content, tampered updates, other local users and plugins. It decides where input is checked and what runs with privileges.
+**Usage:** "Add the custom URL handler to the threat model, any website can try to trigger it."
+**Related:** attack surface, input validation (form validation), sandbox, code signing certificate
+**Plain:** A careful list of who might try to misuse the program, how they could do it and what stops them.
+**Simple:** Before locking up a shop you check the door, the windows and the back entrance, not just the one you use.

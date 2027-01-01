@@ -368,3 +368,234 @@
 **Related:** MDA framework (mechanics, dynamics, aesthetics), immersion, player fantasy (core fantasy)
 **Plain:** The shared understanding that, while a game is going on, its own rules and meanings count, even if they would be silly in real life.
 **Simple:** Inside the chalk lines, the floor is lava; step outside and it's just a floor again.
+
+### fun (what makes games fun)
+**Meaning:** The enjoyment that keeps someone playing by choice. Common sources are mastering patterns, meaningful decisions, discovery, sensory pleasure and time with others. It differs between players and can't be specified on paper, so teams find it by prototyping and playtesting.
+**Usage:** "The systems all work, but the fun isn't there yet, let's strip it down to the jump and test again."
+**Related:** game feel, core loop, playtest, eight kinds of fun
+**Plain:** Whatever makes you want to keep playing. Designers have to try things out to find it.
+**Simple:** Children splashing in puddles need no reward. The splash itself is the point, and a bigger puddle is better.
+
+### immersion
+**Meaning:** The sense of being absorbed in a game so that the real surroundings fade. It comes from consistent world rules, responsive controls, sound and attention held by challenge or story. Bugs, odd character behavior and intrusive menus break it.
+**Usage:** "NPCs walking through each other kills immersion faster than low texture quality."
+**Related:** flow state, diegetic UI, sound design, fourth wall break
+**Plain:** Getting so drawn into a game that you forget where you are.
+**Simple:** Being so deep in a good film that the ringing of your own phone makes you jump.
+
+### reward (reward design)
+**Meaning:** What players get for their actions: items, points, new abilities, story, praise or a satisfying effect. Design covers size, timing and predictability. Rewards that open new things to do tend to stay interesting longer than bigger numbers.
+**Usage:** "Clearing that hard room gives five coins, the reward doesn't match the effort."
+**Related:** reward schedule, progression system, loot, intrinsic motivation
+**Plain:** What you get for doing something in a game, and why getting it feels nice.
+**Simple:** After a steep climb, the view is a reward. Finding one more flight of stairs is not.
+
+### feedback (player feedback loop)
+**Meaning:** The signals that tell players what their action caused: animation, sound, screen effects, numbers and changes in the world. Fast, clear feedback lets them learn and adjust. Without it, even a working mechanic feels broken.
+**Usage:** "Hits land but nothing reacts, add feedback: a flash, a sound and a little knockback."
+**Related:** game feel, juice, hit stop, core loop
+**Plain:** How the game answers what you do, so you know it worked.
+**Simple:** A light switch that clicks and lights up at once. If nothing happened for two seconds, you'd press it again.
+
+### goal setting (short, mid and long-term goals)
+**Meaning:** Layering objectives so players always have something within reach: the next jump or coin, an upgrade within the session, and a distant aim such as finishing the story. Overlapping goals mean finishing one leaves others already in progress.
+**Usage:** "After the tutorial there's only one long-term goal, give them something they can finish in ten minutes."
+**Related:** progression system, quest, core loop, one more turn effect
+**Plain:** Making sure you always know what to do next, now, today and in the long run.
+**Simple:** On a road trip you look forward to the next snack stop, tonight's town and the sea at the end.
+
+### challenge
+**Meaning:** The resistance a game puts between players and their goals, through skill, puzzles, time or opponents. It feels good when success is possible but not certain and failure teaches something. Difficulty should grow with skill, and options widen who can enjoy it.
+**Usage:** "The second boss is a wall, not a challenge: players can't tell what they did wrong."
+**Related:** difficulty curve, flow state, frustration, difficulty setting
+**Plain:** The hard part that makes winning feel earned.
+**Simple:** Throwing a ball into a bucket at your feet is dull, across the street is hopeless, and a few steps away is a game.
+
+### frustration (rage factor)
+**Meaning:** The negative feeling when failure seems unfair, unclear or needlessly costly: hidden rules, sluggish controls, random deaths or long replays after each try. Some struggle is wanted, so designers shorten retries, show the cause and keep progress.
+**Usage:** "The frustration isn't the boss, it's the two-minute walk back after every death."
+**Related:** checkpoint, challenge, difficulty curve, rage quit
+**Plain:** The angry feeling when a game seems to work against you and you can't see why.
+**Simple:** A stuck jar lid you might still enjoy beating, unless someone keeps screwing it back on.
+
+### boredom (repetition)
+**Meaning:** The loss of interest when actions no longer ask anything new: the patterns are mastered, outcomes are certain or tasks repeat with bigger numbers. Designers counter it with new combinations, changed pacing or by letting players skip what they already know.
+**Usage:** "By level six it's the same fight with more health, that's where boredom sets in."
+**Related:** grind, difficulty curve, flow state, narrative pacing
+**Plain:** The feeling that you've seen it all and there is nothing left to figure out.
+**Simple:** Tic-tac-toe is exciting to a small child and dull to anyone who has discovered how to always force a draw.
+
+### curiosity (curiosity gap)
+**Meaning:** The urge to find out something you know you don't know yet, such as what is behind a locked door or why a village is empty. Games create the gap by showing a hint and delaying the answer, which must then be worth it.
+**Usage:** "Let them see the tower from the start, curiosity will pull them there without a waypoint."
+**Related:** exploration, foreshadowing, environmental storytelling, cliffhanger
+**Plain:** Wanting to know what's hidden or what happens next.
+**Simple:** A wrapped present on the table: the shape gives a clue, and you keep glancing at it.
+
+### exploration
+**Meaning:** Discovering places, secrets and how systems work by going and trying. Good designs use visible landmarks, side paths, rewards for looking around and freedom to get a little lost. Maps that mark everything in advance can turn discovery into a checklist.
+**Usage:** "Remove half the map icons, exploration feels like ticking off errands."
+**Related:** open world, collectibles, landmark, curiosity
+**Plain:** Wandering around a game world to see what's there.
+**Simple:** A walk in an unfamiliar forest where a side path might lead to a waterfall nobody told you about.
+
+### aha moment (eureka moment)
+**Meaning:** The sudden insight when a player sees how something works or solves a puzzle. It is strongest when all the clues were available and the player connects them without being told, so hints should nudge rather than hand over the answer.
+**Usage:** "The hint popup fires after ten seconds and steals the aha moment."
+**Related:** puzzle design, learnability, mental model, hint system
+**Plain:** The happy instant when something suddenly makes sense.
+**Simple:** Staring at a tangled knot, then noticing the one loop that, once pulled, opens the whole thing.
+
+### tension and release
+**Meaning:** Building pressure through danger, scarce resources, music or uncertainty and then letting it go with a victory, a safe room or a joke. The contrast creates the feeling, so constant intensity numbs players and quiet stretches make the next peak stronger.
+**Usage:** "After the chase we need a safe room, tension and release, not three chases in a row."
+**Related:** intensity curve, narrative pacing, safe room, jump scare
+**Plain:** The game makes you nervous and then lets you breathe out.
+**Simple:** Holding your breath as a card tower grows, then laughing when the last card stays put.
+
+### surprise and delight
+**Meaning:** Small unexpected touches that reward attention, such as a character reacting when you wait too long or an object that can be played like an instrument. They cost little compared with main features, get shared by players and wear off if repeated often.
+**Usage:** "Let the cat sit on the keyboard if you idle, cheap surprise and delight."
+**Related:** easter egg, polish, juice, emergent gameplay
+**Plain:** Little unexpected extras that make you smile.
+**Simple:** Finding a tiny drawing and "have a nice day" inside the lid of a lunch box.
+
+### competition and cooperation
+**Meaning:** Two social drivers of play: measuring yourself against others, and reaching a shared goal together. Many games mix them as teams against teams. Competition needs fair matching, cooperation needs roles that depend on each other so one player can't do everything.
+**Usage:** "In co-op the strongest player does it all, add tasks that need two people at once."
+**Related:** co-op, PvP, matchmaking, leaderboard
+**Plain:** Playing against others to win, or playing with them to get something done.
+**Simple:** A tug of war: you strain against the other side while depending completely on the people behind you.
+
+### autonomy, competence, relatedness (self-determination theory)
+**Meaning:** Three psychological needs that self-determination theory links to lasting motivation: feeling that your choices are your own, that you are getting effective and that you connect with others. Designers use them to ask why a feature is satisfying beyond its rewards.
+**Usage:** "Forced daily tasks hit autonomy, let players pick which three they want to do."
+**Related:** intrinsic motivation, extrinsic motivation, player agency, eight kinds of fun
+**Plain:** People enjoy things more when they can choose, can feel themselves improving and feel close to others.
+**Simple:** Cooking a dish you picked, noticing you've got better at it and sharing it with friends feels great.
+
+### Octalysis (gamification framework)
+**Meaning:** A framework for analyzing motivation with eight core drives: meaning, accomplishment, creativity, ownership, social influence, scarcity, unpredictability and loss avoidance. It is used to review gamified products and games. It is a design checklist, not a proven scientific model.
+**Usage:** "An Octalysis pass shows we lean almost entirely on loss avoidance with these streaks."
+**Related:** gamification, reward, loss aversion, intrinsic motivation
+**Plain:** A checklist of eight different reasons people feel pulled to keep doing something.
+**Simple:** Like a radar chart of why someone keeps a stamp collection: pride, ownership, the hunt for rare ones and so on.
+
+### gamification
+**Meaning:** Adding game elements such as points, badges, progress bars, streaks or challenges to something that isn't a game, like learning or fitness apps. It helps when it supports the real goal with clear feedback, and wears off when points are all there is.
+**Usage:** "Gamification won't fix a boring course, a badge for opening the page teaches nothing."
+**Related:** serious game, Octalysis, achievement, streak
+**Plain:** Using tricks from games to make everyday tasks more engaging.
+**Simple:** A sticker chart for brushing teeth: the chore is the same, but filling the row is oddly satisfying.
+
+### 4 keys to fun (hard, easy, people, serious fun)
+**Meaning:** A model that sorts enjoyment into hard fun from overcoming obstacles, easy fun from curiosity and play, people fun from social interaction and serious fun from playing to change oneself or something real. Designers use it to check what a game offers.
+**Usage:** "Of the 4 keys to fun we only cover hard fun, there's nothing to just mess around with."
+**Related:** eight kinds of fun, challenge, curiosity, toy vs game
+**Plain:** Four reasons people enjoy games: beating something hard, playing around, being with others and doing something that feels worthwhile.
+**Simple:** One bike, four joys: conquering a hill, coasting for fun, riding with friends and getting fitter.
+
+### eight kinds of fun (aesthetics of play)
+**Meaning:** A list from the MDA framework: sensation, fantasy, narrative, challenge, fellowship, discovery, expression and submission, meaning relaxed pastime. It gives teams sharper words than "fun" for the experience they want, and then for the mechanics that might produce it.
+**Usage:** "We're aiming for discovery and fellowship, so a ranked ladder doesn't belong here."
+**Related:** MDA framework, 4 keys to fun, design pillars, core loop
+**Plain:** A list of different pleasures games can give, such as exploring, pretending or working together.
+**Simple:** Saying a meal was sweet, salty or crunchy tells a cook far more than saying it was good.
+
+### just-in-time tutorial (contextual tutorial)
+**Meaning:** Teaching a mechanic at the moment the player first needs it, with a short prompt or a safe situation, instead of explaining everything at the start. The game tracks what was already shown or mastered so experienced players aren't nagged.
+**Usage:** "Don't explain crafting in the first minute, trigger a just-in-time tutorial when they pick up two parts."
+**Related:** onboarding, tutorial, tooltip, cognitive load
+**Plain:** The game explains something only when you are about to use it.
+**Simple:** A passenger saying "now press the clutch" at the junction, not reciting the whole car manual before you start.
+
+### learnability
+**Meaning:** How quickly and easily newcomers grasp the basics of a game's rules and controls. It improves with familiar conventions, consistent behavior, clear feedback and introducing one idea at a time. A game can be easy to learn and still take long to master.
+**Usage:** "Learnability suffers because the same button jumps here and confirms purchases there."
+**Related:** onboarding, mental model, affordance, skill ceiling
+**Plain:** How easy it is to figure out a game when you're new.
+**Simple:** Most people can work a swing after one try. A unicycle takes a lot longer to even get started.
+
+### mental model (player's mental model)
+**Meaning:** The player's own idea of how the game's systems work, built from what they see and from other games. Decisions follow that idea, not the real code, so when the two differ the game feels random or unfair.
+**Usage:** "Players' mental model says water puts out fire, but our oil fire ignores it without explanation."
+**Related:** feedback, learnability, affordance, playtest
+**Plain:** What you believe is going on inside the game, which guides what you try.
+**Simple:** You press the crossing button five times believing it hurries the light, whether or not it does.
+
+### cognitive load
+**Meaning:** The amount of attention and memory a game demands at once. Too many new rules, icons, resources or threats overwhelm players, above all beginners. Designers introduce systems one by one, group information and keep what matters on screen.
+**Usage:** "Seven currencies in the first hour is too much cognitive load, hide most until they matter."
+**Related:** onboarding, HUD, decision fatigue, progressive disclosure
+**Plain:** How much your head has to juggle while playing.
+**Simple:** Carrying two cups is easy. Carrying seven while someone gives you directions ends badly.
+
+### decision fatigue (choice overload)
+**Meaning:** The tiredness or avoidance that sets in when a game asks for too many choices or shows too many options at once, such as a huge inventory or skill list after every fight. Fewer, clearer choices and sensible defaults help.
+**Usage:** "Comparing thirty swords after each dungeon is decision fatigue, add auto-sell for the weak ones."
+**Related:** analysis paralysis, cognitive load, inventory, quality of life feature
+**Plain:** Getting worn out from picking, until you stop caring or stop playing.
+**Simple:** Choosing from three ice cream flavors is a treat. Choosing from ninety, twenty times a day, is work.
+
+### analysis paralysis
+**Meaning:** A player stalls because every option seems to need careful calculation, common in turn-based strategy, deck building and board games. Turn timers, hidden information, undo or simpler trade-offs reduce it without removing depth.
+**Usage:** "One player's analysis paralysis makes the other three wait five minutes a turn."
+**Related:** decision fatigue, turn timer, min-maxing, meaningful choice
+**Plain:** Thinking so hard about the best move that you can't make any.
+**Simple:** Standing frozen at a fork in the road, comparing both paths until it gets dark.
+
+### near miss effect
+**Meaning:** The tendency for an almost successful attempt to spur another try more than a clear failure does. It is useful when it reflects real skill, as when a boss falls just short of defeat. Faking near misses in chance-based rewards is manipulative and regulated in gambling.
+**Usage:** "Show the boss's remaining health on death, a real near miss gets them to retry."
+**Related:** reward schedule, ethical game design, loot box, frustration
+**Plain:** When you almost win, you really want to try again.
+**Simple:** The ball circles the rim and drops outside. You grab it at once for another shot.
+
+### sunk cost (sunk cost fallacy)
+**Meaning:** Continuing because of time or money already spent, even when the activity is no longer enjoyable. Long progression, collections and streaks can trigger it. Respectful designs let people pause or leave without harsh losses.
+**Usage:** "If people only log in out of sunk cost, the streak is holding them hostage."
+**Related:** streak, loss aversion, ethical game design, retention
+**Plain:** Sticking with something just because you've already put so much into it.
+**Simple:** Finishing a dull film only because you already watched the first hour.
+
+### endowed progress effect
+**Meaning:** People are more likely to finish a goal when they see they have already started it. A quest bar that begins partly filled, or a first step counted automatically, feels like something worth completing. Fake-looking head starts can backfire.
+**Usage:** "Give the collection quest the first item for free, endowed progress beats an empty bar."
+**Related:** goal setting, progression system, onboarding, achievement
+**Plain:** A head start makes you more eager to reach the finish.
+**Simple:** A coffee card with two stamps already on it gets filled more readily than a blank one.
+
+### one more turn effect
+**Meaning:** The pull to keep playing because something is always about to finish: a building, a research item, a level-up. Overlapping timers mean there is never a clean break, which is typical of turn-based strategy games.
+**Usage:** "The one more turn effect comes from staggering the timers so something completes almost every turn."
+**Related:** goal setting, core loop, session design, progression system
+**Plain:** "Just one more" keeps happening because the next good thing is very close.
+**Simple:** Reading one more chapter because the last one ended just before the answer.
+
+### session design (natural stopping points)
+**Meaning:** Shaping how long a typical play session lasts and where it can end well: saving often, finishing runs or days with a summary and letting players return easily. It matters on phones and handhelds, where play is often interrupted.
+**Usage:** "Autosave and show a day summary each night, session design that gives people a place to stop."
+**Related:** core loop, autosave, suspend and resume, ethical game design
+**Plain:** Planning good moments to put the game down and pick it up again.
+**Simple:** A book with short chapters lets you stop at the end of one without losing your place.
+
+### toy vs game
+**Meaning:** A toy is something you play with freely, without built-in goals. A game adds rules, goals and outcomes. Designers often make the core toy, such as movement or building, feel good first and then add goals on top.
+**Usage:** "Is grappling fun as a toy? If not, objectives won't save it."
+**Related:** prototype, core mechanic, game feel, playground rules
+**Plain:** A toy is just fun to fiddle with. A game gives you something to achieve.
+**Simple:** A ball is a toy. Mark two goals and count the shots, and it becomes a game.
+
+### playground rules (house rules)
+**Meaning:** Goals, limits and rules that players invent for themselves on top of a game, such as never buying weapons or playing hide and seek in a shooter. Custom match settings and sandbox tools support them, and popular ones sometimes become official modes.
+**Usage:** "People keep playing tag in our racing game, maybe add settings that support those house rules."
+**Related:** private match, emergent gameplay, challenge run, game mode
+**Plain:** Players make up their own games inside the game.
+**Simple:** Children deciding the floor is lava: the living room stays the same, but now there's a game in it.
+
+### ethical game design
+**Meaning:** Designing so that play serves the player: honest odds and prices, no pressure tricks or manipulative timers, limits and parental controls where needed and easy ways to stop. Extra care applies to children and to anything involving money.
+**Usage:** "A countdown on a fake discount fails our ethical game design check, remove it."
+**Related:** dark pattern, loot box, monetization, parental controls
+**Plain:** Making games that treat players fairly and don't trick them into spending time or money.
+**Simple:** A good host offers more food but happily lets you say no and go home when you're tired.

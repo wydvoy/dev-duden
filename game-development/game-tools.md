@@ -190,3 +190,136 @@ Smaller engines, frameworks, art programs and planning tools used to make games.
 **Related:** sprite sheet, texture atlas, tile bleeding, PixiJS
 **Plain:** A program that arranges many small game pictures tightly on one big picture.
 **Simple:** Like packing a suitcase cleverly, with a list on the lid saying where everything is.
+
+### Unity vs Unreal vs Godot (choosing an engine)
+**Meaning:** The common engine choice for new projects. Unity uses C# and covers many platforms, Unreal uses C++ and Blueprint and targets high-end 3D, and Godot is free, open source and light. Team skills, target platforms and licensing usually decide.
+**Usage:** "For a small 2D game with two people, any of them works, so pick the one you know."
+**Related:** game engine, scripting language, software license, prototype
+**Plain:** These are three popular programs for making games. Which is best depends on the kind of game and who is making it.
+**Simple:** Choosing between a van, a sports car and a bicycle depends on what you're carrying and how far.
+
+### no-code game engine (drag-and-drop engine)
+**Meaning:** A tool for making games by combining menus, events and visual blocks instead of writing text code, as in GDevelop or Construct. The logic is still programming, and complex games may hit the tool's limits.
+**Usage:** "Our designer prototyped the whole puzzle in a no-code engine over the weekend."
+**Related:** visual scripting, GDevelop, Construct, event sheet
+**Plain:** Software where you build a game by clicking and arranging blocks rather than typing instructions.
+**Simple:** Choosing "when the player touches a coin, add one point" from menus, like filling in a sentence.
+
+### Cocos2d-x
+**Meaning:** An open-source C++ framework for 2D games, once widely used for mobile titles. It provides scenes, sprites and animation actions, and newer projects from the same family mostly use the Cocos Creator engine instead.
+**Usage:** "The old match-three is still on Cocos2d-x, porting it isn't worth it yet."
+**Related:** Cocos Creator, C++ in games, game framework, sprite
+**Plain:** An older free toolkit for building flat, 2D games, especially for phones.
+**Simple:** A trusty older sewing machine: many garments were made on it, though newer models are easier to use.
+
+### Solar2D (formerly Corona)
+**Meaning:** A free, open-source 2D engine scripted in Lua, continued from the Corona SDK. It is aimed mainly at mobile games and apps and offers quick live testing in a simulator.
+**Usage:** "The Corona project still builds after moving it to Solar2D."
+**Related:** Lua, game framework, mobile game, hot reload
+**Plain:** A free tool for making 2D phone games with a small, easy scripting language called Lua.
+**Simple:** A beginner-friendly craft kit: few parts, quick results, best for flat phone games.
+
+### GameMaker alternatives for pixel art (Pixelorama, Piskel)
+**Meaning:** Free drawing tools for sprites and animations that can replace GameMaker's built-in image editor. Pixelorama is an open-source editor made with Godot, and Piskel is a simple editor that runs in the browser.
+**Usage:** "Draw the walk cycle in Pixelorama and import the strip into GameMaker."
+**Related:** pixel art, sprite sheet, Aseprite, frame-by-frame animation
+**Plain:** Free programs for drawing the small blocky pictures used in many games.
+**Simple:** Coloring squares on graph paper to make a character, then flipping through several sheets to see it walk.
+
+### Flax Engine
+**Meaning:** A 3D game engine with an editor, scripting in C#, C++ and visual scripts, and source code available under its own license. Its workflow will feel familiar to people coming from larger commercial engines.
+**Usage:** "We tried Flax for the prototype because we wanted C# with a modern renderer."
+**Related:** game engine, C# in games, C++ in games, Stride
+**Plain:** A less widely known program for building 3D games, with an editor similar to the big ones.
+**Simple:** A smaller carmaker whose dashboard looks much like the famous brands, so drivers adjust quickly.
+
+### Stride (C# engine)
+**Meaning:** An open-source 3D game engine written in C#, formerly known as Xenko, with its own editor. Developers can write gameplay in C# and inspect or change the engine code itself.
+**Usage:** "Since Stride is C# all the way down, I could step straight into the engine code."
+**Related:** C# in games, game engine, open source, Flax Engine
+**Plain:** A free program for making 3D games, where both the games and the tool use the C# programming language.
+**Simple:** A kit car that comes with all its blueprints, written in the same language you already speak.
+
+### Fyrox
+**Meaning:** An open-source game engine written in Rust, with a scene editor, 2D and 3D support and gameplay written in Rust. It was previously called rg3d.
+**Usage:** "If we want Rust with a real editor, let's prototype in Fyrox."
+**Related:** Rust in game development, Bevy, game engine, scene graph
+**Plain:** A free game-making program built with the Rust language, including a visual editor.
+**Simple:** A Rust workshop that already has a workbench where you can arrange your level by hand.
+
+### TrenchBroom (Quake level editor)
+**Meaning:** A free, cross-platform level editor for Quake-style games that builds maps from convex blocks called brushes. It is also popular for retro-style levels imported into modern engines.
+**Usage:** "Block out the dungeon in TrenchBroom and import the map."
+**Related:** brush, level design, blockout, Hammer
+**Plain:** A free program for building levels for the classic shooter Quake and games like it.
+**Simple:** Stacking and carving solid blocks, as in a toy building set, to make rooms and corridors.
+
+### Hammer (Valve Hammer Editor)
+**Meaning:** Valve's level editor for the Source engine family, used to build maps from brushes, place models and wire up game logic with entity inputs and outputs. It is the usual tool for community maps of Source games.
+**Usage:** "The door doesn't open because the button's output isn't connected in Hammer."
+**Related:** brush, Source engine, level editor, TrenchBroom
+**Plain:** The program used to build the levels of many Valve games and fan-made maps for them.
+**Simple:** Building a model house, then running wires so that pressing this switch opens that door.
+
+### OpenGameArt
+**Meaning:** A community website offering free sprites, 3D models, music and sound effects for games. Each asset has its own license, some requiring credit or sharing changes under the same terms, so check before shipping.
+**Usage:** "The tiles are from OpenGameArt, add the author to the credits as the license asks."
+**Related:** asset license, Creative Commons, placeholder art, asset store
+**Plain:** A website where people share pictures and sounds that others may use in games, following each one's rules.
+**Simple:** A community swap shelf: things are free to take, but each has a note saying what you owe in return.
+
+### ArtStation
+**Meaning:** An online portfolio platform where game artists show concept art, models and textures, and where studios look for talent. It also has a marketplace for some art resources.
+**Usage:** "Send your ArtStation link with the application, they want to see the models in wireframe."
+**Related:** portfolio, concept art, 3D modeling, environment artist
+**Plain:** A website where artists display their best work, often to get hired by game studios.
+**Simple:** An online gallery wall where each artist hangs their pictures for employers to stroll past.
+
+### ArmorPaint
+**Meaning:** A lightweight program for painting textures directly onto 3D models with physically based materials. Its source code is open, and artists use it for props and characters.
+**Usage:** "Paint the rust and scratches in ArmorPaint and export the texture maps."
+**Related:** texture painting, PBR, UV unwrapping, texture map
+**Plain:** A program that lets artists paint straight onto a 3D object, such as adding dirt to a barrel.
+**Simple:** Painting a clay figure directly with a brush instead of drawing its unfolded skin on flat paper.
+
+### InstaMAT
+**Meaning:** A software suite for creating materials and painting textures, combining node-based procedural authoring with layer-based painting on 3D models. Game artists use it to produce PBR (physically based rendering) texture sets.
+**Usage:** "Build the base metal as a node graph in InstaMAT, then paint the wear on top."
+**Related:** procedural texture, texture painting, PBR, node graph
+**Plain:** A program for making the surface looks of 3D objects, such as wood, metal or fabric.
+**Simple:** Designing wallpaper by setting rules for the pattern, then touching up scuffs by hand.
+
+### 3DCoat
+**Meaning:** A 3D program combining voxel and polygon sculpting, retopology, UV mapping and texture painting. Artists use it to take a model from rough shape to a textured, game-ready asset.
+**Usage:** "Sculpt the creature in 3DCoat and do the retopo there too."
+**Related:** sculpting, retopology, UV unwrapping, texture painting
+**Plain:** A program where you can shape a 3D object like clay, tidy up its structure and paint it.
+**Simple:** One studio table for modeling a clay figure, smoothing its build and painting it.
+
+### Nomad Sculpt
+**Meaning:** A 3D sculpting and painting app designed around touch and stylus input, popular on tablets. Artists sketch characters and props in it, then usually retopologize them before use in a game.
+**Usage:** "I blocked out the monster head in Nomad Sculpt on the train."
+**Related:** sculpting, retopology, high-poly model, stylus
+**Plain:** A tablet app for shaping 3D figures with a finger or pen, like digital clay.
+**Simple:** A lump of clay that lives in your tablet, which you push and pull with a pen.
+
+### Cinema 4D in game art
+**Meaning:** A 3D program by Maxon best known for motion graphics. In game work it is used for trailers, animated logos, renders and some models, which are exported in formats such as FBX.
+**Usage:** "The launch trailer titles are done in Cinema 4D, the in-game assets aren't."
+**Related:** FBX, 3D modeling, game trailer, motion graphics
+**Plain:** A 3D design program that game teams use mostly for promotional videos and some objects in the game.
+**Simple:** The team that makes the film poster and opening titles, who now and then also build a prop.
+
+### JetBrains Rider for games
+**Meaning:** A code editor from JetBrains for C# and C++ with integration for Unity, Unreal and Godot, including debugging and engine-aware code checks. It warns about patterns such as costly calls in per-frame methods in Unity.
+**Usage:** "Rider flags the component lookup inside Update, cache it instead."
+**Related:** IDE, debugger, C# in games, code completion
+**Plain:** A program for writing game code that understands popular game engines and points out mistakes as you type.
+**Simple:** A writing app that knows you're writing a screenplay and catches the mistakes typical for screenplays.
+
+### glTF viewer (online model viewer)
+**Meaning:** A browser-based viewer that loads a glTF or GLB file to inspect its geometry, materials, textures and animations before engine import. It helps tell whether a problem lies in the export or in the engine.
+**Usage:** "The arm is broken in the glTF viewer too, so the export is at fault."
+**Related:** glTF, asset import, skeletal animation, Blender
+**Plain:** A web page where you can drop in a 3D model and look at it. glTF is a common file format for 3D objects.
+**Simple:** Previewing a photo before printing it, to see whether the flaw is in the picture or the printer.

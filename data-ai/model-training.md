@@ -727,3 +727,374 @@
 **Related:** refusal behavior, open-weight model, alignment, mechanistic interpretability
 **Plain:** Someone changed the AI so it hardly ever says no, which also removes its safeguards.
 **Simple:** Taking the smoke alarm down because it kept beeping.
+
+### fine-tuning vs RAG vs prompting
+**Meaning:** Three ways to adapt a language model. Prompting changes instructions and examples, RAG supplies relevant documents at request time, and fine-tuning changes weights. Teams usually try prompting first, use RAG for knowledge and fine-tune for consistent behavior or format.
+**Usage:** "The facts change weekly, so RAG, not fine-tuning."
+**Related:** RAG (retrieval-augmented generation), fine-tuning, prompt engineering
+**Plain:** You can give better instructions, hand the AI the right documents, or train it further. They solve different problems.
+**Simple:** For a new employee: explain the task, give them the manual to look things up, or send them on a long training course.
+
+### epoch vs step budget (max steps)
+**Meaning:** Two ways to set the length of training. An epoch is one pass over the dataset, while a step is one optimizer update. A maximum step count fixes compute and works with streaming or very large datasets.
+**Usage:** "The stream has no end, so set max steps instead of epochs."
+**Related:** batch size, learning rate schedule, streaming dataset (WebDataset), early stopping
+**Plain:** You can say "go through all the examples three times" or "make exactly ten thousand small adjustments".
+**Simple:** Stop running after three laps of the park, or stop after five thousand steps, whatever route you take.
+
+### pretraining data sources (Common Crawl, The Pile)
+**Meaning:** Large text collections used to pretrain language models. Common Crawl is a public archive of crawled web pages, and The Pile is a curated mix of many sources. Filtering, deduplication and licensing questions shape what actually gets used.
+**Usage:** "Raw Common Crawl is mostly noise, start from a filtered set."
+**Related:** FineWeb, pretraining, data deduplication, data licensing
+**Plain:** The huge piles of text an AI reads to learn language in the first place.
+**Simple:** A student's first library: lots of web pages, books and papers, which someone must sort to throw out junk and repeats.
+
+### FineWeb
+**Meaning:** A large open dataset from Hugging Face of English web text extracted from Common Crawl, filtered and deduplicated for pretraining language models. Related releases cover educational content and other languages.
+**Usage:** "Pretrain the tiny model on a FineWeb sample and compare it with our own crawl."
+**Related:** pretraining data sources (Common Crawl, The Pile), pretraining, data deduplication
+**Plain:** A free, cleaned-up collection of web text used to teach language models.
+**Simple:** Like sifting a giant heap of web pages to remove menus, spam and copies, then sharing what's left.
+
+### data loading bottleneck (input pipeline bottleneck)
+**Meaning:** Training slowed because reading, decoding or augmenting data on storage and CPU can't keep the GPU fed. It shows as low or spiky GPU utilization and is eased with more loader workers, caching or preprocessing ahead.
+**Usage:** "GPU usage sits at 30 percent, we're bottlenecked on JPEG decoding."
+**Related:** DataLoader, streaming dataset (WebDataset), GPU utilization, data augmentation
+**Plain:** The expensive chip sits waiting because the training examples arrive too slowly.
+**Simple:** A fast bricklayer stands idle because one helper carries bricks one at a time.
+
+### streaming dataset (WebDataset)
+**Meaning:** Reading training examples sequentially from remote storage as training runs, without first downloading everything. WebDataset stores samples in tar archive shards that are read as streams and spread across workers.
+**Usage:** "Pack the images into shards and stream them from the bucket."
+**Related:** DataLoader, data loading bottleneck (input pipeline bottleneck), object storage, shuffling
+**Plain:** The training program reads data piece by piece from online storage instead of copying it all first.
+**Simple:** Watching a series online episode by episode rather than downloading every season before you start.
+
+### tokenizer mismatch (wrong chat template)
+**Meaning:** Using a different tokenizer, special tokens or chat template at inference than the model was trained with. The model still answers, but quality drops, replies may not stop or role markers leak into the text.
+**Usage:** "The fine-tune rambles forever, check that serving uses the same chat template as training."
+**Related:** chat template, tokenizer, end-of-sequence token (EOS)
+**Plain:** The AI was taught with one layout for conversations and is then used with another, so it gets confused.
+**Simple:** You learned to fill in one form, then get one with the boxes moved, and answers land in the wrong places.
+
+### end-of-sequence token (EOS)
+**Meaning:** A special token that marks the end of a text or turn. A model trained with it learns when to stop, and generation ends when it is produced.
+**Usage:** "We forgot to append EOS in the training data, so the model never stops."
+**Related:** beginning-of-sequence token (BOS), pad token, chat template, tokenizer
+**Plain:** A hidden signal that means "finished", which tells the AI when to stop writing.
+**Simple:** Saying "over" on a walkie-talkie so the other person knows you're done.
+
+### beginning-of-sequence token (BOS)
+**Meaning:** A special token placed at the start of a model's input in many tokenizer setups. A model trained with it expects it, and leaving it out or adding it twice can degrade output.
+**Usage:** "The template adds BOS and then the tokenizer adds another one."
+**Related:** end-of-sequence token (EOS), tokenizer, chat template
+**Plain:** A hidden mark that tells the AI a new text starts here.
+**Simple:** The capital letter at the start of a sentence, except this one is an invisible extra symbol.
+
+### pad token
+**Meaning:** A filler token added to shorter sequences so that all sequences in a batch have the same length. Attention and loss masks tell the model to ignore it.
+**Usage:** "Set a pad token and mask it, or the loss includes all that filler."
+**Related:** attention mask, batch size, packing efficiency (padding waste), end-of-sequence token (EOS)
+**Plain:** Meaningless filler added to short texts so they line up with longer ones.
+**Simple:** Crumpled paper stuffed into half-empty boxes so they all stack the same height. Nobody counts the paper as goods.
+
+### out-of-vocabulary word (OOV, unknown token)
+**Meaning:** A word a tokenizer's vocabulary doesn't contain. Word-level systems replace it with an unknown token, while subword and byte-based tokenizers split it into smaller known pieces instead.
+**Usage:** "The old classifier maps every new product name to the unknown token."
+**Related:** tokenizer, subword tokenization, byte pair encoding (BPE), token ID
+**Plain:** A word the system has no entry for. Newer systems spell it out from smaller parts.
+**Simple:** A new slang word isn't in your dictionary, but you can still read it syllable by syllable.
+
+### token ID
+**Meaning:** The integer a tokenizer assigns to each entry in its vocabulary. The model looks up that number in its embedding table, so IDs only make sense with the matching tokenizer.
+**Usage:** "Print the token IDs and you'll see the leading space is part of the token."
+**Related:** tokenizer, embedding, tokenizer mismatch (wrong chat template), detokenization (incremental detokenization)
+**Plain:** The number that stands for a piece of text inside the AI.
+**Simple:** A menu where you order by number: dish 12 means something only if you hold the same menu as the kitchen.
+
+### label masking (ignore index, train on responses only)
+**Meaning:** Marking positions, typically the prompt and padding tokens, so they contribute nothing to the loss. In PyTorch the label value -100 is ignored by default. The model still reads those tokens as context.
+**Usage:** "Mask the user turns, we only want loss on the assistant's replies."
+**Related:** loss function, pad token, chat template, fine-tuning
+**Plain:** During training, the model is graded only on the answer, not on the question it was given.
+**Simple:** On a worksheet the teacher marks your answers, not the printed questions, though you need to read both.
+
+### fine-tuning dataset format (ShareGPT, Alpaca, messages)
+**Meaning:** Common JSON layouts for training examples. Alpaca uses instruction, input and output fields, ShareGPT stores a list of conversation turns, and the messages format lists entries with a role and content.
+**Usage:** "Convert the Alpaca file to messages format before feeding it to the trainer."
+**Related:** chat template, fine-tuning, JSONL, Axolotl
+**Plain:** Standard ways of writing down example conversations so training tools can read them.
+**Simple:** The same contacts saved as different spreadsheets: the information matches, but the column names differ.
+
+### fine-tuning API (managed fine-tuning)
+**Meaning:** A service where a provider trains a customized version of a model from examples you upload, and hosts the result. You manage data and a few settings, not GPUs. Which models can be tuned, and by whom, changes between providers.
+**Usage:** "Upload the JSONL to the fine-tuning API and evaluate the resulting model before switching."
+**Related:** fine-tuning, reinforcement fine-tuning (RFT), fine-tuning dataset format (ShareGPT, Alpaca, messages)
+**Plain:** You send examples to a company, and it trains a version of its AI model for your needs.
+**Simple:** Sending a suit to a tailor with your measurements instead of buying a sewing machine yourself.
+
+### domain adaptation
+**Meaning:** Adjusting a model trained on one kind of data to work well in another, such as medical notes or a new camera, through fine-tuning, reweighting or unlabeled target data.
+**Usage:** "The model learned on news text, it needs domain adaptation for clinical shorthand."
+**Related:** transfer learning, fine-tuning, distribution shift
+**Plain:** Helping a model get used to a new field where the words or images look different from what it learned on.
+**Simple:** A driver from a quiet village takes some lessons before driving in a big city.
+
+### pseudo-labeling (self-training)
+**Meaning:** Using a trained model to label unlabeled data, keeping the confident predictions and training again on them together with real labels. Wrong confident labels can reinforce the model's mistakes.
+**Usage:** "Pseudo-label the unlabeled images, but only keep scores above 0.95."
+**Related:** semi-supervised learning, data labeling, confidence threshold
+**Plain:** The model labels new examples itself and then learns from those it was most sure about.
+**Simple:** After a few lessons, you sort the rest of your coins and use the ones you're certain about as new references.
+
+### self-instruct (synthetic instructions)
+**Meaning:** Having a language model generate new instructions and answers from a small seed set, then filtering them to build instruction-tuning data. Quality control and diversity checks are needed, and provider terms may restrict the use of outputs.
+**Usage:** "We used self-instruct to get from 200 seed tasks to a usable training set."
+**Related:** synthetic data, instruction tuning, data deduplication, distillation attack (unauthorized distillation)
+**Plain:** An AI writes its own practice questions and answers, which are then checked and used for training.
+**Simple:** Give a student ten sample quiz questions and ask for a hundred more, then cross out the bad ones.
+
+### distillation attack (unauthorized distillation)
+**Meaning:** Collecting large volumes of another provider's model outputs, against its terms, to train a competing model. Providers watch for it through unusual usage patterns and respond with rate limits, account checks and bans.
+**Usage:** "That flood of templated prompts from new accounts looks like a distillation attempt."
+**Related:** knowledge distillation, rate limit, synthetic data
+**Plain:** Secretly asking another company's AI huge numbers of questions to copy its abilities into your own.
+**Simple:** Ordering every dish at a restaurant for months to rebuild its recipes, when the house rules forbid it.
+
+### Axolotl
+**Meaning:** An open-source tool for fine-tuning language models, where a YAML file describes the base model, datasets, adapter method and training settings. It builds on libraries from the Hugging Face ecosystem.
+**Usage:** "Commit the Axolotl config so anyone can reproduce the run."
+**Related:** LoRA, TRL (Transformer Reinforcement Learning), Unsloth
+**Plain:** A free program that lets you further train an AI model by filling in a settings file instead of writing code.
+**Simple:** Like a washing machine program: choose the settings in one place, press start and it runs the steps.
+
+### Unsloth
+**Meaning:** An open-source library for fine-tuning and running open models that uses optimized kernels to train faster with less GPU memory, commonly for LoRA and QLoRA on a single card.
+**Usage:** "Use Unsloth and the fine-tune fits on a free notebook GPU."
+**Related:** QLoRA, Axolotl, TRL (Transformer Reinforcement Learning), fine-tuning
+**Plain:** A free tool that makes further training of AI models lighter, so modest computers can manage it.
+**Simple:** Packing for a trip so cleverly that a small car is enough instead of a van.
+
+### TRL (Transformer Reinforcement Learning)
+**Meaning:** A Hugging Face library for post-training language models, with trainers for supervised fine-tuning, preference methods such as DPO and reinforcement learning methods such as GRPO.
+**Usage:** "Start with TRL's SFT trainer, then run DPO on the preference pairs."
+**Related:** DPO (direct preference optimization), post-training, Hugging Face Accelerate, RLHF
+**Plain:** A free toolbox of training methods for teaching a language model how to answer better.
+**Simple:** A gym with different machines: one for copying good examples, one for learning which of two answers is better.
+
+### Hugging Face Accelerate
+**Meaning:** A library that lets the same PyTorch training code run on a CPU, one GPU or many machines with little change. It handles device placement, mixed precision and distributed backends through one configuration.
+**Usage:** "Wrap the model and loader with Accelerate and launch it on all four GPUs."
+**Related:** torchrun (distributed launcher), distributed training, mixed precision training, TRL (Transformer Reinforcement Learning)
+**Plain:** A helper that lets one training program run on one graphics card or many without being rewritten.
+**Simple:** A travel adapter: the same device plugs into whatever sockets the country has.
+
+### torchrun (distributed launcher)
+**Meaning:** PyTorch's command for starting distributed training. It launches one worker process per GPU on each node, sets variables such as rank and world size and can restart workers after failures.
+**Usage:** "Launch it with torchrun and eight processes per node."
+**Related:** rank and world size, Hugging Face Accelerate, distributed training, fault-tolerant training (auto-resume)
+**Plain:** A command that starts the training program once on every graphics card and tells each copy its number.
+**Simple:** A race official who lines up the relay runners, hands out bib numbers and fires the start signal.
+
+### rank and world size
+**Meaning:** In distributed training, world size is the total number of processes and rank is each one's unique number from zero. Code uses them to split data and to let only one process write logs and checkpoints.
+**Usage:** "Only save the checkpoint on rank 0, or eight processes write the same file."
+**Related:** torchrun (distributed launcher), distributed training, all-reduce (collective communication)
+**Plain:** How many workers there are in total, and which number each worker has.
+**Simple:** Eight people, numbered from 0, share a pile of envelopes: number 3 takes every eighth one, starting at the fourth.
+
+### all-reduce (collective communication)
+**Meaning:** An operation in which every process contributes a tensor, the values are combined, for example summed, and all receive the result. Data-parallel training uses it to average gradients across GPUs.
+**Usage:** "Most of the step time is all-reduce, the network between nodes is the limit."
+**Related:** data parallelism, distributed training, rank and world size, straggler GPU (slow node)
+**Plain:** All the graphics cards put their numbers together and each one ends up with the same combined result.
+**Simple:** Friends each call out what they spent, and everyone writes down the same total before moving on.
+
+### node (training node)
+**Meaning:** One physical or virtual server in a training cluster, usually with several GPUs, its own CPU and memory. GPUs inside a node communicate much faster than GPUs on different nodes.
+**Usage:** "The job needs four nodes with eight GPUs each."
+**Related:** GPU cluster, rank and world size, all-reduce (collective communication), straggler GPU (slow node)
+**Plain:** One computer in a group of computers that train a model together.
+**Simple:** One workshop in a factory: people inside talk across the bench, but reaching another workshop takes longer.
+
+### Slurm (training job scheduler)
+**Meaning:** An open-source workload manager that queues jobs on a shared cluster and allocates nodes and GPUs to them. You submit a script with resource needs and a time limit, and it runs when capacity is free.
+**Usage:** "Submit it with sbatch and request two nodes, the queue is short tonight."
+**Related:** node (training node), GPU cluster, torchrun (distributed launcher), checkpoint
+**Plain:** A booking system that decides whose job runs on the shared computers and when.
+**Simple:** A sign-up sheet for shared washing machines: you say how many you need and for how long, then wait your turn.
+
+### straggler GPU (slow node)
+**Meaning:** A device or server noticeably slower than the rest in synchronous training, for example from overheating, a faulty link or slow storage. Every step waits for it, so the whole job runs at its pace.
+**Usage:** "Step times doubled, one node is straggling, pull it from the job."
+**Related:** all-reduce (collective communication), node (training node), distributed training, fault-tolerant training (auto-resume)
+**Plain:** One slow machine makes all the others wait at every step.
+**Simple:** A group hike that only continues when everyone arrives moves at the speed of the slowest walker.
+
+### fault-tolerant training (auto-resume)
+**Meaning:** Setting up training so that crashes or lost machines cost little work. The run periodically saves weights, optimizer state and data position, then restarts automatically from the latest good checkpoint.
+**Usage:** "A node died at 3 a.m. and the job resumed from the last checkpoint on its own."
+**Related:** checkpoint, torchrun (distributed launcher), Slurm (training job scheduler), straggler GPU (slow node)
+**Plain:** If a computer fails during training, the work continues from the last saved point instead of starting over.
+**Simple:** A video game with autosave: after a crash you replay a few minutes, not the whole game.
+
+### global batch size (effective batch size)
+**Meaning:** The number of examples contributing to one optimizer update: batch per GPU times number of GPUs times gradient accumulation steps. It is what should be compared between setups.
+**Usage:** "Four per GPU, eight GPUs and four accumulation steps gives a global batch of 128."
+**Related:** batch size, gradient accumulation, linear scaling rule, data parallelism
+**Plain:** The total number of examples the model looks at before it adjusts itself once.
+**Simple:** Four chefs each taste three soups over two rounds, then change the recipe once based on all 24 tastings.
+
+### linear scaling rule
+**Meaning:** A heuristic that multiplies the learning rate by the same factor as the batch size, usually with a warmup. It worked well for large-batch image training but can break down at very large batches or with other optimizers.
+**Usage:** "We doubled the global batch, so try doubling the learning rate with warmup."
+**Related:** learning rate, global batch size (effective batch size), learning rate warmup
+**Plain:** A rule of thumb: if the model learns from twice as many examples at once, let each adjustment be twice as big.
+**Simple:** After asking twice as many people for directions, you feel safe taking a longer stride before asking again.
+
+### packing efficiency (padding waste)
+**Meaning:** The fraction of token positions in training batches that hold real data instead of padding. Grouping by length or packing several examples into one sequence raises it, and packing needs masking so examples don't attend to each other.
+**Usage:** "Half of every batch is padding, group by length and training gets much faster."
+**Related:** pad token, attention mask, dataset bucketing (aspect ratio bucketing), throughput
+**Plain:** How much of each training batch is useful text and how much is empty filler.
+**Simple:** Loading a truck with parcels fitted tightly together instead of one small item per large box.
+
+### training cost estimate
+**Meaning:** A forecast of a run's compute bill, roughly number of GPUs times hours times the hourly price. Hours come from total tokens or examples divided by measured throughput, plus room for evaluation and reruns.
+**Usage:** "Time 100 steps first, then do the cost estimate before booking the cluster."
+**Related:** throughput, GPU cluster, epoch vs step budget (max steps)
+**Plain:** Working out beforehand roughly what training a model will cost.
+**Simple:** Four painters at a set hourly rate for three days: multiply it out, and add some for repainting.
+
+### midtraining (mid-training)
+**Meaning:** A stage between general pretraining and post-training in which the model continues next-token training on selected data, such as math, code or long documents, to strengthen certain skills and prepare it for later steps.
+**Usage:** "Add a midtraining phase on math-heavy data before we start RL."
+**Related:** pretraining, post-training, data curation
+**Plain:** A middle round of reading, where the AI studies carefully chosen material before it learns how to behave.
+**Simple:** After general school and before job training, a student takes focused courses in the subjects the job needs.
+
+### post-training
+**Meaning:** The training done after pretraining to turn a base model into a useful one, such as supervised fine-tuning on examples, preference optimization and reinforcement learning. It shapes instruction following, reasoning, tool use and safety behavior.
+**Usage:** "Same base model, the difference you're seeing is all post-training."
+**Related:** pretraining, RLHF, instruction tuning, midtraining (mid-training)
+**Plain:** The later lessons that teach an AI that already knows language how to be helpful and safe.
+**Simple:** A new hire who has read plenty of books still learns how to answer customers politely and correctly.
+
+### reinforcement fine-tuning (RFT)
+**Meaning:** Fine-tuning where the model generates answers and a grader scores them, and training raises the chance of higher-scoring behavior. You supply tasks and a way to judge results instead of ideal answers.
+**Usage:** "We can't write perfect answers, but we can check them, so try RFT."
+**Related:** reinforcement learning, RL rollout (sampled trajectory), grader, fine-tuning
+**Plain:** The AI tries an answer, gets a score and learns to do more of what scored well.
+**Simple:** Training a dog with treats: you don't move its legs for it, you reward the attempts that get it right.
+
+### RL rollout (sampled trajectory)
+**Meaning:** One complete attempt generated by the current policy, such as a model's reasoning and tool calls for a task, recorded with its reward. Training updates are computed from batches of these.
+**Usage:** "Log a few rollouts, the model may be gaming the reward."
+**Related:** reinforcement learning, reward model, advantage and baseline (advantage estimate), reward hacking
+**Plain:** One full try by the model at a task, saved together with how well it did.
+**Simple:** One practice run through a maze, with every turn noted and whether the exit was reached.
+
+### advantage and baseline (advantage estimate)
+**Meaning:** In reinforcement learning, the baseline is the reward expected from a state or prompt, and the advantage is how much better or worse an action or attempt did than that. Using it reduces noise in updates.
+**Usage:** "Use the group mean as baseline so easy prompts don't dominate."
+**Related:** policy gradient, RL rollout (sampled trajectory), value function, PPO
+**Plain:** Judging a result by comparing it with what was expected, not only by the raw score.
+**Simple:** Scoring 70 on a test where the class averages 50 is great, and where it averages 90 it isn't.
+
+### on-policy distillation
+**Meaning:** Distillation in which the student generates the text and the teacher gives probabilities or feedback on those same tokens. The student learns from situations it actually gets into, including its own mistakes.
+**Usage:** "On-policy distillation helped where copying the teacher's transcripts didn't."
+**Related:** knowledge distillation, RL rollout (sampled trajectory), teacher-student training
+**Plain:** The smaller AI does the task itself while the bigger one watches and corrects each step.
+**Simple:** A learner driver steers while the instructor comments, instead of only watching the instructor drive.
+
+### LoRA target modules
+**Meaning:** The named layers of a model that get LoRA adapter weights, commonly the projection layers in attention and sometimes those in the feed-forward blocks. More targets add capacity, memory use and adapter size.
+**Usage:** "Add the MLP projections to the target modules and see if the eval improves."
+**Related:** LoRA, attention mechanism, fine-tuning, DoRA and rsLoRA
+**Plain:** The chosen parts of the model that are allowed to learn something new while the rest stays as it is.
+**Simple:** Renovating only the kitchen and bathroom of a house and leaving the other rooms untouched.
+
+### DoRA and rsLoRA
+**Meaning:** Two LoRA variants. DoRA splits each weight into a magnitude and a direction and adapts them separately. rsLoRA scales the update by alpha over the square root of the rank, which keeps training stable at higher ranks.
+**Usage:** "At rank 128, turn on rsLoRA, plain scaling shrinks the update too much."
+**Related:** LoRA, LoRA target modules, QLoRA, fine-tuning
+**Plain:** Two tweaks to a popular cheap training method that can make the added learning work better.
+**Simple:** DoRA is like setting the volume and the tune separately. rsLoRA keeps a bigger choir from getting too quiet.
+
+### mergekit (SLERP, TIES merging)
+**Meaning:** An open-source toolkit for combining the weights of models, usually ones fine-tuned from the same base. SLERP interpolates between two models along an arc, and TIES trims small changes and resolves sign conflicts before merging.
+**Usage:** "Merge the two fine-tunes with mergekit and run the evals on the result."
+**Related:** model merging, frankenmerge (community merge), fine-tuning, checkpoint
+**Plain:** A tool that blends two or more related AI models into one without training again.
+**Simple:** Two cooks started from the same soup recipe and changed it differently, and you combine their changes into one pot.
+
+### frankenmerge (community merge)
+**Meaning:** A model assembled by hobbyists from layers or weights of other models, sometimes repeating or stacking blocks. Results are unpredictable and its license and training history can be hard to trace.
+**Usage:** "That leaderboard model is a frankenmerge, test it on our tasks before trusting the score."
+**Related:** mergekit (SLERP, TIES merging), benchmark contamination, model card
+**Plain:** A home-made model patched together from pieces of other models.
+**Simple:** A bike built from parts of three others: it might ride beautifully or wobble badly, and you must test it.
+
+### expert routing (router, gating network)
+**Meaning:** In a mixture of experts model, a small network that scores the experts for each token and sends it to the top few. Their outputs are combined using those scores.
+**Usage:** "The router keeps picking the same two experts, check the balance loss."
+**Related:** mixture of experts (MoE), load balancing loss (router collapse), active parameters vs total parameters
+**Plain:** A dispatcher inside the model that decides which specialist parts work on each piece of text.
+**Simple:** A clinic's front desk sends each patient to the two doctors best suited, while the others carry on.
+
+### active parameters vs total parameters
+**Meaning:** In a mixture of experts model, total parameters are all stored weights and active parameters are those used for one token. Memory needs follow the total, while compute per token follows the active count.
+**Usage:** "It runs like a small model per token, but you still need memory for the total."
+**Related:** mixture of experts (MoE), expert routing (router, gating network), VRAM
+**Plain:** A model may be very large in storage but only use a small part of itself at each step.
+**Simple:** A big toolbox you must carry in full, even though each job needs just two tools from it.
+
+### load balancing loss (router collapse)
+**Meaning:** An extra training term that penalizes a mixture of experts router for using experts very unevenly. Without balancing, a few experts can get almost all tokens while the rest barely learn, called router collapse.
+**Usage:** "Expert usage is lopsided, raise the balance loss weight slightly."
+**Related:** expert routing (router, gating network), mixture of experts (MoE), loss function
+**Plain:** A penalty that pushes the model to share work among all its specialist parts.
+**Simple:** A teacher who always calls on the same two pupils makes a rule to give everyone a turn.
+
+### memorization
+**Meaning:** A model storing specific training examples so that it can reproduce them, often for text repeated many times. It raises privacy, copyright and benchmark concerns, and deduplication and output filtering reduce it.
+**Usage:** "The model completed a real email address from training data, that's memorization."
+**Related:** overfitting, data deduplication, training data extraction
+**Plain:** The AI remembers some of its training text word for word and may repeat it.
+**Simple:** You hear a song so often you can sing it exactly, instead of just knowing how that style of music goes.
+
+### unlearnable noise (irreducible error)
+**Meaning:** The part of prediction error that no model can remove with the available inputs, because the outcome is partly random or depends on information that wasn't measured. Noisy labels add to it.
+**Usage:** "We're near the irreducible error, better features would help more than a bigger model."
+**Related:** bias-variance tradeoff, label noise, Bayes error
+**Plain:** Some mistakes can't be avoided because the information needed to get them right just isn't there.
+**Simple:** Knowing a die is fair, you still can't predict the next roll, however much you study past throws.
+
+### retraining (retraining schedule)
+**Meaning:** Fitting a deployed model again on newer data, on a fixed schedule or when monitoring shows drift or falling quality. The new version should be evaluated before it replaces the old one.
+**Usage:** "Retrain monthly, and trigger an extra run if the drift alert fires."
+**Related:** concept drift, model monitoring, champion-challenger model, data pipeline
+**Plain:** Teaching the model again with recent examples so it doesn't fall out of date.
+**Simple:** A map app updating its roads now and then, so it stops sending you down a street that closed.
+
+### champion-challenger model
+**Meaning:** A setup where the model now in production, the champion, is compared with a candidate, the challenger, on shared data, shadow traffic or a share of live traffic. The challenger replaces it only if it does better.
+**Usage:** "Run the challenger in shadow for two weeks before we promote it."
+**Related:** shadow deployment, A/B testing, model registry, retraining (retraining schedule)
+**Plain:** The current model has to be beaten by a new one before it gets replaced.
+**Simple:** A title match: the holder keeps the belt unless the newcomer actually wins.
+
+### model artifact
+**Meaning:** The files that a training run produces and deployment needs, such as weights, configuration, tokenizer or preprocessing objects and metadata. Versioning them together makes a model reproducible and traceable.
+**Usage:** "The artifact is missing the fitted scaler, so predictions are off in production."
+**Related:** model registry, checkpoint, safetensors, experiment tracking
+**Plain:** The saved files that make up a finished model.
+**Simple:** A boxed furniture kit: the panels alone aren't enough, you also need the screws and instructions from the same batch.
+
+### training script
+**Meaning:** The program that loads data, builds or loads a model, runs the training loop, evaluates and saves the result. Keeping it in version control with its configuration lets others repeat a run.
+**Usage:** "Don't train from the notebook, move it into a training script with a config file."
+**Related:** training, DataLoader, experiment tracking, checkpoint
+**Plain:** The instructions a computer follows to train a model from start to finish.
+**Simple:** A written recipe listing ingredients, steps and where to store the dish, so anyone can cook it again.

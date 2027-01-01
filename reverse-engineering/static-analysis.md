@@ -1051,3 +1051,521 @@ Terms for understanding a binary without running it: disassembly, decompilation,
 **Related:** unpacking, overlay, triage, PyInstaller extraction
 **Plain:** Getting the contents out of an installation program without installing anything.
 **Simple:** Looking into a parcel through a side flap instead of unpacking it on your table.
+
+### reading disassembly
+**Meaning:** Following machine instructions to understand what a function does: tracking registers and memory, recognizing calling conventions and compiler patterns, and summarizing blocks in plain words. It is the skill to fall back on when a decompiler misleads.
+**Usage:** "The decompiler is confused here, read the disassembly and follow that register."
+**Related:** static analysis, decompiler artifact, renaming and commenting workflow (marking up)
+**Plain:** Reading the very low-level instructions of a program and working out what they achieve.
+**Simple:** Following tiny dance steps written one by one until you realize, "oh, this is a waltz".
+
+### function
+**Meaning:** The basic unit a reverser works with: code with an entry point, arguments and a return, called from other places. Finding its boundaries, signature and callers, then giving it a meaningful name, is how a binary gradually becomes understandable.
+**Usage:** "That function has forty callers and takes a pointer and a length, probably a logger or a copy."
+**Related:** reading disassembly, reachability analysis, inlined function
+**Plain:** A self-contained task inside a program that can be used from many places.
+**Simple:** An unlabeled machine in a factory: watch what goes in, what comes out and who uses it, then give it a name.
+
+### if-else in assembly
+**Meaning:** A compare or test instruction followed by a conditional jump that skips one block, often with an unconditional jump around the other. The jump condition is frequently the inverse of the source code's, which matters when reading or patching it.
+**Usage:** "The jnz skips the error path, so the fall-through is the failure case."
+**Related:** loop in assembly, reading disassembly, binary diff patch
+**Plain:** At the lowest level, a decision is a check followed by "jump over this part if not".
+**Simple:** "If it isn't raining, skip to step 5." Step 4, taking an umbrella, only happens when you don't skip.
+
+### loop in assembly
+**Meaning:** A block that ends in a jump back to an earlier address, with a condition to leave. Spotting the back edge, the counter and what advances each round tells you what is processed, such as a string, an array or a decryption buffer.
+**Usage:** "There's a backward jump and an index up to 16, it's processing one block."
+**Related:** if-else in assembly, loop unrolling, array access pattern (base plus index times scale)
+**Plain:** Repetition at the machine level: a jump that goes back to do the same steps again.
+**Simple:** A board game square that says "go back four spaces" until you have collected three tokens.
+
+### array access pattern (base plus index times scale)
+**Meaning:** An address formed from a start pointer, an index multiplied by an element size and sometimes a fixed offset. The multiplier hints at the element size, and the extra offset at a field inside each element. Compilers may use shifts or added pointers instead.
+**Usage:** "Index times 8 plus 4, so it's an array of 8-byte records and we read the second field."
+**Related:** loop in assembly, data structure recognition (linked list, tree), variable type setting (set type)
+**Plain:** The typical calculation a program uses to find the nth item in a list.
+**Simple:** On a street where each plot is 8 meters wide, walk past 5 plots and you are 40 meters from the start.
+
+### function pointer
+**Meaning:** A stored code address that a program calls indirectly. Static analysis often can't tell where such a call goes, so reversers trace where the value is written, inspect tables of addresses or log the target in a debugger.
+**Usage:** "The call goes through a function pointer, break on it and see where it lands."
+**Related:** virtual call (indirect call through vtable), callback registration, backward tracing (trace to source)
+**Plain:** A note that holds where some code is, so the program decides while running which task to start.
+**Simple:** "Call the number on the whiteboard": you can't know who answers until you see what's written there.
+
+### virtual call (indirect call through vtable)
+**Meaning:** A C++ call that loads the object's table pointer, picks an entry at a fixed offset and calls it. Reversing it means finding the object's class, locating that table and reading the slot, which also reveals the class hierarchy.
+**Usage:** "It's a call to slot 3 of the vtable, find the constructor to see which table that is."
+**Related:** function pointer, this pointer, constructor identification
+**Plain:** A call where the exact code run depends on what kind of object is being used.
+**Simple:** "Make your sound" leads to a bark or a meow, depending on the animal's own instruction card.
+
+### this pointer
+**Meaning:** The hidden argument giving a C++ member function the object it works on, passed in a particular register or position depending on the platform's calling convention. Spotting it, and the offsets read from it, shows that functions belong to the same class.
+**Usage:** "Those functions all take this in rcx and read offset 0x18, same class."
+**Related:** class reconstruction, virtual call (indirect call through vtable), variable type setting (set type)
+**Plain:** A silent extra input that tells a function which particular object it is dealing with.
+**Simple:** A nurse's task "take the temperature" comes with an unspoken "of this patient", and you need to know which bed.
+
+### class reconstruction
+**Meaning:** Rebuilding a C++ class from compiled code by grouping the methods that share an object pointer, mapping field offsets and types, and connecting virtual tables and constructors. Runtime type information, if present, adds names and inheritance.
+**Usage:** "Make a struct for the player class and the decompiler output suddenly reads well."
+**Related:** this pointer, constructor identification, variable type setting (set type)
+**Plain:** Working backwards to figure out what kinds of objects a program was built from and what each holds.
+**Simple:** From loose furniture parts and matching screw holes, you work out which pieces belong to the same cabinet.
+
+### constructor identification
+**Meaning:** Finding the functions that initialize new objects, typically recognizable because they run after memory allocation, store a virtual table pointer and set fields. They reveal object size, layout and base classes, since base constructors are called first.
+**Usage:** "Look who writes that vtable address, that's your constructor."
+**Related:** class reconstruction, virtual call (indirect call through vtable), process heap (HeapAlloc, glibc heap)
+**Plain:** Locating the code that sets up a new object, which tells you a lot about what the object is.
+**Simple:** Watching a new employee's first day shows which badge, desk and tools that job comes with.
+
+### string table
+**Meaning:** A section of a binary or resource file where names and texts are stored together, such as ELF symbol name tables or Windows string resources. Code refers to entries by offset or ID, so reversers resolve those numbers to see which text is meant.
+**Usage:** "It loads resource ID 104, check the string table to see which message that is."
+**Related:** debug strings (log messages), Unicode strings (UTF-16 strings), import analysis
+**Plain:** A list inside a program file where its readable words are kept.
+**Simple:** A numbered list of phrases at the back of a booklet: the pages only say "phrase 104".
+
+### Unicode strings (UTF-16 strings)
+**Meaning:** Text stored with 16-bit units, common in Windows and .NET programs. For English text every second byte is zero, so a search for plain ASCII misses it. Disassemblers and string tools need the wide string option.
+**Usage:** "Strings found nothing because they're UTF-16, run it with the little-endian option."
+**Related:** A and W functions (ANSI versus wide), debug strings (log messages), FLOSS
+**Plain:** Text saved with two bytes per common letter, which simple text searches can overlook. Unicode is the standard for writing all languages.
+**Simple:** Writing with a blank between every letter: someone searching for the word without gaps doesn't find it.
+
+### FLOSS
+**Meaning:** An open source tool that extracts strings ordinary tools miss, including stack strings and strings decoded by small routines, by analyzing and emulating the code. It is a quick step in triaging Windows malware.
+**Usage:** "Plain strings shows junk, FLOSS recovered the server names."
+**Related:** triage, debug strings (log messages), emulating a single function
+**Plain:** A tool that digs out hidden text from a program, including text it only puts together while running.
+**Simple:** Instead of reading only the signs on the wall, it also assembles the words hidden as scattered letters.
+
+### debug strings (log messages)
+**Meaning:** Messages left in a binary for logging, assertions and errors, often naming functions, source files or variables. Following references to them is one of the fastest ways to label unknown code.
+**Usage:** "This log line literally says failed to parse header, so name the function accordingly."
+**Related:** string table, renaming and commenting workflow (marking up), error code as clue
+**Plain:** Notes the programmers left for themselves that are still inside the finished program.
+**Simple:** Labels left on the wires behind a panel: "to kitchen light" saves you a lot of testing.
+
+### import analysis
+**Meaning:** Reading which external functions a program uses to guess what it can do: file, network, crypto, process or registry calls. Following the references leads to the relevant code. Very few imports can itself be a sign of packing or runtime lookup.
+**Usage:** "It imports socket functions and crypto, start at their callers."
+**Related:** Win32 API, LoadLibrary and GetProcAddress, capa
+**Plain:** Looking at the list of outside services a program asks for, to guess its purpose.
+**Simple:** A shopping list with flour, eggs and candles suggests a birthday cake before you see the kitchen.
+
+### constant lookup (magic constants)
+**Meaning:** Searching unusual numbers or byte tables from a binary to identify the algorithm, library or file format behind them, such as hash initial values, cipher tables or file signatures. Disassembler plugins automate this for common cryptography.
+**Usage:** "Search 0x67452301, those are the classic hash initialization values."
+**Related:** hash algorithm identification, AES, compression identification
+**Plain:** Recognizing a well-known method by the odd special numbers it always uses.
+**Simple:** Seeing 3.14159 in someone's notes tells you they are working with circles.
+
+### hash algorithm identification
+**Meaning:** Recognizing which hash a piece of code computes from its starting values, round constants, block size and output length, as with MD5, the SHA family or CRCs. Confirm by hashing known input with a library and comparing the results.
+**Usage:** "Feed it hello and compare with SHA-1, if it matches we're done."
+**Related:** constant lookup (magic constants), CRC parameters (reveng), algorithm reimplementation
+**Plain:** Working out which standard fingerprint method a program uses. MD5 and SHA are names of such methods.
+**Simple:** Recognizing a brand of blender from its parts, then checking by making the same smoothie.
+
+### custom encryption
+**Meaning:** A homemade scrambling scheme, usually visible as loops of XOR, shifts, additions and table lookups over a buffer without known constants. Reversers rewrite it to decrypt data. Such schemes are often weak, which is why standard algorithms should be used instead.
+**Usage:** "It's a rolling XOR with an added counter, easy to port to a script."
+**Related:** encryption versus encoding, algorithm reimplementation, XOR checksum
+**Plain:** A secret code the programmer invented, which careful study can usually undo.
+**Simple:** A child's secret alphabet: it looks mysterious until someone watches how it's written.
+
+### Base64 identification
+**Meaning:** Recognizing Base64 by its 64-character alphabet in the binary, by text made of letters, digits, plus and slash with optional equals padding, or by code handling groups of three bytes. Some programs reorder the alphabet, which makes normal decoders output nonsense.
+**Usage:** "Decoding gives garbage, check whether they use a shuffled alphabet."
+**Related:** encryption versus encoding, constant lookup (magic constants), PowerShell deobfuscation
+**Plain:** Spotting a common way of writing any data as ordinary letters and digits.
+**Simple:** A long word-like jumble ending in one or two equals signs is a familiar costume, and easy to take off.
+
+### compression identification
+**Meaning:** Recognizing compressed data and the method used, from header bytes, such as those of zlib or gzip, from high randomness, or from the shape of the decompression code. Methods like raw LZ4 may have no header, so the code is the evidence.
+**Usage:** "Those bytes start with 78 9C, just run it through zlib."
+**Related:** constant lookup (magic constants), encryption versus encoding, archive format of a game (PAK, WAD)
+**Plain:** Working out whether data has been squeezed smaller, and with which method, so it can be unpacked.
+**Simple:** A vacuum-packed bag looks like a solid brick until you recognize the valve and let the air back in.
+
+### statically linked library code
+**Meaning:** Library functions copied into the executable at build time. A small program can then contain thousands of nameless functions that hide its own code. Signatures and function matching identify the library parts so you can skip them.
+**Usage:** "Apply signatures first, this binary is mostly a static crypto library."
+**Related:** signature generation (making FLIRT signatures), libc, runtime library (CRT functions)
+**Plain:** Ready-made code packed directly into a program, mixed in with the part that is actually new.
+**Simple:** A letter with an entire phone book stapled into it: first mark the phone book pages, then read the letter.
+
+### runtime library (CRT functions)
+**Meaning:** Code the compiler toolchain adds to a program: startup before main, memory and string routines, and exception support. Recognizing these C runtime functions lets a reverser skip them and jump to the programmer's own code.
+**Usage:** "That's just CRT startup, follow the call that passes argc and argv."
+**Related:** statically linked library code, libc, top-down and bottom-up analysis
+**Plain:** Standard helper code that comes with a program automatically. CRT means C runtime.
+**Simple:** The opening credits of a film: recognize them and fast forward to where the story begins.
+
+### inlined function
+**Meaning:** A function whose body the compiler copied into its caller instead of calling it. No call or separate function remains, so the same logic appears repeated in many places. Recognizing the pattern and naming it once helps read all copies.
+**Usage:** "That block shows up everywhere, it's probably an inlined string length check."
+**Related:** compiler optimization effects, link-time optimization effects, function
+**Plain:** A small task that was written once but got pasted into every place that used it.
+**Simple:** Instead of "see recipe on page 3", the sauce instructions are reprinted inside every dish that needs it.
+
+### loop unrolling
+**Meaning:** An optimization that repeats the loop body several times per round, with a separate tail for leftovers, to reduce jumps. In disassembly it looks like long repetitive code and large strides, so don't mistake each copy for distinct logic.
+**Usage:** "These eight identical blocks are one unrolled loop, read one of them."
+**Related:** loop in assembly, compiler optimization effects, inlined function
+**Plain:** The compiler writes a repeated step out several times in a row to save time.
+**Simple:** Rather than "clap once, check the count" eight times, the note just says "clap clap clap clap" and checks less often.
+
+### compiler optimization effects
+**Meaning:** The changes a compiler makes that separate machine code from source: inlining, reordered and removed code, variables living only in registers and math replaced by shortcuts. Knowing the patterns, such as multiplication instead of division, prevents wrong conclusions.
+**Usage:** "That odd multiply and shift is just a division by ten."
+**Related:** debug versus release build, inlined function, ground truth
+**Plain:** The compiler rewrites code to be faster, so the result looks quite different from what the programmer wrote.
+**Simple:** A courier reorders your errand list to save steps. Everything gets done, but the original list is hard to guess.
+
+### debug versus release build
+**Meaning:** Debug builds are compiled with little optimization, often with symbols and checks, so functions map closely to source. Release builds are optimized and usually stripped. Finding a leaked or older debug build of a program can make analysis far easier.
+**Usage:** "The old beta is a debug build with symbols, use it to name things in the release."
+**Related:** compiler optimization effects, symbol porting (symbol transfer), ground truth
+**Plain:** One version of a program is made for fixing problems and is easy to read. The other is made for users and is compact and harder to follow.
+**Simple:** A draft with margin notes and headings compared with the same text squeezed onto one page without them.
+
+### link-time optimization effects
+**Meaning:** Optimization across source files while linking can inline, merge, clone or specialize functions and change how arguments are passed. Boundaries between libraries and your code blur, so signatures and assumed calling conventions may fail.
+**Usage:** "This function ignores the usual argument registers, LTO probably rewrote it."
+**Related:** inlined function, identical code folding (ICF), compiler optimization effects
+**Plain:** A final optimization pass that mixes and reshapes code from the whole program, making its parts harder to tell apart.
+**Simple:** Several chapters by different authors edited into one: repeated parts merge, and you can't see where each ended.
+
+### identical code folding (ICF)
+**Meaning:** A linker optimization that keeps one copy of functions whose machine code is identical and points all references to it. In analysis a function may then carry one misleading name while serving unrelated classes, for example every method that just returns zero.
+**Usage:** "Don't trust that name, ICF folded a dozen tiny getters into one."
+**Related:** link-time optimization effects, virtual call (indirect call through vtable), code similarity
+**Plain:** Identical pieces of code are stored once and shared, so one piece may be known by the wrong name.
+**Simple:** Twins share one passport photo, so the name under it may belong to the other one.
+
+### outlined code (cold code splitting)
+**Meaning:** Rarely executed parts of a function, such as error handling, that the compiler or linker moves to a distant address. Disassemblers may show them as separate functions or odd chunks, so follow the jumps and attach them to the right owner.
+**Usage:** "That tiny orphan function is the error path of the parser, split off as cold code."
+**Related:** function chunk (noncontiguous function), compiler optimization effects, noreturn function
+**Plain:** Seldom used parts of a task are stored somewhere else to keep the busy part compact.
+**Simple:** A cookbook moves "what to do if it burns" to an appendix, and you must follow the reference back.
+
+### decompiler artifact
+**Meaning:** Something odd in decompiled output that comes from the analysis and not the original program, such as extra variables, strange casts, missing arguments or impossible branches. Checking the disassembly and fixing types or calling conventions usually clears it up.
+**Usage:** "That undefined variable is a decompiler artifact, the function prototype is wrong."
+**Related:** variable type setting (set type), reading disassembly, compiler optimization effects
+**Plain:** Strange-looking results created by the translation tool itself. A decompiler turns machine code back into readable code, imperfectly.
+**Simple:** A machine translation that invents an odd word: the mistake is the translator's, not the author's.
+
+### variable type setting (set type)
+**Meaning:** Telling a decompiler the real type of a variable, argument or return value, such as a pointer to a particular structure. The output then shows field names instead of offset arithmetic, and the knowledge often spreads to related functions.
+**Usage:** "Set that argument to the packet struct and half the casts disappear."
+**Related:** class reconstruction, decompiler artifact, renaming and commenting workflow (marking up)
+**Plain:** Giving the analysis tool a hint about what kind of thing a value is, so it can show clearer results.
+**Simple:** Telling someone "those numbers are a date" turns 20, 3, 5 from noise into meaning.
+
+### auto-analysis (initial analysis)
+**Meaning:** The automatic first pass a disassembler runs on a loaded file: finding code and functions, following references, recognizing strings and known library code. Wait for it to finish, and check its results where code is unusual, packed or data is mixed in.
+**Usage:** "Let auto-analysis finish before you rename anything."
+**Related:** undefined data and make code (define code), signature generation (making FLIRT signatures), static analysis
+**Plain:** The first automatic sorting a tool does before a person starts studying a program.
+**Simple:** A scanner that pre-sorts a box of mail into piles. Most are right, and a few need a human look.
+
+### undefined data and make code (define code)
+**Meaning:** Bytes the disassembler has not interpreted, often reached only through indirect jumps or hidden by tricks. The analyst marks them as code or data at the right address. Starting at the wrong byte produces plausible but wrong instructions.
+**Usage:** "The handler table points into undefined bytes, press make code there."
+**Related:** auto-analysis (initial analysis), function pointer, function chunk (noncontiguous function)
+**Plain:** Parts of a program file the tool couldn't classify, where you tell it "these are instructions".
+**Simple:** Marking where a sentence starts in a run of letters: begin one letter late and you get nonsense words.
+
+### function chunk (noncontiguous function)
+**Meaning:** A piece of a function located apart from its main body, common after optimization splits rarely used paths. The disassembler has to attach the chunk to its owner, otherwise the graph and decompiled output are incomplete or show stray functions.
+**Usage:** "Append that block as a chunk of the parent, then the decompiler stops complaining."
+**Related:** outlined code (cold code splitting), undefined data and make code (define code), reachability analysis
+**Plain:** One task whose instructions are stored in several separate places.
+**Simple:** A magazine article that says "continued on page 48": you need both parts to read it.
+
+### noreturn function
+**Meaning:** A function that never returns to its caller, such as one that ends the process or throws. Compilers omit code after such calls. If the analysis doesn't know, it runs on into unrelated bytes, so mark these functions correctly.
+**Usage:** "Mark that error handler as noreturn and the caller's graph makes sense."
+**Related:** function chunk (noncontiguous function), decompiler artifact, runtime library (CRT functions)
+**Plain:** A task that ends the program or jumps away for good, so nothing after it in that spot ever happens.
+**Simple:** An emergency exit with no way back: whatever the leaflet prints after it is about something else.
+
+### reachability analysis
+**Meaning:** Determining which code can actually execute from a given starting point, or which inputs can lead to a given function. It helps skip dead code and judge whether a suspicious or flawed routine is ever called. Indirect calls leave gaps.
+**Usage:** "The weak function is there, but can any network input actually reach it?"
+**Related:** interprocedural analysis, attack surface mapping, function pointer
+**Plain:** Checking whether there is any route by which the program could get to a particular piece of code.
+**Simple:** Tracing a subway map to see whether any line from your station ever arrives at that stop.
+
+### interprocedural analysis
+**Meaning:** Following data and control across function boundaries, through arguments, return values and globals, instead of reading one function at a time. It shows where an input ends up or where a value came from, by hand or with tool support.
+**Usage:** "The length comes from three calls up, we need to follow it interprocedurally."
+**Related:** backward tracing (trace to source), reachability analysis, function pointer
+**Plain:** Tracking information as it is passed from one part of a program to another.
+**Simple:** Following a parcel through every hand-off, not just watching what one courier does with it.
+
+### data structure recognition (linked list, tree)
+**Meaning:** Identifying structures such as linked lists, trees, arrays or hash tables in compiled code from how pointers are followed and updated. A loop loading the next pointer from the current item suggests a list, and two child pointers with comparisons suggest a tree.
+**Usage:** "It keeps loading offset 8 until it hits null, that's a linked list walk."
+**Related:** class reconstruction, variable type setting (set type), loop in assembly
+**Plain:** Working out how a program organizes its information by watching how it moves through it.
+**Simple:** In a treasure hunt where each clue names the next spot, you soon realize the clues form a chain.
+
+### state machine recognition
+**Meaning:** Spotting a loop around a switch on a state variable, where each case does work and sets the next state. It appears in parsers, protocols, malware command handling and obfuscated code. Mapping the transitions explains behavior better than reading top to bottom.
+**Usage:** "Draw the states out, it's a parser going header, length, body and back."
+**Related:** coroutine and async reversing, custom TCP protocol, if-else in assembly
+**Plain:** Recognizing code that moves step by step between a few situations, deciding each time what comes next.
+**Simple:** A washing machine: fill, wash, rinse, spin. Know which step leads to which and the whole program is clear.
+
+### callback registration
+**Meaning:** A place where a program hands a function's address to a library or system to be called later, for events, threads, timers or notifications. The handler has no direct caller, so reversers find it by inspecting these registration calls.
+**Usage:** "Nothing calls that function directly, it's registered as a timer callback."
+**Related:** function pointer, event handler discovery, message loop and window procedure
+**Plain:** A program leaves a note saying "when this happens, run that code".
+**Simple:** Leaving your number at a shop: you never see who dials it until the parcel arrives.
+
+### message loop and window procedure
+**Meaning:** The core of a classic Windows GUI program: a loop fetches messages and a window procedure decides what each one does, usually through a large switch. Finding the procedure, via window class registration or dialog creation, leads to the program's actions.
+**Usage:** "Find RegisterClass, the window procedure address is in the structure."
+**Related:** window message, event handler discovery, callback registration
+**Plain:** The part of a Windows program that waits for clicks and key presses and decides how to react. GUI means a graphical interface.
+**Simple:** A receptionist who takes each visitor in turn and sends them to the right desk.
+
+### event handler discovery
+**Meaning:** Locating the code that runs for a given user action, such as a button click, through resources, framework metadata, message IDs or breakpoints on related calls. It is a direct route to the feature you care about.
+**Usage:** "Break on the dialog command message, click Register and see where it goes."
+**Related:** message loop and window procedure, callback registration, top-down and bottom-up analysis
+**Plain:** Finding the piece of program that wakes up when you press a particular button.
+**Simple:** Flipping a light switch to find out which fuse and wire belong to it.
+
+### COM interface pointer
+**Meaning:** A pointer to a Windows COM object that is used only through a table of function addresses. Calls show up as offsets into that table, so reversers identify the interface from its GUID and apply the matching type to get method names.
+**Usage:** "Apply the interface type and that call at offset 0x18 turns into a named method."
+**Related:** GUID lookup, virtual call (indirect call through vtable), variable type setting (set type)
+**Plain:** A handle to a Windows building block whose abilities are reached through a numbered list. COM stands for Component Object Model.
+**Simple:** A remote with unlabeled buttons: once you know the model, you know what button 3 does.
+
+### GUID lookup
+**Meaning:** Taking a 16-byte identifier found in a binary and searching the registry, headers or online references to learn which COM class, interface or device it names. It often turns an opaque call sequence into a recognizable Windows feature.
+**Usage:** "Look up that GUID, it's the task scheduler interface, so it's creating a task."
+**Related:** COM interface pointer, Windows registry, constant lookup (magic constants)
+**Plain:** Looking up a long unique number to find out which Windows component it stands for. GUID means globally unique identifier.
+**Simple:** Typing a barcode into a search to learn which product it belongs to.
+
+### Visual Basic 6 reversing
+**Meaning:** Analyzing programs built with Visual Basic 6, which rely on its own runtime library and are compiled either to native code or to P-code. Specialized decompilers recover forms and event handlers. It mostly comes up with old business software and some malware.
+**Usage:** "It's a P-code VB6 binary, a normal disassembler won't help much there."
+**Related:** legacy binary without source, event handler discovery, Common Intermediate Language (IL, MSIL)
+**Plain:** Taking apart old Windows programs made with an early, very popular Microsoft programming tool.
+**Simple:** An old appliance with its own kind of screws: you need the matching screwdriver.
+
+### .NET metadata tokens
+**Meaning:** 32-bit numbers used inside .NET code to refer to types, methods, fields and strings, where the top byte names the table and the rest the entry. Decompilers resolve them, and tools or hooks can use them when names are obfuscated.
+**Usage:** "The names are scrambled, so note the method token and set the breakpoint by that."
+**Related:** Common Intermediate Language (IL, MSIL), .NET runtime (CLR), version-dependent offset
+**Plain:** Reference numbers inside .NET programs that point to the entry describing each part.
+**Simple:** "Table 6, row 12" finds one method, even if its name has been scribbled over.
+
+### Common Intermediate Language (IL, MSIL)
+**Meaning:** The stack-based bytecode that .NET languages compile into. Together with metadata it decompiles back to readable C# quite faithfully. Reversers read or edit IL directly when the decompiler fails or a precise patch is needed.
+**Usage:** "The C# view looks wrong, switch to IL and check what the method really does."
+**Related:** .NET runtime (CLR), .NET metadata tokens, Assembly-CSharp.dll
+**Plain:** A halfway form of a .NET program, between the programmer's text and the processor's instructions, which is easy to turn back into readable code.
+**Simple:** A recipe in neat shorthand: not the original prose, but far easier to reconstruct than a baked cake.
+
+### Android app reversing (APK reversing)
+**Meaning:** Analyzing an Android app by unpacking its APK: reading the manifest and resources, decompiling DEX code to Java-like form and examining native libraries in a disassembler. Runtime tools then confirm behavior on a test device or emulator.
+**Usage:** "The Java side just calls into a native library, so that's where we need to look."
+**Related:** jadx, smali, Android Runtime (ART)
+**Plain:** Taking an Android app package apart to understand what it does. APK is the file an app is installed from.
+**Simple:** Unpacking a flat-pack box to see the parts list, the instructions and the one sealed motor inside.
+
+### smali
+**Meaning:** A human-readable assembly form of Android's DEX bytecode, produced by tools such as apktool. Because it can be reassembled, analysts edit smali to patch an app, for example to add logging, which is more reliable than recompiling decompiled Java.
+**Usage:** "Add a log call in the smali, rebuild, sign and watch the output."
+**Related:** jadx, apk resigning (zipalign, apksigner), Android Runtime (ART)
+**Plain:** A readable, very low-level version of an Android app's code that can be changed and put back.
+**Simple:** Editing a piece of music note by note, not by humming it again from memory.
+
+### jadx
+**Meaning:** An open source decompiler that turns Android DEX and APK files into readable Java, with a graphical viewer for search, cross references and renaming. Output is not always complete or recompilable, so failed methods need a look at the smali.
+**Usage:** "Open the APK in jadx and search for the base URL."
+**Related:** smali, Android app reversing (APK reversing), ProGuard and R8 naming
+**Plain:** A free tool that shows the code of an Android app in a form people can read.
+**Simple:** A translator that turns the app back into something close to what the programmer typed, with a few garbled sentences.
+
+### ProGuard and R8 naming
+**Meaning:** The shrinking tools of Android builds rename classes, methods and fields to short meaningless names such as a, b and c. Analysts rebuild meaning from strings, Android framework calls and structure, and rename as they go. The developer's mapping file reverses it.
+**Usage:** "Everything is called a.b.c, start from the strings and the system API calls."
+**Related:** jadx, renaming and commenting workflow (marking up), symbol porting (symbol transfer)
+**Plain:** Release versions of apps often replace descriptive names with single letters, which makes the code harder to follow.
+**Simple:** A play where every character is renamed A, B, C: you work out who's who from what they say and do.
+
+### iOS app reversing
+**Meaning:** Analyzing iPhone and iPad apps, which are Mach-O binaries in an app bundle. Store copies are encrypted and must be obtained decrypted from a test device you control. Class names, selectors and entitlements then give a strong starting map.
+**Usage:** "Dump the class list first, the selectors will show where the login logic is."
+**Related:** Objective-C selectors, Swift name demangling, rooting and jailbreaking
+**Plain:** Studying how an iPhone app works from the installed app itself.
+**Simple:** A sealed parcel that opens only on the right device. Once open, the parts inside often still carry labels.
+
+### Objective-C selectors
+**Meaning:** The names of Objective-C messages, such as setObject:forKey:, which must stay in the binary because calls are resolved while running. They describe intent directly, so reversers search them and follow the references to methods and callers.
+**Usage:** "Search the selectors for verify, there's a verifyReceipt method right there."
+**Related:** method swizzling, iOS app reversing, macOS app reversing
+**Plain:** Readable names of actions that stay inside many Apple programs and help a lot in understanding them.
+**Simple:** Buttons on a machine that must keep their labels because the machine itself reads them to work.
+
+### Swift name demangling
+**Meaning:** Decoding the compact symbol names the Swift compiler produces, which pack module, type, function and signature into one string, back into readable form. The swift demangle tool and most disassemblers do it, recovering a surprising amount of structure.
+**Usage:** "Run the symbols through swift demangle before you try to read them."
+**Related:** iOS app reversing, macOS app reversing, symbol porting (symbol transfer)
+**Plain:** Turning the scrambled-looking names inside Swift programs back into ones people can read. Swift is Apple's programming language.
+**Simple:** A luggage tag code like a long string of letters, expanded into owner, destination and contents.
+
+### macOS app reversing
+**Meaning:** Examining Mac applications: the app bundle, property lists, code signature and entitlements, and Mach-O binaries that may contain both Intel and Apple silicon code. Helpers and XPC services often hold the interesting logic, and changed files must be re-signed.
+**Usage:** "It's a universal binary, make sure you load the arm64 slice."
+**Related:** launchd and XPC, ad hoc codesign (codesign -s -), Objective-C selectors
+**Plain:** Studying how a Mac program is put together and what it does.
+**Simple:** A Mac app is a folder dressed up as one icon: open it and look through the compartments.
+
+### Linux binary reversing
+**Meaning:** Analyzing ELF programs and libraries with tools such as readelf, objdump, strace, ltrace, gdb and a decompiler. Sections, dynamic symbols and library calls give early clues, even when the binary is stripped of its own function names.
+**Usage:** "Check file and readelf first, it's stripped and statically linked."
+**Related:** libc, system call, proc filesystem (/proc/self/maps)
+**Plain:** Working out what a Linux program does without its original code. ELF is the usual Linux program file format.
+**Simple:** Checking a device's type plate, then listening to it run, before unscrewing the case.
+
+### Nim and Zig binaries
+**Meaning:** Native programs from two newer compiled languages that often confuse analysts: runtime code, string and slice layouts and naming differ from typical C. Building small test programs with the same compiler helps recognize library code. Some malware authors use these languages.
+**Usage:** "Those strings aren't null terminated, this looks like a Zig binary with slices."
+**Related:** statically linked library code, ground truth, signature generation (making FLIRT signatures)
+**Plain:** Programs written in less common languages, whose insides look unfamiliar to tools and people used to older ones.
+**Simple:** A familiar kind of furniture built with unusual joints: same purpose, but you must learn how it fits together.
+
+### AutoIt and script wrappers (script-to-exe)
+**Meaning:** Executables that are mainly an interpreter with an embedded script, as made by AutoIt or script-to-exe converters. Reading the machine code is wasted effort. Extracting the script, sometimes after decompression or decryption, shows the real behavior.
+**Usage:** "It's a compiled AutoIt script, extract it instead of reversing the interpreter."
+**Related:** Nuitka (compiled Python), triage, downloader script
+**Plain:** A program file that is really a short list of commands packed together with the player that runs them.
+**Simple:** A music box with a paper roll inside: don't study the gears, pull out the roll to read the tune.
+
+### Nuitka (compiled Python)
+**Meaning:** A compiler that translates Python into C and then native code. Unlike packers that carry bytecode, it leaves no simple way back to the source, so analysts work with native disassembly, Python API calls, constants and runtime hooks.
+**Usage:** "This isn't a bytecode bundle, it was built with Nuitka, so decompilers for pyc won't help."
+**Related:** AutoIt and script wrappers (script-to-exe), import analysis, dynamic analysis
+**Plain:** A tool that turns Python programs into regular machine programs, which are much harder to read back.
+**Simple:** A script that was performed and only recorded as stage movements: you infer the lines from what happens.
+
+### minified code
+**Meaning:** JavaScript compressed for delivery, with whitespace removed and names shortened. Reversers format it, then recover meaning from strings, property names, API calls and breakpoints in browser developer tools. Source maps, if published, restore it much more fully.
+**Usage:** "Pretty-print it and set a breakpoint on the fetch call."
+**Related:** source map leak, API endpoint discovery, dynamic analysis
+**Plain:** Website code squeezed to be small, which also makes it hard to read.
+**Simple:** A paragraph with no spaces and every name cut to one letter: readable with patience, once you add the spaces back.
+
+### source map leak
+**Meaning:** A source map published with production code, often by mistake, that links minified JavaScript to the original files and names, sometimes including their contents. It makes analysis easy and may expose internal logic, so builds should keep such maps private.
+**Usage:** "The .map file is public, you can see our whole frontend in the browser."
+**Related:** minified code, debug versus release build, attack surface mapping
+**Plain:** A helper file that was meant for developers and accidentally lets anyone see the readable version of a website's code.
+**Simple:** Shipping a puzzle with the solution picture tucked into the box.
+
+### Excel macro analysis (VBA, olevba)
+**Meaning:** Reading the macro code inside Office files without opening them in Office. olevba, part of oletools, extracts VBA source and flags auto-run triggers and suspicious calls. Analysts then decode obfuscated strings to find what would be downloaded or run.
+**Usage:** "Run olevba on the spreadsheet, it'll flag anything that runs on open."
+**Related:** malicious document (maldoc), downloader script, PowerShell deobfuscation
+**Plain:** Safely inspecting the small programs hidden in spreadsheets. VBA is the language those Office programs are written in.
+**Simple:** Reading the instructions inside a suspicious gadget's manual without ever pressing its start button.
+
+### PowerShell deobfuscation
+**Meaning:** Peeling away layers such as Base64, compression, string splicing and character codes to reveal what a PowerShell script really does. Let the script decode itself only in an isolated lab, replacing execution commands with printing, or use script block logs.
+**Usage:** "Decode the encoded command argument, it's just a download and run."
+**Related:** Base64 identification, downloader script, living off the land
+**Plain:** Unscrambling a deliberately confusing Windows command script so you can see its purpose.
+**Simple:** Untangling a note written backwards and in pieces until it reads as one plain instruction.
+
+### shader reversing
+**Meaning:** Reading compiled graphics programs, as bytecode such as DXBC, DXIL or SPIR-V, back into logic. Frame capture tools show their inputs and outputs, which helps name values. It is used to fix rendering, port effects and understand a game's look.
+**Usage:** "Grab the water shader in a frame capture and disassemble it."
+**Related:** model and texture ripping, widescreen and frame rate patch, reading disassembly
+**Plain:** Working out how a game draws its effects by studying the small programs that run on the graphics chip.
+**Simple:** Studying a stage light's color filters and timing to learn how the sunset effect was made.
+
+### format string as clue
+**Meaning:** A printf-style text such as "user %s id %d" tells a reverser how many arguments a call takes, their types and often what they mean. It is a quick source of variable and function names.
+**Usage:** "The format string says retry %d of %d, so those two registers are the counter and the limit."
+**Related:** debug strings (log messages), variable type setting (set type), renaming and commenting workflow (marking up)
+**Plain:** A message template with blanks, which reveals what kind of information goes into each blank.
+**Simple:** "Dear ___, you owe ___ dollars" tells you the first blank is a name and the second a number.
+
+### error code as clue
+**Meaning:** A distinctive number a program returns or logs that can be matched to system headers, library documentation or protocol references. Identifying it names the failing check and often the library involved.
+**Usage:** "Search that constant, it turns out to be a certificate error from the TLS library."
+**Related:** NTSTATUS and HRESULT, GetLastError, constant lookup (magic constants)
+**Plain:** A failure number that, once looked up, tells you what a piece of a program was trying to do.
+**Simple:** A fault code on a washing machine: look it up and you know it was checking the water drain.
+
+### code similarity
+**Meaning:** A measure of how alike functions or files are, using byte hashes, instruction features, call graphs or learned models. It helps find reused code, match functions across versions and group samples, though compiler settings can hide real relationships.
+**Usage:** "Similarity search found this function in last year's sample, already named."
+**Related:** patch diffing, symbol porting (symbol transfer), code reuse in malware
+**Plain:** A way of checking how much two programs or parts of them resemble each other.
+**Simple:** Comparing two essays for shared passages, even when a few words were swapped.
+
+### symbol porting (symbol transfer)
+**Meaning:** Carrying function names, types and comments from an analyzed binary to another version or related file by matching functions. Diffing tools do most of it, and low-confidence matches need manual review before you trust the names.
+**Usage:** "Port the names from last release, then we only have to look at what's new."
+**Related:** patch diffing, code similarity, signature generation (making FLIRT signatures)
+**Plain:** Copying the labels you already worked out onto a newer copy of the program.
+**Simple:** Moving your sticky notes from the old edition of a textbook to the matching paragraphs of the new one.
+
+### signature generation (making FLIRT signatures)
+**Meaning:** Creating byte patterns from known libraries so a disassembler can recognize and name their functions in other binaries. IDA's FLIRT tools build them from static libraries or objects. The compiler and settings need to be close to the target's.
+**Usage:** "Make signatures from that SDK's .lib and apply them, it'll name hundreds of functions."
+**Related:** statically linked library code, libc, symbol porting (symbol transfer)
+**Plain:** Building a catalog of fingerprints for common code so a tool can recognize it automatically next time.
+**Simple:** Photographing every part in a standard kit, so you can spot those parts inside any new machine.
+
+### backward tracing (trace to source)
+**Meaning:** Starting at a value of interest, such as a key or a bad length, and following it back to where it was written or computed. Cross references, memory write breakpoints and recorded execution traces are the main tools.
+**Usage:** "Put a hardware write breakpoint on that field and see who fills it."
+**Related:** interprocedural analysis, dynamic analysis, top-down and bottom-up analysis
+**Plain:** Following a piece of information back to find out where it came from.
+**Simple:** Finding a puddle and following the drips back to the leaking pipe.
+
+### algorithm reimplementation
+**Meaning:** Rewriting recovered logic, such as a checksum or decryption routine, in a language like Python and comparing its output with the original on the same inputs. Matching results show the analysis is right and give a usable tool.
+**Usage:** "My script matches the program's output on all twenty test inputs, the analysis holds."
+**Related:** ground truth, emulating a single function, custom encryption
+**Plain:** Writing your own version of a method you found inside a program, to check you understood it.
+**Simple:** Cooking the dish from your guessed recipe and tasting it next to the original.
+
+### emulating a single function
+**Meaning:** Running one routine from a binary in a CPU emulator, such as Unicorn, with memory, registers and arguments you set up yourself. It decodes strings or computes values without running the whole program, though external calls must be stubbed.
+**Usage:** "Emulate the string decryptor over every call site and dump the results."
+**Related:** dynamic analysis, shellcode analysis, algorithm reimplementation
+**Plain:** Running just one small piece of a program in a pretend processor to see what it produces.
+**Simple:** Taking one gadget out of a machine and powering it on the workbench to see what it does alone.
+
+### C++ exceptions in disassembly
+**Meaning:** Error handling compiled into tables and landing pads that the runtime uses while unwinding the stack, so the catch code has no visible jump leading to it. Decompilers often omit it, and reversers consult the unwind tables to find it.
+**Usage:** "The catch block isn't in the pseudocode, check the exception tables for the landing pad."
+**Related:** decompiler artifact, reading disassembly, function chunk (noncontiguous function)
+**Plain:** The code that handles errors is reached through hidden lookup lists, so it can seem to be missing.
+**Simple:** A fire exit that no ordinary corridor leads to: it is listed only on the emergency plan.
+
+### coroutine and async reversing
+**Meaning:** Compilers turn async functions and coroutines into state machines with a saved state object and a resume function. In a binary, one logical flow looks split across a switch and callbacks, so reversers reconstruct the state structure and follow the states in order.
+**Usage:** "Each await is a new state, label the cases and the flow reads normally again."
+**Related:** state machine recognition, callback registration, class reconstruction
+**Plain:** Code that pauses and resumes is rearranged by the compiler, so you have to piece the original order back together.
+**Simple:** A story told in installments with a bookmark: collect the chapters and put them in order.

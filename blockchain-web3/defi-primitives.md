@@ -445,3 +445,157 @@
 **Related:** CEX, stablecoin, USDC and USDT
 **Plain:** The entrance and exit between normal bank money and digital coins.
 **Simple:** The exchange desk at a fairground where cash becomes ride tokens, and leftover tokens become cash.
+
+### borrow APY and supply APY
+**Meaning:** The yearly rates, including compounding, that borrowers pay and lenders earn in a lending protocol. Supply APY is usually lower because interest is spread over all deposits, including unused ones, and the protocol keeps a share.
+**Usage:** "Borrow APY jumped to double digits overnight because utilization spiked."
+**Related:** interest rate model (kinked rate curve), utilization rate, reserve factor, APR
+**Plain:** What you pay per year to borrow crypto and what you earn per year for lending it. APY means annual percentage yield.
+**Simple:** A lender earns less than a borrower pays, just like a bank keeps the difference between its loan and savings rates.
+
+### interest rate model (kinked rate curve)
+**Meaning:** The formula in a lending pool that sets borrow rates from utilization. Rates climb gently up to a target level, then steeply beyond it, to attract repayments and new deposits before liquidity runs out.
+**Usage:** "We're past the kink, every extra borrow pushes the rate up fast."
+**Related:** borrow APY and supply APY, utilization rate, lending pool, loan-to-value (LTV)
+**Plain:** A rule that makes borrowing more expensive as less money is left in the pool, sharply so near empty.
+**Simple:** Parking that costs little while spaces are free and jumps in price when the lot is nearly full.
+
+### price feed (oracle price feed)
+**Meaning:** A contract that publishes an asset's current price on chain, updated by an oracle network when the price moves enough or a time interval passes. Protocols use it to value collateral and should check for stale values.
+**Usage:** "The liquidation logic reverts if the price feed hasn't updated within the heartbeat."
+**Related:** oracle, price manipulation, TWAP, heartbeat
+**Plain:** A trusted source inside the blockchain that tells programs what something currently costs.
+**Simple:** A station board showing prices: everyone reads it, and you check the time stamp to see it isn't old.
+
+### peg (soft peg, hard peg)
+**Meaning:** The target price a token tries to hold, such as one US dollar. A hard peg is backed by a direct exchange at that rate, while a soft peg relies on incentives and markets and may drift within a range.
+**Usage:** "The stablecoin slipped below its peg on the DEX, check whether redemptions are still open."
+**Related:** stablecoin, depeg, redemption (stablecoin redemption), arbitrage
+**Plain:** The fixed value a digital coin tries to stay at, like always being worth one dollar.
+**Simple:** A gift card promised at full value: if the shop swaps it for cash, it holds, otherwise people may pay less.
+
+### redemption (stablecoin redemption)
+**Meaning:** Returning stablecoins to the issuer or protocol in exchange for the backing asset, such as dollars or crypto collateral, after which the tokens are destroyed. Open redemption lets arbitrage keep the price near the peg.
+**Usage:** "Only verified partners can redeem directly, everyone else sells on the market."
+**Related:** peg (soft peg, hard peg), stablecoin, burn, arbitrage
+**Plain:** Trading your digital dollar back for what stands behind it.
+**Simple:** Returning a casino chip at the counter for real money, after which the chip goes back in the drawer.
+
+### seigniorage
+**Meaning:** The profit from creating money that is worth more than it costs to issue. In some algorithmic stablecoin designs, newly minted coins or the value from expanding supply goes to holders of a second token, which has failed badly when demand fell.
+**Usage:** "That design pays the seigniorage to the share token, which only works while demand keeps growing."
+**Related:** algorithmic stablecoin, peg (soft peg, hard peg), mint, depeg
+**Plain:** The gain made by whoever creates new money.
+**Simple:** Printing a note costs pennies but it's spent as its full value, and the printer keeps the difference.
+
+### liquidity depth (market depth)
+**Meaning:** How large a trade a market can absorb before the price moves much. It depends on the order book or on how much liquidity sits near the current price in a pool.
+**Usage:** "The pool has big total value but thin depth at this price, so split the order."
+**Related:** slippage, price impact, order book, concentrated liquidity
+**Plain:** How much you can buy or sell without shifting the price a lot.
+**Simple:** Pouring a bucket into a lake barely changes the level, but into a glass it overflows.
+
+### swap fee (pool fee tier)
+**Meaning:** The share of each trade a pool charges, paid mostly to liquidity providers. Many DEXs offer several fee tiers, with low ones for stable pairs and higher ones for volatile or rarely traded pairs.
+**Usage:** "Route the stablecoin trade through the lowest fee tier, unless its depth is too thin."
+**Related:** liquidity provider, automated market maker (AMM), slippage, price range (in-range and out-of-range liquidity)
+**Plain:** A small cut taken from every exchange of coins, given to those who supplied the money.
+**Simple:** A currency booth charges a small percentage for each exchange, and more for unusual currencies.
+
+### price range (in-range and out-of-range liquidity)
+**Meaning:** The price interval a concentrated liquidity position covers. While the market price is inside it, the position trades and earns fees. Outside it, it earns nothing and holds only one of the two tokens.
+**Usage:** "ETH ran past our upper tick, the position is out of range and earning zero."
+**Related:** concentrated liquidity, tick, impermanent loss, swap fee (pool fee tier)
+**Plain:** You choose the prices at which your money is put to work. Beyond them it sits idle.
+**Simple:** An ice cream cart that only sells while parked in one park: when the crowd moves elsewhere, it earns nothing.
+
+### weighted pool (Balancer pool)
+**Meaning:** An AMM pool holding two or more tokens at chosen weights, such as 80 to 20, instead of equal values. A weighted product formula keeps the weights, and heavier weighting of one token reduces its impermanent loss.
+**Usage:** "We seeded an 80/20 weighted pool so the treasury keeps most of its exposure to the token."
+**Related:** automated market maker (AMM), constant product formula, impermanent loss, liquidity pool
+**Plain:** A shared pot of coins for trading where each coin has its own set share, not necessarily half and half.
+**Simple:** A fruit bowl that must stay mostly apples by value: when apples get pricier, some are swapped for the other fruit.
+
+### swap router (router contract)
+**Meaning:** A helper contract that takes a trade, sends it through one or more pools, possibly splitting it, and reverts if the output falls below the minimum the user set. Users approve it to move their tokens.
+**Usage:** "Approve the router for the exact amount and pass a sensible minimum output."
+**Related:** swap, slippage tolerance, token approval, DEX aggregator
+**Plain:** A program that finds a way to trade one coin for another, even through several steps.
+**Simple:** A travel planner that books two connecting flights when no direct one exists, and cancels if the price exceeds your limit.
+
+### auto-compounding
+**Meaning:** A vault feature that regularly harvests earned rewards, sells them for the underlying asset and deposits them back, so later yield is earned on a larger balance. Gas costs and fees reduce the benefit.
+**Usage:** "The vault auto-compounds, so you don't have to claim and restake the rewards by hand."
+**Related:** yield farming, vault share price, harvest, APY
+**Plain:** Your earnings are automatically put back in, so they start earning too.
+**Simple:** A snowball rolling downhill picks up snow, and the bigger it gets the more it picks up.
+
+### vault share price
+**Meaning:** The amount of underlying assets each vault share is worth, roughly total assets divided by total shares. It rises as yield accrues and falls if the strategy loses money. ERC-4626 standardizes the conversion.
+**Usage:** "Your share count didn't change, the share price did."
+**Related:** ERC-4626, auto-compounding, vault, inflation attack
+**Plain:** What one slice of a shared investment pot is currently worth.
+**Simple:** A pizza cut into eight slices: if the pizza grows, each slice gets bigger while you still hold two.
+
+### protocol revenue (fees and real yield)
+**Meaning:** Income a protocol earns from users paying for its service, and the part passed to token holders. Yield paid from such income is often called real yield, in contrast to rewards from newly minted tokens.
+**Usage:** "Most of that APY is token emissions, the real yield from fees is much smaller."
+**Related:** emissions, swap fee (pool fee tier), tokenomics, APY
+**Plain:** Money a crypto service actually earns from customers, not just new tokens it prints.
+**Simple:** A lemonade stand paying you from sales is different from paying you in coupons it printed itself.
+
+### vote-escrowed token (ve token, veCRV)
+**Meaning:** Voting power obtained by locking a protocol's token for a chosen time, with longer locks giving more weight that fades as unlock nears. Holders often direct rewards and share fees. Curve's veCRV is the best-known example.
+**Usage:** "Lock for the maximum time if you want the biggest boost, but you can't get it back early."
+**Related:** gauge (liquidity gauge), governance token, emissions, boost
+**Plain:** You lock your coins away for a while and get voting rights in return, more for a longer lock.
+**Simple:** A gym that gives members who sign up for longer a bigger say in the class schedule.
+
+### gauge (liquidity gauge)
+**Meaning:** A contract that tracks liquidity providers' deposited pool tokens and pays them token emissions. Governance voters decide how much of the emissions each gauge receives, which steers liquidity toward chosen pools.
+**Usage:** "We lobbied for gauge votes so our pool gets more emissions next week."
+**Related:** vote-escrowed token (ve token, veCRV), emissions, liquidity pool, bribe
+**Plain:** A meter that decides how much reward goes to each pool, based on votes.
+**Simple:** Garden taps fed by one tank: members vote on how far each tap is opened.
+
+### isolated lending market (Morpho market)
+**Meaning:** A lending market with its own collateral asset, loan asset, oracle and limits, so bad debt stays inside it. Morpho builds permissionless markets of this kind, and curated vaults can spread deposits across them.
+**Usage:** "List the long-tail token in an isolated market, a crash there won't touch our main pool."
+**Related:** lending pool, bad debt, loan-to-value (LTV), price feed (oracle price feed)
+**Plain:** Lending is split into separate compartments so trouble in one doesn't spread to the others.
+**Simple:** Watertight rooms in a ship: a leak floods one and the rest stay dry.
+
+### credit delegation (undercollateralized credit)
+**Meaning:** A depositor lets another address borrow against the depositor's collateral, often trusting an off-chain agreement for repayment. The borrower may post nothing, so the depositor carries the risk.
+**Usage:** "The fund borrows through credit delegation, but the legal agreement is what protects the lender."
+**Related:** lending pool, counterparty risk, loan-to-value (LTV)
+**Plain:** Letting someone borrow using your savings as the guarantee.
+**Simple:** Co-signing a friend's loan: they get the money, and you pay if they don't.
+
+### insurance fund (safety module)
+**Meaning:** A reserve that absorbs losses such as bad debt before users are hit. It is filled from fees or by stakers who earn rewards and accept that their stake can be partly taken in a shortfall.
+**Usage:** "The safety module pays for the shortfall first, so stakers take the hit."
+**Related:** bad debt, slashing, staking, liquidation
+**Plain:** Money set aside to cover unexpected losses in a crypto service.
+**Simple:** A shared rainy day jar: members get a little reward for keeping money in it and lose some when it rains.
+
+### protocol-owned liquidity (POL)
+**Meaning:** Trading liquidity that a protocol holds in its own treasury instead of renting it from outside providers with token rewards. It stays when rewards end and earns the fees, but the treasury carries the price risk.
+**Usage:** "We're building POL with bond sales so the pool doesn't drain when incentives stop."
+**Related:** liquidity pool, treasury, emissions, impermanent loss
+**Plain:** A project owns the money that lets people trade its token, instead of borrowing it from others.
+**Simple:** A café buying its own chairs rather than renting them every month.
+
+### Dutch auction (liquidation auction)
+**Meaning:** An auction where the price of seized collateral starts high and drops over time until someone accepts it. Lending protocols use it to sell collateral with less reliance on bidding wars or a fixed discount.
+**Usage:** "The keeper waits until the Dutch auction price beats the market price, then takes it."
+**Related:** liquidation, keeper, MEV
+**Plain:** The price keeps falling until somebody says yes.
+**Simple:** A flower stall that lowers the price every minute as closing time approaches, until someone buys.
+
+### vampire attack (DeFi)
+**Meaning:** A competing protocol draws liquidity and users from an established one by offering extra token rewards to move funds over, often targeting holders of the rival's pool tokens.
+**Usage:** "A fork is offering extra rewards for our LP tokens, that's a vampire attack on our liquidity."
+**Related:** yield farming, liquidity provider, fork, emissions
+**Plain:** A new service lures away another's money by paying people to switch.
+**Simple:** A new shop offers free coffee to anyone who brings in the loyalty card of the shop next door.

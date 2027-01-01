@@ -650,3 +650,248 @@
 **Related:** embedding model, index versioning, cutover, embedding pipeline
 **Plain:** If you change how the AI measures meaning, everything has to be measured again.
 **Simple:** If half the map is in miles and half in kilometres, distances make no sense.
+
+### exact nearest neighbor search (flat index, brute-force search)
+**Meaning:** Comparing the query vector with every stored vector and returning the truly closest ones. A flat index needs no tuning and has perfect recall for its distance measure, but its cost grows with the collection size.
+**Usage:** "For five thousand chunks a flat index is plenty, no need for HNSW."
+**Related:** approximate nearest neighbor, vector database, cosine similarity, recall
+**Plain:** The computer checks every item one by one to find the most similar ones. It never misses, but gets slow with huge collections.
+**Simple:** Finding the closest shoe size by trying every pair in the shop.
+
+### relevance score
+**Meaning:** A number a retriever or reranker assigns to each result to order it by how well it fits the query. Its scale depends on the method, so scores from keyword search, vector similarity and rerankers can't be compared directly.
+**Usage:** "The top hit has a high relevance score but answers a different question, try a reranker."
+**Related:** reranking, similarity threshold, BM25, cosine similarity
+**Plain:** It is the search system's rating of how well each result matches what you asked.
+**Simple:** Judges ranking entries: the points order them, but one contest's points mean nothing in another.
+
+### similarity threshold
+**Meaning:** A minimum score a retrieved passage must reach to be used. It keeps weak matches out of the prompt and lets the system admit it found nothing, but the right value depends on the embedding model and must be tested on real queries.
+**Usage:** "Raise the similarity threshold, we're stuffing unrelated pages into the prompt."
+**Related:** relevance score, no-answer handling, top-k, context precision
+**Plain:** It is a cut-off: results that don't match well enough are thrown away instead of being shown to the AI.
+**Simple:** A height bar at a ride. Below the line you don't get in, even if the queue is empty.
+
+### inverted index
+**Meaning:** A lookup that maps each term to the documents containing it, the basis of keyword search such as BM25. In RAG it catches exact names, codes and rare words that embedding search can miss.
+**Usage:** "Add keyword search on an inverted index so part numbers actually match."
+**Related:** BM25, hybrid search, tokenization, full-text search
+**Plain:** It is a list that says for every word which documents contain it, so searching is fast.
+**Simple:** The index at the back of a book: look up a word and get the page numbers.
+
+### parsing PDFs (PDF extraction)
+**Meaning:** Getting clean text, reading order and tables out of PDF files so they can be indexed. PDFs describe page layout more than structure, so columns, headers and scans need special handling or OCR.
+**Usage:** "The answers are garbled because PDF extraction mixed the two columns."
+**Related:** OCR, table extraction, Docling, text splitter
+**Plain:** A PDF (Portable Document Format) file mainly records where things sit on a page. Getting the text back in the right order takes work.
+**Simple:** Copying text from a two-column newspaper and getting the lines of both columns jumbled together.
+
+### table extraction (table chunking)
+**Meaning:** Recovering tables from documents and splitting them so rows keep their meaning, for example by repeating column headers in every chunk and including the caption. A value without its header is useless to a retriever and a model.
+**Usage:** "Repeat the header row in each table chunk, otherwise the model guesses what the numbers mean."
+**Related:** parsing PDFs, chunking, markdown conversion, metadata
+**Plain:** Tables need care when documents are cut up, so each number stays connected to the label that explains it.
+**Simple:** A slip saying 42 tells you nothing. A slip saying apples, price in cents, 42 does.
+
+### markdown conversion (HTML to Markdown)
+**Meaning:** Turning web pages or documents into Markdown, which keeps headings, lists, links and tables with little markup noise. It saves tokens and gives splitters clear boundaries.
+**Usage:** "Convert the help pages to Markdown before chunking, the raw HTML is mostly tags."
+**Related:** boilerplate removal, text splitter, token, parsing PDFs
+**Plain:** Messy web page code is turned into simple text with a few marks for headings and lists, which AI models read easily.
+**Simple:** Rewriting a cluttered flyer as a clean page with a title and bullet points.
+
+### Docling and Unstructured
+**Meaning:** Open source tools that convert files such as PDFs, Office documents and HTML into structured elements like titles, paragraphs and tables for indexing. Quality varies by document type, so test them on your own files.
+**Usage:** "Run the contracts through Docling and compare the tables with what Unstructured returns."
+**Related:** parsing PDFs, table extraction, OCR, markdown conversion
+**Plain:** These are free tools that read many kinds of documents and sort their content into headings, text and tables.
+**Simple:** A sorter who opens mixed mail and files letters, forms and charts into neat, labeled piles.
+
+### Tesseract
+**Meaning:** An open source OCR (optical character recognition) engine that reads text from images in many languages. In document pipelines it handles scanned pages, and accuracy drops with poor scans, unusual layouts and handwriting.
+**Usage:** "That PDF is just scans, send the pages through Tesseract first."
+**Related:** OCR, parsing PDFs, image preprocessing, vision language model
+**Plain:** Tesseract looks at a picture of text, such as a scanned letter, and turns it into text you can search and copy.
+**Simple:** Someone retyping a photographed page for you, who makes more mistakes when the photo is blurry.
+
+### boilerplate removal
+**Meaning:** Stripping repeated page furniture such as navigation, footers, cookie banners and legal notes before indexing. Otherwise near-identical text fills many chunks and crowds out real content in search results.
+**Usage:** "Every hit is our cookie notice, we need boilerplate removal in the crawler."
+**Related:** markdown conversion, near-duplicate documents, data cleaning, chunking
+**Plain:** The parts that repeat on every page, such as menus, are thrown away so that search only sees the real content.
+**Simple:** Tearing the ads out of magazines before filing the articles.
+
+### near-duplicate documents
+**Meaning:** Documents that are almost the same, such as old versions or copies with small edits. In retrieval they fill the top results with repeated information, so pipelines detect them with hashing or similarity and keep the current one.
+**Usage:** "All five retrieved chunks are the same policy in different versions, dedupe before indexing."
+**Related:** deduplication, MinHash, metadata filtering, maximal marginal relevance
+**Plain:** Several nearly identical copies of a document take up the places where different useful information should appear.
+**Simple:** Asking for five opinions and getting the same person's answer five times with slightly different wording.
+
+### namespace (vector collection, tenant filter)
+**Meaning:** A way to separate vectors inside a vector store, called a namespace, collection or partition depending on the product, or done with a tenant field filter. It keeps projects or customers apart and narrows each search.
+**Usage:** "Give every customer their own namespace so one tenant's documents never show up for another."
+**Related:** vector database, metadata filtering, multi-tenancy, access-aware retrieval
+**Plain:** The search storage is split into separate areas, so one group's documents are not mixed with another's.
+**Simple:** Lockers in a changing room: same building, but you only open your own.
+
+### access-aware retrieval (permission filtering)
+**Meaning:** Retrieval that returns only content the asking user is allowed to read, by filtering on document permissions at search time before anything reaches the model. Permissions must stay synced with the source system, and prompt instructions are no substitute.
+**Usage:** "The bot quoted a salary file, so the permission filter has to run in the retriever."
+**Related:** access control, metadata filtering, enterprise search, RAG
+**Plain:** The AI only gets to see documents that the person asking is allowed to see.
+**Simple:** A records clerk checks your badge before fetching a file, rather than fetching it and asking you not to look.
+
+### efSearch and M (HNSW parameters)
+**Meaning:** HNSW index settings, with names that vary slightly by library. M limits the links per node in the graph, affecting memory and recall, while efSearch sets how many candidates a query explores, trading speed for recall.
+**Usage:** "Recall is low, bump efSearch first since changing M means rebuilding the index."
+**Related:** HNSW, approximate nearest neighbor, recall, latency
+**Plain:** These are two dials on a fast similarity search: how well connected the stored items are, and how thoroughly each search looks around.
+**Simple:** M is how many roads leave each town. efSearch is how many routes you check before choosing.
+
+### Chroma
+**Meaning:** An open source vector database with a simple Python interface, often used for prototypes and small RAG apps. It stores embeddings with documents and metadata, runs in-process or as a server, and is also offered as a hosted service.
+**Usage:** "Start with Chroma on your laptop, we can pick the production store later."
+**Related:** vector database, embeddings, LanceDB, metadata filtering
+**Plain:** Chroma is a tool that stores text so you can search it by meaning, and it is quick to set up.
+**Simple:** A small filing box you can start using today to find notes that are about similar things.
+
+### LanceDB
+**Meaning:** An open source vector database built on the Lance columnar format that can run embedded inside your application on local files or object storage. It handles vector, full-text and filtered search, including multimodal data.
+**Usage:** "LanceDB runs inside the app, so there's no database server to operate."
+**Related:** vector database, columnar storage, Chroma, object storage
+**Plain:** LanceDB lets a program search text or images by meaning while keeping everything in ordinary storage, without a separate server.
+**Simple:** A library of your own in your backpack, instead of a trip to a central one for every lookup.
+
+### Elasticsearch (OpenSearch)
+**Meaning:** A distributed search engine used as a retrieval store that combines keyword ranking such as BM25 with vector search and metadata filters. OpenSearch is an open source fork of it. Teams often reuse an existing cluster for RAG.
+**Usage:** "We already index the docs in Elasticsearch, just add a vector field and run hybrid search."
+**Related:** hybrid search, BM25, inverted index, vector database
+**Plain:** It is a search system that can find documents both by exact words and by similar meaning.
+**Simple:** A librarian who checks the word index and also suggests books on the same topic.
+
+### context precision
+**Meaning:** A retrieval metric for how much of the retrieved context is actually relevant, in some tools also rewarding relevant chunks ranked near the top. Low precision means the prompt is full of noise.
+**Usage:** "Context precision is poor, try a reranker and send fewer chunks."
+**Related:** context recall, reranking, RAG evaluation, top-k
+**Plain:** It measures how much of what the search handed to the AI was really useful for the question.
+**Simple:** You ask for five pages about refunds and only two are about refunds. The other three are clutter.
+
+### context compression
+**Meaning:** Shortening retrieved passages to the parts that matter for the question before prompting, by extracting sentences or summarizing with a model. It saves tokens and reduces noise, but can drop details the answer needed.
+**Usage:** "Compress the chunks before the final call, but keep the source IDs."
+**Related:** context stuffing, token budget, summarization, reranking
+**Plain:** Long search results are trimmed to the useful bits before the AI reads them.
+**Simple:** Highlighting the three relevant sentences on a page and passing on only those.
+
+### query decomposition
+**Meaning:** Splitting a complex question into smaller sub-questions that are searched separately, in parallel or one after another, and then combined. It helps with comparisons and multi-step questions at the cost of extra model calls.
+**Usage:** "Comparing both contracts needs query decomposition, one search per contract."
+**Related:** multi-hop retrieval, query rewriting, query routing, agentic RAG
+**Plain:** A big question is broken into small ones, each is looked up, and the answers are put together.
+**Simple:** To plan a trip, you check flights, hotels and weather separately instead of searching for everything at once.
+
+### query routing
+**Meaning:** Deciding which index, database, tool or search method should handle a question, using rules, a classifier or a language model. A wrong route means the right information is never looked at.
+**Usage:** "Route order status questions to the database and policy questions to the document index."
+**Related:** query decomposition, intent classification, tool calling, agentic RAG
+**Plain:** The system first decides where to look, and then searches there.
+**Simple:** A receptionist sending billing questions to accounts and broken laptops to IT support.
+
+### self-query retrieval (natural language to filter)
+**Meaning:** Having a language model turn a question into a search query plus structured metadata filters, such as a year or document type. Filters must be validated against the real fields, and permissions must never depend on the model.
+**Usage:** "Self-query should turn reports from 2024 into a year filter, not just a similarity search."
+**Related:** metadata filtering, query rewriting, structured output, filtered vector search
+**Plain:** The AI reads your everyday question and works out which search settings, such as the date range, it implies.
+**Simple:** You say cheap red shoes under 50, and the shop sets the color and price filters for you.
+
+### corrective RAG (self-RAG)
+**Meaning:** Patterns in which the system judges retrieved passages or its own draft and, if they are weak, rewrites the query, searches again or uses another source. Corrective RAG and Self-RAG are distinct research methods with this shared idea.
+**Usage:** "Add a corrective step that retries with a rewritten query when all chunks score poorly."
+**Related:** agentic RAG, query rewriting, groundedness, reranking
+**Plain:** The AI checks whether what it found is good enough and looks again if not. RAG means answering with the help of looked-up documents.
+**Simple:** A student who sees that the first book doesn't answer the question and goes back for a better one.
+
+### no-answer handling (I don't know response)
+**Meaning:** Designing a RAG system to say it found no answer when retrieval is weak or the sources don't cover the question, instead of guessing. It needs clear instructions, score checks and test questions that have no answer in the data.
+**Usage:** "Add unanswerable questions to the eval set, the bot currently invents a return policy."
+**Related:** hallucination, similarity threshold, groundedness, guardrails
+**Plain:** When the documents don't contain the answer, the AI should honestly say so rather than make something up.
+**Simple:** A shop assistant who says I'm not sure, let me check, instead of guessing your warranty terms.
+
+### conflicting sources
+**Meaning:** The case where retrieved documents disagree, often because of outdated versions or different scopes. A good system uses dates and source authority to prefer one, or presents the disagreement with citations instead of blending the claims.
+**Usage:** "Two handbooks give different notice periods, so show both with their dates."
+**Related:** metadata filtering, citation, groundedness, near-duplicate documents
+**Plain:** Sometimes the documents the AI finds say different things, and the answer should make that visible.
+**Simple:** Two timetables at a bus stop show different times. A helpful person says so and points out which is newer.
+
+### RAG poisoning (knowledge base poisoning)
+**Meaning:** An attack where misleading or instruction-carrying content is planted in sources a RAG system indexes, so it gets retrieved and shapes answers. Defenses include controlling who can add content, tracking provenance, scanning ingested text and reviewing unusual answers.
+**Usage:** "Anyone can edit that wiki space, which makes it an easy route for RAG poisoning."
+**Related:** prompt injection, data provenance, access control, data poisoning
+**Plain:** Someone slips false or manipulative text into the documents an AI looks things up in, so its answers go wrong.
+**Simple:** A fake notice pinned on the office board: people who trust the board will repeat what it says.
+
+### chat with PDF (document Q&A)
+**Meaning:** An app where users upload documents and ask questions about them. Short files can go into the prompt directly, longer ones are parsed, chunked and retrieved. It is a common first RAG project, and parsing quality often limits it.
+**Usage:** "Our first prototype is chat with PDF for the product manuals, with page citations."
+**Related:** RAG, parsing PDFs, text splitter, citation
+**Plain:** You upload a document and ask it questions, and the AI answers using what is written inside.
+**Simple:** Asking a helper who has your washing machine manual what error light three means.
+
+### enterprise search
+**Meaning:** One search across a company's tools, such as wikis, drives, tickets and chat, through connectors that sync content and permissions. With language models it often returns a cited answer in addition to a list of results.
+**Usage:** "Enterprise search has to respect each source's permissions, or nobody will let us connect it."
+**Related:** access-aware retrieval, connector, RAG, hybrid search
+**Plain:** One search box looks through all of a company's systems and shows only what you are allowed to see.
+**Simple:** Instead of checking email, shared folders and the wiki one by one, you ask once.
+
+### ontology (taxonomy)
+**Meaning:** An agreed model of a domain's concepts and how they relate. A taxonomy is the simpler hierarchy of categories. In retrieval and knowledge graphs they give consistent labels, link synonyms and support filtering.
+**Usage:** "Map the product names to one ontology first, or the graph will hold five copies of each."
+**Related:** knowledge graph, metadata, entity extraction, GraphRAG
+**Plain:** It is a shared rulebook saying which kinds of things exist in a subject and how they are connected.
+**Simple:** A family tree with labels: a poodle is a dog, a dog is a pet, and a pet has an owner.
+
+### community summary
+**Meaning:** In graph-based retrieval such as GraphRAG, a model-written summary of a cluster of closely connected entities, created during indexing. It helps answer broad questions about themes across many documents, at extra indexing cost.
+**Usage:** "Use community summaries for the overview questions, plain chunks miss the big picture."
+**Related:** GraphRAG, knowledge graph, community detection, summarization
+**Plain:** The system groups closely linked people or topics and writes a short description of each group in advance.
+**Simple:** A short profile of each club at a school, ready before anyone asks what students are interested in.
+
+### vectorless RAG (tree index, page index)
+**Meaning:** Retrieval without embeddings, where a model navigates an outline or tree of section titles and summaries and opens the parts that look relevant. It suits long, well-structured documents but costs more model calls per query.
+**Usage:** "For the regulation PDFs, vectorless RAG over the section tree works better than similarity search."
+**Related:** RAG, agentic search, hierarchical index, context window
+**Plain:** Instead of searching by similarity, the AI reads the table of contents and decides which chapter to open.
+**Simple:** Finding tax rules by checking the contents page, then the right chapter, then the right paragraph.
+
+### CRAG and BEIR (retrieval benchmarks)
+**Meaning:** Public test sets for retrieval systems. BEIR measures search ranking across datasets from different domains, while CRAG, the Comprehensive RAG Benchmark, tests factual question answering with retrieval. Strong scores don't guarantee good results on your own data.
+**Usage:** "That embedding model does well on BEIR, but run our own queries before switching."
+**Related:** RAG evaluation, recall, embedding model, benchmark
+**Plain:** These are shared exams that show how well systems find information and answer questions with it.
+**Simple:** A driving test shows basic skill, but not how someone copes with your narrow street.
+
+### hit rate
+**Meaning:** The share of test queries for which at least one correct document appears in the top k retrieved results. It is a simple first retrieval metric that ignores how high the hit ranks and whether other relevant documents were missed.
+**Usage:** "Hit rate at five went up after we added keyword search."
+**Related:** recall at k, mean reciprocal rank, RAG evaluation, top-k
+**Plain:** Out of all test questions, it shows how often the search found at least one right document.
+**Simple:** You search for your keys in three places each morning. On 9 of 10 days they are in one of them.
+
+### instruction-tuned embeddings (query and passage prefix)
+**Meaning:** Embedding models trained to expect a short instruction or prefix that says whether the text is a query or a passage, or what the task is. Omitting or mixing up the prefixes can noticeably lower retrieval quality.
+**Usage:** "Search got worse because we forgot the query prefix the model card asks for."
+**Related:** embedding model, model card, semantic search, asymmetric search
+**Plain:** Some models need a little label in front of each text, telling them whether it is a question or a document.
+**Simple:** Marking envelopes question or answer before sorting, so each goes into the right tray.
+
+### question-answer pair generation (synthetic eval questions)
+**Meaning:** Using a language model to write questions and reference answers from your own documents, to build a test set for retrieval and RAG. Generated questions tend to be too close to the source wording, so review a sample and add real user queries.
+**Usage:** "Generate two questions per chunk, then throw out the ones that quote the text word for word."
+**Related:** golden dataset, synthetic data, RAG evaluation, hit rate
+**Plain:** An AI writes practice questions from your documents so you can check whether the system finds the right answers.
+**Simple:** Making flashcards from a textbook to test yourself, after removing the ones that give the answer away.

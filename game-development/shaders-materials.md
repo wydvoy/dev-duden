@@ -825,3 +825,297 @@
 **Related:** channel packing, gradient mapping, dissolve shader, grime mask
 **Plain:** A black and white picture that decides where an effect shows up.
 **Simple:** Like masking tape when painting a wall: the colour goes only where the tape isn't.
+
+### shader
+**Meaning:** A small program that runs on the GPU, typically for every vertex or pixel, to position geometry and compute colors. Games use shaders for surfaces, lighting, water, outlines and screen effects, and they are compiled per platform.
+**Usage:** "Write a shader for the dissolve effect instead of swapping textures."
+**Related:** vertex shader, fragment shader, material, HLSL
+**Plain:** A shader is a tiny program that tells the graphics chip how something should look.
+**Simple:** One instruction sheet given to thousands of painters, each coloring a single dot with it at the same time.
+
+### material
+**Meaning:** The asset that says how a surface looks: which shader it uses plus that shader's settings, such as textures, color, roughness and transparency. Many objects can share one material, and variations change only the values.
+**Usage:** "Make a material instance for the red car, don't duplicate the whole shader."
+**Related:** shader, texture, PBR, material instance
+**Plain:** A material describes what something seems to be made of, such as shiny metal or rough wood.
+**Simple:** One chair shape, three materials: it looks like oak, plastic or steel.
+
+### uniform (shader uniform)
+**Meaning:** A value the CPU passes to a shader that stays the same for all vertices and pixels of one draw call, such as time, a light color or a transformation matrix. Code can update it between draws without recompiling.
+**Usage:** "Drive the flash with a uniform from the damage script."
+**Related:** constant buffer, shader, varying, material
+**Plain:** It's a setting sent from the game to the shader that every pixel reads the same way.
+**Simple:** The room temperature on a wall display: everyone sees the same number while they do their own work.
+
+### vertex and fragment stages (data flow)
+**Meaning:** The vertex stage reads per-vertex data and outputs a position plus values such as UVs and normals. The rasterizer interpolates those across each triangle, and the fragment stage receives them to compute that fragment's color.
+**Usage:** "Calculate it in the vertex stage and pass it down, it barely changes across the triangle."
+**Related:** interpolation, varying, rasterization, fragment shader
+**Plain:** One step handles the corners of each triangle, and the next colors the dots in between using blended information from those corners.
+**Simple:** Pick paint colors at three corners, and the area between fades smoothly from one to another.
+
+### UV coordinates in shaders (UV space)
+**Meaning:** Two coordinates, usually from 0 to 1, that say where on a texture to read. Shaders scroll, tile, rotate or distort them to animate water, flags or fire. Values outside the range repeat or clamp according to the sampler.
+**Usage:** "Add time to the UV's x value and the conveyor belt scrolls."
+**Related:** texture sampling, UV mapping, wrap mode, noise texture
+**Plain:** They are the address on a picture that tells the shader which spot to copy the color from.
+**Simple:** Slide wrapping paper around a box: the box stays still and the pattern seems to travel.
+
+### SV_Position and semantics (HLSL)
+**Meaning:** Semantics are labels in HLSL, such as POSITION or TEXCOORD0, that tell the pipeline what shader inputs and outputs are for. SV_Position is a system value: the vertex shader outputs the clip space position, and the pixel shader reads pixel coordinates.
+**Usage:** "In the pixel shader SV_Position is already in pixels, don't treat it like a UV."
+**Related:** HLSL, clip space, vertex shader, screen space
+**Plain:** HLSL means High-Level Shader Language. These labels tell the graphics chip what each value is meant to be.
+**Simple:** Tags on moving boxes: "kitchen" or "fragile" says where each goes and how to treat it.
+
+### WGSL (WebGPU Shading Language)
+**Meaning:** The shader language of WebGPU, with its own syntax and strict typing. Engines and libraries targeting WebGPU write it directly or translate from other shader languages into it.
+**Usage:** "The GLSL effect needs a WGSL version for the web build."
+**Related:** WebGPU, GLSL, HLSL, wgpu
+**Plain:** It's the language used to write small graphics programs for modern browser graphics.
+**Simple:** The same recipe written in the language that this particular kitchen's cooks read.
+
+### numthreads and thread groups (compute dispatch size)
+**Meaning:** In HLSL, numthreads sets how many threads form one group, and Dispatch says how many groups to launch. Their product covers the work, so sizes are rounded up and shaders check bounds at the edges.
+**Usage:** "The right edge of the image stays black because you round the dispatch count down."
+**Related:** compute shader, warp and wavefront, groupshared memory, SV_DispatchThreadID
+**Plain:** You tell the graphics chip how big each team of workers is and how many teams to send.
+**Simple:** To paint 100 fence boards with teams of 8, you need 13 teams, and some in the last one have nothing to do.
+
+### structured buffer (storage buffer)
+**Meaning:** A GPU buffer holding an array of records, such as particle positions or instance data, that shaders index freely. Some are read-only, others writable by compute shaders. The layout in code and shader must match exactly.
+**Usage:** "Particles are garbled because the C# struct and the structured buffer have different padding."
+**Related:** compute shader, indirect draw, constant buffer, memory alignment
+**Plain:** It's a long list in graphics memory that shaders can look things up in, and sometimes write to.
+**Simple:** A row of numbered pigeonholes, each holding the same kind of card.
+
+### groupshared memory (compute barriers)
+**Meaning:** Fast memory shared by the threads of one compute group, declared as groupshared in HLSL. Since threads run at their own pace, a barrier makes them wait so writes are finished before others read.
+**Usage:** "The blur flickers randomly, there's no group barrier after filling the groupshared cache."
+**Related:** compute shader, numthreads and thread groups, synchronization, race condition
+**Plain:** Workers in one team share a small notepad and must sometimes wait for each other before reading it.
+**Simple:** Nobody starts copying from the whiteboard until the last person has finished writing on it.
+
+### branching in shaders (if in shaders)
+**Meaning:** Using if statements or loops in GPU code. A branch on a value equal for the whole draw is usually cheap, while one that differs between neighboring pixels can make the hardware execute both sides. Measure before replacing branches with tricks.
+**Usage:** "That if is on a uniform, leave it, the branch isn't your problem."
+**Related:** warp and wavefront, shader variant, uniform, profiling
+**Plain:** "If this, then that" in a graphics program is sometimes free and sometimes costly, depending on whether nearby pixels agree.
+**Simple:** A tour group walking together: if half want the museum and half the park, everyone ends up visiting both.
+
+### shader instruction count
+**Meaning:** The number of GPU instructions a compiled shader contains, shown by many material editors. It's a rough guide to cost, but loops, texture reads, overdraw and hardware differences mean only profiling shows the real time.
+**Usage:** "The instruction count doubled with that noise node, is it worth it?"
+**Related:** shader, overdraw, GPU profiler, texture sample cost
+**Plain:** It counts the small steps a graphics program needs, which hints at how heavy it is.
+**Simple:** Counting the steps in a recipe: a long one is likely slower, though one step saying "simmer for hours" changes everything.
+
+### half precision (half, mediump, 16-bit floats)
+**Meaning:** Using 16-bit floating point numbers, written half in HLSL dialects or mediump in GLSL ES, which can be faster and save power, especially on mobile GPUs. Their limited accuracy can break large positions, long-running time values and fine texture coordinates.
+**Usage:** "Colors can stay half precision, but keep world position in full float."
+**Related:** floating-point precision, mobile optimization, tile-based GPU, HLSL
+**Plain:** The shader works with rougher numbers, which is quicker but not good enough for everything.
+**Simple:** Measuring flour by the cup is fine for pancakes, not for medicine.
+
+### texture sample cost (dependent texture reads)
+**Meaning:** Every texture read takes bandwidth and time, more with high filtering or cache-unfriendly patterns. A dependent read uses coordinates computed in the fragment shader, which hurt some older mobile GPUs because data couldn't be fetched early.
+**Usage:** "Pack the three masks into one texture, that cuts two samples per pixel."
+**Related:** channel packing, mipmapping, texture cache, memory bandwidth
+**Plain:** Each time a shader looks something up in a picture it costs a little, and millions of pixels add up.
+**Simple:** One trip to the shelf for a binder with three lists beats three separate trips.
+
+### noise texture (precomputed noise)
+**Meaning:** An image filled with random-looking values, such as Perlin or Voronoi patterns, that shaders sample instead of computing noise per pixel. It drives dissolves, water distortion and flicker, and should usually tile without visible seams.
+**Usage:** "Sample a noise texture for the dissolve, the math version is too slow on phones."
+**Related:** procedural noise, UV coordinates in shaders, dissolve effect, texture sampling
+**Plain:** It's a ready-made picture of random blotches that effects read from to look irregular and natural.
+**Simple:** Using a rubber stamp with a speckle pattern instead of drawing every dot yourself.
+
+### blue noise texture
+**Meaning:** A texture of random-looking values spread so evenly that it has no visible clumps or gaps. Shaders sample it for dithering, soft fades and randomized ray offsets, because its fine grain is much less noticeable than plain random noise.
+**Usage:** "Use the blue noise texture for the dither fade, the white noise one looks blotchy."
+**Related:** dithering, white noise, banding, temporal anti-aliasing
+**Plain:** Blue noise is a speckle pattern where the dots are spread out evenly. Games use it to hide rough edges and color steps without anyone noticing the pattern.
+**Simple:** Trees in a planned orchard with slightly uneven spacing look natural but leave no big bare patches. Scattering seeds blindly leaves clumps and holes.
+
+### hash function in shaders (GPU random)
+**Meaning:** A small function that turns an input such as a UV coordinate, cell number or seed into a number that looks random. Shaders have no built-in random generator, and the same input always gives the same output, so patterns stay stable from frame to frame.
+**Usage:** "Hash the cell ID so every brick gets its own shade without needing a texture."
+**Related:** noise, seed, Voronoi noise, procedural texture
+**Plain:** It is a recipe that scrambles a position into a number that seems random. The graphics card uses it to make each tile, star or blade look a little different.
+**Simple:** Like a fixed rule that turns each house number into a paint color. It looks random along the street, but house 12 always gets the same color.
+
+### curl noise
+**Meaning:** A noise field built from the curl (rotation) of another noise field, so the flow swirls without points where particles pile up or spread apart. Games use it to move smoke, sparks, fog and magic effects in a fluid-like way without simulating fluid.
+**Usage:** "Add a bit of curl noise to the embers so they drift and swirl instead of flying straight up."
+**Related:** particle system, flow map, Perlin noise, turbulence
+**Plain:** Curl noise is a math trick that makes particles swirl like smoke in the air. It looks like real wind eddies but costs much less than simulating them.
+**Simple:** Leaves floating in a stirred pond circle around in eddies. They keep moving and don't all collect in one spot.
+
+### Truchet tiles
+**Meaning:** Square tiles with a simple asymmetric design, such as two quarter circles, that are rotated randomly from cell to cell. Placed side by side, they form long winding curves or maze-like patterns, and shaders can generate them from a few lines of math.
+**Usage:** "The circuit floor is just Truchet tiles, each cell picks its rotation from a hash."
+**Related:** procedural texture, UV tiling, hash function, pattern
+**Plain:** These are identical little squares, each turned a random way. Together they make complex-looking paths even though every piece is the same.
+**Simple:** Identical toy railway curve pieces laid in random directions on a grid soon join into long, snaking routes.
+
+### time in shaders (_Time, TIME)
+**Meaning:** A built-in value that counts seconds and keeps rising, such as _Time.y in Unity or TIME in Godot. Shaders add it to UVs or feed it into sine waves to scroll, pulse and wobble surfaces without any script updating the material.
+**Usage:** "Multiply TIME by 0.2 and add it to the UVs, that gives you the scrolling river."
+**Related:** UV scrolling, sine wave, vertex animation, uniform
+**Plain:** Shaders, the small programs that color the screen, can read a running clock. Using that number makes surfaces move, flash or ripple on their own.
+**Simple:** A merry-go-round moves according to how long it has been running. The longer the time, the further each horse has traveled around.
+
+### frac, floor and mod (repeating patterns)
+**Meaning:** Math functions that shaders use to repeat things: floor rounds down to give a cell number, frac (fract in GLSL) keeps the part after the decimal point, and mod gives the remainder of a division. Together they turn one coordinate into stripes, grids, checkerboards and tiles.
+**Usage:** "Frac the UVs times ten for the grid, and floor them to know which cell you're in."
+**Related:** UV tiling, step function, checkerboard pattern, procedural texture
+**Plain:** These small math operations split a surface into equal repeating pieces. One tells you which piece you are in and another where you are inside it.
+**Simple:** On a clock, 14 o'clock shows as 2 because counting wraps around after 12. Shaders wrap positions the same way to repeat a pattern.
+
+### power and contrast (pow, remap a mask)
+**Meaning:** Reshaping a grayscale mask, usually between 0 and 1, to make it sharper or softer. Raising it to a power above 1 darkens the middle values and tightens highlights, a power below 1 brightens them, and remapping stretches a chosen range to full black and white.
+**Usage:** "The rim light is too wide, pow the fresnel by 4 to tighten it."
+**Related:** mask, remap, smoothstep, fresnel effect
+**Plain:** A mask is a black and white picture that says where an effect appears. These tools make its edges crisper or gentler.
+**Simple:** Turning up the contrast on a photo makes grays move toward black or white, so shapes stand out more sharply.
+
+### normal map strength (flatten normal)
+**Meaning:** A control for how strongly a normal map bends the lighting. Blending the sampled normal toward the flat direction weakens bumps and scratches, and scaling its sideways components before renormalizing makes them stronger.
+**Usage:** "Drop the normal strength to 0.5, the plaster looks like gravel up close."
+**Related:** normal map, tangent space, detail map, roughness
+**Plain:** A normal map is an image that fakes small bumps with lighting. This setting decides how deep those fake bumps look.
+**Simple:** It works like a slider for the shadows in a drawn brick wall. Faint shading looks nearly flat, strong shading looks deeply carved.
+
+### normal map looks wrong (not marked as normal, green flipped)
+**Meaning:** A common lighting bug where a normal map was imported as an ordinary color texture. The engine then applies color conversion and the wrong compression to direction data, so the shading looks dented, too strong or tilted. If the import type is right, the usual second suspect is a flipped green channel.
+**Usage:** "The wall shading is off everywhere, that texture was never marked as a normal map in the import settings."
+**Related:** normal map, texture import settings, sRGB, tangent space
+**Plain:** A normal map stores directions, not colors, to fake small bumps. If the engine treats it as a normal picture, the bumps look wrong until you fix an import setting.
+**Simple:** Run a page of map coordinates through a photo filter that brightens it, and every number shifts a little. The map still loads, but it points to the wrong places.
+
+### view direction (camera vector)
+**Meaning:** The direction from the point being shaded toward the camera. Shaders compare it with the surface normal to compute specular highlights, rim light and fresnel effects, and use it for parallax tricks that make flat surfaces look deep.
+**Usage:** "Dot the view direction with the normal, then invert it for your outline glow."
+**Related:** surface normal, dot product, fresnel effect, specular highlight
+**Plain:** It is the arrow pointing from a spot on an object to your viewpoint. Shine and glowing edges depend on it, so they move when the camera moves.
+**Simple:** The glare on a wet road slides along as you walk, because the angle between the road and your eyes keeps changing.
+
+### roughness vs smoothness
+**Meaning:** Two scales for the same material property, how sharp or blurry reflections are. Unreal and Godot use roughness, where 0 is mirror-like, while Unity's standard lit materials use smoothness, where 1 is mirror-like. Smoothness is usually just one minus roughness.
+**Usage:** "These textures were made for roughness, so invert them before plugging into Unity's smoothness."
+**Related:** PBR, metallic map, specular highlight, channel packing
+**Plain:** Both settings say how polished a surface is, only counted from opposite ends. Using one as the other makes shiny things dull and dull things shiny.
+**Simple:** A glass that is 70 percent full is also 30 percent empty. Reading the wrong number gives you the opposite idea.
+
+### energy conservation
+**Meaning:** The rule in physically based shading that a surface can't send out more light than it receives. Light that is reflected as a highlight is taken away from the diffuse color, and blurrier highlights are dimmer but wider.
+**Usage:** "Don't add the specular on top at full diffuse, that breaks energy conservation and the armor glows."
+**Related:** PBR, BRDF, fresnel effect, roughness
+**Plain:** A surface can't reflect more light than hits it. Keeping to this rule makes materials look believable under any lighting.
+**Simple:** You have one bucket of water to pour into two cups. The more goes into one, the less is left for the other.
+
+### F0 (base reflectivity, specular level)
+**Meaning:** The share of light a surface reflects when you look straight at it. Most nonmetals sit around 4 percent, while metals reflect much more and tint the reflection with their base color. Reflectivity rises toward grazing angles.
+**Usage:** "Leave F0 at the default for plastic, only gems and water really need a different value."
+**Related:** fresnel effect, metallic map, PBR, IOR
+**Plain:** It is how much a surface mirrors its surroundings when seen head on. Metals mirror a lot, things like wood or plastic only a little.
+**Simple:** Looking straight down into a calm lake you see the bottom with a faint reflection. Looking across it, the lake mirrors the sky.
+
+### albedo range check (PBR validation)
+**Meaning:** Checking that base color textures of nonmetals are neither near black nor near white, and that metal values are bright enough. Values outside believable ranges make scenes look flat or blown out and react badly to changes in lighting, so tools and debug views highlight them.
+**Usage:** "The albedo check flags the snow as too bright, tone it down before we relight the level."
+**Related:** albedo, PBR, base color map, color space
+**Plain:** Albedo is the plain color of a surface without light or shadow. This check makes sure no color is unrealistically dark or bright.
+**Simple:** Even fresh snow doesn't reflect all light and even coal reflects some. A color of pure white or pure black is a warning sign.
+
+### metal without reflections looks black (missing environment)
+**Meaning:** A metallic PBR material has almost no diffuse color, so what you see is mostly reflection. Without a sky, reflection probe or other environment to mirror, it renders black or very dark, often in test scenes or indoors.
+**Usage:** "Your sword isn't broken, the room just has no reflection probe, so the metal has nothing to show."
+**Related:** reflection probe, metallic map, skybox, PBR
+**Plain:** Shiny metal mostly shows what is around it. If the game gives it nothing to mirror, it looks black.
+**Simple:** A mirror in a completely dark room looks black, even though nothing is wrong with the mirror.
+
+### water shader
+**Meaning:** A shader that builds the look of water from several effects: waves from vertex offsets or scrolling normal maps, color that deepens with water depth, refraction of what lies below, reflections and foam along edges.
+**Usage:** "The water shader needs the depth texture enabled, otherwise the shoreline fade doesn't work."
+**Related:** scrolling normal map, refraction, depth texture, stylized water foam
+**Plain:** It is the program that makes a flat surface look like water. It adds moving ripples, see-through shallows, darker deep areas and foam.
+**Simple:** A stage painter layers blue paint, glitter and white edges to fake a sea. The shader stacks its layers the same way, but moving.
+
+### grass shader (grass blades in a shader)
+**Meaning:** A shader that draws and animates large amounts of grass, usually as instanced blade meshes or textured cards. It varies height and color per blade, sways the tips with wind noise while roots stay fixed, and can bend blades away from characters.
+**Usage:** "Mask the wind by UV height in the grass shader, right now the whole blade slides around."
+**Related:** GPU instancing, vertex animation, wind noise, alpha clipping
+**Plain:** It is a program that lets the graphics card show a whole meadow. Each blade can sway in the wind and move aside as a character walks through.
+**Simple:** A field of tall grass ripples in gusts. The stems stay planted while the tips swing the most.
+
+### fire shader (flame shader)
+**Meaning:** A shader that fakes flames by scrolling noise upward over a flame-shaped mask, distorting it and mapping the result to a color gradient from bright core to dark edge. It is usually transparent or additive and placed on flat cards or simple meshes.
+**Usage:** "The torch is two quads with a fire shader, way cheaper than hundreds of particles."
+**Related:** noise texture, UV distortion, gradient map, additive blending
+**Plain:** It is a small program that makes a flat shape flicker like a flame. Moving random patterns are cut and colored to look like fire.
+**Simple:** A fake fireplace lights an orange cloth that flutters upward. The shape stays put while the movement inside sells the flame.
+
+### fullscreen shader (screen shader)
+**Meaning:** A shader that runs once for every pixel of the screen after the scene is drawn, reading the finished image as a texture. Games use it for damage vignettes, underwater tints, pixelation, screen transitions and other effects.
+**Usage:** "The underwater wobble is a fullscreen shader, just toggle it when the camera goes below the surface."
+**Related:** post-processing, render texture, vignette, UV distortion
+**Plain:** It is a filter laid over the whole picture of the game. It can tint, blur or distort everything you see at once.
+**Simple:** Putting on tinted glasses changes the color of everything in view, while the objects themselves stay the same.
+
+### stylized water foam (edge foam)
+**Meaning:** White lines or patches where water touches shores, rocks and characters. Shaders usually compare the water surface depth with the depth of the scene behind it, mark the shallow spots and break the band up with noise.
+**Usage:** "The foam band gets huge at low camera angles, clamp the depth difference."
+**Related:** depth texture, water shader, noise texture, smoothstep
+**Plain:** Foam is the white edge drawn where water meets something solid. It helps you see where the water ends and makes it look alive.
+**Simple:** Waves at a beach leave a frothy white rim on the sand and around rocks. Cartoon games draw that rim as a clean line.
+
+### subgraph (reusable shader nodes)
+**Meaning:** A group of shader graph nodes saved as its own asset with inputs and outputs, then used as a single node in other graphs. Changing the subgraph updates every shader that uses it. Unreal calls its version a material function.
+**Usage:** "Put the triplanar setup into a subgraph, we're copying those nodes into every rock shader."
+**Related:** shader graph, material function, custom function node, node-based editor
+**Plain:** It is a bundle of building blocks for visual effects that you save once and reuse. Fixing it in one place fixes it everywhere.
+**Simple:** A saved spice mix goes into many dishes. Improve the mix once and every dish that uses it tastes better.
+
+### custom function node (custom HLSL node)
+**Meaning:** A node in a visual shader editor that runs code you write yourself, such as HLSL, with the graph feeding its inputs and reading its outputs. It is used for loops, custom lighting or math that would be messy or impossible with standard nodes.
+**Usage:** "This blur needs a loop, so I wrote it in a custom function node instead of forty sample nodes."
+**Related:** shader graph, HLSL, subgraph, shader code
+**Plain:** Visual tools let you build effects by connecting boxes. This special box holds written code for things the ready-made boxes can't do.
+**Simple:** A meal kit gives you prepared parts, and one step says to cook your own sauce. That step is the custom box.
+
+### ShaderMaterial parameter from script (set shader parameter)
+**Meaning:** Changing a shader's input value from game code, such as flash amount or dissolve progress. Godot calls set_shader_parameter on a ShaderMaterial, and other engines have similar calls. Materials shared between objects change all of them unless each has its own copy or per-instance value.
+**Usage:** "Set the hit_flash shader parameter to 1 on damage and tween it back to 0."
+**Related:** uniform, material instance, tween, hit flash
+**Plain:** Game code can turn the knobs of a visual effect while the game runs, for example making an enemy flash white when hit.
+**Simple:** A dimmer switch changes how bright a lamp is without replacing the lamp. The code turns the dimmer, the effect stays the same.
+
+### two-sided material (double-sided rendering)
+**Meaning:** A material that draws both the front and back faces of a mesh by turning off back-face culling. It suits leaves, cloth, paper and other thin surfaces, but costs more pixel work and may need flipped normals on the back for correct lighting.
+**Usage:** "Mark the flag as two-sided, it disappears when you walk behind it."
+**Related:** back-face culling, normal, alpha clipping, overdraw
+**Plain:** Game surfaces are often visible from one side only, to save work. This setting makes them visible from both sides.
+**Simple:** A sheet of paper can be seen from either side. A painted stage wall that is only decorated in front looks like nothing from behind.
+
+### depth write and depth test modes (ZWrite, ZTest)
+**Meaning:** Two material settings for the depth buffer. Depth test decides whether a pixel is drawn based on what is already closer, and depth write decides whether it records its own distance. Transparent effects usually test but don't write, and see-through-wall highlights change the test.
+**Usage:** "Set ZTest to Always on the quest marker so it shows through walls."
+**Related:** depth buffer, render queue, transparency sorting, stencil buffer
+**Plain:** The game remembers how far away each pixel on screen is. These settings decide whether something hides behind closer things and whether it hides others.
+**Simple:** Painting on a wall, you check if a poster already covers the spot, then decide whether your sticker should block later ones.
+
+### Book of Shaders
+**Meaning:** A free online beginner's guide to fragment shaders written in GLSL, with live examples you can edit in the browser. It walks through shapes, colors, patterns and noise, which carry over to shaders in game engines with some syntax changes.
+**Usage:** "Work through the shapes chapter of the Book of Shaders before you try that magic circle effect."
+**Related:** fragment shader, GLSL, Shadertoy, procedural texture
+**Plain:** It is a website that teaches how to write the small programs that color pixels. You change the examples and see the result right away.
+**Simple:** It is like a coloring book that teaches drawing, where every page lets you change the lines and watch the picture react.
+
+### shader compile error
+**Meaning:** A failure to turn shader code or a node graph into a program the graphics card can run, caused by typos, mismatched types, missing variables or unsupported features. The affected material usually shows as magenta, falls back to a default look or disappears.
+**Usage:** "Everything turned pink on the build machine, check the log for a shader compile error."
+**Related:** pink material, shader variant, HLSL, error log
+**Plain:** The program that draws a surface has a mistake, so the computer can't use it. The object then looks bright pink, plain or invisible.
+**Simple:** A printer with a broken instruction file prints an error page instead of your picture. The message tells you which line to fix.

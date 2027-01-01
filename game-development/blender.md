@@ -428,3 +428,640 @@ Everyday Blender terms, modeling operations, headless scripting and the tools ar
 **Related:** heightmap terrain, hydraulic erosion, terrain splatmap, procedural content generation
 **Plain:** Programs that make realistic mountains and valleys and save them for use in a game.
 **Simple:** Watching a million years of rain shape a sandbox in a few seconds.
+
+### Edit Mode and Object Mode (Blender)
+**Meaning:** Object Mode handles whole objects, moving, duplicating or parenting them. Edit Mode changes the geometry inside one, its vertices, edges and faces. Tab switches between them, and scaling in Object Mode leaves a scale value on the object.
+**Usage:** "You scaled it in Object Mode and never applied it, that's why the bevel is lopsided."
+**Related:** apply transforms, Blender selection modes, set origin
+**Plain:** In the free 3D program Blender, one mode moves whole objects around and the other reshapes them.
+**Simple:** Moving a clay figure on the table versus pinching its nose into a new shape.
+
+### vertex, edge and face select (Blender selection modes)
+**Meaning:** The Edit Mode settings that choose whether clicking picks points, edges or faces, switched with the 1, 2 and 3 keys above the letters. Holding Shift while switching combines modes.
+**Usage:** "Go to face select with 3 before you extrude the top."
+**Related:** Edit Mode, extrude, loop selection
+**Plain:** You pick whether you want to grab the corners, the lines or the flat sides of a shape.
+**Simple:** With a cardboard box you can touch a corner, run a finger along a fold or press on a whole side.
+
+### grab, rotate and scale (Blender G, R, S)
+**Meaning:** Blender's basic transform shortcuts: G moves, R rotates and S scales the selection. You can then press an axis key, type a value, confirm with click or Enter and cancel with right-click or Escape.
+**Usage:** "Hit S, Z, 0.5 and it's half as tall."
+**Related:** axis constraint, pivot point setting, transform orientation
+**Plain:** Three keys in Blender for moving, turning and resizing things.
+**Simple:** What you do with a photo on a phone screen: drag it, twist it or pinch it bigger.
+
+### axis constraint (Blender X, Y, Z lock)
+**Meaning:** Limiting a transform to one direction by pressing X, Y or Z after G, R or S. Pressing the same key again switches to another orientation, and Shift with an axis locks that axis out, moving on the other two.
+**Usage:** "Press G then Shift Z to slide it around the floor without lifting it."
+**Related:** transform orientation, snapping, grab rotate and scale
+**Plain:** You tell Blender to move something only sideways, only forward or only up and down.
+**Simple:** A drawer slides in and out but not up or sideways, which makes it easy to place.
+
+### proportional editing (Blender soft selection)
+**Meaning:** A mode, toggled with O, in which transforming selected elements also moves nearby ones with a strength that fades with distance. The mouse wheel sets the radius, and a connected-only option avoids dragging separate parts.
+**Usage:** "Turn on proportional editing and pull one vertex up, you get a smooth hill."
+**Related:** Sculpt Mode, falloff, Edit Mode
+**Plain:** Moving one point gently drags its neighbors along, so the surface bends smoothly.
+**Simple:** Lift a bedsheet by one pinch and the cloth around it rises too, less the farther away.
+
+### 3D cursor (Blender)
+**Meaning:** A movable marker in the viewport, placed with Shift and right-click, that decides where new objects appear and can serve as a pivot or an origin target. It is not the mouse pointer.
+**Usage:** "Snap the 3D cursor to that hinge, then set the door's origin to it."
+**Related:** set origin, pivot point setting, snapping
+**Plain:** A small target you can place in the 3D scene to say "put new things here" or "turn around this".
+**Simple:** A pin stuck in a map that marks where the next item goes.
+
+### set origin (Blender Origin to Geometry)
+**Meaning:** Object menu commands that move an object's origin, the point its position, rotation and scale refer to. Options include the geometry's center, the 3D cursor or a center of mass, and the origin becomes the pivot in engines.
+**Usage:** "Set the origin to the base of the barrel so it sits on the floor in engine."
+**Related:** 3D cursor, pivot, FBX export
+**Plain:** Choosing the handle point of an object, which decides what it turns around and where it is placed.
+**Simple:** Where you put the pin through a paper arrow decides how it spins.
+
+### pivot point setting (Blender median, individual origins)
+**Meaning:** The option that picks the center for rotating and scaling: median point, bounding box center, 3D cursor, active element or individual origins, where each object or connected selection transforms around its own center.
+**Usage:** "Switch to individual origins so all the fence posts rotate in place."
+**Related:** set origin, 3D cursor, transform orientation
+**Plain:** It decides what point things spin or grow around when you change several at once.
+**Simple:** A class told to turn around can each spin on the spot, or all walk in a circle around the teacher.
+
+### transform orientation (Blender global, local, normal)
+**Meaning:** The set of axes that moves and rotations follow: global uses the world axes, local the object's own, and normal aligns with the selected face or element.
+**Usage:** "Use normal orientation and move on Z to pull the slanted face straight out."
+**Related:** axis constraint, normals, pivot point setting
+**Plain:** It decides what "up" and "sideways" mean: for the whole scene, for the object or for the surface you picked.
+**Simple:** "Forward" on a ship means toward the bow, whichever way north happens to be.
+
+### snapping in Blender (vertex, face, increment snap)
+**Meaning:** Making transformed elements jump to targets such as vertices, edges, faces or fixed increments. It is toggled with the magnet button or Shift and Tab, and holding Ctrl temporarily inverts it.
+**Usage:** "Enable vertex snap and drag the corner onto the other wall, no gaps."
+**Related:** grid snapping, mesh gap, 3D cursor
+**Plain:** Things you move click into place exactly on a corner, a surface or a grid line.
+**Simple:** Magnetic building tiles pull together so the edges meet exactly.
+
+### viewport shading modes (Blender solid, material preview, rendered)
+**Meaning:** Ways the 3D viewport draws the scene: wireframe shows edges, solid shows plain surfaces for modeling, material preview shows materials under preset lighting and rendered uses the render engine with the scene's lights.
+**Usage:** "It's only gray because you're in solid mode, switch to material preview."
+**Related:** X-ray mode, Shader Editor, EEVEE
+**Plain:** Different views while working, from bare outlines to something close to the final picture.
+**Simple:** An architect's line drawing, white model and painted model of the same house.
+
+### X-ray mode (Blender)
+**Meaning:** A viewport toggle, Alt and Z, that makes surfaces see-through. In Edit Mode it also lets box select pick vertices, edges and faces on the far side, which normal solid view would skip.
+**Usage:** "Box select only grabbed the front verts, turn on X-ray first."
+**Related:** viewport shading modes, Edit Mode, Blender selection modes
+**Plain:** You can look and select straight through an object.
+**Simple:** A glass box lets you see and point at the back corners without turning it around.
+
+### local view and hide (Blender isolate)
+**Meaning:** Local view, on the numpad slash key, shows only the selected objects until toggled off. H hides the selection and Alt and H reveals it again, in Object Mode and Edit Mode.
+**Usage:** "Go into local view on the engine block so the rest of the car is out of the way."
+**Related:** Outliner, collection, Edit Mode
+**Plain:** Temporarily putting everything else out of sight so you can work on one thing.
+**Simple:** Clearing the desk of all but the piece you are gluing, knowing the rest is just in a drawer.
+
+### Blender workspace (editor areas)
+**Meaning:** A saved screen layout of editor areas for a task, such as Modeling, UV Editing, Shading or Animation, picked with the tabs at the top. Areas can be split, joined and switched to other editors.
+**Usage:** "Click the Shading workspace tab, the node editor is already set up there."
+**Related:** Shader Editor, UV Editor, Outliner
+**Plain:** Ready-made arrangements of Blender's panels for different kinds of work.
+**Simple:** A desk set up one way for drawing and another way for sewing.
+
+### Outliner (Blender)
+**Meaning:** The editor listing the scene's data as a tree of collections, objects and their contents. You can select, rename, nest and toggle visibility or render inclusion there.
+**Usage:** "Find it in the Outliner, it's probably hidden or parented to the wrong empty."
+**Related:** collection, parenting, local view
+**Plain:** A list of everything in your 3D scene, where you can find and organize things.
+**Simple:** The table of contents of a binder, with sections you can open and close.
+
+### collection (Blender)
+**Meaning:** A named grouping of objects in a Blender file, which can be nested, hidden, excluded from rendering or instanced as a whole. An object can belong to more than one, and grouping this way doesn't change transforms.
+**Usage:** "Put all the collision meshes in their own collection so you can toggle them off."
+**Related:** Outliner, parenting, instancing
+**Plain:** A folder for objects in a 3D scene, so you can manage them together.
+**Simple:** A labeled drawer of building bricks that you can pull out or put away in one go.
+
+### parenting (Blender Ctrl+P)
+**Meaning:** Linking child objects to a parent, made the active selection, so they inherit its movement, rotation and scale while keeping their own local transforms. The same menu also binds meshes to armatures.
+**Usage:** "Select the wheels, then the car body last, and hit Ctrl P."
+**Related:** armature, Outliner, join and separate
+**Plain:** One object is told to follow another, while still being able to move on its own.
+**Simple:** Things on a tray go where the tray goes, and you can still shift a cup on it.
+
+### linked duplicate (Blender Alt+D)
+**Meaning:** A copy made with Alt and D that is a separate object sharing the original's mesh data, so editing one edits all. Shift and D instead makes an independent mesh copy.
+**Usage:** "Use Alt D for the windows, then fixing one frame fixes all twenty."
+**Related:** instancing, collection, modifier
+**Plain:** Copies that stay connected: change the shape of one and the others change too.
+**Simple:** Several screens showing the same document: fix a typo once and every screen shows it.
+
+### join and separate (Blender Ctrl+J, P)
+**Meaning:** Ctrl and J in Object Mode merges the selected objects into the active one. P in Edit Mode splits geometry into a new object by selection, material or loose parts. Joining doesn't weld vertices together.
+**Usage:** "Join the bolts into the bracket, but keep the lid separate so it can open."
+**Related:** merge by distance, parenting, mesh
+**Plain:** Combining several objects into one, or breaking one into pieces.
+**Simple:** Putting beads on one string, or cutting the string to make two necklaces.
+
+### fill and grid fill (Blender)
+**Meaning:** F creates an edge or face from the selected elements, closing simple holes. Grid Fill, in the Face menu, fills a closed edge loop with an even grid of quads, which works best with an even number of vertices.
+**Usage:** "F gives you one big n-gon on that cap, use Grid Fill for clean quads."
+**Related:** n-gon, bridge edge loops, edge loop
+**Plain:** Tools that cover a hole in a 3D shape, either with one flat patch or with a neat grid.
+**Simple:** Patching a sock with a single scrap or darning it in a tidy crisscross.
+
+### bridge edge loops (Blender)
+**Meaning:** An Edge menu command that connects two or more selected edge loops with faces, for joining limbs to bodies or making tunnels. Matching vertex counts give the cleanest result.
+**Usage:** "Delete the facing caps and bridge the two loops."
+**Related:** edge loop, fill and grid fill, extrude
+**Plain:** It builds a wall of faces between two rings, linking them like a tube.
+**Simple:** Stretching a sleeve of fabric between two hoops.
+
+### knife tool (Blender)
+**Meaning:** An Edit Mode tool on K that cuts new edges and vertices where you click across a mesh, confirmed with Enter. It can constrain angles or cut through to the back side.
+**Usage:** "Knife in the panel line, then clean up the n-gons it leaves."
+**Related:** loop cut, bisect tool, n-gon
+**Plain:** A tool for slicing new lines into the surface of a shape wherever you draw them.
+**Simple:** Scoring lines into pie crust with the tip of a knife.
+
+### bisect tool (Blender)
+**Meaning:** An Edit Mode operation that cuts selected geometry along a straight plane you draw or enter numerically, optionally filling the cut or deleting one side.
+**Usage:** "Bisect down the middle, clear one half and add a mirror modifier."
+**Related:** knife tool, mirror modifier, loop cut
+**Plain:** Slicing a 3D shape cleanly in one flat cut.
+**Simple:** Cutting a loaf with one straight stroke, then keeping both halves or only one.
+
+### dissolve vs delete (Blender)
+**Meaning:** Deleting removes the selected elements along with the faces that depend on them, leaving a hole. Dissolving removes vertices or edges and merges the neighboring faces, so the surface stays closed.
+**Usage:** "Don't delete that loop, dissolve it or you'll open the mesh."
+**Related:** edge loop, mesh cleanup, n-gon
+**Plain:** One removes lines and the surface around them, the other removes only the lines and keeps the surface.
+**Simple:** Tearing out fence panels leaves a gap, while removing the divider between two garden beds leaves one bigger bed.
+
+### edge slide (Blender GG)
+**Meaning:** Moving selected edges or loops along the neighboring faces, started by pressing G twice, so you can reposition them without noticeably changing the surface shape.
+**Usage:** "Double tap G and slide the support loop closer to the corner."
+**Related:** edge loop, loop cut, support edge
+**Plain:** Shifting a line across a shape while it stays stuck to the surface.
+**Simple:** Rolling a rubber band a little way up a bottle: it moves but still hugs the glass.
+
+### shrink/fatten (Blender Alt+S)
+**Meaning:** An Edit Mode transform that moves selected vertices along their normals, inflating or thinning a surface. An even-thickness option keeps offsets consistent around sharp angles.
+**Usage:** "Duplicate the torso faces and Alt S them out a bit for the shirt."
+**Related:** normals, extrude, solidify modifier
+**Plain:** Puffing a shape out or pulling it in, each part moving straight away from its surface.
+**Simple:** Blowing a little more air into a balloon: every spot moves outward.
+
+### spin tool (Blender)
+**Meaning:** An Edit Mode tool that extrudes selected geometry in steps around an axis through the 3D cursor or a chosen center, producing arcs and solids of revolution such as vases, pipe bends and rings.
+**Usage:** "Draw half the vase profile and spin it 360 degrees, then merge the doubled verts."
+**Related:** 3D cursor, extrude, merge by distance
+**Plain:** You draw an outline and the tool sweeps it around in a circle to make a round object.
+**Simple:** A potter's wheel turns one hand shape into a whole bowl.
+
+### edge ring and edge loop selection (Blender Alt+click)
+**Meaning:** Alt and click on an edge selects its loop, the edges running end to end through the mesh. Ctrl and Alt and click selects the ring, the parallel edges across the neighboring faces.
+**Usage:** "Alt click the waist loop and scale it in."
+**Related:** edge loop, loop cut, edge slide
+**Plain:** Shortcuts that select a whole line of edges, or a whole row of side-by-side ones, with one click.
+**Simple:** On a ladder, one long side rail is like a loop, and the set of rungs is like a ring.
+
+### subdivision surface modifier (Blender subsurf)
+**Meaning:** A modifier that splits faces and smooths the result, giving a high-resolution surface from a light control cage. Support loops or creases keep chosen edges sharp, and viewport and render levels are set separately.
+**Usage:** "Add a subsurf and two support loops so the corners don't turn into soap."
+**Related:** support edge, crease, high poly
+**Plain:** It turns a blocky shape into a smooth one by adding many small faces, while you keep editing the simple version.
+**Simple:** Sanding a wooden block round, except you can still reshape the block underneath.
+
+### curve modifier (Blender)
+**Meaning:** A modifier that deforms a mesh along a curve object on a chosen axis, used for pipes, rails, chains or roads. The mesh needs enough subdivisions, and matching origins and applied scale avoid offsets.
+**Usage:** "Array one chain link, then add a curve modifier to hang it."
+**Related:** array modifier, Bezier curve, apply transforms
+**Plain:** It bends an object so it follows a line you draw.
+**Simple:** A strand of beads laid along a winding path takes the path's shape.
+
+### lattice (Blender lattice modifier)
+**Meaning:** A grid-like cage object that, through the Lattice modifier, deforms another object as you move the cage points. It reshapes dense meshes smoothly without editing their vertices directly.
+**Usage:** "Put a lattice around the bus and squash it for the cartoon version."
+**Related:** modifier, proportional editing, simple deform modifier
+**Plain:** A frame around an object: push the frame and the object inside bends with it.
+**Simple:** A soft toy inside a net bag changes shape when you pull the net.
+
+### simple deform modifier (Blender bend, twist, taper)
+**Meaning:** A modifier that applies twist, bend, taper or stretch to a mesh around a chosen axis, with limits and an optional control object. The mesh needs enough edge loops to curve smoothly.
+**Usage:** "Subdivide the beam first or the bend modifier has nothing to bend."
+**Related:** modifier, curve modifier, loop cut
+**Plain:** One setting that twists, bends or narrows a whole shape.
+**Simple:** Wringing a towel, bending a straw or sharpening a pencil to a point.
+
+### displace modifier (Blender)
+**Meaning:** A modifier that pushes vertices along their normals or an axis according to a texture's values, for terrain, rocks or rough surfaces. It needs dense geometry to show detail.
+**Usage:** "Subdivide the plane and drive a displace modifier with noise for quick terrain."
+**Related:** height map, subdivision surface modifier, displacement map
+**Plain:** A gray picture tells the program how far to push each point of a surface out or in.
+**Simple:** A pin art toy: how hard something presses in each spot sets how far each pin sticks out.
+
+### triangulate modifier (Blender)
+**Meaning:** A modifier that converts quads and n-gons into triangles without permanently changing the mesh. Using it before baking and export locks the same triangulation in Blender and the engine, avoiding normal map shading errors.
+**Usage:** "Add a triangulate modifier before the bake so the engine doesn't split those quads differently."
+**Related:** normal map, n-gon, FBX export
+**Plain:** It cuts every face into triangles, the shape graphics chips work with, while your original stays editable.
+**Simple:** Folding each square of paper along one chosen diagonal, so everyone folds it the same way.
+
+### data transfer modifier (Blender)
+**Meaning:** A modifier that copies data such as custom normals, UVs, vertex colors or vertex group weights from a source mesh to another, mapping by nearest point or matching topology.
+**Usage:** "Transfer the body weights onto the shirt instead of painting them again."
+**Related:** weight painting, vertex groups, custom normals
+**Plain:** It copies surface information from one 3D object to another that sits close to it.
+**Simple:** Tracing paper laid over a finished drawing picks up its markings onto a new sheet.
+
+### skin modifier (Blender)
+**Meaning:** A modifier that generates a closed mesh around a skeleton of vertices and edges, with adjustable radius at each point. It is a quick way to block out creatures, trees or base meshes for sculpting.
+**Usage:** "Extrude a stick figure, add a skin modifier and you have a base mesh to sculpt."
+**Related:** base mesh, subdivision surface modifier, Sculpt Mode
+**Plain:** Draw a stick figure and the program wraps a body around it.
+**Simple:** Wrapping clay around a wire frame, thicker at the belly and thinner at the fingers.
+
+### wireframe modifier (Blender)
+**Meaning:** A modifier that replaces a mesh's faces with solid struts along its edges, with adjustable thickness. It is used for lattices, cages and stylized displays, and differs from the wireframe viewport mode.
+**Usage:** "Throw a wireframe modifier on a subdivided cylinder and you've got a metal cage."
+**Related:** modifier, viewport shading modes, solidify modifier
+**Plain:** It turns the lines of a shape into real bars and removes the walls between them.
+**Simple:** Building a cube out of drinking straws instead of cardboard sides.
+
+### Shade Smooth and Shade Auto Smooth (Blender)
+**Meaning:** Shade Smooth blends lighting across faces without adding geometry. Shade Auto Smooth does the same but keeps edges sharp where the angle between faces exceeds a threshold, so curved parts look round and corners stay crisp.
+**Usage:** "Use auto smooth, plain smooth makes the box look inflated."
+**Related:** normals, hard edge, bevel
+**Plain:** Settings that make a faceted shape look smooth by changing how light falls on it, while real corners can stay sharp.
+**Simple:** Soft shading makes a drawn many-sided barrel read as round, while a firm line keeps the rim crisp.
+
+### Shader Editor (Blender shader nodes)
+**Meaning:** The node editor where materials are built by linking inputs, textures and math into a surface shader such as Principled BSDF. Many node effects don't export to engines and must be baked into textures.
+**Usage:** "Looks great in the Shader Editor, but bake it down or the engine gets none of it."
+**Related:** Principled BSDF, texture baking, Node Wrangler
+**Plain:** A screen where you design how a surface looks by connecting boxes with wires.
+**Simple:** Plugging guitar effect pedals into each other, each changing the signal before passing it on.
+
+### ColorRamp node (Blender)
+**Meaning:** A node, labeled Color Ramp, that maps a value from 0 to 1 onto a gradient you define with color stops. It tints grayscale textures or tightens stops to raise contrast and make masks.
+**Usage:** "Feed the noise into a Color Ramp and squeeze the stops to get sharp rust patches."
+**Related:** Noise Texture, Shader Editor, mask
+**Plain:** It swaps shades of gray for colors you choose, or turns soft shades into crisp black and white.
+**Simple:** A map legend that colors low ground green and high ground brown according to height.
+
+### Noise Texture and Voronoi Texture (Blender)
+**Meaning:** Procedural texture nodes. Noise gives soft, random variation good for dirt and grain, while Voronoi builds cell patterns from scattered points, good for stones, scales or cracks. Both are generated, so they need no image file.
+**Usage:** "Mix a Voronoi for the cobbles with noise to break up the color."
+**Related:** procedural texture, ColorRamp node, Mapping node
+**Plain:** Built-in pattern makers: one makes cloudy blotches, the other makes patches like cracked mud.
+**Simple:** Sponge painting gives speckled clouds, while a giraffe's coat looks like fitted cells.
+
+### Mapping and Texture Coordinate nodes (Blender)
+**Meaning:** Texture Coordinate supplies positions to look up a texture, such as UV, generated or object space. Mapping then offsets, rotates and scales them, so you can move or tile a pattern without touching the mesh.
+**Usage:** "Plug object coordinates into Mapping and scale it until the bricks look right."
+**Related:** UV mapping, Shader Editor, tiling texture
+**Plain:** They decide where a picture sits on a surface, how big it is and which way it turns.
+**Simple:** Positioning a projector: choose what it aims at, then shift, turn and zoom the image.
+
+### Bump node and Normal Map node (Blender)
+**Meaning:** Bump turns a grayscale height value into tilted surface normals. Normal Map reads a colored normal map, which should be set to Non-Color data. Both change only shading and feed the shader's normal input.
+**Usage:** "Your normal map looks wrong because the image is set to sRGB, switch it to Non-Color."
+**Related:** normal map, bump map, Principled BSDF
+**Plain:** Two tools that make a flat surface look dented or rough by changing how light hits it.
+**Simple:** Makeup shading can suggest cheekbones without changing the shape of the face.
+
+### Node Wrangler (Blender add-on)
+**Meaning:** An add-on shipped with Blender, enabled in preferences, that adds shortcuts for node editing, such as Ctrl and T to add mapping and coordinate nodes and a quick preview of any node's output.
+**Usage:** "Enable Node Wrangler, then Ctrl Shift T sets up the whole texture set for you."
+**Related:** Shader Editor, Mapping node, texture set
+**Plain:** An optional extra that saves many clicks when wiring up materials.
+**Simple:** A power screwdriver for a job you could do by hand, only much faster.
+
+### UV Editor (Blender)
+**Meaning:** The editor that shows a mesh's UV islands over an image, where you move, scale, straighten, stitch and pack them. It works alongside selection in Edit Mode.
+**Usage:** "Open the UV Editor and pack the islands, there's half a texture of empty space."
+**Related:** UV island, mark seam, UV packing
+**Plain:** A window showing the surface of your object laid flat, so you can arrange where the picture goes.
+**Simple:** Laying sewing pattern pieces on a length of fabric to fit them without waste.
+
+### mark seam (Blender)
+**Meaning:** Tagging selected edges, through the Edge menu or the UV menu, as places where unwrapping should cut the surface. Seams only guide the UVs and don't split the mesh itself.
+**Usage:** "Mark a seam down the inside of the leg where nobody looks, then unwrap."
+**Related:** UV unwrapping, UV island, UV Editor
+**Plain:** Drawing where the surface may be cut open so it can be flattened.
+**Simple:** Deciding where to snip a cardboard box so it lies flat on the floor.
+
+### UV checker grid (checker texture)
+**Meaning:** A test image of regular squares, often with colors and labels, applied to a model to check its UVs. Squares should look square and similar in size, so stretching, mirroring and uneven texel density show at once.
+**Usage:** "Put the checker on before you paint, the squares on the shoulder are huge."
+**Related:** texture stretching, texel density, UV unwrapping
+**Plain:** A checkered pattern wrapped on an object to see whether pictures will sit on it without distortion.
+**Simple:** Graph paper printed on a balloon shows exactly where the rubber has been pulled.
+
+### texture stretching (UV distortion)
+**Meaning:** Texture detail appearing pulled, squashed or skewed because the shape of a face in UV space doesn't match its shape in 3D. Better seams, relaxing the UVs or re-unwrapping reduce it.
+**Usage:** "The wood grain smears down that side, the UVs are squashed."
+**Related:** UV checker grid, mark seam, unwrapping methods
+**Plain:** The picture on an object looks smeared because it was flattened badly.
+**Simple:** A logo on a T-shirt distorts when you tug one corner of the cloth.
+
+### live unwrap and pin (Blender UV)
+**Meaning:** Pinning, with P in the UV Editor, fixes chosen UV points in place. With Live Unwrap on, moving pins or changing seams recalculates the other UVs around them immediately.
+**Usage:** "Pin the two top corners straight and let live unwrap relax the rest."
+**Related:** UV Editor, mark seam, texture stretching
+**Plain:** You nail down a few points of the flat layout and the rest adjusts around them as you work.
+**Simple:** Tack two corners of a cloth to a board, drag one and the fabric settles by itself.
+
+### Texture Paint mode (Blender)
+**Meaning:** A mode for painting onto a model's textures directly in the 3D view or image editor, using brushes, stencils and masks. The mesh needs usable UVs and an image to receive the paint.
+**Usage:** "Switch to Texture Paint and dab some wear on the edges."
+**Related:** UV Editor, texture set, image not saved warning
+**Plain:** Painting color straight onto a 3D object with a brush.
+**Simple:** Decorating a plaster figure with paint, except the paint is stored on a flat sheet behind the scenes.
+
+### baking in Blender (Cycles bake, selected to active)
+**Meaning:** Using the Cycles renderer to save normals, ambient occlusion, color or lighting into an image. The target image node must be selected, and Selected to Active transfers detail from a high-poly object onto a low-poly one.
+**Usage:** "Select the high poly, then the low poly, tick selected to active and bake normals."
+**Related:** texture baking, normal map, high poly
+**Plain:** Calculating surface detail or lighting once and storing it in a picture for reuse.
+**Simple:** Making a crayon rubbing of a carved stone captures its detail on a flat sheet.
+
+### image not saved warning (Blender unsaved texture)
+**Meaning:** Painted or baked images live in memory until saved: saving the .blend file alone may not keep them unless they are packed. An asterisk in the image menu marks unsaved changes, and Blender offers to save them when you quit.
+**Usage:** "Hit save on the image itself, saving the scene file didn't store that bake and a crash would lose it."
+**Related:** Texture Paint mode, baking in Blender, packed file
+**Plain:** The picture you painted is a separate thing from the project file and has to be saved too.
+**Simple:** Saving your letter doesn't save the photo you were still editing in another window.
+
+### Sculpt Mode (Blender)
+**Meaning:** A mode for shaping meshes with brushes that push, pull, smooth and crease the surface. Detail needs enough geometry, provided by remeshing, dynamic topology or a multiresolution modifier, and results usually get retopologized for games.
+**Usage:** "Block it out, voxel remesh and then go into Sculpt Mode for the face."
+**Related:** remeshing, retopology, multiresolution modifier
+**Plain:** Shaping a 3D object with brush strokes, much like working with clay.
+**Simple:** Thumbing a lump of clay into a head, adding here and smoothing there.
+
+### Clay Strips, Crease and Grab brush (Blender sculpting)
+**Meaning:** Three common sculpt brushes: Clay Strips builds up volume in flat bands, Crease cuts sharp grooves or ridges and Grab drags an area to change large shapes and proportions.
+**Usage:** "Fix the proportions with Grab before you touch Clay Strips."
+**Related:** Sculpt Mode, remeshing, proportional editing
+**Plain:** Tools for adding material, carving lines and pulling big parts around when sculpting on a computer.
+**Simple:** With real clay you slap on strips, score a line with a tool and tug the nose longer.
+
+### mask and face sets (Blender sculpting)
+**Meaning:** Two ways to control which parts of a mesh a sculpt brush affects. A mask protects the painted vertices from changes, while face sets split the surface into colored groups that you can hide, isolate or mask one at a time.
+**Usage:** "Mask the head before you pull the shoulders out, or the chin will move with them."
+**Related:** sculpt mode, brush, remesh, vertex group (Blender)
+**Plain:** While shaping a 3D model like clay, these let you lock some areas or work on one region only, so you don't ruin parts that are already finished.
+**Simple:** Painters put tape over the window frame before painting the wall. The taped part stays untouched however wildly you brush.
+
+### physics simulations in Blender (rigid body, cloth, fluid simulation)
+**Meaning:** Blender's built-in solvers that calculate how objects fall and collide, how fabric drapes and how liquid or smoke flows. The result is usually baked into a cache or keyframes, because game engines can't run these Blender setups directly.
+**Usage:** "Bake the rigid body sim to keyframes before you export the crumbling wall."
+**Related:** baking, Mantaflow (Blender fluid and smoke), rigid body, cloth simulation
+**Plain:** Blender can work out falling, flapping and splashing for you, so you don't animate every piece by hand. The movement is saved first and then used in the game.
+**Simple:** You drop a tablecloth over a chair and film how it lands. The game later replays the film and doesn't drop the cloth again.
+
+### Mantaflow (Blender fluid and smoke)
+**Meaning:** The fluid simulation framework built into Blender for smoke, fire and liquids. It works inside a domain box with flow and effector objects, and games usually receive the result as rendered flipbook textures or baked meshes.
+**Usage:** "I simulated the campfire in Mantaflow and rendered it out as a flipbook for the particle system."
+**Related:** flipbook, domain, volumetrics, physics simulations in Blender
+**Plain:** Mantaflow is the part of Blender that imitates smoke, flames and water. Developers usually turn its output into short picture sequences for their games.
+**Simple:** It is like filming a real candle inside a glass box, then showing that little film in the game wherever a flame is needed.
+
+### hair curves (Blender hair system)
+**Meaning:** Blender's newer hair system, where strands are real curve objects attached to a surface mesh and shaped with sculpt brushes and Geometry Nodes. For games they are typically converted into hair cards or baked into textures.
+**Usage:** "Groom it with hair curves first, then bake the strands onto cards for the in-game model."
+**Related:** hair cards, Geometry Nodes, particle system in Blender, grooming
+**Plain:** A way to make hair in Blender from many thin lines you can comb and style. Games usually need a simpler version so they run fast.
+**Simple:** A stylist arranges every strand of a wig, then takes photos of the locks and glues those flat pictures onto the game character.
+
+### particle system in Blender (emitter, hair)
+**Meaning:** Blender's older system that creates many points or strands from a mesh, either as flying particles (emitter) or as static hair used to scatter objects such as grass. Newer setups often use Geometry Nodes, and engines don't import these particles directly.
+**Usage:** "That grass comes from an old particle system, so make the instances real before exporting."
+**Related:** instance on points, hair curves, Geometry Nodes, scattering
+**Plain:** A Blender tool that spreads lots of small things over a surface or throws them into the air, like sparks, pebbles or blades of grass.
+**Simple:** A salt shaker over a plate: one object releases hundreds of grains, and you choose how many and where they land.
+
+### Pose Mode (Blender)
+**Meaning:** The Blender mode for moving, rotating and scaling the bones of a selected armature without changing its structure. Animators set character poses and keyframes here, while Edit Mode is used to build the skeleton itself.
+**Usage:** "You're in Edit Mode, so you're moving the skeleton. Switch to Pose Mode to animate."
+**Related:** armature, rest pose, keyframe, Edit Mode
+**Plain:** The setting in Blender where you bend a character's arms and legs into position, much like posing a figure.
+**Simple:** A wooden artist's mannequin: you twist its joints into a running pose, but you don't saw the limbs longer.
+
+### vertex group (Blender)
+**Meaning:** A named set of vertices on a mesh, each with a weight from 0 to 1. Armatures use groups named after bones to deform a character, and modifiers or particle systems use them to limit where they act.
+**Usage:** "The elbow stretches weirdly because a few vertices are still in the hand's vertex group."
+**Related:** weight painting, skinning, armature, modifier
+**Plain:** A labeled selection of points on a 3D model, with a strength for each point. It tells Blender which part of the surface should follow which bone.
+**Simple:** A seating chart for a choir: each singer belongs to a voice group, and some follow that section's conductor fully, others only half.
+
+### bone constraint (Blender IK constraint)
+**Meaning:** A rule on a bone in Pose Mode that makes it follow, copy or stay within limits of a target, such as inverse kinematics that bends a leg to reach a foot control. Engines usually need the resulting motion baked to keyframes.
+**Usage:** "Add an IK constraint on the shin and you only have to move the foot target."
+**Related:** inverse kinematics, pole target, Pose Mode (Blender), rig
+**Plain:** An automatic rule for a character's skeleton. You move one handle, and the connected joints adjust themselves to fit.
+**Simple:** Pull a puppet's hand with a string and the elbow bends on its own, without you touching it.
+
+### action (Blender action slot)
+**Meaning:** The data block in Blender that stores keyframes, such as a character's walk cycle. In newer versions an action has slots, so several objects can keep their own separate channels inside the same action.
+**Usage:** "Name each action properly, because those names show up as clip names in the engine."
+**Related:** Action Editor, keyframe, F-curve, NLA editor
+**Plain:** A saved piece of animation, like one walk or one jump, that you can reuse and switch between.
+**Simple:** A music box cylinder: each one holds a single tune, and you swap cylinders to make the same box play something else.
+
+### Action Editor and push down (Blender)
+**Meaning:** The Action Editor is where you create, rename and switch animation clips in Blender. Push Down places the current action on a track in the NLA editor, which keeps it saved with the object and lets exporters include it as a separate clip.
+**Usage:** "Push down every action before you export, or only the active one may reach the engine."
+**Related:** action (Blender action slot), NLA editor, fake user, FBX
+**Plain:** The place in Blender where you manage a character's different animations, and a button that files the finished one away so it isn't lost.
+**Simple:** You finish a drawing, put it into the folder and start on a clean sheet. The folder goes along when you send your work.
+
+### timeline and keyframe insert (Blender I key)
+**Meaning:** The timeline shows the frames of an animation and lets you scrub and play them. Pressing I stores the current location, rotation or other values as a keyframe on that frame, and Blender fills in the frames between.
+**Usage:** "Go to frame 20, move the door open and hit I, that's your whole animation."
+**Related:** keyframe, auto keying, interpolation, Dope Sheet
+**Plain:** You tell Blender where something should be at certain moments, and it creates the movement in between by itself.
+**Simple:** A flipbook where you draw only the first and last page, and a helper draws all the pages in the middle.
+
+### interpolation mode (Blender Bezier, linear, constant)
+**Meaning:** The setting that decides how a value changes from one keyframe to the next. Bezier eases smoothly with adjustable handles, linear changes at a steady rate and constant holds the value until the next key.
+**Usage:** "Set the gear to linear, otherwise it speeds up and slows down on every loop."
+**Related:** keyframe, F-curve, easing, Graph Editor
+**Plain:** It controls the style of the movement between two poses: gentle start and stop, even speed, or a sudden jump.
+**Simple:** A lift glides to a stop, a conveyor belt runs evenly and a light switch just flips. Each is a different way to get from one state to another.
+
+### cycles modifier (Blender looping F-curve)
+**Meaning:** An F-curve modifier in the Graph Editor that repeats the keyed range before and after its keyframes, optionally adding an offset each time. It is used for walk cycles, spinning wheels and other loops without copying keys.
+**Usage:** "Put a Cycles modifier on the curve and the fan spins for the whole scene."
+**Related:** F-curve, loop, Graph Editor, walk cycle
+**Plain:** A switch that makes a short movement repeat forever, so you only animate it once.
+**Simple:** Wallpaper with a repeating pattern: you design one tile and it continues as far as the wall goes.
+
+### bone roll (Blender)
+**Meaning:** The rotation of a bone around its own long axis, which sets the direction of its local X and Z axes. Inconsistent roll makes mirrored poses, constraints and retargeted animations twist the wrong way.
+**Usage:** "Recalculate the bone roll, the left knee bends sideways compared to the right one."
+**Related:** armature, local axes, retargeting, Edit Mode
+**Plain:** It decides which way a bone in a character's skeleton is facing. If two matching bones face differently, the same bend looks wrong on one side.
+**Simple:** Two door hinges screwed on at different angles: push both doors the same way and one of them swings crooked.
+
+### rest pose vs pose position (Blender)
+**Meaning:** Rest position shows the armature as it was built in Edit Mode, the shape the mesh was bound to. Pose position shows the bones with their current posing and animation applied, and the armature settings switch between the two.
+**Usage:** "The model looks frozen because the armature is still set to rest position."
+**Related:** armature, Pose Mode (Blender), bind pose, skinning
+**Plain:** One view shows the character standing in its neutral starting shape, the other shows it as currently posed or animated.
+**Simple:** An office chair has its factory setting and the way you've adjusted it today. You can look at either one.
+
+### apply pose as rest pose (Blender)
+**Meaning:** A Pose Mode command that turns the current pose into the armature's new rest pose. The skinned mesh has to be updated to match, and existing animations made for the old rest pose will look different.
+**Usage:** "I changed the A-pose to a T-pose and applied it as rest pose before redoing the animations."
+**Related:** rest pose, T-pose, armature modifier, retargeting
+**Plain:** You declare the character's current position to be its normal one from now on.
+**Simple:** You reset a kitchen scale with the bowl on it. From then on, that state counts as zero and old readings no longer compare.
+
+### FBX export from Blender (scale 100, leaf bones)
+**Meaning:** Saving Blender models and animations as FBX for an engine. Common problems are objects arriving with a scale of 100 because of unit conversion, and extra end bones from the Add Leaf Bones option, both fixed in the export settings.
+**Usage:** "Apply the transforms, turn off leaf bones and export the FBX again."
+**Related:** FBX, apply transforms, Blender axis conversion, asset import settings
+**Plain:** FBX is a file format for handing 3D models to game software. The wrong settings can make a model the wrong size or add useless bones to its skeleton.
+**Simple:** A recipe written in cups and read in liters: every ingredient is there, but the amounts come out wildly off until you agree on units.
+
+### Blender axis conversion (rotated -90 on import)
+**Meaning:** Blender treats Z as up, while some engines such as Unity treat Y as up. Exporters convert between them, and a mismatch shows up as a model lying on its side or carrying a -90 degree rotation on the X axis.
+**Usage:** "The tree imports rotated -90 on X, so check the forward and up settings in the export."
+**Related:** coordinate system, up axis, FBX, apply transforms
+**Plain:** Programs disagree on which direction counts as up. Without a correction, a model can arrive in the game tipped over.
+**Simple:** A sheet of paper handed over sideways: the drawing is fine, but someone has to turn it before it reads correctly.
+
+### asset browser (Blender)
+**Meaning:** A Blender editor that shows objects, materials, node groups and poses marked as assets, from the current file or from library folders. You drag them into a scene and choose whether they are linked or appended.
+**Usage:** "Mark the crate as an asset so you can drag it into every level file from the asset browser."
+**Related:** append and link (Blender), asset library, pose library, material
+**Plain:** A visual catalog inside Blender of things you've saved for reuse. You pick one and drop it into your scene.
+**Simple:** A box of stickers sorted by theme: you look through the pictures and stick the one you want onto the page.
+
+### append and link (Blender)
+**Meaning:** Two ways to bring data from another blend file. Append copies it into your file so you can edit it freely, while link only references the original, so changes made in the source file show up wherever it is linked.
+**Usage:** "Link the character instead of appending it, then rig fixes reach every scene."
+**Related:** library override (Blender), asset browser (Blender), blend file, instance
+**Plain:** You can either take your own copy of something from another file, or keep a connection to the original that updates along with it.
+**Simple:** Printing a timetable gives you a copy that goes out of date. Bookmarking the online one always shows the current version.
+
+### library override (Blender)
+**Meaning:** A local layer of changes on top of linked data, for example posing and animating a linked character rig. The source stays connected, so updates to the original file still arrive while your own edits are kept.
+**Usage:** "Make a library override on the linked rig, otherwise you can't pose it."
+**Related:** append and link (Blender), linked data, rig, blend file
+**Plain:** It lets you adjust certain things on a borrowed object without cutting its connection to the original.
+**Simple:** A transparent sheet over a printed map: you draw your route on it, and the map underneath can still be swapped for a newer one.
+
+### purge orphan data (Blender unused data)
+**Meaning:** Removing data blocks that nothing uses anymore, such as meshes, materials and images left behind after deleting objects. It is found under File, Clean Up, and shrinks the file, but data you want to keep needs a fake user.
+**Usage:** "The blend file is huge, purge the unused data before you commit it."
+**Related:** fake user, data block, Outliner, blend file
+**Plain:** Cleaning out leftovers that are still stored in your project file even though nothing in the scene uses them.
+**Simple:** Emptying a drawer of cables that belong to devices you threw away long ago.
+
+### Blender preferences GPU rendering (CUDA, OptiX, HIP, Metal)
+**Meaning:** The system setting where you pick which graphics card interface Cycles may use: CUDA or OptiX for NVIDIA, HIP for AMD, oneAPI for Intel and Metal on Apple. The scene's render device must also be set to GPU.
+**Usage:** "Enable OptiX in the preferences, your renders are still running on the CPU."
+**Related:** Cycles, GPU, ray tracing, render engine
+**Plain:** A setting that lets Blender use your graphics card to create images, which is usually much faster than using only the main processor.
+**Simple:** You own a dishwasher but still wash by hand until you plug it in and tell the household to use it.
+
+### Cycles samples and denoise (Blender noise)
+**Meaning:** Samples are the number of light paths Cycles traces per pixel, where more means less grain and longer renders. The denoiser cleans up the remaining noise afterwards, so you can often use far fewer samples.
+**Usage:** "Drop the samples and turn on denoising, the preview doesn't need to be perfect."
+**Related:** Cycles, path tracing, render time, denoising
+**Plain:** Rendering with more tries per dot gives a cleaner picture but takes longer. A cleanup filter can remove much of the leftover speckle.
+**Simple:** Asking ten people for directions is less reliable than asking a thousand, but quicker. A sensible friend can then smooth out the odd answers.
+
+### Blender compositor
+**Meaning:** A node editor that processes the rendered image after rendering, for example combining passes, adding glow, adjusting colors or masking in a background. It helps with promotional art, sprites and textures without rendering the scene again.
+**Usage:** "Add the bloom in the compositor so we don't have to re-render the key art."
+**Related:** render passes, nodes, color grading, Cycles
+**Plain:** A finishing table inside Blender where you touch up the picture after it has been made.
+**Simple:** A photo editor at the end of the line: the shot is already taken, and now brightness, color and background get adjusted.
+
+### render passes in Blender (view layers)
+**Meaning:** Separate images that split a render into parts such as depth, normals, shadows or object masks. View layers choose which objects and passes are rendered, so they can be recombined or turned into game textures and sprites.
+**Usage:** "Render the shadow on its own view layer so the sprite and shadow stay separate."
+**Related:** Blender compositor, normal map, depth buffer, alpha mask
+**Plain:** Instead of one finished picture, Blender can also save its ingredients one by one, like only the shadows or only the distances.
+**Simple:** A layered cake served in separate slabs: you can change the icing without baking the sponge again.
+
+### Blender camera setup (focal length, view through camera)
+**Meaning:** Placing and configuring the camera that decides what gets rendered. Focal length sets how wide or narrow the view is, orthographic mode removes perspective, and the numpad 0 key shows the view through the active camera.
+**Usage:** "Use an orthographic camera for the item icons so they all match."
+**Related:** focal length, orthographic projection, field of view, render
+**Plain:** Setting up the virtual camera: where it stands, how much it sees and whether faraway things look smaller.
+**Simple:** Framing a holiday photo: you step around, zoom in or out and check the screen before pressing the button.
+
+### World settings (Blender environment)
+**Meaning:** The settings for everything surrounding the scene, such as a plain background color, a sky texture or an HDRI image. The world also acts as a light source, which affects reflections and baked results.
+**Usage:** "The model looks flat because the world is a dull gray, plug in an HDRI."
+**Related:** HDRI, skybox, environment texture, lighting
+**Plain:** The settings for the background and surrounding light of a 3D scene, like choosing the sky and weather.
+**Simple:** The same red apple looks different on a sunny beach and in a dim cellar, because the surroundings light it.
+
+### area, sun, point and spot light (Blender)
+**Meaning:** Blender's four light types. Point shines in all directions, sun sends parallel rays across the whole scene, spot throws a cone and area emits from a flat shape, giving softer shadows as it gets larger.
+**Usage:** "Swap the point light for a bigger area light to soften that face shadow."
+**Related:** light source, shadow, three-point lighting, World settings (Blender environment)
+**Plain:** Four kinds of virtual lamps: a bare bulb, daylight, a flashlight and a glowing panel.
+**Simple:** A photo studio has different lamps for different looks, and a big soft panel flatters a face more than a tiny bright bulb.
+
+### donut tutorial (Blender beginner tutorial)
+**Meaning:** A widely known free video series that teaches Blender by modeling, texturing, lighting and rendering a donut. Many people use it as their first project, so it has become shorthand for being new to 3D.
+**Usage:** "I've only done the donut tutorial, so don't expect me to rig the dragon."
+**Related:** Blender, modeling, rendering, tutorial
+**Plain:** A popular first lesson where beginners learn 3D design by making a doughnut on a plate.
+**Simple:** Like scrambled eggs in a cooking class: small and simple, but you touch most of the basic skills once.
+
+### auto save and recover (Blender .blend1)
+**Meaning:** Blender saves temporary copies at set intervals and keeps the previous version of a file as .blend1 when you save. After a crash, the Recover menu opens the last session or an auto save.
+**Usage:** "Blender crashed, but File, Recover, Auto Save got back all but the last two minutes."
+**Related:** blend file, backup, crash, version control
+**Plain:** Safety copies that Blender makes for you, so a crash or a bad save doesn't wipe out hours of work.
+**Simple:** A notebook with carbon paper: if the top page gets ruined, the sheet underneath still holds nearly everything.
+
+### Text Editor and Scripting workspace (Blender)
+**Meaning:** The Scripting workspace arranges a text editor, Python console and info log so you can write and run scripts inside Blender. Developers use it to automate exports, renaming and other repetitive asset tasks with the bpy module.
+**Usage:** "Write a few lines in the Scripting workspace to rename all two hundred meshes."
+**Related:** Python, bpy, add-on, Python console
+**Plain:** A place inside Blender where you can write small programs that do boring, repeated jobs for you.
+**Simple:** Rather than stamping five hundred envelopes by hand, you build a little machine on your desk that stamps them all.
+
+### simulation zone and repeat zone (Blender Geometry Nodes)
+**Meaning:** Two node zones that feed their output back in. A simulation zone carries state from one frame to the next, for effects like falling particles, while a repeat zone runs its nodes a set number of times within one evaluation.
+**Usage:** "Use a repeat zone to grow the branches and a simulation zone for the leaves that fall."
+**Related:** Geometry Nodes, attribute and field, baking, physics simulation
+**Plain:** One lets something develop over time, remembering where it was a moment ago. The other repeats a step several times in one go.
+**Simple:** A snow pile grows flake by flake each minute. Folding a towel three times happens all at once, one fold after another.
+
+### instance on points (Blender Geometry Nodes)
+**Meaning:** A node that places a copy of chosen geometry on every point of another, with control over rotation and scale. The copies are instances that share one mesh, so scattering thousands of rocks or trees stays cheap.
+**Usage:** "Distribute points on the terrain and use Instance on Points for the pebbles."
+**Related:** instancing, Geometry Nodes, distribute points on faces, realize instances
+**Plain:** A building block that puts the same object in many places at once, each turned or sized a bit differently if you like.
+**Simple:** One rubber stamp used all over a page: you carve the shape once and press it wherever there's a dot.
+
+### attribute and field (Blender Geometry Nodes)
+**Meaning:** An attribute is data stored per element, such as position, normal or a custom value on each point. A field is a calculation that is evaluated for every element, so each one can get a different result from the same nodes.
+**Usage:** "Store the height as an attribute and let a field shrink the grass near the top."
+**Related:** Geometry Nodes, vertex group (Blender), position, random value
+**Plain:** Each point of a model can carry its own information, and a rule can work out a separate answer for each point.
+**Simple:** A class gets one instruction, write your age times two, and every pupil ends up with their own number.
+
+### MPFB and MakeHuman (human generator)
+**Meaning:** MakeHuman is a free program for creating human characters from sliders, and MPFB brings that functionality into Blender as an add-on. Developers use them for base meshes with rigs that they then dress, edit and optimize.
+**Usage:** "Start the villagers from an MPFB base so we don't model every body from scratch."
+**Related:** base mesh, rig, topology, character creator
+**Plain:** Free tools that create a 3D person when you set things like height and build, giving you a starting point for a game character.
+**Simple:** A tailor's adjustable dress form: you set the measurements first, then do the individual work on top.
+
+### BlenderKit
+**Meaning:** An online asset library with a Blender add-on for searching and dropping models, materials, brushes and environments straight into a scene. It offers free and paid assets, each with license terms to check before shipping a game.
+**Usage:** "I grabbed a rock material from BlenderKit as a placeholder."
+**Related:** asset browser (Blender), add-on, asset store, license
+**Plain:** A catalog of ready-made 3D things that you can search from inside Blender and use in your own scene.
+**Simple:** Borrowing furniture to stage a room instead of building each chair, while checking what the lender allows you to do with it.

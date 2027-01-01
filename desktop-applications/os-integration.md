@@ -1252,3 +1252,73 @@
 **Related:** pointer events, gesture recognition, inertial scrolling, mouse wheel
 **Plain:** Modern laptop touchpads that send smooth, small scrolling movements and multi-finger gestures, which programs must handle without jerky jumps.
 **Simple:** Like a dimmer that slides smoothly instead of a switch with three fixed settings.
+
+### taskbar (Windows taskbar)
+**Meaning:** The Windows bar with Start, pinned and running apps and the notification area. Apps integrate with it through jump lists, progress and overlay icons, thumbnail buttons and the AppUserModelID that groups their windows.
+**Usage:** "Show export progress on the taskbar button so users can switch away."
+**Related:** AppUserModelID, jump list, system tray, thumbnail toolbar
+**Plain:** The strip, usually at the bottom of a Windows screen, showing what's open and your favorite apps.
+**Simple:** A download fills the app's icon with a green bar, so you see progress without opening the window.
+
+### pinned app (pin to taskbar, Keep in Dock)
+**Meaning:** An app icon the user fixes on the taskbar or Dock so it stays there when not running. The app must keep a stable identity and path, or updates can leave a broken pin or a duplicate icon.
+**Usage:** "After the update the pinned app opens a second icon, our AppUserModelID changed."
+**Related:** taskbar, Dock, AppUserModelID, StartupWMClass
+**Plain:** An app you keep permanently in the bar at the edge of the screen for quick access.
+**Simple:** Keeping your favorite mug on the desk instead of fetching it from the cupboard each time.
+
+### power events (sleep and resume)
+**Meaning:** Notifications the operating system sends when the computer is about to suspend or has woken up. Desktop apps use them to save state, then reconnect sockets and devices and catch up on missed timers afterwards.
+**Usage:** "The sync stalls after the lid closes, reconnect on the resume event."
+**Related:** inhibit sleep, logind, reconnect logic
+**Plain:** Warnings to apps that the computer is going to sleep or has just woken up.
+**Simple:** After a nap, a chat app checks for messages it missed instead of assuming the line is still open.
+
+### screenshot (screen capture API)
+**Meaning:** Taking an image of a window or display through the operating system's capture APIs. Modern systems restrict it: macOS asks for Screen Recording permission, Wayland goes through a portal, and Windows apps can exclude their own windows.
+**Usage:** "On Mac the screenshot shows only the wallpaper, we don't have the permission yet."
+**Related:** Windows.Graphics.Capture, ScreenCaptureKit, XDG desktop portal
+**Plain:** A picture of what's on the screen, which apps often need your permission to take.
+**Simple:** A screen annotation tool grabs the picture, then lets you draw an arrow on it.
+
+### native messaging host (browser extension bridge)
+**Meaning:** A local program a browser starts so an extension can exchange JSON messages with it over standard input and output. The app registers a manifest naming the program and the extensions allowed to connect.
+**Usage:** "The extension can't reach the desktop app, the native messaging host manifest has the wrong path."
+**Related:** browser extension, stdin and stdout, Safari Web Extension
+**Plain:** A go-between that lets a browser add-on talk to a program installed on your computer.
+**Simple:** The password button in your browser asks the password app for your login through a small hatch.
+
+### hidapi (USB HID access)
+**Meaning:** A small cross-platform C library for sending and reading reports to USB and Bluetooth HID devices from an app, without writing a driver. Used for configuring keyboards, mice and custom controllers; Linux needs access permissions.
+**Usage:** "The config tool uses hidapi to send the new key map to the keyboard."
+**Related:** USB HID, udev rule, firmware
+**Plain:** Ready-made code for talking to gadgets like custom keyboards. HID means human interface device, such as a keyboard or mouse.
+**Simple:** An app changes your keyboard's light colors by sending it short messages over the cable.
+
+### serial port access (COM port)
+**Meaning:** Reading and writing a serial device from a desktop app, named like COM3 on Windows or /dev/ttyUSB0 on Linux. The app sets the baud rate and other line settings and must handle unplugging and ports already in use.
+**Usage:** "Close the other serial monitor, only one program can hold the COM port."
+**Related:** baud rate, udev rule, USB-to-serial adapter
+**Plain:** A simple cable connection that programs use to send text or data to devices such as hobby electronics boards.
+**Simple:** A phone line to your board: one caller at a time, and both sides must talk at the same speed.
+
+### text-to-speech (system voices)
+**Meaning:** Using the operating system's speech engine and installed voices to read text aloud from an app. Voices and languages differ per machine, so apps list what is available. It does not replace proper screen reader support.
+**Usage:** "Use the system voices for reading the alert aloud, no need to ship our own."
+**Related:** screen reader, accessibility, speech synthesis
+**Plain:** The computer reading written words out loud with its built-in voices.
+**Simple:** A proofreading app reads your letter to you, and you hear the missing word.
+
+### system proxy settings
+**Meaning:** The network proxy configured in the operating system, possibly through an automatic configuration script. Desktop apps in company networks must read and follow it, or their updates and API calls fail while the browser works.
+**Usage:** "Works at home, times out at the office: we ignore the system proxy settings."
+**Related:** proxy server, PAC file, environment variables, TLS inspection
+**Plain:** A computer setting that says all internet traffic should go through a middleman server. Apps need to respect it.
+**Simple:** In an office where all mail goes through the front desk, a letter posted elsewhere never leaves.
+
+### WebDAV and FUSE mounts (virtual drive)
+**Meaning:** Ways to show remote or generated content as a drive in the file manager. WebDAV is an HTTP-based file protocol the system can mount, and FUSE lets a user program implement a file system itself.
+**Usage:** "Expose the project storage as a virtual drive so any editor can open the files."
+**Related:** FUSE, cloud sync client, File Provider, network drive
+**Plain:** Making files that live somewhere else look like a normal disk on your computer.
+**Simple:** A folder on your desktop that actually shows files stored on a server far away.

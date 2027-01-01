@@ -454,3 +454,59 @@
 **Related:** DLSS Frame Generation, FSR frame generation, input latency with temporal methods and frame generation, HUD ghosting with frame generation
 **Plain:** Extra displayed frames are created between drawn ones using motion data, raising the shown frame rate. Controls don't respond any faster, because the extra frames don't react to input.
 **Simple:** A game looks twice as smooth, but your button presses still feel as slow as before.
+
+### aliasing (jagged edges)
+**Meaning:** In rendering, artifacts from sampling the scene too coarsely for its detail: stair-stepped edges, crawling thin wires and sparkling highlights. It is most noticeable in motion and at low resolution.
+**Usage:** "The power lines shimmer badly, that's aliasing, thin geometry keeps slipping between samples."
+**Related:** anti-aliasing, mipmap, temporal anti-aliasing
+**Plain:** Edges in the picture look like staircases or flicker, because the screen has only so many dots to draw them with.
+**Simple:** Draw a slanted line by filling whole squares on graph paper and it turns into steps.
+
+### anti-aliasing (AA)
+**Meaning:** Rendering techniques that reduce jagged edges and shimmer. Options include multisampling geometry edges, post-process filters that smooth the finished image and temporal methods that combine several frames, each trading sharpness, cost and stability differently.
+**Usage:** "Offer AA in the settings, some players hate the softness of the temporal one."
+**Related:** MSAA, FXAA, temporal anti-aliasing, supersampling
+**Plain:** A graphics option that smooths rough, flickering edges.
+**Simple:** Softly shading the corners of a pixel staircase so from a distance it reads as a straight slope.
+
+### native resolution
+**Meaning:** Rendering the game at exactly the pixel count of the display, with no upscaling or downscaling. It is sharpest for a given panel but costs the most GPU time at high resolutions, and is the usual reference for judging upscalers.
+**Usage:** "At native 4K we're nowhere near our frame budget, render lower and upscale."
+**Related:** upscaling, render scale, supersampling
+**Plain:** The game draws one dot for every dot the screen has, without stretching a smaller picture.
+**Simple:** Painting directly on a large canvas instead of painting small and enlarging it on a copier.
+
+### quality, balanced and performance modes (upscaler presets)
+**Meaning:** Upscaler settings that choose the internal render resolution relative to the output. Quality renders closest to the target, performance renders much smaller for more speed, and balanced sits between. Exact ratios depend on the upscaler and version.
+**Usage:** "Default to quality at 1440p and let 4K users pick performance."
+**Related:** DLSS, FSR, render scale
+**Plain:** A choice between a sharper picture and a faster game, by deciding how small the picture is drawn before being enlarged.
+**Simple:** Sketch small and enlarge to finish quickly, or sketch nearly full size for finer lines.
+
+### moiré pattern
+**Meaning:** Large wavy or rippling bands that appear when a fine repeating detail, such as a grille, brick wall or striped shirt, is sampled by a pixel grid that can't resolve it. Mipmaps, filtering or coarser patterns reduce it.
+**Usage:** "The roof tiles make moiré in the distance, check that the texture has mipmaps."
+**Related:** aliasing, mipmap, anisotropic filtering
+**Plain:** Strange moving stripes that show up where a picture has very fine, regular lines.
+**Simple:** Look through two window screens held together and you see broad waves that are on neither one.
+
+### optical flow in frame generation
+**Meaning:** An estimate of how image content moved between two rendered frames, calculated from the pictures themselves. Frame generation combines it with the engine's motion vectors to synthesize in-between frames, including motion of shadows and reflections the vectors miss.
+**Usage:** "The HUD smears in generated frames, optical flow is treating it like moving scenery."
+**Related:** motion vectors, frame generation, interpolation
+**Plain:** The computer compares two pictures to see where things moved, then draws a new picture that belongs between them.
+**Simple:** Seeing a ball on the left in one photo and on the right in the next, you sketch it in the middle.
+
+### PSSR (PlayStation Spectral Super Resolution)
+**Meaning:** Sony's machine-learning upscaler for PlayStation 5 Pro. The game renders below the output resolution and passes its frames to PSSR, which rebuilds a sharper, higher-resolution image with a neural network running on the console's extended GPU.
+**Usage:** "On Pro we drop the internal resolution and let PSSR upscale, then spend the savings on ray tracing."
+**Related:** upscaling, motion vectors, DLSS
+**Plain:** A feature of the PlayStation 5 Pro that uses trained software to turn a smaller picture into a sharp, large one.
+**Simple:** A skilled restorer who has seen countless images enlarges a small print and fills in fine lines convincingly.
+
+### MetalFX
+**Meaning:** Apple's upscaling framework for games using the Metal graphics API. Its spatial mode works from one frame, while its temporal mode also uses history, depth and motion vectors. Newer versions add frame interpolation and denoised upscaling. Support depends on the device.
+**Usage:** "Use MetalFX temporal on supported hardware and fall back to spatial otherwise."
+**Related:** upscaling, Metal, motion vectors
+**Plain:** Apple's tool that lets a game draw a smaller picture and enlarge it cleverly, so it runs faster on Mac and iPhone.
+**Simple:** A sign painter drafts a small version and then enlarges it with care, saving time while it still looks sharp.

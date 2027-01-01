@@ -566,3 +566,367 @@
 **Related:** job scheduler, interactive job, compute node / login node / data-transfer node, JupyterHub
 **Plain:** A website through which people use a supercomputer without typing commands.
 **Simple:** A hotel lobby with a friendly desk, instead of having to find the staff entrance yourself.
+
+### HPC center (computing center)
+**Meaning:** An organization that runs supercomputers, storage and networks for many researchers, with access usually granted by account or proposal. It also sets usage rules, installs software and offers support and training.
+**Usage:** "Ask the HPC center to install the module, don't spend a week building it yourself."
+**Related:** supercomputer, compute time proposal (allocation request), cluster, environment modules
+**Plain:** A facility with very powerful computers that many scientists share. HPC means high performance computing.
+**Simple:** Like a shared observatory: few could own the equipment alone, so researchers book time on it.
+
+### compute time proposal (allocation request)
+**Meaning:** An application for computing time and storage on a shared system, describing the science, methods, software and resources needed. Reviewers often expect scaling measurements showing the code uses the requested node counts efficiently.
+**Usage:** "The compute time proposal is due Friday and we still need the strong scaling plot."
+**Related:** core hour, strong scaling, HPC center (computing center), fair share
+**Plain:** A written request to use a supercomputer for a research project, explaining why and how much time is needed.
+**Simple:** Applying for a grant, except the award is hours on a big computer.
+
+### job (batch job)
+**Meaning:** A unit of work handed to a cluster scheduler, usually a script together with the requested cores, memory, GPUs and time limit. It waits in a queue and runs unattended when resources become free.
+**Usage:** "Submit it as a batch job, don't run it on the login node."
+**Related:** job script, scheduler, job ID, walltime limit
+**Plain:** A task you hand to a shared computer system, which runs it for you when there is room.
+**Simple:** Dropping off laundry with instructions and collecting it once it has been done.
+
+### job ID
+**Meaning:** The number the scheduler assigns to each submitted job. It is used to check status, cancel, set dependencies and find accounting records and output files, and it is the first thing support staff ask for.
+**Usage:** "Send me the job ID and I'll look up why it failed."
+**Related:** job (batch job), squeue, scancel, job array
+**Plain:** A unique number for each task you submit, so you can find or stop it later.
+**Simple:** The ticket number you get when you drop off a coat at a cloakroom.
+
+### job state (pending, running, completed)
+**Meaning:** The scheduler's label for where a job is in its life. Pending means waiting, running means resources are in use, and it ends as completed, failed, canceled or timed out, among others.
+**Usage:** "The state says completed, but check the output, that only means the exit code was zero."
+**Related:** squeue, pending reason (NODELIST REASON column), exit code (job exit code)
+**Plain:** A short status telling whether your task is still waiting, working or finished, and how it ended.
+**Simple:** A parcel tracker showing waiting, on the way, delivered or returned.
+
+### squeue
+**Meaning:** The Slurm command that lists jobs waiting and running in the queue, with ID, partition, name, user, state, run time and nodes or pending reason. Options filter by user or partition and change the columns.
+**Usage:** "Run squeue --me and see if your job has started."
+**Related:** job state (pending, running, completed), scancel, sinfo, sacct
+**Plain:** A command that shows the waiting line and the running tasks on a shared computer.
+**Simple:** The departure board at a station, showing what is waiting and what has already left.
+
+### scancel
+**Meaning:** The Slurm command that cancels pending or running jobs, by job ID, array task or filters such as user and job name. It can also send a chosen signal to a running job.
+**Usage:** "The input file was wrong, scancel the whole array before it wastes more hours."
+**Related:** squeue, job ID, job array, signal
+**Plain:** A command that stops a task you submitted to a shared computer.
+**Simple:** Canceling an order before, or while, it is being made.
+
+### sinfo
+**Meaning:** The Slurm command that reports partitions and the state of their nodes, such as idle, mixed, allocated, drained or down, along with time limits. It helps choose where a job can start soon.
+**Usage:** "sinfo shows idle nodes in the debug partition, test it there."
+**Related:** partition, squeue, scontrol, node
+**Plain:** A command that shows which groups of machines exist and which are free, busy or out of service.
+**Simple:** A parking sign showing how many spaces are free on each level.
+
+### scontrol
+**Meaning:** The Slurm command for viewing and changing the detailed state of jobs, nodes and partitions. Users mostly run scontrol show job to see requested resources and placement, or hold and release their jobs. Many changes need administrator rights.
+**Usage:** "scontrol show job tells you exactly how much memory it asked for and which node it got."
+**Related:** squeue, sinfo, job ID
+**Plain:** A command for inspecting, and sometimes adjusting, the details of tasks and machines in a cluster.
+**Simple:** Opening the full order sheet instead of reading only the summary line.
+
+### seff (job efficiency report)
+**Meaning:** A contributed Slurm utility that summarizes a finished job's CPU and memory efficiency, comparing what was used with what was requested. Not every site installs it, and its figures do not cover GPU use.
+**Usage:** "seff says we used 6 percent of the memory we asked for, cut the request."
+**Related:** sacct, over-requesting resources, job ID
+**Plain:** A short report showing how much of the reserved computer power your task really used.
+**Simple:** A receipt showing you booked a table for twelve and three people came.
+
+### sshare
+**Meaning:** The Slurm command that shows fair-share information: the shares assigned to accounts and users, their recent usage and the resulting fair-share factor that influences job priority.
+**Usage:** "Check sshare, our group burned a lot last week so our priority is low."
+**Related:** fair share, job priority, sprio, sacct
+**Plain:** A command showing how much of your group's portion of the computer you have used, which affects how soon your tasks run.
+**Simple:** A shared data plan where heavy users this month get moved back in line.
+
+### SBATCH directive
+**Meaning:** A line starting with #SBATCH near the top of a job script that passes an option to sbatch, such as nodes, memory or time. The shell treats it as a comment, and Slurm stops reading directives at the first regular command.
+**Usage:** "That SBATCH directive sits below a command, so Slurm silently ignores it."
+**Related:** sbatch, job script, walltime limit, partition
+**Plain:** A special note at the top of a task script that tells the cluster what resources the task needs.
+**Simple:** The label on a package saying how to handle it, read before anyone opens the box.
+
+### Slurm output file (slurm-jobid.out)
+**Meaning:** The file where a batch job's standard output and error go by default, named slurm-<jobid>.out in the submission directory. The --output and --error options change names and can include the job ID with %j.
+**Usage:** "Look at the end of the slurm out file, the traceback is in there."
+**Related:** job ID, SBATCH directive, exit code (job exit code), standard error
+**Plain:** A text file that collects everything your task printed, including error messages, while nobody was watching.
+**Simple:** A note pad left by a house sitter listing what happened while you were away.
+
+### pending reason (NODELIST REASON column)
+**Meaning:** The explanation squeue shows for a job that has not started, such as Resources, Priority, Dependency or a limit of the account or QOS. It tells whether to wait or to fix the request.
+**Usage:** "The reason is Priority, nothing is broken, others are just ahead of you."
+**Related:** squeue, job priority, job stuck in queue, quality of service (QOS)
+**Plain:** A short note saying why your task is still waiting.
+**Simple:** A sign at a restaurant door: all tables full, or others booked before you.
+
+### job timed out (TIMEOUT state)
+**Meaning:** A job stopped by the scheduler because it reached its time limit. Work not yet saved is lost, so long runs write checkpoints and may request a warning signal shortly before the limit.
+**Usage:** "It hit TIMEOUT at 24 hours, restart from the last checkpoint."
+**Related:** walltime limit, checkpointing, job state (pending, running, completed)
+**Plain:** The task ran out of its booked time and was shut down, finished or not.
+**Simple:** A parking meter expires and you have to move, even if your shopping is not done.
+
+### out-of-memory kill (OUT_OF_MEMORY state)
+**Meaning:** Termination of a job or step for using more memory than it was allocated. Slurm may report OUT_OF_MEMORY, or the log shows an oom-kill message. The fix is to request more, use more nodes or reduce the footprint.
+**Usage:** "OOM kill on rank 0 only, because it gathers the whole field before writing."
+**Related:** cgroup, memory profiler, memory leak, seff (job efficiency report)
+**Plain:** The task used more working memory than it had reserved and was forcibly stopped.
+**Simple:** A suitcase stuffed past its limit is turned away at the check-in desk.
+
+### exit code (job exit code)
+**Meaning:** The number a job's script or program returns, where zero means success. Slurm shows it as code and signal, such as 1:0 or 0:9. A batch script reports only its last command unless set to stop on errors.
+**Usage:** "Add set -e, otherwise the job exit code is from the final echo and looks successful."
+**Related:** job state (pending, running, completed), sacct, signal, Slurm output file (slurm-jobid.out)
+**Plain:** A number a finished program leaves behind to say whether it worked. Zero means all went well.
+**Simple:** A thumbs up or a numbered problem slip from a workshop when you pick up a repair.
+
+### job stuck in queue
+**Meaning:** A job that stays pending much longer than expected. Common causes are a large or unusual request, low priority, a reached usage limit, an upcoming maintenance window or a request no node can satisfy.
+**Usage:** "My job has been stuck in the queue for two days, is asking for 500 GB the problem?"
+**Related:** pending reason (NODELIST REASON column), backfill scheduling, over-requesting resources
+**Plain:** Your task keeps waiting and never seems to start, often because it asks for too much or others go first.
+**Simple:** A party of ten waits far longer for a table than a couple does.
+
+### over-requesting resources
+**Meaning:** Asking the scheduler for much more time, memory, cores or GPUs than a job uses. It lengthens the wait, blocks resources for others and can be charged against the allocation.
+**Usage:** "You're over-requesting, it asks for 48 hours and finishes in two."
+**Related:** seff (job efficiency report), backfill scheduling, fair share, job stuck in queue
+**Plain:** Reserving far more computer power than you need, which makes you wait longer and leaves less for others.
+**Simple:** Renting a moving truck to carry one chair.
+
+### exclusive node (--exclusive)
+**Meaning:** A Slurm option that gives a job whole nodes that no other job can use. It avoids interference for benchmarks and large parallel runs, but the job is typically charged for all cores, and memory may still need requesting.
+**Usage:** "Use --exclusive for the timing runs, someone else's job on the node skews the numbers."
+**Related:** node sharing, thread pinning (affinity binding), benchmarking, SBATCH directive
+**Plain:** Reserving entire machines for one task, so nobody else's work runs on them.
+**Simple:** Booking a whole tennis hall instead of one court, so no neighbors distract you.
+
+### node sharing
+**Meaning:** A scheduling policy where several jobs, possibly from different users, run on one node, each with its own allocated cores and memory. It raises utilization, but shared caches, memory bandwidth and filesystem access can make timings vary.
+**Usage:** "With node sharing on, our small jobs start right away but run times jitter."
+**Related:** exclusive node (--exclusive), cgroup, memory bandwidth, thread pinning (affinity binding)
+**Plain:** Several tasks use the same machine at once, each with its own slice.
+**Simple:** Flatmates with their own rooms who still share one kitchen and one internet line.
+
+### cgroup
+**Meaning:** Control groups, a Linux kernel feature that limits and accounts for the CPU, memory and devices of a set of processes. Cluster schedulers use it to confine each job to what it requested.
+**Usage:** "The node reports 128 cores but the cgroup only gives us 8, set the thread count from the allocation."
+**Related:** out-of-memory kill (OUT_OF_MEMORY state), node sharing, container, thread pinning (affinity binding)
+**Plain:** A fence the operating system puts around a task so it cannot use more of the machine than it was given.
+**Simple:** A prepaid card for a program: it can spend its set amount and no more.
+
+### enroot and Pyxis
+**Meaning:** Two NVIDIA open-source tools for containers on clusters. Enroot runs container images as unprivileged sandboxes, and Pyxis is a Slurm plugin that adds options such as --container-image to srun.
+**Usage:** "With Pyxis you just pass --container-image to srun and the job runs inside it."
+**Related:** Apptainer, container, srun, Slurm
+**Plain:** Tools that let a cluster task run inside a packaged software box with everything it needs already installed.
+**Simple:** Bringing your own packed toolbox to a job site instead of hoping the right tools are there.
+
+### flux-framework (Flux job manager)
+**Meaning:** An open-source resource manager, started at Lawrence Livermore National Laboratory, in which any job can start its own Flux instance and schedule sub-jobs inside it. This nesting handles large ensembles and workflows without flooding the system scheduler.
+**Usage:** "Start Flux inside the allocation and it can launch the ten thousand short runs itself."
+**Related:** Slurm, job array, workflow manager, ensemble
+**Plain:** Software that assigns work on large computers, and lets a task act as its own scheduler for smaller tasks.
+**Simple:** A contractor gets one big booking and then hands out the smaller jobs to the crew.
+
+### IBM Spectrum LSF
+**Meaning:** A commercial workload scheduler common in industry, such as chip design and engineering. Jobs are submitted with bsub, listed with bjobs and stopped with bkill.
+**Usage:** "This site runs LSF, so translate the sbatch script into bsub options."
+**Related:** Slurm, job (batch job), bsub, Grid Engine (SGE)
+**Plain:** A paid program that decides which tasks run on which machines in a company's computer pool.
+**Simple:** A dispatcher assigning delivery jobs to whichever van is free.
+
+### HTCondor
+**Meaning:** A scheduler for high-throughput computing, running very many independent jobs across pools of machines, including idle workstations. It matches job requirements to machine descriptions, and jobs are submitted with condor_submit.
+**Usage:** "Each event is independent, so send them through HTCondor as ten thousand small jobs."
+**Related:** high-throughput computing, job array, grid computing, embarrassingly parallel
+**Plain:** Software that spreads huge numbers of separate small tasks over whatever computers are free.
+**Simple:** Handing envelopes to stuff to anyone in the office who has a spare moment.
+
+### Grid Engine (SGE)
+**Meaning:** A batch scheduler, originally Sun Grid Engine, that survives in several forks and successors. Jobs are submitted with qsub, monitored with qstat, and script options are given on lines starting with #$.
+**Usage:** "The old lab cluster still runs SGE, so it's qsub and #$ lines there."
+**Related:** qsub, Slurm, IBM Spectrum LSF, job array
+**Plain:** An older program for sharing a group of computers among many users, still found in some labs.
+**Simple:** A paper sign-up sheet system that works, so some places never replaced it.
+
+### grid computing
+**Meaning:** Linking computers and storage owned by different institutions into a shared infrastructure for large scientific collaborations, with common authentication and middleware. Particle physics uses it to process experiment data worldwide.
+**Usage:** "The reprocessing goes out to the grid, results come back from sites in a dozen countries."
+**Related:** HTCondor, high-throughput computing, volunteer computing (BOINC), middleware
+**Plain:** Many organizations joining their computers so that large research projects can use them together.
+**Simple:** Neighboring power stations feeding one network that everyone draws from.
+
+### volunteer computing (BOINC)
+**Meaning:** Running research tasks on computers that members of the public donate, coordinated by platforms such as BOINC. Tasks must be small and independent, and results are often computed more than once to catch errors.
+**Usage:** "The screening splits into tiny independent tasks, so it would suit a BOINC project."
+**Related:** grid computing, embarrassingly parallel, high-throughput computing
+**Plain:** People lend the spare power of their home computers to help scientific projects.
+**Simple:** Thousands of volunteers each sorting a small pile from one enormous heap of photos.
+
+### Kubernetes for HPC
+**Meaning:** Using the Kubernetes container orchestrator to run batch and parallel science workloads. Add-ons provide queueing and all-or-nothing gang scheduling, which MPI jobs need, and fast interconnects require extra setup compared with classic schedulers.
+**Usage:** "On Kubernetes we need gang scheduling, or half the MPI pods start and wait forever."
+**Related:** gang scheduling, MPI, container, Slurm
+**Plain:** Using a system built for running web services to run scientific calculations, with extra parts for teamwork between machines.
+**Simple:** Adapting a city bus network to move a whole orchestra, which only works if everyone arrives together.
+
+### AWS Batch and cloud HPC
+**Meaning:** Renting computing on demand from cloud providers instead of owning a cluster. Services such as AWS Batch queue containerized jobs and start machines as needed, while costs depend on instance time, storage and data leaving the cloud.
+**Usage:** "For two busy weeks a year, cloud HPC is cheaper than buying nodes."
+**Related:** spot instance (preemptible instance), container, autoscaling, job array
+**Plain:** Hiring powerful computers over the internet only when you need them, and paying for the time used.
+**Simple:** Renting a truck for moving day instead of keeping one parked all year.
+
+### spot instance (preemptible instance)
+**Meaning:** A discounted cloud machine made from spare capacity that the provider can reclaim at short notice. It suits restartable work, such as parameter sweeps or runs with frequent checkpoints, and not tightly coupled long jobs without them.
+**Usage:** "Run the sweep on spot instances, a lost point just gets resubmitted."
+**Related:** checkpointing, AWS Batch and cloud HPC, preemption, parameter sweep
+**Plain:** A cheap rented computer that can be taken back at almost any moment.
+**Simple:** A standby ticket: much cheaper, but you may be bumped from your seat.
+
+### quota (disk quota)
+**Meaning:** A limit on how much storage, and often how many files, a user or project may keep on a filesystem. When it is full, writes fail, so jobs can crash at their output step.
+**Usage:** "Disk quota exceeded, and it's the file count, all those tiny frames."
+**Related:** small files problem, home, project and scratch directory, scratch purge
+**Plain:** The maximum space and number of files you are allowed to keep on a shared system.
+**Simple:** A storage locker of fixed size: once it is full, nothing more goes in.
+
+### home, project and scratch directory
+**Meaning:** The usual storage areas on a cluster. Home is small and often backed up, for code and settings. Project space is shared by a group for lasting data. Scratch is large and fast for running jobs, without backup.
+**Usage:** "Write the output to scratch and copy only the final results to the project directory."
+**Related:** scratch purge, quota (disk quota), parallel file system
+**Plain:** Three kinds of folders: a small safe one for yourself, a shared one for the team and a big temporary one.
+**Simple:** Your desk drawer, the team's filing cabinet and a large workbench that gets cleared off regularly.
+
+### scratch purge
+**Meaning:** The automatic deletion of files on a scratch filesystem that are older or unused beyond a site's set period. Deleted data normally cannot be recovered, so results worth keeping must be moved elsewhere.
+**Usage:** "The raw output is gone, the scratch purge got it while we were on holiday."
+**Related:** home, project and scratch directory, quota (disk quota), data management plan (DMP)
+**Plain:** The system regularly deletes old files from the temporary storage area to free space.
+**Simple:** The office fridge that gets emptied of old food, whether you meant to eat it or not.
+
+### small files problem
+**Meaning:** Poor performance and quota trouble from creating huge numbers of tiny files on a shared parallel filesystem, where each open and lookup burdens the metadata server. Packing data into archives or formats such as HDF5 avoids it.
+**Usage:** "Don't write one file per particle, the small files problem will slow down the whole cluster."
+**Related:** metadata, HDF5, parallel file system, quota (disk quota)
+**Plain:** Millions of tiny files are much harder for a shared storage system to handle than a few large ones.
+**Simple:** Posting a thousand letters one by one takes far longer than sending one parcel.
+
+### file locking on shared filesystem
+**Meaning:** Coordinating access to a file from several processes with locks, which on network and parallel filesystems may be slow, disabled or unreliable. Libraries such as HDF5 and databases such as SQLite can then fail or hang.
+**Usage:** "HDF5 says it can't lock the file, that's the cluster filesystem, not your code."
+**Related:** NFS, parallel file system, HDF5, SQLite for results
+**Plain:** A way of saying "I am using this file" that does not always work properly on storage shared by many computers.
+**Simple:** An occupied sign on a door that not everyone in the building can see.
+
+### NFS
+**Meaning:** Network File System, a protocol for using a server's directories as if they were local. Clusters often use it for home directories and software, but one server can be overwhelmed by heavy parallel output from many nodes.
+**Usage:** "Don't write checkpoints to your NFS home, use the parallel scratch."
+**Related:** parallel file system, home, project and scratch directory, small files problem
+**Plain:** A way for many computers to see the same folders stored on one server.
+**Simple:** One shared filing cabinet: handy for everyone, but a crowd forms if all reach in at once.
+
+### rsync and scp
+**Meaning:** Two command-line tools for copying files over SSH, for example between a laptop and a cluster. scp copies everything it is given, while rsync transfers only what differs and can resume partial files with suitable options.
+**Usage:** "Use rsync with --partial, the connection drops and scp would start from zero."
+**Related:** Globus, SSH, login node
+**Plain:** Commands for sending files to and from a remote computer. One of them is smart enough to skip what is already there.
+**Simple:** Moving house twice: one method hauls everything again, the other only brings the new boxes.
+
+### Globus
+**Meaning:** A research data transfer service that moves large datasets between registered endpoints, such as computing centers and labs. Transfers run in the background, check integrity and retry automatically after interruptions.
+**Usage:** "Start a Globus transfer for the 20 TB and you'll get an email when it's done."
+**Related:** rsync and scp, HPC center (computing center), checksum
+**Plain:** A service that moves huge research files between institutions and takes care of problems along the way.
+**Simple:** Using a moving company that tracks every box instead of carrying them yourself.
+
+### module conflict (wrong compiler module)
+**Meaning:** A clash between loaded modules, such as libraries built with a different compiler or MPI than the one in use. It shows up as load errors, undefined symbols at link time or crashes at run time.
+**Usage:** "Do module purge and load everything again, you've mixed the GCC and Intel builds."
+**Related:** environment modules, MPI, ABI compatibility, library not found (cannot open shared object file)
+**Plain:** Switched-on software packages that do not fit together, causing confusing errors.
+**Simple:** Mixing parts from two furniture sets: they look alike, but the screws do not fit.
+
+### library not found (cannot open shared object file)
+**Meaning:** A runtime error from the dynamic loader when a needed shared library is not on its search path. On clusters the module used to build is often not loaded in the job, and ldd shows which library is missing.
+**Usage:** "cannot open shared object file: you compiled with the HDF5 module but didn't load it in the job."
+**Related:** shared library, LD_LIBRARY_PATH, environment modules, ldd
+**Plain:** The program needs an extra piece of software and cannot find where it is.
+**Simple:** A recipe says "use the sauce from the fridge", but you are in a different kitchen.
+
+### bastion host (jump host)
+**Meaning:** A hardened gateway machine that is the only entry to a cluster's network from outside. Users connect through it, often with SSH's ProxyJump option, to reach login nodes that are not exposed directly.
+**Usage:** "Add ProxyJump to your SSH config and you won't have to log into the jump host by hand."
+**Related:** SSH, login node, SSH key and two-factor login
+**Plain:** A guarded middle computer you must pass through to reach the research machines.
+**Simple:** The reception desk of a lab building, where everyone checks in before going further.
+
+### SSH key and two-factor login
+**Meaning:** The common way to secure cluster access: a key pair, whose private part stays on your machine under a passphrase, plus a second factor such as a one-time code. Sharing keys or accounts is normally forbidden.
+**Usage:** "Upload only your public key to the portal, then set up the two-factor app."
+**Related:** SSH, public-key cryptography, bastion host (jump host), acceptable use policy
+**Plain:** You prove who you are with a secret file on your computer and a second check, such as a code from your phone.
+**Simple:** A bank card plus a PIN: one alone does not get anyone in.
+
+### acceptable use policy
+**Meaning:** The rules users agree to before using shared research systems, covering permitted purposes, account sharing, handling of sensitive data and behavior on login nodes. Breaking them can get an account suspended.
+**Usage:** "The acceptable use policy says no crypto mining and no sharing accounts, not even within the group."
+**Related:** HPC center (computing center), head node overload, SSH key and two-factor login
+**Plain:** The house rules for using a shared computer system.
+**Simple:** Pool rules posted at the entrance: follow them or you may be asked to leave.
+
+### cluster monitoring (Grafana, Ganglia)
+**Meaning:** Collecting metrics such as node load, memory, network traffic, temperature and job activity and showing them on dashboards. Ganglia is a long-standing cluster monitor, and Grafana draws dashboards from various data sources.
+**Usage:** "The Grafana panel shows your job's nodes idle for the last hour."
+**Related:** metrics, dashboard, GPU utilization, seff (job efficiency report)
+**Plain:** Live charts showing how busy and healthy all the machines in a computer pool are.
+**Simple:** A car's dashboard, but for a whole fleet at once.
+
+### liquid cooling
+**Meaning:** Removing heat from compute hardware with water or another fluid, through cold plates on chips or immersion. It allows denser racks than air cooling, and warm return water can sometimes heat buildings.
+**Usage:** "These GPU nodes need liquid cooling, air can't remove that much heat from one rack."
+**Related:** rack, data center, energy to solution, power usage effectiveness
+**Plain:** Carrying away the heat of powerful computers with liquid, which works better than blowing air over them.
+**Simple:** A car engine uses a radiator with coolant because a fan alone would not be enough.
+
+### rack
+**Meaning:** A standard cabinet that holds many compute nodes, switches and power units. In a cluster, nodes in one rack often share a network switch, so placing a job close together can reduce communication delay.
+**Usage:** "One rack lost power and took all its nodes down, that's why your jobs failed."
+**Related:** node, network topology, liquid cooling, cluster
+**Plain:** A tall metal shelf unit where many computers are stacked and wired together.
+**Simple:** A bookcase, except every shelf holds a computer.
+
+### Beowulf cluster
+**Meaning:** A cluster built from ordinary off-the-shelf computers on a local network, running free software such as Linux and MPI. The approach showed that affordable hardware could do parallel scientific computing, and it shaped today's clusters.
+**Usage:** "For the teaching lab we built a small Beowulf cluster out of retired desktops."
+**Related:** cluster, MPI, node, commodity hardware
+**Plain:** A homemade supercomputer made by linking many normal computers.
+**Simple:** Several ordinary rowboats tied into one team instead of buying a ship.
+
+### NUMA domain
+**Meaning:** A group of cores and the memory attached closest to them within a node. Access to another domain's memory is slower, so hybrid codes often run one process per domain and initialize data on the core that will use it.
+**Usage:** "One MPI rank per NUMA domain, threads inside it, and the bandwidth doubled."
+**Related:** first-touch policy, thread pinning (affinity binding), memory bandwidth, hybrid MPI and OpenMP
+**Plain:** A part of a computer where some processor cores have their own nearby memory. NUMA means memory access time depends on location. Reaching farther is slower.
+**Simple:** Each office team has its own supply cupboard. Walking to another team's cupboard works but takes longer.
+
+### Ethernet vs InfiniBand
+**Meaning:** Two network choices for connecting cluster nodes. Ethernet is common and inexpensive. InfiniBand offers very low latency and remote direct memory access, which matters for tightly coupled MPI codes, while independent jobs hardly notice.
+**Usage:** "On the Ethernet partition the solver stops scaling after two nodes, try the InfiniBand one."
+**Related:** interconnect, latency, MPI, RDMA
+**Plain:** Two kinds of cabling and network hardware. One is the everyday type, the other is built for computers that constantly talk to each other.
+**Simple:** Regular mail versus a direct intercom: the intercom matters when people need answers every second.
+
+### head node overload
+**Meaning:** The head or login node becoming slow because users run simulations, large compiles or analysis on it instead of submitting jobs. Everyone's logins and commands suffer, and admins often kill such processes.
+**Usage:** "The terminal is crawling, someone's running a training script on the head node."
+**Related:** login node, job (batch job), interactive job, acceptable use policy
+**Plain:** The shared front-door computer gets clogged because people do heavy work on it.
+**Simple:** Cooking a big meal in the hallway, so nobody else can get into the building.

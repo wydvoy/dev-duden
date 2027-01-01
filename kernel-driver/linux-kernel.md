@@ -1103,3 +1103,367 @@
 **Related:** USB CDC, USB endpoint, HID report descriptor, USB device/host/OTG
 **Plain:** Linux makes a small computer look like a USB stick, keyboard or network card to another computer.
 **Simple:** An actor who plays the waiter at one table and the guest at another.
+
+### Linux kernel
+**Meaning:** The core of Linux systems, managing processes, memory and hardware. Most drivers live in its source tree under one GPL license, are built with it and change with its internal interfaces, which have no stability promise for out-of-tree code.
+**Usage:** "Upstream it into the Linux kernel, then API changes get fixed along with everyone else's."
+**Related:** LKM (Loadable Kernel Module), mainline kernel, out-of-tree module
+**Plain:** The central program of Linux that controls the hardware and shares it among all other programs.
+**Simple:** The engine under the hood that many different car bodies are built around.
+
+### kernel log (dmesg, kernel ring buffer)
+**Meaning:** The in-memory ring buffer where the Linux kernel and drivers write messages with severity levels, read with dmesg or the journal. Old entries are overwritten when it fills, and rate limiting keeps a noisy driver from flooding it.
+**Usage:** "Check dmesg right after plugging it in, the probe error will be there."
+**Related:** call trace (Linux oops backtrace), printk, dynamic debug, kernel oops
+**Plain:** The system core's running diary, where drivers note what they did and what went wrong.
+**Simple:** A whiteboard of fixed size: when it's full, the oldest notes are wiped to make room.
+
+### process descriptor lookup (current macro)
+**Meaning:** In Linux, current yields a pointer to the task_struct of the task running on this CPU. Drivers use it to learn about the calling process in system call paths. In interrupt context it points at whatever was interrupted, so it means nothing there.
+**Usage:** "Don't log current in the ISR, that's just whoever happened to be running."
+**Related:** arbitrary thread context, task_struct, process, per-CPU data
+**Plain:** A shortcut in Linux for asking which task is running on this processor right now.
+**Simple:** Looking at who is sitting at the desk now, which tells you nothing about who rang the alarm.
+
+### virtual file system (VFS)
+**Meaning:** The Linux layer that gives every file system and many devices one interface. It handles paths, inodes and open files and calls the operations a file system or driver registered, which is why open, read and ioctl reach a driver.
+**Usage:** "Fill in file_operations and the VFS routes the user's read to your function."
+**Related:** file descriptor, dentry (directory entry cache), character device, file system driver
+**Plain:** A middle layer that lets programs use all kinds of disks and devices as if they were files.
+**Simple:** A universal power adapter: your plug stays the same whatever socket is behind it.
+
+### dentry (directory entry cache)
+**Meaning:** A Linux object linking a name within a directory to its inode. Dentries are cached in memory so path lookups avoid reading the disk, and file system code must keep them consistent on rename and delete and respect their reference counts.
+**Usage:** "The stale dentry still resolves the old name after the server side rename."
+**Related:** virtual file system (VFS), inode, page cache, file system driver
+**Plain:** Linux's remembered note of which file a name points to, so it need not look it up on disk again.
+**Simple:** Speed dial: after looking up a number once, the name leads there immediately.
+
+### file descriptor
+**Meaning:** A small integer a process uses to refer to an open file, device or socket. The kernel maps it to a file object, and a driver's private data hangs off that object. The driver's release runs only when the last reference is closed.
+**Usage:** "The fd was duplicated across fork, so release isn't called when one side closes."
+**Related:** virtual file system (VFS), handle, character device
+**Plain:** A number that stands for something a program has opened, such as a file or a device.
+**Simple:** Your order number at a counter: short to say, and the staff know what it refers to.
+
+### page cache
+**Meaning:** Memory in which the Linux kernel keeps file contents. Reads are served from it when possible and writes land there first, to be written back later, so a block or file system driver often sees I/O long after the program called write.
+**Usage:** "The write returned fast because it only hit the page cache, fsync is what reaches our device."
+**Related:** virtual file system (VFS), paging I/O vs cached I/O, writeback, demand paging
+**Plain:** The system keeps recently used file data in memory, so it does not have to fetch it from disk each time.
+**Simple:** Keeping the books you use often on your desk instead of walking to the shelf every time.
+
+### writeback (dirty pages)
+**Meaning:** The Linux mechanism that writes changed page cache pages, called dirty pages, to disk some time after the program's write call returned. Flusher threads do it in the background, and fsync forces it for one file. Filesystem and block driver code must handle the resulting requests.
+**Usage:** "The write returns instantly because it only dirtied the page cache, the real I/O happens at writeback."
+**Related:** page cache, fsync, dirty ratio, block layer
+**Plain:** The system first keeps your changes in memory and saves them to the disk a bit later. This makes saving feel fast.
+**Simple:** You jot changes on sticky notes all morning and copy them into the binder during a quiet moment.
+
+### ext4
+**Meaning:** The long-standing general-purpose Linux filesystem and the default of many distributions. It uses a journal to keep metadata consistent after a crash and extents to describe large files efficiently. In kernel terms it is a filesystem driver that plugs into the virtual filesystem layer.
+**Usage:** "Keep the root partition on ext4, the initramfs already has everything it needs for it."
+**Related:** journaling, VFS (virtual file system), fsck, Btrfs and XFS
+**Plain:** ext4 is a common way Linux organizes files on a disk. It keeps a short diary of changes so a power cut doesn't leave the structure broken.
+**Simple:** A mover writes down each step before doing it. After an interruption, the list shows what still needs finishing.
+
+### Btrfs and XFS
+**Meaning:** Two widely used Linux filesystem drivers. Btrfs is copy-on-write and offers snapshots, checksums and subvolumes. XFS is a journaling filesystem built for large volumes and parallel I/O, which can be grown while mounted but is not designed to be shrunk.
+**Usage:** "We use XFS for the big data volume and Btrfs where we want snapshots before upgrades."
+**Related:** ext4, copy-on-write, snapshot, journaling
+**Plain:** These are two other ways for Linux to organize a disk. One is good at saving earlier states of your files, the other at handling very large amounts of data.
+**Simple:** One is a photo album that keeps old versions of each page, the other a huge warehouse where many forklifts work at once.
+
+### mount (mounting a file system)
+**Meaning:** The operation that attaches a filesystem on a device, or a virtual one such as proc, to a directory in the single directory tree. The kernel picks the filesystem driver, reads the superblock and then routes all accesses under that directory to it.
+**Usage:** "The mount fails with unknown filesystem type because the module for it isn't loaded."
+**Related:** VFS (virtual file system), superblock, fstab, umount
+**Plain:** Mounting makes the contents of a disk show up as a folder. Until then the files are there but you can't reach them.
+**Simple:** Plugging a drawer into a cabinet. Once it slides into its slot, you can open it and take things out.
+
+### initramfs (initrd)
+**Meaning:** A small root filesystem in a compressed archive that the boot loader places in memory for the kernel. Its early programs load the modules needed to reach the real root disk, such as storage, encryption or RAID drivers, and then switch over to it.
+**Usage:** "You added the driver to the system but not to the initramfs, so it can't find the root disk at boot."
+**Related:** kernel module, root file system, boot loader, dracut
+**Plain:** A tiny temporary system that starts first and fetches what is needed to open the real disk. Then it hands over.
+**Simple:** A small toolbox left outside a locked workshop, holding just the keys and tools you need to get inside.
+
+### DKMS (Dynamic Kernel Module Support)
+**Meaning:** A framework that keeps the source of out-of-tree kernel modules on the system and rebuilds them automatically when a new kernel is installed. It matters because the kernel has no stable internal module interface, so a binary built for one kernel usually won't load on another.
+**Usage:** "The GPU module disappeared after the update, check whether the DKMS build failed for missing headers."
+**Related:** out-of-tree module, kernel headers, vermagic, modprobe
+**Plain:** A helper that rebuilds extra hardware drivers each time the core of the system is updated, so they keep working.
+**Simple:** A tailor who keeps your suit pattern and sews a new one whenever your size changes.
+
+### invalid module format (vermagic mismatch)
+**Meaning:** The error when the kernel refuses to load a module whose build information doesn't match the running kernel. The vermagic string records the kernel release and key build options. The kernel log shows the expected and the found value.
+**Usage:** "insmod says invalid module format, you built against the wrong headers, compare modinfo with uname -r."
+**Related:** DKMS (Dynamic Kernel Module Support), modinfo, kernel headers, insmod
+**Plain:** The driver was made for a different version of the system core, so the system refuses to use it.
+**Simple:** A battery pack from another drill model. It looks close, but it doesn't click into place.
+
+### Unknown symbol in module
+**Meaning:** A module load error meaning the module refers to a function or variable that the running kernel doesn't export to it. Common causes are a missing dependency module, a disabled config option, a changed kernel version or a GPL-only export used by a non-GPL module. The kernel log names the symbol.
+**Usage:** "Unknown symbol usually means you used insmod, modprobe would have loaded the dependency first."
+**Related:** EXPORT_SYMBOL, modprobe, depmod, MODULE_LICENSE
+**Plain:** The driver asks the system for a tool it doesn't offer, so the driver can't be loaded.
+**Simple:** A recipe calls for an oven attachment your kitchen doesn't have, so you can't even start cooking.
+
+### Key was rejected by service
+**Meaning:** The message modprobe or insmod prints when the kernel rejects a module's signature, typically because the module is unsigned or signed with an untrusted key while signature enforcement is on, as it often is with Secure Boot. Signing with an enrolled key, such as a machine owner key, fixes it.
+**Usage:** "Key was rejected by service after the rebuild, sign the module with our MOK and enroll the certificate."
+**Related:** module signing, Secure Boot, MOK (Machine Owner Key), mokutil
+**Plain:** The system only accepts drivers with a trusted digital signature, and this one has none it recognizes.
+**Simple:** A door guard turns you away because your badge wasn't issued by an office the guard knows.
+
+### modprobe blacklist (module denylist)
+**Meaning:** A configuration line in /etc/modprobe.d that stops a module from being loaded automatically through its hardware aliases. It doesn't block explicit loading or loading as a dependency. To apply it early, the initramfs often has to be rebuilt.
+**Usage:** "Blacklist the open driver and regenerate the initramfs, otherwise it grabs the card first."
+**Related:** modprobe, udev (systemd-udevd), initramfs (initrd), module alias
+**Plain:** A list of drivers the system should not start on its own. It's used when the wrong driver keeps taking over a device.
+**Simple:** A note at reception saying not to call this technician automatically, though you may still phone them yourself.
+
+### udev (systemd-udevd)
+**Meaning:** The user-space daemon that receives device events from the kernel, applies rules and loads matching modules, sets permissions and creates stable symlinks under /dev. The device nodes themselves usually come from devtmpfs. Driver authors rely on it for naming and autoloading.
+**Usage:** "The module doesn't autoload because udev sees no matching alias, add MODULE_DEVICE_TABLE."
+**Related:** uevent (kobject uevent), udev rule, devtmpfs, MODULE_DEVICE_TABLE
+**Plain:** A background program that notices new hardware and gets it ready: right driver, right name, right access rights.
+**Simple:** A front desk clerk who greets every new arrival, prints a name tag and calls the right colleague.
+
+### udev rule
+**Meaning:** A line in a rules file that matches device events by attributes such as subsystem, vendor ID or serial number, then sets ownership and mode, adds a symlink, or starts something. Local rules go in /etc/udev/rules.d.
+**Usage:** "Add a udev rule so the debug probe is accessible without sudo and always shows up under the same name."
+**Related:** udev (systemd-udevd), udevadm, uevent (kobject uevent), device node
+**Plain:** A short written instruction that says what should happen when a certain device is plugged in.
+**Simple:** A sorting note: any parcel from this sender goes to shelf three and gets a blue sticker.
+
+### uevent (kobject uevent)
+**Meaning:** A message the kernel sends to user space over a netlink socket when a kernel object is added, removed or changed. It carries the action, the sysfs path and variables such as the module alias. A driver can emit its own with kobject_uevent.
+**Usage:** "Run udevadm monitor and see whether a uevent arrives when you plug it in."
+**Related:** udev (systemd-udevd), netlink, sysfs, kobject
+**Plain:** A little notice from the system core saying that a device appeared, left or changed.
+**Simple:** A doorbell with a label: it rings when something arrives and tells you what it is.
+
+### lspci, lsusb and lsblk
+**Meaning:** Command line tools that list PCI devices, USB devices and block devices. For driver work, lspci -k shows which kernel driver is bound to each PCI device, and the numeric vendor and device IDs tell you what a driver's ID table must match.
+**Usage:** "Run lspci -nnk and send me the IDs and the driver in use for the network card."
+**Related:** sysfs, PCI device ID table, modinfo, dmesg
+**Plain:** Three commands that show what hardware is in the machine: internal cards, plugged USB gadgets and drives.
+**Simple:** A roll call of the building: one list for each floor, showing who is there and who is looking after them.
+
+### ethtool
+**Meaning:** The tool for reading and changing network driver and hardware settings through the kernel's ethtool interface: link speed, offloads, ring sizes, interrupt coalescing and driver statistics. A network driver supports it by implementing ethtool_ops.
+**Usage:** "ethtool -S shows rx drops climbing, try a bigger receive ring."
+**Related:** ethtool_ops, NAPI, ring buffer, interrupt coalescing
+**Plain:** A command that shows how a network card is doing and lets you adjust its settings.
+**Simple:** The dashboard and seat controls of a car, but for your network card.
+
+### driver binding in sysfs (bind, unbind, driver_override)
+**Meaning:** Files under /sys that let you attach or detach a driver by hand. Writing a device address to a driver's unbind or bind file releases or claims the device, and driver_override forces a particular driver to match it.
+**Usage:** "Unbind it from the network driver, set driver_override to vfio-pci and bind it for passthrough."
+**Related:** sysfs, probe, VFIO, driver model
+**Plain:** A manual switch for choosing which driver is in charge of a device, without restarting the computer.
+**Simple:** Taking one operator off a machine and assigning another while the factory keeps running.
+
+### device tree source (DTS, DTB)
+**Meaning:** A text description of board hardware that the kernel can't discover itself, such as addresses, interrupts and GPIOs. DTS files are compiled by dtc into a binary DTB that the boot loader hands to the kernel, and drivers match on the compatible string.
+**Usage:** "The probe never runs because the compatible string in the DTS doesn't match the driver's table."
+**Related:** compatible string, device tree overlay, platform driver, dtc
+**Plain:** A written map of which parts are wired to a circuit board, so the system knows what is there.
+**Simple:** A labeled fuse box diagram. Without it you'd have no way to know what each wire leads to.
+
+### device tree binding (YAML schema)
+**Meaning:** The documented contract for a device tree node: its compatible string and which properties are required or allowed. Bindings are written as YAML schemas in the kernel tree, and device tree files and examples are validated against them before a driver is accepted.
+**Usage:** "Send the binding as a separate patch and run dt_binding_check before you post the series."
+**Related:** device tree source (DTS, DTB), compatible string, dtc
+**Plain:** A form that says which details must be written down for a certain chip, and in what shape.
+**Simple:** An application form with required fields. A tool checks that nothing is missing or filled in wrongly.
+
+### ioctl numbering macros (_IO, _IOR, _IOW, _IOWR)
+**Meaning:** Macros that build an ioctl command number from a type letter, a sequence number, a direction and the argument size. Read and write are named from the application's point of view, so _IOW passes data into the kernel.
+**Usage:** "Define it with _IOW and the struct type, don't invent a raw number."
+**Related:** unlocked_ioctl, compat ioctl (32-bit compatibility), UAPI headers (include/uapi)
+**Plain:** A standard way to give each special driver command its own number that also says how much data travels and which way.
+**Simple:** Parcel labels that show the department, the order number, whether something is sent or returned, and the size.
+
+### compat ioctl (32-bit compatibility)
+**Meaning:** The compat_ioctl handler that a driver provides so 32-bit programs can use it on a 64-bit kernel. Structures with pointers or long fields differ in layout between the two and need translation. Designing with fixed-width types avoids most of the work.
+**Usage:** "The old 32-bit client gets ENOTTY, hook up compat_ioctl or use compat_ptr_ioctl."
+**Related:** unlocked_ioctl, ioctl numbering macros (_IO, _IOR, _IOW, _IOWR), struct padding
+**Plain:** Extra code so that older, smaller-format programs can still talk to a driver on a newer system.
+**Simple:** A clerk who accepts the old paper form and copies its fields into the new layout.
+
+### unlocked_ioctl
+**Meaning:** The file_operations callback that handles ioctl commands for a character device. The name dates from the removal of the Big Kernel Lock: the kernel takes no global lock around it, so the driver must do its own locking.
+**Usage:** "Two threads can be inside unlocked_ioctl at once, protect the device state with a mutex."
+**Related:** file_operations, compat ioctl (32-bit compatibility), character device, mutex
+**Plain:** The part of a driver that receives special commands from programs. Nothing stops two of them arriving at the same time.
+**Simple:** A service window with no queue barrier, so the person behind it must make sure customers are handled one at a time.
+
+### seq_file
+**Meaning:** A kernel helper for producing the contents of virtual files in procfs or debugfs that may be longer than one buffer. The driver supplies iterator callbacks or a single show function and prints with seq_printf, while seq_file handles offsets and partial reads.
+**Usage:** "Use single_open and seq_printf for the stats file instead of juggling the read offset yourself."
+**Related:** procfs, debugfs, single_open
+**Plain:** A ready-made helper that lets a driver print long reports that programs can read piece by piece.
+**Simple:** A ticket printer that keeps track of where it stopped, so a long receipt comes out correctly in sections.
+
+### sysfs attribute (DEVICE_ATTR, show and store)
+**Meaning:** A file in sysfs that exposes one value of a device. The driver defines it with DEVICE_ATTR and friends, implementing show for reads and store for writes. The convention is one value per file, formatted with sysfs_emit.
+**Usage:** "Expose the fan mode as a sysfs attribute, not through a custom ioctl."
+**Related:** sysfs, sysfs_emit, attribute group, kobject
+**Plain:** A tiny file through which you can read or change one setting of a device.
+**Simple:** A single labeled knob with its own small display on the side of a machine.
+
+### sysctl (/proc/sys)
+**Meaning:** The interface for reading and changing kernel parameters at run time, visible as files under /proc/sys and managed with the sysctl command. Kernel code can register its own entries with a handler. Persistent values go in /etc/sysctl.d.
+**Usage:** "Set the sysctl live to test it, then add it to /etc/sysctl.d so it survives a reboot."
+**Related:** procfs, vm.swappiness, module parameter, kernel command line (boot parameters)
+**Plain:** Settings of the system core that you can change while the computer is running.
+**Simple:** Adjusting the thermostat while the heating runs, with no need to switch the whole house off.
+
+### kernel command line (boot parameters)
+**Meaning:** A string of options the boot loader passes to the kernel, such as the root device, console settings or driver parameters in the form module.parameter=value. It is readable in /proc/cmdline and is the usual way to set things before any user space exists.
+**Usage:** "Add the module parameter to the kernel command line, the driver is built in so modprobe.d won't apply."
+**Related:** boot loader, module parameter, initramfs (initrd), earlycon
+**Plain:** A line of settings handed to the system core at the very moment it starts.
+**Simple:** Instructions shouted to a taxi driver as you get in, before the ride begins.
+
+### cgroups (control groups)
+**Meaning:** The kernel feature that organizes processes into a hierarchy and limits and accounts their CPU, memory and I/O through controllers. Version 2 uses a single unified hierarchy. Containers and service managers are built on it, and memory limits can trigger the OOM killer inside one group.
+**Usage:** "The process was OOM killed by its cgroup limit, the machine still had free memory."
+**Related:** namespaces (Linux namespaces), OOM killer (out-of-memory killer), scheduler, systemd
+**Plain:** A way to put programs into groups and give each group a budget of processor time, memory and disk speed.
+**Simple:** Household envelopes of cash: when the food envelope is empty, that spending stops even if the others are full.
+
+### namespaces (Linux namespaces)
+**Meaning:** A kernel feature that gives a set of processes its own view of a global resource, such as process IDs, mounts, network, users or hostname. Subsystem and driver code that keeps global state must decide how it behaves per namespace.
+**Usage:** "The driver looks up the PID in the initial namespace, so it breaks inside containers."
+**Related:** cgroups (control groups), unshare, network namespace and veth, capabilities (CAP_SYS_ADMIN, CAP_NET_ADMIN)
+**Plain:** A way to make programs believe they have their own private computer, while they share one system core.
+**Simple:** Apartments in one building: each has its own room numbers, yet they share the same foundation and pipes.
+
+### seccomp (system call filter)
+**Meaning:** A kernel facility that restricts which system calls a process may make. In filter mode a BPF program inspects the call number and arguments and allows, denies or traps it. Less reachable kernel code means fewer ways to attack a buggy driver.
+**Usage:** "The sandbox's seccomp profile blocks that ioctl, so the library fails with EPERM inside the container."
+**Related:** BPF, system call, capabilities (CAP_SYS_ADMIN, CAP_NET_ADMIN), LSM (Linux Security Modules, SELinux, AppArmor)
+**Plain:** A filter that limits what a program may ask the system core to do.
+**Simple:** A hotel phone that can only dial reception and emergency numbers, whatever the guest tries.
+
+### capabilities (CAP_SYS_ADMIN, CAP_NET_ADMIN)
+**Meaning:** Linux splits root's power into separate privileges that can be granted individually. Driver code checks them with capable or ns_capable before dangerous operations, for example CAP_NET_ADMIN for network configuration. CAP_SYS_ADMIN is very broad and best avoided in new checks.
+**Usage:** "Gate that ioctl with capable, right now any user with access to the node can flash firmware."
+**Related:** capable, user namespace, LSM (Linux Security Modules, SELinux, AppArmor), seccomp (system call filter)
+**Plain:** Instead of one all-powerful administrator key, there are many small keys, each opening one kind of door.
+**Simple:** The cleaner gets the office key, the technician gets the server room key, and nobody needs the whole bunch.
+
+### LSM (Linux Security Modules, SELinux, AppArmor)
+**Meaning:** The framework of hooks in the kernel where security modules can allow or deny actions such as opening a file, loading a module or creating a socket. SELinux uses labels and policy, AppArmor uses per-program path profiles. Denials appear in the logs.
+**Usage:** "Permissions look fine, check the audit log, SELinux is probably denying access to the device node."
+**Related:** capabilities (CAP_SYS_ADMIN, CAP_NET_ADMIN), SELinux, AppArmor, audit log
+**Plain:** An extra layer of security rules inside the system core that can say no even when normal file permissions say yes.
+**Simple:** Your ticket gets you into the concert, but a second guard still checks whether you may go backstage.
+
+### KASLR (kernel address space layout randomization)
+**Meaning:** Loading the kernel and its modules at randomized virtual addresses on each boot, so attackers can't rely on fixed locations. For debugging it means raw addresses must be adjusted or symbolized, and drivers must not print real kernel pointers to logs.
+**Usage:** "Boot with nokaslr while you debug with GDB, otherwise the breakpoints land in the wrong place."
+**Related:** kptr_restrict, GDB with vmlinux, kallsyms
+**Plain:** The system core moves to a different spot in memory at every start, which makes it harder to attack.
+**Simple:** Moving the cash box to a new hiding place each morning, so a thief's old map is useless.
+
+### CONFIG_ option (kernel config symbol)
+**Meaning:** A Kconfig symbol, stored in .config with the CONFIG_ prefix, that decides whether a feature or driver is compiled and how. C code tests it with IS_ENABLED or ifdef, and Makefiles use it to pick object files. Dependencies are declared in Kconfig.
+**Usage:** "Your driver didn't build because CONFIG_ for its bus isn't set, check depends on in Kconfig."
+**Related:** Kconfig, menuconfig, defconfig, built-in vs module (=y, =m)
+**Plain:** A named on or off switch that decides which features are included when the system core is built.
+**Simple:** Ticking boxes on a car order form: heated seats yes, sunroof no, and the factory builds exactly that.
+
+### built-in vs module (=y, =m)
+**Meaning:** The two ways to include a kernel feature. With =y the code is linked into the kernel image and present from boot. With =m it becomes a .ko file that is loaded when needed, which keeps the image smaller and allows reloading during development.
+**Usage:** "Keep it =m while you're working on it, then you can rmmod and insmod without rebooting."
+**Related:** loadable kernel module, CONFIG_ option (kernel config symbol), initramfs (initrd)
+**Plain:** A feature can be fixed inside the system core, or kept as a separate piece that is added only when needed.
+**Simple:** A radio built into a car dashboard versus a portable one you plug in when you want it.
+
+### defconfig
+**Meaning:** A compact file of configuration choices that differ from the Kconfig defaults, used as the starting point for an architecture or board. Running make with its name generates a full .config, and savedefconfig writes a minimal one back.
+**Usage:** "Start from the board defconfig, enable your driver and run savedefconfig before committing."
+**Related:** Kconfig, menuconfig, CONFIG_ option (kernel config symbol)
+**Plain:** A ready-made set of build settings for a particular computer or board, which you can then adjust.
+**Simple:** The preset program on a washing machine: sensible settings to begin with, changed only where needed.
+
+### cross-compiling a kernel (ARCH, CROSS_COMPILE)
+**Meaning:** Building a kernel or module on one architecture to run on another, for example an ARM board from an x86 PC. ARCH selects the target architecture and CROSS_COMPILE gives the toolchain prefix. Modules must be built against that same target kernel tree.
+**Usage:** "You forgot ARCH=arm64, it just configured an x86 kernel for your board."
+**Related:** toolchain, defconfig, device tree source (DTS, DTB), out-of-tree module
+**Plain:** Building software on your fast PC that will run on a different kind of processor, such as a small board's.
+**Simple:** Cooking in a big kitchen a meal that will be eaten elsewhere, following the guest's diet rather than your own.
+
+### livepatch (kernel live patching)
+**Meaning:** A kernel mechanism that replaces functions in a running system through a special module, redirecting calls to the new code without a reboot. It suits targeted security and bug fixes. Changes to data structure layouts are difficult and need extra care.
+**Usage:** "We ship that CVE fix as a livepatch and reboot in the next maintenance window."
+**Related:** ftrace, kpatch, stable kernel, kexec
+**Plain:** Fixing a flaw in the system core while the computer keeps running.
+**Simple:** Replacing a wheel bearing on a moving escalator without stopping the riders, possible only for certain small parts.
+
+### kexec
+**Meaning:** A system call that loads another kernel into memory and jumps to it directly from the running one, skipping firmware and boot loader. It speeds up reboots and is the basis of kdump. Drivers must shut their devices down properly, or the new kernel finds them in a bad state.
+**Usage:** "The card hangs after kexec because the driver has no shutdown callback."
+**Related:** kdump, shutdown callback, boot loader, crash kernel
+**Plain:** Restarting into a fresh system core without going through the whole power-on routine of the machine.
+**Simple:** Changing drivers while the engine keeps running, rather than switching the car off and starting over.
+
+### backport (stable backport)
+**Meaning:** Applying a fix or feature from a newer kernel to an older release. Stable maintainers pick fixes marked with Cc: stable and Fixes: tags, and vendors backport more. Changed internal APIs often mean the patch has to be adapted and tested again.
+**Usage:** "It applies cleanly to mainline but the backport to the LTS branch needs the old callback signature."
+**Related:** stable kernel, LTS kernel, cherry-pick, vendor kernel (downstream kernel)
+**Plain:** Bringing a newer repair into an older version that people still use.
+**Simple:** Fitting a newly designed safety latch to last year's cabinet, which may need a slightly different screw hole.
+
+### kernel maintainer (subsystem maintainer, MAINTAINERS)
+**Meaning:** The person or group responsible for a driver or subsystem, who reviews patches, applies them to a tree and sends them upstream. The MAINTAINERS file lists who covers which paths and which mailing list to use, and get_maintainer.pl reads it for a patch.
+**Usage:** "Run get_maintainer.pl before sending, otherwise the subsystem maintainer never sees it."
+**Related:** patch series (git send-email), mailing list, Reviewed-by tag, mainline
+**Plain:** The person in charge of one area of the system core, who decides which changes get in.
+**Simple:** A section editor at a newspaper: articles for that section pass their desk before they are printed.
+
+### patch series (git send-email)
+**Meaning:** A set of logically ordered commits sent as emails to maintainers and a mailing list, usually with a cover letter. Each patch should build and make sense on its own. Revisions are marked v2, v3 and list what changed.
+**Usage:** "Split it into a three patch series: binding first, then the driver, then the device tree change."
+**Related:** kernel maintainer (subsystem maintainer, MAINTAINERS), checkpatch.pl, cover letter, b4
+**Plain:** A change split into small numbered steps and emailed to the people who review it.
+**Simple:** Sending furniture plans as numbered pages, where each step can be checked before the next one.
+
+### staging drivers (drivers/staging)
+**Meaning:** A directory for drivers that work to some degree but don't yet meet kernel quality standards. They are meant to be cleaned up and moved to a proper subsystem, or removed if nobody does. Loading one taints the kernel.
+**Usage:** "That chip only has a staging driver, don't build a product on it without budget for cleanup."
+**Related:** kernel taint, checkpatch.pl, mainline
+**Plain:** A waiting room for drivers that are not yet good enough to be treated as finished parts of the system.
+**Simple:** A trainee with a provisional badge: allowed in the building, but expected to improve or leave.
+
+### vendor kernel (downstream kernel)
+**Meaning:** A kernel tree a chip or device maker maintains with its own patches and drivers, often based on an older release. Drivers written for it may rely on private interfaces, which makes upgrading or moving to mainline hard.
+**Usage:** "The camera only works on the vendor kernel, its driver never went upstream."
+**Related:** mainline, upstreaming, backport (stable backport), out-of-tree module
+**Plain:** A manufacturer's own modified copy of the system core, which is often behind the official one.
+**Simple:** A house extension built without plans: it works, but every later renovation has to work around it.
+
+### regression rule (never break user space)
+**Meaning:** The Linux policy that a kernel update must not break existing programs that worked before. If a change to a system call, ioctl, sysfs file or behavior breaks them, it gets fixed or reverted, even if the old behavior was arguably a bug.
+**Usage:** "You can't rename that sysfs file, some tool reads it and that's a regression."
+**Related:** ABI stability, UAPI headers (include/uapi), revert
+**Plain:** Updating the system core must not make programs that used to work stop working.
+**Simple:** A city may rebuild its roads, but your house must still be reachable at the same address.
+
+### UAPI headers (include/uapi)
+**Meaning:** Kernel headers that define the interface shared with user space: ioctl numbers, structures and constants. Anything placed there becomes a long-term commitment, so structures need fixed-width types, explicit padding and room to extend.
+**Usage:** "Put the struct in a uapi header and use __u32 and __u64, no longs."
+**Related:** regression rule (never break user space), ioctl numbering macros (_IO, _IOR, _IOW, _IOWR), compat ioctl (32-bit compatibility)
+**Plain:** The shared rulebook that programs and the system core both read so they understand each other.
+**Simple:** The standard shape of a wall socket: once devices are built to fit it, you can't change it.
+
+### kernel-doc
+**Meaning:** The structured comment format, opened with /**, used to document kernel functions and types next to the code. A script extracts these comments into the documentation build and warns about missing or mismatched parameters.
+**Usage:** "Add a kernel-doc comment to the exported function and say which locks the caller has to hold."
+**Related:** EXPORT_SYMBOL, checkpatch.pl, Sphinx
+**Plain:** A fixed way of writing notes above code so that a tool can turn them into manual pages.
+**Simple:** Labels written in a standard layout, so a machine can collect them all into a catalog.

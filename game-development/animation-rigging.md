@@ -783,3 +783,178 @@
 **Related:** first-person camera, camera stacking, weapon sway and bob, animation montage
 **Plain:** The hands and weapon you see at the bottom of the screen, made only for your own view.
 **Simple:** Like a puppet theatre where only the hands are finished, because the audience never sees the rest.
+
+### game animation (animation in games)
+**Meaning:** Making characters, objects and interfaces change over time during play. Unlike film animation it must respond to input and blend between clips at any moment, so responsiveness often matters as much as smoothness.
+**Usage:** "The attack looks nice but takes too long to start, game animation has to feel snappy."
+**Related:** animation clip, animation blending, keyframe
+**Plain:** Everything that makes things in a game move, from a walking hero to a swinging door.
+**Simple:** A puppeteer who must react the instant someone in the audience calls out, not follow a fixed script.
+
+### animation curve
+**Meaning:** A graph of one value over time, such as a bone's rotation or a light's brightness, defined by keys and the tangents between them. Its shape controls easing, and engines can also read curves to drive gameplay or effects.
+**Usage:** "Flatten the tangent at the end of the curve so the door doesn't stop dead."
+**Related:** keyframe, easing, interpolation
+**Plain:** A line on a chart showing how something changes from moment to moment, which decides how the movement feels.
+**Simple:** A chart of a car's speed on a short trip: gently rising, steady, then easing down to a stop.
+
+### T-posing bug (character stuck in T-pose)
+**Meaning:** A character shown in its bind pose, arms straight out, because no animation is reaching the skeleton. Typical causes are a missing or failed clip, wrong skeleton or bone names, a broken animation controller or an asset still loading.
+**Usage:** "The guard is T-posing in the build, the clip isn't assigned on that variant."
+**Related:** bind pose, retargeting, animation state machine
+**Plain:** The character stands stiffly with arms spread because the game has no movement to play on it.
+**Simple:** A string puppet nobody is holding properly: it just sits in the shape it was built in.
+
+### looping animation (seamless loop)
+**Meaning:** A clip made to repeat indefinitely, such as a walk or idle, where the end flows into the start in both pose and speed. The duplicated end frame is usually left out of playback to avoid a brief hold.
+**Usage:** "Match the tangents on the first and last key, not just the pose."
+**Related:** loop pop, idle animation, walk cycle
+**Plain:** A movement that can play again and again without you noticing where it starts over.
+**Simple:** A merry-go-round horse goes round and round with no visible first or last moment.
+
+### loop pop (animation hitch at loop point)
+**Meaning:** A visible snap or stutter each time a clip restarts, caused by the last pose or its speed not matching the first, a duplicated end frame, drifting root motion or compression errors.
+**Usage:** "There's a pop in the run cycle, the left foot jumps on the wrap."
+**Related:** looping animation, animation curve, root motion
+**Plain:** A little jerk you see every time a repeating movement begins again.
+**Simple:** A scratched record that hiccups at the same spot on every turn.
+
+### frame rate of animation (24, 30, 60 fps clips)
+**Meaning:** The number of frames per second a clip was authored or sampled at. Engines interpolate between keys, so a 30 fps clip plays correctly on a 144 Hz screen, but fast motion may need denser keys.
+**Usage:** "Export the combat clips at 60, the sword arc gets cut short at 30."
+**Related:** keyframe, interpolation, frame rate
+**Plain:** How finely a movement was recorded, in pictures per second. The game fills in the gaps when the screen is faster.
+**Simple:** A connect-the-dots drawing: more dots capture a tight curve better, while a straight part needs only a few.
+
+### animation on twos (stepped animation)
+**Meaning:** Holding each pose for two frames of a 24 fps timeline, giving about 12 poses per second. In 3D games it mimics hand-drawn or stop-motion styles by using stepped interpolation or updating the pose at a lower rate.
+**Usage:** "Animate the character on twos but keep the camera and movement smooth."
+**Related:** stepped interpolation, keyframe, stop motion
+**Plain:** Each drawing stays on screen a bit longer, which gives a snappy cartoon feel.
+**Simple:** A flip book where every picture is printed twice in a row, so the motion looks crisp and a little choppy.
+
+### bone hierarchy (parent and child bones)
+**Meaning:** The tree structure of a skeleton, in which each bone's transform is relative to its parent. Rotating a shoulder carries the arm, hand and fingers along, and one root bone sits at the top.
+**Usage:** "The sword bone is parented to the spine instead of the hand, fix the hierarchy."
+**Related:** skeleton, root bone, forward kinematics
+**Plain:** Bones in a 3D character are linked like a family tree, so moving one also moves everything attached below it.
+**Simple:** Swing your upper arm and your forearm, hand and fingers all go with it.
+
+### bone naming convention (left and right suffixes)
+**Meaning:** Consistent names for bones, including side markers such as .L and .R or _l and _r. Tools use them to mirror poses and weights and to match skeletons when retargeting, and renaming later breaks existing animations.
+**Usage:** "Mirroring does nothing because half the bones say Left and half say .R."
+**Related:** weight mirroring, retargeting, bone hierarchy
+**Plain:** Agreed labels for a character's bones, so the software knows which is the left hand and which is the right.
+**Simple:** Marking a pair of skates L and R, so you and the shop never mix them up.
+
+### socket (attachment point)
+**Meaning:** A named transform on a skeleton or mesh, such as on the right hand or back, where weapons, hats or effects are attached. It moves with its bone, and its offset can be adjusted without changing the skeleton.
+**Usage:** "Add a holster socket on the hip and swap the pistol over when it's put away."
+**Related:** bone hierarchy, skeleton, attachment
+**Plain:** A marked spot on a character where items can be stuck on, so they move along with the body.
+**Simple:** A tool belt loop: hang the hammer there and it goes wherever you walk.
+
+### humanoid vs generic rig
+**Meaning:** A humanoid rig maps a skeleton onto a standard human bone layout, so clips can be shared across different characters. A generic rig plays animation on the skeleton as it is, suited to creatures and machines, with less automatic reuse.
+**Usage:** "Import the spider as generic, humanoid only works for two arms and two legs."
+**Related:** retargeting, avatar mapping, skeleton
+**Plain:** Human-shaped characters can borrow each other's movements. Unusual creatures need their own.
+**Simple:** Shirts in standard sizes fit many people, but an octopus needs one made just for it.
+
+### animation speed matching (playback rate)
+**Meaning:** Scaling a locomotion clip's playback rate to the character's actual movement speed so the feet don't slide. It works within a modest range, and beyond that you blend to a different gait or adjust stride.
+**Usage:** "Set the play rate to current speed divided by the speed the walk was authored at."
+**Related:** foot sliding, blend tree, root motion
+**Plain:** The walking movement is sped up or slowed down so the steps fit how fast the character travels.
+**Simple:** Pedaling a bike: the faster you roll, the faster your legs go round.
+
+### quadruped animation (four-legged gait)
+**Meaning:** Animating four-legged creatures, whose gaits such as walk, trot, canter and gallop differ in footfall order and timing. Rigs need a flexible spine, and blending between gaits and fitting feet to slopes is harder than for two legs.
+**Usage:** "That horse is trotting with a walk's footfalls, check the leg timing."
+**Related:** gait, inverse kinematics, blend tree
+**Plain:** Making animals with four legs move convincingly. The order in which the feet land changes with speed.
+**Simple:** A dog strolls one paw at a time, then trots with diagonal paws landing together.
+
+### wing and tail animation
+**Meaning:** Motion for creature appendages, done with keyframes for deliberate actions such as wingbeats and with chain or spring simulation for trailing follow-through. Overlapping delay from base to tip makes it look organic.
+**Usage:** "Keyframe the flap, then let the tail run on spring bones."
+**Related:** follow-through, spring bones, procedural animation
+**Plain:** Making wings flap and tails swing so the tips lag a little behind, which looks natural.
+**Simple:** Flick a ribbon: your hand moves first and the far end catches up afterwards.
+
+### spider legs (procedural leg stepping)
+**Meaning:** Moving a multi-legged creature by code: each foot stays planted until the body leaves it too far behind, then steps to a new ground point, found by raycasts. Inverse kinematics bends the legs, and neighboring legs take turns.
+**Usage:** "Don't let adjacent legs step together or the spider looks like it's hopping."
+**Related:** inverse kinematics, raycast, procedural animation
+**Plain:** Instead of a recorded walk, the game works out where each leg should step as the creature moves over the ground.
+**Simple:** Climbing over rocks, you leave a foot where it is until you've moved too far, then find it a new hold.
+
+### ragdoll blend (get-up animation)
+**Meaning:** The transition from a physics-driven fallen body back to animation. The game aligns the root with the ragdoll, picks a front or back get-up clip and blends from the captured pose so the character doesn't snap.
+**Usage:** "He teleports when he stands up, move the root to the pelvis before the ragdoll blend."
+**Related:** ragdoll, animation blending, root bone
+**Plain:** After a character flops to the ground, the game smoothly hands control back so it can stand up naturally.
+**Simple:** After a tumble you first notice whether you're on your back or front, then get up the matching way.
+
+### property animation (animating lights, doors, UI)
+**Meaning:** Changing any exposed value over time with keyframes or tweens, such as a door's rotation, a light's intensity or a button's scale, without a skeleton. Engines can also trigger events at set points.
+**Usage:** "No need for a rig, just keyframe the lamp's intensity and color."
+**Related:** tweening, animation curve, animation event
+**Plain:** Making any setting change smoothly, so lamps can flicker and menus can slide in.
+**Simple:** A dimmer switch turned slowly: nothing has joints, yet the room visibly changes over time.
+
+### mechanical rig (pistons, gears)
+**Meaning:** A rig for machines, where rigid parts follow bones or constraints without soft deformation. Aim constraints keep piston halves pointing at each other and drivers tie gear rotations together by ratio.
+**Usage:** "Constrain both piston halves to aim at each other and they'll slide on their own."
+**Related:** constraint, driver, rigid skinning
+**Plain:** Setting up a machine's parts so that moving one makes the others move correctly, without anything bending like rubber.
+**Simple:** On a bicycle, turning the pedals turns the chain and the wheel, each part stiff but linked.
+
+### GPU skinning
+**Meaning:** Calculating the bone-weighted vertex positions of a character on the graphics processor instead of the CPU. The engine sends bone matrices, and a shader or compute pass deforms the mesh, which helps with many animated characters.
+**Usage:** "Turn on GPU skinning, the CPU is drowning with this crowd on screen."
+**Related:** skinning, skin weights, compute shader
+**Plain:** The graphics chip, not the main processor, does the work of bending a character's body as its bones move.
+**Simple:** A choreographer calls out a few moves and a large troupe carries them out all at once.
+
+### skinning artifacts (collapsing elbow, spikes)
+**Meaning:** Deformation faults in a skinned mesh, such as joints losing volume, twisted wrists pinching or stray vertices stretching out. They come from poor weights, missing helper or twist bones, thin edge loops or limits of linear blend skinning.
+**Usage:** "The elbow collapses past ninety degrees, add a loop and fix the weights."
+**Related:** weight painting, linear blend skinning, twist bone
+**Plain:** Parts of a character crumple or stick out oddly when it bends, because the surface follows the bones badly.
+**Simple:** A badly sewn sleeve bunches up and pulls when you bend your arm.
+
+### mesh explodes after import (broken skin weights)
+**Meaning:** A skinned model whose vertices fly out into long spikes once animated, usually from mismatched bone order or skeleton, bad bind pose, unapplied scale, unweighted vertices or an export that dropped bone influences.
+**Usage:** "It looks fine in bind pose and explodes on frame one, the skeleton doesn't match the skin."
+**Related:** bind pose, skin weights, scale mismatch on import
+**Plain:** After bringing a character into the game, its surface shoots off in all directions as soon as it moves.
+**Simple:** A tent with its ropes tied to the wrong pegs turns into a wild tangle once you pull it up.
+
+### reference footage (animation reference)
+**Meaning:** Video of real movement, filmed by the animator or gathered, that is studied for timing, weight and posture. Animators usually exaggerate and shorten it for games instead of copying it frame for frame.
+**Usage:** "Film yourself doing the jump before you key it, you'll see the arm swing you missed."
+**Related:** rotoscoping, keyframe, anticipation
+**Plain:** Watching video of real motion to get an animation right.
+**Simple:** Checking a photo of a horse before drawing one, so the knees bend the right way.
+
+### animation retarget mismatch (broken shoulders, floating hands)
+**Meaning:** Errors when a clip made for one body is applied to another with different proportions, rest pose or bone mapping: twisted shoulders, hands missing a weapon or feet sliding. Fixes include matching retarget poses, correcting the mapping and adding IK.
+**Usage:** "The shoulders shrug up on the dwarf, our retarget pose is an A-pose and the source is a T-pose."
+**Related:** retargeting, inverse kinematics, humanoid vs generic rig
+**Plain:** Movement borrowed from one character looks wrong on another with a different build.
+**Simple:** A tall person's way of reaching a shelf leaves a short person grabbing at air.
+
+### Rive and Lottie (vector animation files)
+**Meaning:** Two ways to ship lightweight vector animation in interfaces. Lottie is a JSON-based format commonly exported from motion design tools. Rive has its own editor and runtime format with state machines for interactive animation.
+**Usage:** "Use Rive for the button that reacts to hover and press, Lottie is enough for the loading spinner."
+**Related:** vector graphics, animation state machine, UI animation
+**Plain:** File types for smooth animated graphics made from shapes, so they stay sharp at any size and take little space.
+**Simple:** Instructions for drawing a dancing star, replayed at any size, instead of a video of one.
+
+### DragonBones
+**Meaning:** A free 2D skeletal animation tool with runtimes for several engines, where flat character parts are attached to bones and animated. It is an older project, so check that a maintained runtime exists for your engine.
+**Usage:** "The old mobile title's characters are DragonBones files, we need a runtime or a re-export."
+**Related:** skeletal animation, sprite animation, Spine
+**Plain:** A program for animating flat drawings by giving them a skeleton.
+**Simple:** A paper puppet with pins at the joints, posed on a computer.

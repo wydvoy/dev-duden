@@ -300,3 +300,143 @@
 **Related:** HSM (hardware security module), TPM (trusted platform module), secure boot
 **Plain:** A small, hardened chip that keeps secret keys locked inside and does the security math itself, so the keys are never exposed even if someone takes the device apart.
 **Simple:** Like a bank teller behind thick glass who signs documents for you but never hands over the official stamp.
+
+### cryptography on embedded devices
+**Meaning:** Using encryption, hashes and signatures to protect firmware, data and communication on devices with limited speed, memory and energy. Hardware accelerators and well-reviewed libraries are preferred, since physical access allows attacks that servers rarely face.
+**Usage:** "Use the chip's AES engine through the library instead of writing your own crypto."
+**Related:** encryption vs signing, TLS on microcontrollers (Mbed TLS), secure boot, unique per-device key
+**Plain:** The math that keeps a small device's secrets safe and shows that messages and software are genuine.
+**Simple:** A pocket safe rather than a bank vault: smaller, and someone can carry it home to pick at.
+
+### encryption vs signing
+**Meaning:** Encryption hides content so only holders of the right key can read it. Signing proves who produced data and that it was not changed, without hiding it. Firmware updates often need signing first, with encryption as an extra.
+**Usage:** "Encrypting the update isn't enough, the bootloader has to verify a signature."
+**Related:** public key and private key, SHA-256, secure boot, flash encryption
+**Plain:** One keeps others from reading something. The other proves it really comes from you and wasn't altered.
+**Simple:** An envelope hides a letter. A wax seal shows who sent it and that nobody changed it.
+
+### public key and private key
+**Meaning:** A matched pair used in asymmetric cryptography. For firmware, the vendor signs with the private key, kept secret, and devices verify with the public key, which can be stored openly but must be protected from being replaced.
+**Usage:** "Only the public key goes into the bootloader, the private one never leaves the signing server."
+**Related:** encryption vs signing, key ceremony (signing key in HSM), device certificate (X.509, mutual TLS), secure boot
+**Plain:** Two linked keys: one you keep to yourself to sign, one anyone may have to check the signature.
+**Simple:** Only you own the stamp, but everyone has a picture of its print to compare against.
+
+### hard-coded password (default credentials)
+**Meaning:** A login built into the firmware or shipped identical on every unit. Anyone who learns it once can access all devices, so products should require a unique password per unit or have the user set one at first start.
+**Usage:** "Security review found a hard-coded admin password in the image, that blocks the release."
+**Related:** unique per-device key, ETSI EN 303 645, open UART console (exposed debug port), firmware extraction (firmware dump)
+**Plain:** The same built-in password on every device, which is an easy way in for attackers.
+**Simple:** A hotel where one key opens every room: lose one copy and all guests are exposed.
+
+### unique per-device key
+**Meaning:** A secret key that differs on every unit, generated in the chip or injected during production. If one device is taken apart, the attacker does not gain access to the others, and a single identity can be revoked.
+**Usage:** "Provision a fresh key on the production line, never ship one shared key in the image."
+**Related:** unique device ID (chip ID), device certificate (X.509, mutual TLS), physically unclonable function (PUF), hard-coded password (default credentials)
+**Plain:** Each device gets its own secret, so breaking one doesn't break them all.
+**Simple:** Every locker in the gym has its own key, so a lost one affects just one locker.
+
+### flash encryption
+**Meaning:** Encrypting the contents of flash with a key held inside the chip, so that reading the memory chip directly yields unreadable data. The hardware decrypts on the fly, and it is usually combined with secure boot and locked debug access.
+**Usage:** "Don't enable release mode flash encryption on your dev board, some of those eFuses are permanent."
+**Related:** secure boot, readout protection (RDP, flash lock), firmware extraction (firmware dump), option bytes (fuse bits)
+**Plain:** The device's stored program is scrambled, and only its own chip can unscramble it.
+**Simple:** A diary written in a private code: someone can steal the book, but the pages tell them nothing.
+
+### firmware extraction (firmware dump)
+**Meaning:** Copying the software out of a device, for example for recovery, analysis or a security review, or by someone trying to clone it. Read protection, flash encryption and closed debug ports make it harder, and no secrets should depend on it being impossible.
+**Usage:** "Assume someone will dump the firmware, so there must be no shared secrets inside."
+**Related:** readout protection (RDP, flash lock), flash encryption, unique per-device key
+**Plain:** Getting a copy of the program stored inside a device, to study it or to copy the product.
+**Simple:** Photocopying the recipe book found inside a bought bread machine to see how it works.
+
+### open UART console (exposed debug port)
+**Meaning:** A serial console left active and reachable on a shipped product, often on test pads, giving a login prompt or shell without strong authentication. It is found during security reviews and closed by disabling it or requiring per-device authentication in production builds.
+**Usage:** "The production image still gives a root shell on the UART pads, fix that before shipping."
+**Related:** command-line shell over UART (device console), hard-coded password (default credentials), attack surface of a device
+**Plain:** A back door for developers that was forgotten: anyone who opens the case and connects a cable may get control.
+**Simple:** A service hatch left unlocked on a vending machine after the technician has gone.
+
+### entropy at boot (weak random numbers)
+**Meaning:** Just after start-up, a device may have little unpredictable input, so random numbers used for keys can be guessable or repeat across units. Firmware should use a hardware random number generator under its documented conditions and wait until it is ready.
+**Usage:** "Don't generate the TLS key before the radio or entropy source is up, or the numbers may be weak."
+**Related:** unique per-device key, TLS on microcontrollers (Mbed TLS), random number generator, cryptography on embedded devices
+**Plain:** Right after switching on, a device may not yet be able to produce truly unpredictable numbers, which secrets depend on.
+**Simple:** Shuffling a new deck only once: every player who knows the factory order can guess your cards.
+
+### SHA-256
+**Meaning:** A cryptographic hash function that turns any data into a 256-bit fingerprint, widely used to check firmware images. A hash alone only detects accidental changes, so authenticity needs it to be signed or keyed. Many chips accelerate it in hardware.
+**Usage:** "The bootloader hashes the image with SHA-256 and then checks the signature over that hash."
+**Related:** encryption vs signing, secure boot, CRC, public key and private key
+**Plain:** A way to calculate a short fingerprint of a file. Change a single letter and the fingerprint looks completely different.
+**Simple:** Comparing two long documents by one short code each instead of reading every page side by side.
+
+### salt
+**Meaning:** A random or unique value added to a password or secret before hashing or key derivation, so equal inputs give different results. It usually is not secret, and it defeats precomputed tables.
+**Usage:** "Derive the storage key with a per-device salt so identical PINs don't produce identical keys."
+**Related:** unique per-device key, SHA-256, key derivation function
+**Plain:** A bit of extra random data mixed in, so that two identical passwords don't end up looking the same.
+**Simple:** Two people choose the same PIN, but each phone mixes in its own random number first, so the stored results look unrelated.
+
+### replay attack (message counter)
+**Meaning:** Recording a valid message, such as a command to open a lock, and sending it again later. Authentication alone does not stop it, so protocols include an increasing counter or a fresh challenge and reject anything already seen.
+**Usage:** "Store the last counter value in flash, otherwise a reboot lets old commands through again."
+**Related:** non-volatile storage (NVS, Preferences), encryption vs signing, 433 MHz remote module (RF link kit)
+**Plain:** An attacker copies a genuine message and plays it back. Numbering messages lets the device refuse repeats.
+**Simple:** A concert ticket that is scanned once: a photocopy shows the same code and gets turned away.
+
+### key ceremony (signing key in HSM)
+**Meaning:** A planned, witnessed and documented procedure for creating, backing up or using important keys, such as the firmware signing key. The key stays in a hardware security module (HSM) and actions often require several authorized people.
+**Usage:** "The root key was created in a ceremony, day-to-day builds use a separate signing key in the HSM."
+**Related:** public key and private key, secure boot, hardware security module, device certificate (X.509, mutual TLS)
+**Plain:** A formal, careful process for handling the master keys that all devices trust.
+**Simple:** Opening a bank vault that needs two people with two keys, while a third writes down what happened.
+
+### device certificate (X.509, mutual TLS)
+**Meaning:** A digital identity document in the X.509 format that a device presents together with proof of its private key. In mutual TLS the server checks the device and the device checks the server, before any data flows.
+**Usage:** "The broker rejects the unit because its device certificate was signed by the test authority."
+**Related:** unique per-device key, TLS on microcontrollers (Mbed TLS), CA certificate on device (root certificate expiry), IoT hub (AWS IoT Core, Azure IoT Hub)
+**Plain:** A digital ID card that lets a device prove to a server who it is, and the server does the same in return.
+**Simple:** At a guarded gate you show your badge, and you also check the guard's badge before handing over a parcel.
+
+### physically unclonable function (PUF)
+**Meaning:** Circuitry that derives a device-specific value from tiny uncontrollable manufacturing differences, for example how SRAM cells power up. With error correction it yields a stable key that need not be stored in memory.
+**Usage:** "The chip derives its storage key from the PUF, so there's nothing to read out of flash."
+**Related:** unique per-device key, flash encryption, SRAM, cryptography on embedded devices
+**Plain:** A chip's own physical quirks act like a fingerprint that produces a secret, which cannot easily be copied.
+**Simple:** No two hand-thrown mugs are identical, and the exact shape of yours can identify it.
+
+### trusted firmware (TF-M, TF-A)
+**Meaning:** Open-source reference implementations of secure software for Arm processors. TF-M provides a secure environment using TrustZone on Cortex-M, and TF-A provides secure boot stages and the secure monitor for Cortex-A.
+**Usage:** "Key handling lives in TF-M on the secure side, the application only calls its API."
+**Related:** TrustZone, secure boot, PSA Certified, heterogeneous multicore (Cortex-A plus Cortex-M)
+**Plain:** Ready-made, publicly reviewed security software that runs in a protected part of the processor.
+**Simple:** A locked back office in a shop: staff out front can ask for things but cannot walk in and rummage.
+
+### PSA Certified
+**Meaning:** A security evaluation and certification program for connected chips, system software and devices, started by Arm with partners and now governed by GlobalPlatform. It offers several assurance levels based on a common set of security goals.
+**Usage:** "Picking a PSA Certified chip gives us evidence for the security questionnaire."
+**Related:** trusted firmware (TF-M, TF-A), ETSI EN 303 645, certification (product compliance)
+**Plain:** A label showing that independent checks looked at how secure a chip or device is, at a stated level.
+**Simple:** Locks are sold with security ratings, so you can tell a diary lock from a front door lock.
+
+### ATECC608 (crypto chip)
+**Meaning:** A small secure element from Microchip, connected over I2C, that generates and stores elliptic curve keys and signs or verifies inside the chip, so private keys need not be exposed to the main microcontroller.
+**Usage:** "The ATECC608 signs the TLS handshake and the private key never leaves it."
+**Related:** device certificate (X.509, mutual TLS), I2C, unique per-device key, secure element
+**Plain:** A tiny helper chip that keeps secret keys locked inside and does the signing itself.
+**Simple:** A notary who keeps the official stamp: you bring the paper, they stamp it, and the stamp stays with them.
+
+### tamper detection (tamper switch)
+**Meaning:** Sensing that a device has been opened or manipulated, for example with a switch under the lid, a broken mesh trace or abnormal voltage or temperature. Firmware can log it, raise an alarm or erase secrets.
+**Usage:** "The tamper switch wipes the keys if someone opens the terminal, so don't unscrew it to debug."
+**Related:** physically unclonable function (PUF), flash encryption, attack surface of a device
+**Plain:** The device notices when someone opens or fiddles with it and reacts.
+**Simple:** A seal on a water meter that visibly breaks, except this one can also sound the alarm.
+
+### attack surface of a device
+**Meaning:** All the places where an attacker could try to interact with a device: radios, network services, physical ports, debug pads, update channels, companion apps and cloud interfaces. Disabling what is not needed makes it smaller.
+**Usage:** "Telnet isn't used by anything, turn it off and shrink the attack surface."
+**Related:** open UART console (exposed debug port), ETSI EN 303 645, threat modeling
+**Plain:** Every door and window through which someone could try to get into a gadget.
+**Simple:** A house with two doors is easier to guard than one with ten doors and an open cellar hatch.

@@ -573,3 +573,122 @@
 **Related:** binaural rendering, audio budget, HRTF, voice budget
 **Plain:** A special part of the PS5 that makes sounds seem to come from all around you, even on headphones.
 **Simple:** Closing your eyes in a forest and still being able to point at every bird.
+
+### 16.67 ms and 33.33 ms (60 fps and 30 fps budget)
+**Meaning:** The time available to produce one frame at 60 or 30 frames per second. On a console, CPU work, GPU work and submission must fit these limits in every scene, or frames arrive late.
+**Usage:** "The GPU takes 19 ms in the forest, so we're over the 16.67 budget for 60."
+**Related:** frame budget (frame time budget), frame pacing, 120 Hz mode, performance mode vs quality mode
+**Plain:** For smooth motion the console must finish each picture within a tiny slice of a second: about 17 thousandths for 60 pictures.
+**Simple:** A baker who must pull out a tray every minute: at double that time, only half as many trays leave the oven.
+
+### frame drop (dropped frame)
+**Meaning:** A moment where a new image isn't ready for its display refresh, so the previous one is shown again. On a fixed-refresh TV it appears as a hitch, and repeated drops can matter in certification and reviews.
+**Usage:** "We drop frames every time three explosions overlap, capture it on the testkit."
+**Related:** frame pacing, screen tearing, variable refresh rate (VRR), one percent low (frame time percentile)
+**Plain:** The console was too slow to draw the next picture in time, so the old one stays on screen a moment longer.
+**Simple:** In a flip book, one page is printed twice, and the running figure seems to stumble.
+
+### bottleneck
+**Meaning:** The part of the frame that limits performance, such as CPU game logic, GPU fill work, memory bandwidth or disk reads. On a fixed console you find it by profiling on the kit, because speeding up anything else changes little.
+**Usage:** "Lowering resolution did nothing, so the bottleneck is on the CPU."
+**Related:** CPU profiling (CPU analysis), GPU profiling (GPU capture, graphics capture), profiling-driven optimisation, hardware budgets
+**Plain:** It is the slowest step, the one that holds everything else back.
+**Simple:** Four supermarket checkouts don't help if everyone must first squeeze through one narrow door.
+
+### Zen 2 (console CPU cores)
+**Meaning:** The AMD processor design used for the CPU cores in PS5 and Xbox Series consoles. It is far faster than the previous generation's cores, and games use it by spreading work across several cores and threads.
+**Usage:** "On the Zen 2 cores the simulation fits easily, the old consoles needed it cut in half."
+**Related:** Jaguar (previous-gen CPU cores), SMT mode (simultaneous multithreading toggle), L1, L2 and L3 cache, reserved cores (system cores)
+**Plain:** Zen 2 is the type of main processor inside the newer PlayStation and Xbox consoles.
+**Simple:** Swapping a team of slow workers for a team of quick, experienced ones of the same size.
+
+### Jaguar (previous-gen CPU cores)
+**Meaning:** The low-power AMD processor cores in PS4 and Xbox One. Each core is weak, so games there must split CPU work across many threads and watch cache misses closely to hold frame rate.
+**Usage:** "Animation updates that are free on PS5 take half the frame on Jaguar."
+**Related:** Zen 2 (console CPU cores), PlayStation 4 (PS4, PS4 Pro), cache-friendly design (cache-conscious design), CPU budget (processor budget)
+**Plain:** Jaguar is the fairly slow processor design in the older PlayStation and Xbox.
+**Simple:** Eight people with small shovels: they only get a big hole dug in time if the work is shared well.
+
+### Tegra X1 and T239
+**Meaning:** NVIDIA system chips associated with Nintendo hardware: the Switch is based on the Tegra X1, and the custom chip in Switch 2 is widely identified as T239. The newer one adds DLSS and ray tracing support.
+**Usage:** "Don't tune for Switch 2 using Switch numbers, going from Tegra X1 to T239 changes the budgets completely."
+**Related:** unified memory architecture (UMA, shared CPU/GPU memory), Nintendo Switch, Nintendo Switch 2, DLSS on Switch 2
+**Plain:** These are the names of the main chips inside the two Switch consoles.
+**Simple:** Two engine models from the same supplier, one in the older scooter and a much stronger one in the new.
+
+### GDDR6
+**Meaning:** A type of high-bandwidth graphics memory that PS5 and Xbox Series use as shared memory for CPU and GPU. Games budget both its capacity and the traffic to it, since textures, render targets and game data all compete.
+**Usage:** "We have space left in GDDR6, it's bandwidth that runs out with all the transparencies."
+**Related:** unified memory architecture (UMA, shared CPU/GPU memory), memory bandwidth (bandwidth budget), asymmetric memory (split memory pools, fast and slow memory), memory budget (RAM budget)
+**Plain:** GDDR6 is the fast working memory of these consoles, where the game keeps what it needs right now.
+**Simple:** A wide workbench shared by two craftspeople: both the room on it and how fast things move across it matter.
+
+### L1, L2 and L3 cache
+**Meaning:** Small, fast memories between CPU cores and RAM; L1 is smallest and quickest, L3 larger and slower but shared by cores. Console code keeps hot data compact and contiguous so it stays in them.
+**Usage:** "Pack the transform data into one array, we're missing L2 on every other entity."
+**Related:** cache budget (cache utilisation), memory layout (data layout), cache coherence (CPU/GPU cache coherence), Zen 2 (console CPU cores)
+**Plain:** Caches are little stores of very fast memory close to the processor, holding what it will likely need next.
+**Simple:** A pen in your hand, pens in the desk drawer, pens in the supply room: each farther away but holding more.
+
+### NVMe SSD expansion (storage expansion card)
+**Meaning:** Extra fast storage a player can add. PS5 accepts compatible M.2 NVMe drives, Xbox Series uses expansion cards and Switch 2 uses microSD Express, so games should work the same from any approved location.
+**Usage:** "Run the load test from the expansion card as well as the internal SSD."
+**Related:** external storage (USB storage, extended storage), SSD streaming (NVMe asset streaming), install location (package location), storage management (disk management)
+**Plain:** It is extra storage space you plug into a console so you can keep more games on it.
+**Simple:** Adding a second bookshelf that is just as quick to reach as the first.
+
+### install on hard disk vs SSD
+**Meaning:** Previous consoles load from slow hard disks, current ones from solid state drives. For disks, developers duplicate data, order files for sequential reads and hide waits; SSDs allow fine-grained streaming on demand, so cross-gen games need both designs.
+**Usage:** "The fast-travel works on SSD, on hard disk we need a loading screen or the world pops in."
+**Related:** streaming (asset streaming), load time (loading performance), DirectStorage (low-overhead storage API), cross-gen development (last-gen and current-gen)
+**Plain:** Newer consoles read game files much faster than older ones, which changes how a game loads its world.
+**Simple:** Finding songs on a cassette means winding through tape; on a phone you jump straight to any track.
+
+### Oodle and Kraken (data compression)
+**Meaning:** Oodle is a family of compression libraries for games, and Kraken is one of its formats. PS5 can unpack Kraken in dedicated hardware, which raises effective loading speed without spending CPU time.
+**Usage:** "Package the streaming data with Kraken so the PS5 unpacks it in hardware."
+**Related:** hardware decompression unit (decompression block), zlib and LZ4 (loading compression), compression (asset compression), I/O budget (storage throughput)
+**Plain:** These tools shrink game files, and the console unpacks them very quickly while loading.
+**Simple:** Vacuum bags for clothes, plus a machine that unpacks them the moment they come out of storage.
+
+### zlib and LZ4 (loading compression)
+**Meaning:** Two widely used lossless compression choices. zlib packs tighter but unpacks more slowly; LZ4 unpacks very fast with larger files. Console teams pick per data type, balancing download size against CPU time during loading.
+**Usage:** "Use LZ4 for the chunks we stream in mid-game, zlib costs too much CPU there."
+**Related:** Oodle and Kraken (data compression), CPU decode cost (decompression cost), download size (download footprint), streaming (asset streaming)
+**Plain:** These are two ways to shrink files: one makes them smaller, the other is quicker to open.
+**Simple:** A tightly rolled sleeping bag saves room, a loosely folded blanket is ready sooner.
+
+### draw distance (view distance)
+**Meaning:** How far from the camera objects and terrain are still drawn. Console ports often reduce it on weaker hardware or in performance mode, balancing it against pop-in and gameplay visibility.
+**Usage:** "Pull the draw distance in on Series S, but keep enemies visible at the same range."
+**Related:** level of detail (LOD), occlusion culling, scalable quality (quality scaling), performance mode vs quality mode
+**Plain:** It is how far you can see in the game world before things are no longer drawn.
+**Simple:** In fog you only see nearby trees, and there is much less for your eyes to take in.
+
+### battery life budget (handheld power use)
+**Meaning:** A target for how much power a game draws in portable play. Teams lower frame rate caps, resolution or background CPU work on Switch or handheld PCs so a session lasts longer and the device stays cooler.
+**Usage:** "Cap handheld mode at 30, we're burning battery for frames nobody asked for."
+**Related:** power budget (power envelope), thermal throttling (thermal limits), docked vs handheld mode (hybrid console modes), uncapped menu frame rate
+**Plain:** It is a plan for not draining the battery too fast when playing away from the charger.
+**Simple:** Dimming a flashlight a little so it lasts the whole night hike.
+
+### fan noise
+**Meaning:** The sound of a console's cooling working hard because the chips are using a lot of power. Testers listen for it, since a loud fan in a pause menu or map screen points to wasted GPU work.
+**Usage:** "The fans spin up on the inventory screen, something is rendering flat out behind it."
+**Related:** uncapped menu frame rate, thermal design (thermal envelope), thermal soak (thermal endurance test), power budget (power envelope)
+**Plain:** When a console works very hard it gets hot, and its fan gets loud to cool it down.
+**Simple:** A car engine revving while parked tells you something is pressing the pedal for no reason.
+
+### uncapped menu frame rate
+**Meaning:** A menu or loading screen with no frame limit, so the console renders a simple image as fast as it can. It wastes power, heats the machine and raises fan noise; a cap or vsync prevents it.
+**Usage:** "The title screen is running at thousands of frames, cap it before someone calls it a hardware fault."
+**Related:** vsync (vertical synchronization), fan noise, frame pacing, power budget (power envelope)
+**Plain:** A simple screen gets redrawn far more often than anyone can see, which only heats up the console.
+**Simple:** Rereading the same short note hundreds of times a second: lots of effort, nothing new learned.
+
+### one percent low (frame time percentile)
+**Meaning:** A measure based on the slowest one percent of frames, often shown as a frame rate. It reveals stutter that an average hides, so console performance checks look at it across long captures.
+**Usage:** "Average is 60, but the one percent low is 38, and players feel exactly that."
+**Related:** average versus worst case (averaging trap), frame pacing, hitches (frame hitches, stalls), performance measurement (benchmarking)
+**Plain:** It looks at the worst moments of a game's smoothness instead of the typical ones.
+**Simple:** A bus that is on time on average can still leave you waiting half an hour now and then.

@@ -99,3 +99,80 @@ Terms for software licenses, keys and activation in desktop apps.
 **Related:** software licensing, silent install, open source license, terms of service
 **Plain:** The legal agreement you accept before using a program.
 **Simple:** The rules on the back of a ski pass that you accept by using the lift.
+
+### freemium app (free tier)
+**Meaning:** A desktop app usable for free with basic features, where a paid key or account unlocks more. The app must check entitlement, work sensibly offline and never lock users out of their own files after downgrading.
+**Usage:** "Keep opening and exporting in the free tier, charge for the batch tools."
+**Related:** feature entitlement (license entitlement, edition gating), subscription license, trial period, license key validation (checksum key, signed key)
+**Plain:** The basic program costs nothing, and extras cost money.
+**Simple:** A park with free entry where you pay to rent a boat.
+
+### subscription license
+**Meaning:** A license that stays valid only while payments continue. The desktop app rechecks it from time to time, caches the result with a grace period for offline use and has to handle lapses without destroying access to data.
+**Usage:** "Give a two-week offline grace period before the subscription license check locks anything."
+**Related:** perpetual license (perpetual fallback license), license server, freemium app (free tier), grace period
+**Plain:** You pay regularly to keep using the program, and it stops or shrinks if you stop paying.
+**Simple:** A gym membership, as opposed to buying your own weights.
+
+### per-seat license (volume license)
+**Meaning:** Licensing priced by the number of named users or machines. Companies buy seats in volume and expect one key or central management, reassignment when staff change and counts they can audit.
+**Usage:** "They bought fifty seats, so the admin needs a page to free one when someone leaves."
+**Related:** license server, activation limit (device limit), license deactivation (license transfer), floating license
+**Plain:** A company pays for each person or computer that will use the program.
+**Simple:** Buying one bus pass for every employee who rides, and passing it on when someone leaves.
+
+### license key validation (checksum key, signed key)
+**Meaning:** Checking that an entered key is genuine. A checksum only catches typos and is easy to forge, while a digitally signed key can be verified offline with a public key. Online checks add revocation and seat limits.
+**Usage:** "Sign the license data and ship only the public key, the app can verify it offline."
+**Related:** software cracking (keygen, patched binary), license server, public-key cryptography, activation limit (device limit)
+**Plain:** The program checks that the code you typed really came from the seller.
+**Simple:** A banknote's watermark is easy to check and hard to fake, unlike a serial number that merely looks right.
+
+### license server
+**Meaning:** A server, run by the vendor or inside the customer's network, that issues, counts and checks licenses. With floating licenses, apps borrow a seat at start and return it on exit, and they need a plan for an unreachable server.
+**Usage:** "Nobody can start the CAD tool because the license server is down."
+**Related:** floating license, per-seat license (volume license), activation limit (device limit), grace period
+**Plain:** A computer that keeps count of who is currently allowed to use the program.
+**Simple:** A rack of visitor badges at a front desk: take one to enter, hang it back when you leave.
+
+### activation limit (device limit)
+**Meaning:** The maximum number of machines on which one license can be active. The vendor records activations and should let users release old devices, since reinstalls and new hardware otherwise use up the allowance.
+**Usage:** "They hit the three-device limit after replacing a laptop, add self-service deactivation."
+**Related:** license deactivation (license transfer), machine fingerprint (hardware ID, HWID), license server, per-seat license (volume license)
+**Plain:** Your purchase works on only a certain number of computers.
+**Simple:** A family ticket admits four; a fifth person has to wait until someone leaves.
+
+### machine fingerprint (hardware ID, HWID)
+**Meaning:** A value derived from hardware or system identifiers that recognizes a computer for license activation. It should tolerate small changes, be hashed to protect privacy and can be spoofed or duplicated by virtual machine clones.
+**Usage:** "Their fingerprint changes with every dock, stop including the network adapter."
+**Related:** activation limit (device limit), golden image (reference image), hashing, license key validation (checksum key, signed key)
+**Plain:** A kind of ID number for your computer, worked out from its parts.
+**Simple:** Recognizing a car by a mix of color, dents and plate, and still knowing it after one new tire.
+
+### license deactivation (license transfer)
+**Meaning:** Releasing a license from one computer so it can be activated on another, from inside the app or a web account. There also has to be a way for machines that are broken or lost.
+**Usage:** "Add a Deactivate button so people can move their license before selling the PC."
+**Related:** activation limit (device limit), license server, per-seat license (volume license), machine fingerprint (hardware ID, HWID)
+**Plain:** Freeing your license from an old computer so you can use it on a new one.
+**Simple:** Handing back the key to your old locker before getting one for the new.
+
+### software cracking (keygen, patched binary)
+**Meaning:** Bypassing license checks with forged keys or a modified program. Client-side checks can't be made unbreakable, so vendors rely on signed licenses, code signing, server-side value and fair pricing, without punishing paying users.
+**Usage:** "Don't spend a month on anti-cracking tricks, sign the licenses and move on."
+**Related:** license key validation (checksum key, signed key), code obfuscation (.NET obfuscator), reverse engineering, code signing certificate
+**Plain:** Illegally tampering with a program so it works without paying. Cracked downloads often carry malware.
+**Simple:** Picking a shop's lock: better locks deter most people, but no lock stops every determined thief.
+
+### open source license compliance (third-party notices)
+**Meaning:** Meeting the terms of the libraries shipped inside an app: including copyright and license texts, and for copyleft licenses such as GPL or LGPL, offering source or allowing relinking as required. Generate the notices from the actual dependencies.
+**Usage:** "Add the third-party notices file to the installer and check nothing GPL slipped in."
+**Related:** about dialog (version info), copyleft, permissive license, software bill of materials
+**Plain:** Following the rules of the free code you built on, such as naming its authors.
+**Simple:** Crediting the photographers in your calendar and keeping the promises you made to use their pictures.
+
+### merchant of record (Paddle, Lemon Squeezy)
+**Meaning:** A service that is the legal seller of your software: it takes payment, handles sales tax and VAT, refunds and invoices, then pays you. Some also issue license keys. Paddle is one example. Lemon Squeezy stops processing payments in March 2027 in favor of Stripe Managed Payments.
+**Usage:** "Use a merchant of record so we don't have to register for VAT in every country."
+**Related:** license key validation (checksum key, signed key), webhook, perpetual license (perpetual fallback license), subscription license
+**Plain:** A company that sells your program on your behalf and takes care of the payment paperwork and taxes.
+**Simple:** A consignment shop that rings up the sale, handles the receipt and hands you your share.

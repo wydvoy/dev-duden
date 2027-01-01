@@ -755,3 +755,115 @@
 **Related:** DVR window, cloud DVR (nDVR, network DVR), live-to-VOD (live archive)
 **Plain:** Being able to pause or rewind a live TV programme and keep watching from where you were.
 **Simple:** Like pausing a live football match to grab a snack, then watching from that point a few minutes behind.
+
+### CORS for video (cross-origin segments)
+**Meaning:** The response headers a media server or CDN must send when the player page is on another domain. Players that fetch playlists and segments with JavaScript are blocked without Access-Control-Allow-Origin, and DRM license requests with custom headers also need a passing preflight.
+**Usage:** "The stream plays in Safari but not Chrome, looks like CORS is missing on the segments."
+**Related:** HLS support in browsers (native HLS), MIME type for streaming (application/vnd.apple.mpegurl), 403 on segments (expired token)
+**Plain:** CORS means cross-origin resource sharing. The video server has to say that a website at another address is allowed to fetch its files.
+**Simple:** A warehouse that hands parcels to another company's courier only when a note on file says that courier is allowed.
+
+### 403 on segments (expired token)
+**Meaning:** A player error where the CDN refuses media requests with HTTP 403 because the signed URL or token has expired or doesn't match the request. It often appears partway through long sessions or after a pause, and is fixed by refreshing tokens or extending their lifetime.
+**Usage:** "Playback dies after exactly an hour with 403 on segments, the token lifetime is too short."
+**Related:** token (playback token), 404 on live segments, CORS for video (cross-origin segments)
+**Plain:** The video stops because your temporary permission to fetch the next pieces has run out, and the server says no.
+**Simple:** A day pass at a pool: it worked all morning, but after closing time the gate won't open for the same card.
+
+### 404 on live segments
+**Meaning:** A player asks for a live segment that isn't there. It may not be published yet, because clocks or the packager run behind, or it may already have dropped out of the live window because the viewer fell too far back.
+**Usage:** "We see 404s on live segments right at the edge, the players are requesting them a second early."
+**Related:** live latency drift, stale playlist (playlist not updating), 403 on segments (expired token), clock drift (media clock drift)
+**Plain:** "Not found" for a piece of a live broadcast: you asked too early, or so late that it has been thrown away.
+**Simple:** A conveyor belt of sushi: reach before the plate arrives, or after it was cleared, and your hand finds nothing.
+
+### streaming analytics
+**Meaning:** Measurements from players, servers and CDN logs turned into dashboards on plays, watch time, startup time, rebuffering, errors and delivered quality. Teams slice them by device, region, CDN and version to find where viewers are having a bad time.
+**Usage:** "Streaming analytics show the errors are all on one TV model after yesterday's release."
+**Related:** time to first frame (TTFF), exit before video start (EBVS), audience retention, watch time
+**Plain:** Numbers collected while people watch, showing how many watch, how long, and whether the video stutters or fails.
+**Simple:** The dashboard in a car: speed, fuel and warning lights tell you something is wrong before you're stranded.
+
+### exit before video start (EBVS)
+**Meaning:** A playback attempt that the viewer abandons before the first frame appears, without an error being reported. It is tracked as a rate and read next to video start time, since long loading is the usual cause, although accidental clicks count too.
+**Usage:** "EBVS is high on mobile networks, try a lower starting bitrate."
+**Related:** time to first frame (TTFF), streaming analytics, session (playback session)
+**Plain:** Someone pressed play, got tired of waiting or changed their mind, and left before anything showed.
+**Simple:** A customer who joins the queue and walks off before reaching the counter.
+
+### 95th percentile bandwidth billing
+**Meaning:** A traffic billing method that samples bandwidth at short intervals over a month, discards the highest five percent of samples and charges for the next highest rate. Short spikes are forgiven, but peaks that recur every evening set the bill.
+**Usage:** "One launch night is fine under 95th percentile billing, a nightly peak is what costs us."
+**Related:** peak traffic (prime time peak), bandwidth, storage cost (media storage tiers)
+**Plain:** You pay for your nearly busiest moments, not for the total amount sent. The very highest few peaks are ignored.
+**Simple:** Rent a parking lot sized to how full it usually gets on busy days, ignoring the handful of freak ones.
+
+### video hosting
+**Meaning:** Keeping videos on a service that stores them, creates playable versions, delivers them through a CDN and supplies a player, so a team doesn't run that itself. A plain web server with one large MP4 offers no adaptive quality and struggles under load.
+**Usage:** "Don't drop the file into the repo, put it on video hosting and embed the player."
+**Related:** embed (embedded player), Mux and Cloudflare Stream (video platforms), video processing (platform processing)
+**Plain:** Paying or using a service that keeps your videos and sends them to viewers, so your own website doesn't have to.
+**Simple:** Renting space in a storage company with its own delivery vans instead of piling crates in your hallway and carrying them yourself.
+
+### storage cost (media storage tiers)
+**Meaning:** The cost of keeping masters and renditions, managed by placing files in tiers. Often watched files stay on fast storage, rarely watched ones move to cheaper tiers with retrieval fees or delays, and some renditions are deleted and made again on demand.
+**Usage:** "Move masters older than a year to the archive tier, storage cost is creeping up."
+**Related:** long-tail content, mezzanine file, master file (video master), cache (media cache)
+**Plain:** Keeping videos takes paid disk space. Popular ones are kept close at hand and old ones in a slower, cheaper place.
+**Simple:** Everyday shoes by the door, winter boots in the basement: fetching the boots takes longer, but the hallway stays free.
+
+### long-tail content
+**Meaning:** The large mass of videos that each get few views but together make up much of a catalog. Their requests often miss edge caches and travel to the origin, and storing a full ladder for each may cost more than its views justify.
+**Usage:** "For long-tail content, encode only a short ladder and add renditions if a video takes off."
+**Related:** cache (media cache), storage cost (media storage tiers), content-aware encoding (CAE)
+**Plain:** All the videos that hardly anyone watches. Each is small, but there are enormous numbers of them.
+**Simple:** A shoe shop's rare sizes: each pair sells seldom, yet together they fill most of the shelves.
+
+### peak traffic (prime time peak)
+**Meaning:** The highest simultaneous load on a video service, typically in the evening or during a big live event. Origin, CDN contracts, encoders and license servers are sized for it, and load tests aim at it because averages hide it.
+**Usage:** "The license server is fine all day and falls over at prime time peak."
+**Related:** 95th percentile bandwidth billing, concurrent viewers (peak capacity), event (live event), redundancy (stream redundancy)
+**Plain:** The busiest moment, when the most people watch at once. The system has to be big enough for that.
+**Simple:** A road built for the rush hour, even though it sits nearly empty at three in the morning.
+
+### data saver mode
+**Meaning:** A player or system setting that limits video quality and preloading to use less mobile data. The player caps the renditions it will pick and may stop autoplay. Web code can read a browser's data saving hint where the browser offers one.
+**Usage:** "The user has data saver mode on, don't preload the next episode."
+**Related:** bitrate cap (quality cap), preload attribute (none, metadata, auto), zero-rating
+**Plain:** A switch that makes video slightly less sharp so it eats less of your phone plan.
+**Simple:** Taking a short shower when hot water is limited: you still get clean, you just use less.
+
+### bitrate cap (quality cap)
+**Meaning:** An upper limit on which renditions a player may choose, set by subscription plan, network type, user setting or the size of the video on screen. Adaptive logic still moves freely below the cap but never above it.
+**Usage:** "There's a bitrate cap for small players, no point sending 4K into a thumbnail-sized window."
+**Related:** data saver mode, quality selector (quality menu), transcoding options (quality options)
+**Plain:** A ceiling on video quality. Even with fast internet, you won't get more than the limit allows.
+**Simple:** A speed limiter on a rental scooter: slower is up to you, faster is blocked.
+
+### zero-rating
+**Meaning:** A mobile carrier's practice of not counting traffic from chosen services, such as certain video apps, against a customer's data allowance, sometimes at reduced quality. Net neutrality rules restrict it in some places, including the European Union.
+**Usage:** "With zero-rating the carrier caps our stream to standard definition, that explains the complaints."
+**Related:** data saver mode, bitrate cap (quality cap), Open Connect (ISP-embedded caches)
+**Plain:** Your phone company lets certain apps stream without using up your monthly data.
+**Simple:** A phone plan where calls to one friend are free and don't count against your minutes.
+
+### Open Connect (ISP-embedded caches)
+**Meaning:** Netflix's own content delivery network, which places cache servers inside internet providers' networks or at exchange points. Popular titles are copied onto them during quiet hours, so evening viewing travels a short path and crosses fewer busy links.
+**Usage:** "Netflix traffic barely touches our transit link, the Open Connect boxes serve it locally."
+**Related:** cache (media cache), peak traffic (prime time peak), long-tail content
+**Plain:** Netflix puts its own storage machines inside internet companies' buildings, so films don't have to travel far to reach you. ISP means internet service provider.
+**Simple:** A bakery stocking its bread in your corner shop overnight so nobody has to drive to the factory in the morning.
+
+### FAST channel (free ad-supported streaming TV)
+**Meaning:** A linear, scheduled channel delivered over the internet at no charge and paid for by ads, often built from a back catalog. A playout system assembles the schedule, and ad breaks are marked so ads can be inserted per viewer.
+**Usage:** "We're turning the old cooking shows into a FAST channel with server-side ad insertion."
+**Related:** long-tail content, event (live event), streaming analytics
+**Plain:** An online TV channel that runs on a timetable, costs nothing to watch and shows ads.
+**Simple:** Old-style television again: you don't choose the episode, you just tune in, and ads pay the bill.
+
+### geo-blocked error (not available in your country)
+**Meaning:** The message shown when licensing rights don't cover the viewer's location. The service or CDN estimates the country from the IP address and refuses playback, so errors can also hit travelers, VPN users and addresses the location database has wrong.
+**Usage:** "Support says it's a geo-blocked error, but the user is at home, check the IP database."
+**Related:** token (playback token), 403 on segments (expired token), format not supported (unsupported codec)
+**Plain:** The video refuses to play because the company isn't allowed to show it where you are.
+**Simple:** A concert ticket valid only in one city: show it at the venue across the border and you're turned away.

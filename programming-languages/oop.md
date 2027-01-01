@@ -225,3 +225,192 @@ Terms for classes, objects, inheritance and other OOP concepts.
 **Related:** algebraic data types (ADT), structural pattern matching (match expression), exhaustiveness checking, inheritance (class inheritance)
 **Plain:** A type that is locked against new variations, or allows only a fixed list of them, so the program knows every possible case.
 **Simple:** A menu with exactly three set meals: the kitchen knows every order it could possibly receive.
+
+### constructor
+**Meaning:** A special method or function that sets up a new object so it starts in a valid state. It receives the initial values, and failing there usually means the object isn't created at all.
+**Usage:** "Validate the email in the constructor, then nobody can create a broken user."
+**Related:** instantiation (new keyword), destructor, constructor chaining, factory method
+**Plain:** The instructions that run when a new object is made, to fill in its starting details.
+**Simple:** The assembly step at a factory: a bike leaves only after wheels and brakes are fitted.
+
+### instantiation (new keyword)
+**Meaning:** Creating a concrete object from a class, which reserves memory and runs the constructor. Java, C# and JavaScript write new, while Python just calls the class.
+**Usage:** "You're instantiating a new client on every request, create one and reuse it."
+**Related:** constructor, class, object, dependency injection
+**Plain:** Making an actual thing from a blueprint in the code.
+**Simple:** Using one cookie cutter to press out a real cookie.
+
+### composition over inheritance
+**Meaning:** A design guideline to build behavior by combining objects that each do one thing, instead of extending ever deeper class hierarchies. Parts can be swapped and tested separately, at the cost of some forwarding code.
+**Usage:** "Give the report a formatter object instead of three subclasses, composition over inheritance."
+**Related:** delegation, inheritance, interface, strategy pattern
+**Plain:** Build things out of parts you can exchange, rather than from a long chain of parent and child types.
+**Simple:** A drill with swappable bits beats owning a separate drill for every kind of hole.
+
+### association, aggregation and composition
+**Meaning:** Terms for how objects relate. Association means one knows another, aggregation is a loose whole-part link where parts live on, and composition means the whole owns its parts and they end with it.
+**Usage:** "An order owns its line items, that's composition, but it only references the customer."
+**Related:** class diagram (UML class diagram), object lifetime, ownership, composition over inheritance
+**Plain:** Three strengths of connection between objects: just knowing each other, loosely belonging together, or being inseparable parts.
+**Simple:** You know your neighbor, a team has players who can leave, and a house has rooms that go when it's demolished.
+
+### delegation
+**Meaning:** An object handling a request by passing it to a helper object that does the work. It reuses behavior without inheritance, and Kotlin offers language support for it with the by keyword.
+**Usage:** "The class just delegates caching to a separate object."
+**Related:** composition over inheritance, proxy pattern, decorator pattern, interface
+**Plain:** One object asks another to do part of its job.
+**Simple:** A manager accepts your request and hands it to the colleague who handles that sort of thing.
+
+### SOLID principles
+**Meaning:** Five object-oriented design guidelines: single responsibility, open-closed, Liskov substitution, interface segregation and dependency inversion. They aim at code that is easier to change, and applying them mechanically can add needless layers.
+**Usage:** "SOLID is a good review checklist, not a reason to add five interfaces to a script."
+**Related:** single responsibility principle (SRP), open-closed principle (OCP), Liskov substitution principle, dependency inversion principle (DIP)
+**Plain:** Five rules of thumb for organizing code so that later changes don't break everything.
+**Simple:** Like basic kitchen habits that keep cooking manageable: helpful guidance, not laws of physics.
+
+### single responsibility principle (SRP)
+**Meaning:** The guideline that a class or module should have one reason to change, meaning it serves one concern or group of stakeholders. It doesn't mean one method per class.
+**Usage:** "This class formats invoices and sends mail, split it up."
+**Related:** SOLID principles, coupling and cohesion, god object, separation of concerns
+**Plain:** Each part of a program should be in charge of one thing.
+**Simple:** The person who bakes the bread shouldn't also do the accounts, or every tax change disturbs the baking.
+
+### open-closed principle (OCP)
+**Meaning:** The guideline that code should be open for extension but closed for modification: new behavior is added through new implementations or plugins instead of editing working code.
+**Usage:** "Add a new payment class rather than another branch in the big switch."
+**Related:** SOLID principles, polymorphism, strategy pattern, plugin architecture
+**Plain:** You should be able to add features without rewriting what already works.
+**Simple:** A power strip lets you plug in a new device without rewiring the wall.
+
+### interface segregation principle (ISP)
+**Meaning:** The guideline that clients shouldn't be forced to depend on methods they don't use, so several small, focused interfaces are better than one large one.
+**Usage:** "The read-only report shouldn't have to implement delete, split the interface."
+**Related:** SOLID principles, interface, coupling and cohesion, role interface
+**Plain:** Don't make a part of a program promise abilities it doesn't need or have.
+**Simple:** A job ad for a driver shouldn't also require cooking and plumbing.
+
+### dependency inversion principle (DIP)
+**Meaning:** The guideline that high-level code shouldn't depend on low-level details. Both depend on abstractions, such as an interface that the business logic defines and a database class implements.
+**Usage:** "The service should depend on a repository interface, not on the concrete database client."
+**Related:** SOLID principles, dependency injection, inversion of control (IoC), interface
+**Plain:** The important logic states what it needs, and the technical parts adapt to that.
+**Simple:** A lamp fits a standard socket, so it doesn't care which power station is behind the wall.
+
+### inversion of control (IoC)
+**Meaning:** A design where a framework or container controls the flow and calls your code, instead of your code calling everything itself. Event handlers, lifecycle hooks and dependency injection are common forms.
+**Usage:** "You don't call that method, the framework does, that's inversion of control."
+**Related:** dependency injection, callback, framework, dependency inversion principle (DIP)
+**Plain:** You write the pieces, and a larger system decides when to use them.
+**Simple:** An actor doesn't run the show: the director calls them on stage when it's their turn.
+
+### coupling and cohesion
+**Meaning:** Coupling is how much one module depends on another's details. Cohesion is how strongly the things inside one module belong together. Good designs aim for low coupling and high cohesion.
+**Usage:** "Every change touches both files, they're way too tightly coupled."
+**Related:** modularity, encapsulation, single responsibility principle (SRP), Law of Demeter (principle of least knowledge)
+**Plain:** Parts of a program should stick together inside and depend little on each other.
+**Simple:** A sewing kit keeps related things in one box, and using it doesn't require rearranging the toolbox.
+
+### Law of Demeter (principle of least knowledge)
+**Meaning:** A guideline that a method should talk only to its own object, its parameters, objects it creates and its direct parts, not reach through them. Long chains of getters are a typical warning sign.
+**Usage:** "Don't call order.customer.address.city here, ask the order for the shipping city."
+**Related:** coupling and cohesion, encapsulation, method chaining
+**Plain:** A piece of code should deal with its close neighbors and not dig through them to reach strangers.
+**Simple:** Ask the shop assistant for a receipt. Don't reach into their pocket for the printer key.
+
+### tell, don't ask
+**Meaning:** A design guideline to ask an object to do something, instead of reading its data, deciding outside and writing it back. It keeps rules next to the data they protect.
+**Usage:** "Call account.withdraw and let it check the balance itself, tell, don't ask."
+**Related:** encapsulation, anemic domain model, Law of Demeter (principle of least knowledge), invariant
+**Plain:** Give an object the job rather than pulling out its information and doing the job for it.
+**Simple:** Ask the barista for a coffee instead of asking how much milk there is and making it yourself.
+
+### god object
+**Meaning:** A class that holds too much data and responsibility, so much of the program depends on it. It is hard to test and change, and is usually split step by step into focused classes.
+**Usage:** "The manager class is a god object, every new feature lands in it."
+**Related:** single responsibility principle (SRP), coupling and cohesion, refactoring, code smell
+**Plain:** One part of a program that tries to know and do nearly everything.
+**Simple:** The one colleague who holds every key and password: nothing moves when they're away.
+
+### anemic domain model
+**Meaning:** A design where business objects are little more than fields with getters and setters, while the rules live in separate service classes. Critics call it an anti-pattern because objects can't protect their own invariants.
+**Usage:** "Any service can set the order to shipped, that's the anemic domain model biting us."
+**Related:** domain-driven design, data transfer object (DTO), invariant
+**Plain:** Objects that only store information and leave all the thinking to other code.
+**Simple:** A filing cabinet that accepts any paper, leaving every check to whoever opens it.
+
+### value object
+**Meaning:** A small object defined only by its values, such as a money amount or date range, with no identity of its own. It is normally immutable and two with equal contents count as equal.
+**Usage:** "Make Money a value object, so nobody adds euros to a bare number."
+**Related:** immutable object, equality vs identity, domain-driven design, record type
+**Plain:** An object that matters only for what it contains, not for which particular copy it is.
+**Simple:** Any ten-euro note pays the same: you care about the amount, not the serial number.
+
+### immutable object
+**Meaning:** An object whose state can't change after construction. Changes produce a new object, which makes sharing between callers and threads safe and lets it serve as a stable dictionary key.
+**Usage:** "The config is immutable, create a copy with the new timeout instead."
+**Related:** immutability, value object, record type, thread safety
+**Plain:** Once made, the object stays exactly as it is.
+**Simple:** A printed photo: you can't edit it, only take a new one.
+
+### plain old object (POJO, POCO)
+**Meaning:** An ordinary class that doesn't have to extend or implement anything from a framework. The terms POJO in Java and POCO in .NET stress that the class stays independent and easy to test.
+**Usage:** "Keep the entities as plain objects, no framework base class."
+**Related:** data transfer object (DTO), value object, framework, coupling and cohesion
+**Plain:** A simple, ordinary object with no special ties to any toolkit.
+**Simple:** A plain backpack that works on any trip, unlike a bag that only clips onto one bike model.
+
+### data transfer object (DTO)
+**Meaning:** An object that only carries data across a boundary, such as between an API and its client, without business logic. It lets the external format differ from internal domain objects.
+**Usage:** "Don't return the entity directly, map it to a DTO so the password hash stays inside."
+**Related:** serialization, mapping, value object, anemic domain model
+**Plain:** A simple container used to pass information from one part of a system to another.
+**Simple:** A lunch box packed with just what the other person needs, not your whole fridge.
+
+### fragile base class problem
+**Meaning:** A change in a parent class that looks harmless but breaks subclasses, because they depend on how it works internally, for example which of its methods call each other.
+**Usage:** "The base now calls add from addAll, and our subclass counts everything twice."
+**Related:** inheritance, composition over inheritance, method overriding, encapsulation
+**Plain:** Changing a shared parent can break the types built on top of it without anyone noticing at first.
+**Simple:** Alter the base of a wedding cake and the tiers stacked on it by someone else start to lean.
+
+### abstract class vs interface
+**Meaning:** An abstract class can't be instantiated and may hold state and shared code, and a class usually extends only one. An interface mainly states what a type can do, and a class can implement several, some languages allowing default methods.
+**Usage:** "Use an interface here, these classes share a promise but no code."
+**Related:** interface, inheritance, multiple inheritance, default method
+**Plain:** One is a half-built parent that shares code, the other is a list of abilities a type agrees to offer.
+**Simple:** A partly furnished apartment you move into, versus a checklist any home must meet.
+
+### constructor chaining
+**Meaning:** One constructor calling another in the same class or in the parent class, so setup logic lives in one place. In Java and C# the parent part is initialized before the child's own body runs.
+**Usage:** "Let the short constructor chain to the full one with default values."
+**Related:** constructor, inheritance, default argument, initialization
+**Plain:** One setup routine hands over to another instead of repeating the same steps.
+**Simple:** A simple order is filled in with the usual choices and then passed to the standard order process.
+
+### class diagram (UML class diagram)
+**Meaning:** A UML drawing showing classes with their fields and methods, and relations such as inheritance and composition as lines with different arrowheads. Teams use it to discuss or document a design.
+**Usage:** "Sketch a quick class diagram before we argue about who owns the session."
+**Related:** UML, inheritance, design document
+**Plain:** A chart of the kinds of objects in a program and how they are connected.
+**Simple:** An organization chart, but for the building blocks of the code instead of staff.
+
+### covariant return type
+**Meaning:** An overriding method declaring a more specific return type than the parent method, which Java and C++ allow. Callers who use the subclass get the precise type without casting.
+**Usage:** "With a covariant return type, Dog.reproduce can promise a Dog, so the cast goes away."
+**Related:** method overriding, polymorphism, variance, Liskov substitution principle
+**Plain:** A child version of a method may promise a narrower kind of result than the parent promised.
+**Simple:** A shop promises "fruit". Its apple stand, a branch of that shop, can promise "apples".
+
+### open class (class reopening)
+**Meaning:** A class that can be reopened after its definition to add or replace methods, as in Ruby, where this works even for built-in classes such as String. The change affects the whole program, including objects that already exist.
+**Usage:** "Someone reopened String and changed a method, and now a library behaves strangely."
+**Related:** monkey patching, extension method, mixin, refinement
+**Plain:** Some languages let you add new abilities to a type that already exists, even one that came with the language. Everyone using that type then sees the change.
+**Simple:** Writing an extra rule into the shared office handbook. From then on it applies to everyone, including people who never asked for it.
+
+### slots and signals
+**Meaning:** A notification mechanism, best known from Qt, where an object emits a signal when something happens and any slot connected to it gets called. Sender and receiver are connected while the program runs and don't need to know each other's class.
+**Usage:** "Connect the button's clicked signal to the save slot, so the button doesn't need to know about the document."
+**Related:** observer pattern, event handler, callback, publish-subscribe
+**Plain:** One part of a program announces that something happened, and other parts that signed up react. The announcer doesn't need to know who is listening.
+**Simple:** A doorbell doesn't know who is home. It just rings, and whoever was wired to hear it comes to the door.

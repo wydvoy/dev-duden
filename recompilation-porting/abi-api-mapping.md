@@ -498,3 +498,283 @@ Terms for the binary-interface and operating-system differences a port must brid
 **Related:** floating-point determinism, precision matching, rounding mode mapping, fused multiply-add
 **Plain:** The computer does two calculation steps in one and therefore rounds only once, giving a slightly different result.
 **Simple:** Rounding the bill once at the end instead of after every item: the totals differ by a cent.
+
+### ABI (application binary interface)
+**Meaning:** The machine-level contract of a compiled program: which registers carry arguments, how the stack is laid out, how large types are and how structures are padded. A port or recompiler has to bridge the original platform's ABI and the host's wherever code from both sides meets.
+**Usage:** "The guest passes that argument in a register our host ABI treats differently, so the wrapper has to move it."
+**Related:** calling convention, struct padding, guest and host, name mangling
+**Plain:** The exact rules compiled programs follow to talk to each other. Moving a program to another machine means translating between two sets of rules.
+**Simple:** Plugs and sockets differ between countries. The device works abroad only with an adapter that matches every pin to the right contact.
+
+### API (application programming interface)
+**Meaning:** In porting, the set of functions a program expects its original system or console to provide, such as drawing, sound, input and files. Each one it uses must be found on the new platform, wrapped or rewritten.
+**Usage:** "The game only touches about sixty functions of the console API, so we can reimplement those natively."
+**Related:** ABI (application binary interface), compatibility layer, import stub (stubbed function), system call (syscall)
+**Plain:** The list of services a program asks its system for. A new system has to offer the same services, or someone has to build them.
+**Simple:** A traveling band expects a stage, microphones and power. A new venue has to supply each one, or the band can't play.
+
+### import stub (stubbed function)
+**Meaning:** A minimal replacement for a system function the program imports, which does nothing real and usually just returns success or a fixed value. Porters use it to get past calls that don't matter yet and to see what the program does next.
+**Usage:** "I stubbed the achievement calls to return success, and now it boots to the menu."
+**Related:** unimplemented import, high-level emulation, compatibility layer, mock
+**Plain:** A fake version of a missing function that just says "done" so the program keeps running.
+**Simple:** A light switch mounted on the wall before the wiring exists. You can flip it, and nothing else in the house has to wait.
+
+### unimplemented import
+**Meaning:** A function the program takes from the original system that the port or emulator hasn't written yet. When execution reaches it, the program stops or logs the name, which tells the developer what to implement or stub next.
+**Usage:** "It crashes on an unimplemented import from the networking library, right after the title screen."
+**Related:** import stub (stubbed function), import table, fixme message, dynamic linking
+**Plain:** The program asks for a system service that nobody has built yet on the new platform, so it gets stuck there.
+**Simple:** A recipe calls for an ingredient your pantry doesn't have. Cooking stops at that line, and now you know what to buy.
+
+### system call (syscall)
+**Meaning:** A request from a program to the operating system kernel, identified by number and arguments that differ between systems and processors. Emulators and compatibility layers intercept guest system calls and carry them out with host equivalents.
+**Usage:** "The binary issues raw syscalls instead of going through the C library, so hooking the library doesn't catch them."
+**Related:** kernel, QEMU user mode, compatibility layer, ABI (application binary interface)
+**Plain:** The way a program asks the operating system to do something, like opening a file. Each system has its own way of asking.
+**Simple:** Ordering at a counter abroad: you want the same coffee, but the staff only understand the order in their own language.
+
+### libc differences (glibc, musl, MSVCRT)
+**Meaning:** Variations between C standard libraries such as glibc and musl on Linux and Microsoft's C runtime on Windows. Extensions, error handling, locale support and formatting details differ, so code that relies on one may fail to build or act differently with another.
+**Usage:** "It builds against glibc but not musl, because we call a GNU-only extension."
+**Related:** POSIX, C standard library, symbol versioning trouble (glibc version not found), portability
+**Plain:** The basic toolbox of C programs exists in several versions that don't behave exactly alike.
+**Simple:** Two toolboxes both contain a wrench, but one has an extra adapter. A job that needs the adapter fails with the other box.
+
+### Win32 API (Windows API)
+**Meaning:** The core set of Windows functions for windows, files, threads, memory and more, which many older programs call directly. Porting them means replacing those calls with portable libraries or running the program through a reimplementation such as Wine.
+**Usage:** "The tool calls Win32 everywhere, so a native Linux port means rewriting the window and file code."
+**Related:** Wine, SDL, DirectX dependency, MSVC
+**Plain:** The set of services Windows offers to programs. A program built around them doesn't run on other systems without help.
+**Simple:** An appliance that only takes cartridges from one brand. Elsewhere you need a compatible replacement or a rebuilt slot.
+
+### DirectX dependency
+**Meaning:** A program's reliance on Microsoft's DirectX interfaces for graphics, sound or controller input, which other platforms don't provide. A port replaces them with cross-platform libraries, or translates the calls at run time, for example from Direct3D to Vulkan.
+**Usage:** "The only thing keeping this game on Windows is the DirectX dependency in the renderer and audio."
+**Related:** Direct3D, DXVK, SDL, Vulkan
+**Plain:** The program needs Microsoft's tools for picture, sound and controls. Other systems need substitutes.
+**Simple:** A stage show written around one theater's built-in lights and speakers. To tour, the crew has to swap in other equipment.
+
+### COM emulation (Component Object Model)
+**Meaning:** Providing Windows COM objects on another system, with their interface tables, reference counting and globally unique identifiers. Programs using DirectX or other COM-based services expect these, so compatibility layers and ports have to supply objects that behave the same way.
+**Usage:** "The video player creates a COM object, so our shim needs a fake interface with working reference counting."
+**Related:** Win32 API (Windows API), Wine, vtable, DirectX dependency
+**Plain:** Many Windows programs get features through a special kind of building block. On other systems someone has to imitate those blocks.
+**Simple:** A stand-in actor learns the same cues and lines as the original, so the rest of the cast can carry on unchanged.
+
+### POSIX threads versus Windows threads
+**Meaning:** The two common native threading interfaces, pthreads on Unix-like systems and the Win32 functions on Windows. Creating threads, waiting, events and priorities follow different rules, so a port maps one onto the other or switches to standard C++ or library threads.
+**Usage:** "Windows events have no direct pthreads match, so we built one from a mutex and a condition variable."
+**Related:** pthreads, condition variable, mutex, portability layer
+**Plain:** Windows and Unix-like systems both let programs do several things at once, but with different commands and fine print.
+**Simple:** Two sports both have referees and timeouts, yet the signals and rules differ. A team switching over has to relearn them.
+
+### signals versus structured exceptions
+**Meaning:** The two ways systems report faults such as invalid memory access: Unix-like systems send signals to a handler, while Windows raises structured exceptions. Emulators that catch faults on purpose, for example to detect hardware accesses, need separate code for each.
+**Usage:** "The fastmem handler uses a signal on Linux, and on Windows we rewrote it with structured exception handling."
+**Related:** segmentation fault, fastmem, SEH, crash handler
+**Plain:** When a program does something illegal, Unix and Windows raise the alarm differently, so a port must listen for both.
+**Simple:** One building warns of fire with a bell, another with flashing lights. Staff moving between them must react to the right one.
+
+### file path separator (slash and backslash)
+**Meaning:** The character between folder names in a path. Unix-like systems use the forward slash, Windows traditionally uses the backslash but also accepts slashes in most functions. Old code with hard-coded backslashes fails to find files after a port.
+**Usage:** "The assets don't load on Linux because the paths are built with backslashes."
+**Related:** case sensitivity, drive letters versus mount points, path normalization, portability
+**Plain:** Windows and Unix write folder paths with different slashes, and a program using the wrong one can't find its files.
+**Simple:** A phone number dialed with the wrong country format. The digits are right, but the call doesn't get through.
+
+### line ending differences (CRLF and LF)
+**Meaning:** Windows text files usually end lines with carriage return plus line feed (CRLF), Unix-like systems with line feed only (LF). After a port, parsers may keep a stray carriage return, scripts may fail to start and checksums of text files stop matching.
+**Usage:** "The shell script dies with a strange error because it was checked out with CRLF line endings."
+**Related:** gitattributes, text mode, checksum (CRC32, MD5, SHA-1), shebang
+**Plain:** Systems mark the end of a line in text files differently. The mismatch can break programs or make files look odd.
+**Simple:** One person ends each radio message with "over and out", another only with "over". A strict listener gets confused by the extra words.
+
+### drive letters versus mount points
+**Meaning:** Windows names storage volumes with letters such as C:, while Unix-like systems attach every volume somewhere inside one directory tree. Ported programs must stop assuming fixed drive paths, and compatibility layers map drive letters to host folders.
+**Usage:** "The old installer writes to C: directly, so under Wine that ends up in a folder inside the prefix."
+**Related:** Wine prefix, file path separator (slash and backslash), filesystem hierarchy, relative path
+**Plain:** Windows gives each disk a letter. Linux and macOS hang disks into one big folder tree instead.
+**Simple:** One town numbers separate buildings, another has one building with many wings. An address written for the first doesn't fit the second.
+
+### symbolic link differences
+**Meaning:** Symbolic links, files that point to another path, behave differently across systems. They are routine on Unix-like systems, while Windows may require developer mode or elevated rights to create them and distinguishes file links from directory links.
+**Usage:** "The repo's symlinks arrive as plain text files on Windows, so the build can't find the headers."
+**Related:** symbolic link, junction, Git, developer mode
+**Plain:** A shortcut-like file that works freely on some systems needs extra permission or setup on others.
+**Simple:** A note saying "see the blue folder" works in an office that follows such notes. Elsewhere people just read the note itself.
+
+### SIMD intrinsics porting (SSE to NEON)
+**Meaning:** Rewriting vector code that uses x86 SSE intrinsics so it runs on ARM with NEON. Most operations have close counterparts, but shuffles, rounding, NaN handling and some packed operations differ. Translation headers such as SIMDe or sse2neon can do much of the work.
+**Usage:** "We got it running on ARM with sse2neon first, then hand-wrote the two hottest loops."
+**Related:** NEON (ARM Advanced SIMD), SSE, intrinsics, SIMDe
+**Plain:** Speed tricks written for one kind of processor must be rewritten for another, which does the same jobs with different commands.
+**Simple:** A pianist's fingering doesn't carry over to an accordion. The melody stays, but the hand movements are worked out again.
+
+### NEON (ARM Advanced SIMD)
+**Meaning:** The vector instruction set of ARM processors, processing several numbers at once in 64 or 128 bit registers. In ports and translators it is the usual target for code that used x86 SSE or a console's vector unit.
+**Usage:** "The recompiler maps the console's vector instructions to NEON on ARM builds."
+**Related:** SIMD intrinsics porting (SSE to NEON), AArch64, SSE, intrinsics
+**Plain:** ARM chips, found in phones and many newer computers, have special commands that handle several numbers in one step.
+**Simple:** Stamping four envelopes with one wide stamp instead of stamping each envelope on its own.
+
+### inline assembly replacement
+**Meaning:** Rewriting processor-specific assembly embedded in C or C++ source as portable code, intrinsics or new assembly for the target. It is needed because the original instructions don't exist on the new processor, and some compilers reject the old syntax on certain targets.
+**Usage:** "That inline x86 block was just a fast square root, so I replaced it with the standard function."
+**Related:** inline assembly, intrinsics, MSVC, portability
+**Plain:** Bits of code written directly in one chip's language have to be rewritten so other chips understand them.
+**Simple:** A manual mostly in plain English has one paragraph in local slang. Readers elsewhere need that paragraph rephrased.
+
+### compiler extension differences (MSVC, GCC and Clang)
+**Meaning:** Non-standard language features that each compiler offers, such as special keywords, attributes, pragmas and relaxed syntax rules. Code written for one compiler may not build with another until these are replaced, wrapped in macros or enabled by a compatibility flag.
+**Usage:** "Half the errors under GCC come from MSVC-only keywords in the headers."
+**Related:** compiler built-in functions (builtins), MSVC, Clang and clang-cl, preprocessor macro
+**Plain:** Each compiler, the tool that turns code into programs, accepts some extra phrases that the others don't understand.
+**Simple:** A regional dialect works fine at home, but a listener from elsewhere stumbles over words that aren't in the standard language.
+
+### compiler built-in functions (builtins)
+**Meaning:** Functions the compiler implements itself, such as bit counting, byte swapping or overflow checks, often turning into one instruction. Their names and edge cases differ between compilers, so portable code and generated C wrap them behind common macros.
+**Usage:** "The generated code uses the GCC byte swap builtin, and we map it to the MSVC intrinsic."
+**Related:** intrinsics, byte swapping, compiler extension differences (MSVC, GCC and Clang), preprocessor macro
+**Plain:** Ready-made shortcuts inside a compiler. Another compiler may call them something else or not have them.
+**Simple:** Every phone has a timer, but the button sits in a different menu on each, so your instructions need a version per phone.
+
+### unaligned pointer cast
+**Meaning:** Treating a byte address as a pointer to a larger type even though it isn't a multiple of that type's size. It is undefined behavior in C, often works on x86, and can fault or misbehave on other processors or in vectorized code.
+**Usage:** "The loader reads an int straight from offset three, which crashes on the ARM build."
+**Related:** memory alignment, type punning, undefined behavior exposed by a port, bus error
+**Plain:** The program reads a number from an awkward position in memory. Some chips tolerate that, others don't.
+**Simple:** Parking across two bays works in an empty lot, but a garage with posts between the bays won't allow it.
+
+### type punning
+**Meaning:** Reading the bytes of one type as another, for example a float as an integer, through casts or unions. Old game code does it often; ports must watch for byte order and aliasing rules, and copying with memcpy is the safe form.
+**Usage:** "The fast inverse square root relies on type punning, so I rewrote it with memcpy."
+**Related:** strict aliasing flag (-fno-strict-aliasing), endianness, unaligned pointer cast, union
+**Plain:** Looking at the same stored bits as if they were a different kind of value. The result can change between machines.
+**Simple:** The digits 0304 mean the third of April in one country and the fourth of March in another. Same marks, different reading.
+
+### bit-field order
+**Meaning:** The order in which a compiler places C bit fields inside their storage unit, which the language leaves to the implementation. A port that maps them onto hardware registers or file data can read the wrong bits after changing compiler or byte order.
+**Usage:** "On the little-endian host we had to reverse the bit-field order in the texture header."
+**Related:** endianness, struct padding, bit mask, ABI (application binary interface)
+**Plain:** Several small values packed into one number may be arranged front to back or back to front, depending on the compiler.
+**Simple:** Two people pack the same items into a suitcase in opposite order. Reaching for the top item gives each of them something different.
+
+### enum size
+**Meaning:** The number of bytes a compiler uses to store an enumeration. Some old and embedded compilers shrink enums to the smallest type that fits, while desktop compilers usually use the size of an int, which shifts structure layouts and breaks saved data.
+**Usage:** "The struct is four bytes too big because the original compiler used one-byte enums."
+**Related:** struct padding, ABI (application binary interface), compiler flags, serialization
+**Plain:** A list of named choices can take more or less memory depending on the compiler, which moves everything stored after it.
+**Simple:** Swap a small box for a large one on a packed shelf and every item to its right ends up somewhere else.
+
+### bool size
+**Meaning:** The storage width of a true or false value, which the C and C++ standards don't fix. Some older compilers and platform conventions use four bytes where modern ones use one, changing structure layouts, function signatures and binary data.
+**Usage:** "That old platform stored bool as four bytes, so the save struct doesn't line up on the host."
+**Related:** struct padding, enum size, ABI (application binary interface), data type
+**Plain:** Even a simple yes or no value takes different amounts of memory on different systems.
+**Simple:** One form gives a yes or no question a single box, another a whole line. Copy answers between them and they land in the wrong spots.
+
+### time_t size (year 2038 problem)
+**Meaning:** The width of the C type holding seconds since 1970. Signed 32-bit values overflow in January 2038, and switching to 64 bits changes the layout of structures and save files that stored the old type.
+**Usage:** "The save header embeds a 32-bit time_t, so we have to convert it instead of reading the struct directly."
+**Related:** Unix time, integer overflow, serialization, 64-bit porting
+**Plain:** Many old programs count time in a number that runs out of room in 2038. Making it bigger also changes how data is stored.
+**Simple:** A car odometer with too few digits rolls over to zero. Fitting a longer one means redesigning the dashboard slot.
+
+### uninitialized variable exposed by a port
+**Meaning:** A variable read before it gets a value, harmless by luck in the original build because memory happened to hold something suitable. A new compiler or platform leaves other leftovers there, and the old bug suddenly shows.
+**Usage:** "Enemies spawn at random spots only on the new build, turns out a position was never initialized."
+**Related:** undefined behavior exposed by a port, MemorySanitizer, Valgrind, matching decompilation
+**Plain:** The program forgot to set a value and got away with it for years. On a new machine the random leftover is different.
+**Simple:** You always found a pen in that drawer without putting one there. In a new house, the drawer holds something else.
+
+### undefined behavior exposed by a port
+**Meaning:** Code that breaks the C or C++ rules, such as signed overflow or out-of-bounds access, but worked with the original compiler and processor. A new compiler may optimize it differently, so the ported program fails although the source looks unchanged.
+**Usage:** "The loop never ends with optimizations on, it's relying on signed overflow."
+**Related:** undefined behavior, UndefinedBehaviorSanitizer, optimization level (-O0, -O2), strict aliasing flag (-fno-strict-aliasing)
+**Plain:** The code did something the language never promised would work. It worked by luck, and the luck ran out on the new system.
+**Simple:** A shortcut across a neighbor's lawn worked for years. New owners put up a fence, and the usual route suddenly fails.
+
+### evaluation order differences
+**Meaning:** C and C++ leave the order in which function arguments and many subexpressions are computed up to the compiler. If they have side effects, such as drawing random numbers, a ported build can behave differently and replays or matching output can diverge.
+**Usage:** "Both arguments call the random generator, and the new compiler evaluates them the other way around."
+**Related:** side effect, unspecified behavior, determinism, matching decompilation
+**Plain:** When one line asks for two things, the compiler picks which happens first, and another compiler may pick differently.
+**Simple:** Two guests are told to take a card from the same deck. Who draws first decides which card each one gets.
+
+### guest pointer (32-bit pointer in 64-bit host)
+**Meaning:** An address that belongs to the emulated or recompiled program's memory space. The 64-bit host can't use it directly; it has to add the base of the guest memory block or look it up first, and byte-swap stored pointers where needed.
+**Usage:** "You passed a guest pointer straight to memcpy, translate it with the memory base first."
+**Related:** guest memory (emulated RAM), pointer relocation in assets, endianness, 64-bit porting
+**Plain:** An address that only makes sense inside the imitated machine. The real computer must convert it before using it.
+**Simple:** "Seat 12" means nothing until you know which train car it refers to. Add the car, and you can find the seat.
+
+### pointer tagging conflicts
+**Meaning:** Problems when a program hides flags in address bits it assumes are unused, high bits on old 32-bit machines or low alignment bits. On a new system, addresses may use those bits, so removing or checking the tag produces invalid pointers.
+**Usage:** "The engine stores a flag in the top bit, which breaks as soon as allocations land above two gigabytes."
+**Related:** tagged pointer, memory alignment, address space, 64-bit porting
+**Plain:** The program scribbled notes into parts of an address it thought nobody used. On the new system those parts are needed.
+**Simple:** You marked library books by writing in the last digit of their shelf number. Once shelves need that digit, books get lost.
+
+### hard-coded address
+**Meaning:** A fixed memory location written directly into code or data, such as a hardware register or a buffer's position on the original console. After porting nothing valid lives there, so it must become a symbol, a variable or an emulated access.
+**Usage:** "It writes to a hard-coded address that was video memory on the console, so the port segfaults immediately."
+**Related:** magic number (file signature), memory-mapped I/O, relocation, guest memory (emulated RAM)
+**Plain:** The program insists on a specific spot in memory that meant something only on the old machine.
+**Simple:** A letter addressed to a house that was demolished when the town was rebuilt. The mail carrier finds nothing there.
+
+### reentrancy (re-entry into the translator)
+**Meaning:** In recompiled or emulated programs, guest code calling host code that calls back into guest code while the first guest call is still active. The translator must keep register state, stack pointer and locks correct across these nested entries.
+**Usage:** "The guest callback runs from inside our sort wrapper, and it clobbers the registers of the outer call."
+**Related:** callback, register file (emulated registers), recursion, thunk
+**Plain:** The translated program steps out to the real system, which calls back in before the first visit is finished.
+**Simple:** While reading aloud you're asked to look up a word in the same book. Unless you keep a bookmark, you lose your place.
+
+### exception model differences (SEH, Itanium)
+**Meaning:** Compilers implement throwing and catching errors in incompatible ways, notably Windows structured exception handling and the table-based Itanium C++ ABI used by GCC and Clang elsewhere. Code from both worlds can't unwind through each other without help, and recompilers must recreate the guest's scheme.
+**Usage:** "An exception can't cross from the recompiled PowerPC code into our host code, the models don't match."
+**Related:** stack unwinding, signals versus structured exceptions, ABI (application binary interface), exception handling
+**Plain:** Systems handle a program's error jumps in different ways that don't mix.
+**Simple:** Two buildings have their own evacuation plans. Someone following one plan gets stuck at a door the other plan keeps closed.
+
+### C++ name mangling differences
+**Meaning:** Compilers encode C++ function names, namespaces and parameter types into symbol names using different schemes, chiefly Microsoft's and the Itanium ABI's. Objects built by different schemes don't link, so ports use C interfaces or match the original scheme.
+**Usage:** "The symbol dump is MSVC-mangled, so run it through a demangler before writing the hooks."
+**Related:** name mangling, demangler, extern C, linker
+**Plain:** Each compiler invents its own internal labels for functions, so pieces built by different ones can't find each other.
+**Simple:** Two warehouses label the same box with different coding systems. A picker trained on one can't find it in the other.
+
+### stack size differences
+**Meaning:** The default memory reserved for each thread's call stack varies between systems and C libraries, and some are small. Code with deep recursion or large local arrays can run fine on one platform and crash with a stack overflow on another.
+**Usage:** "The loader thread overflows on musl, its default stack is much smaller, so we set the size explicitly."
+**Related:** stack overflow, recursion, thread, libc differences (glibc, musl, MSVCRT)
+**Plain:** Each system gives a program a different amount of scratch space for its running tasks, and too little makes it crash.
+**Simple:** A stack of plates that fits a tall cupboard topples out of a low one.
+
+### locale differences
+**Meaning:** System language settings change how programs format and parse numbers and dates, compare strings and convert case. A port may suddenly read "1.5" as 1 where the decimal separator is a comma, or sort text differently.
+**Usage:** "The config won't parse on German systems because the float parser expects a comma."
+**Related:** localization, decimal separator, character encoding, collation
+**Plain:** Countries write numbers and dates differently, and a program that follows the system setting can misread its own files.
+**Simple:** A recipe says 1,500 grams of flour. One reader takes that as fifteen hundred grams, another as one and a half.
+
+### clock source mapping (timer resolution)
+**Meaning:** Replacing a program's original time sources, such as a console cycle counter or a Windows tick count, with host clocks of suitable precision and frequency. Wrong scaling or coarse resolution causes games to run too fast, stutter or desync.
+**Usage:** "The port runs at double speed because we fed nanoseconds into code expecting console ticks."
+**Related:** timer emulation, monotonic clock, frame pacing, cycle counting
+**Plain:** The program measured time with the old machine's clock. The new one counts differently, so the values must be converted.
+**Simple:** A recipe timed in one oven clock that ticks in half minutes goes wrong if you read those ticks as full minutes.
+
+### socket API differences (Winsock and BSD sockets)
+**Meaning:** Windows networking through Winsock closely resembles the BSD socket interface of Unix-like systems but differs in startup calls, handle types, error codes, closing functions and some options. Ports usually hide these behind a small wrapper or a networking library.
+**Usage:** "It fails on Windows because nobody calls the Winsock startup function first."
+**Related:** socket, Winsock, POSIX, portability layer
+**Plain:** Windows and Unix handle network connections in nearly the same way, with enough small differences to break a program.
+**Simple:** Two rental cars drive alike, but the wiper lever and fuel cap sit on opposite sides.
+
+### dynamic library loading (LoadLibrary and dlopen)
+**Meaning:** Loading a shared library while a program runs and looking up its functions by name, done with LoadLibrary and GetProcAddress on Windows and dlopen and dlsym on Unix-like systems. Ports also handle different file names and search paths.
+**Usage:** "Plugins load through LoadLibrary today, we need a dlopen path for the Linux build."
+**Related:** shared library, DLL, symbol, plugin
+**Plain:** A program can pull in extra code while running. Each system has its own commands and file types for that.
+**Simple:** Borrowing a tool mid-job: every workshop lends them, but each has its own sign-out sheet and shelf labels.

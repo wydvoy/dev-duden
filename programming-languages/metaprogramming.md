@@ -312,3 +312,101 @@
 **Related:** variadic function, template metaprogramming (TMP), fold expression, tuple
 **Plain:** A C++ way to write one function or type that can accept any number of inputs, each with its own type checked.
 **Simple:** A shopping bag that fits however many items you buy, while still checking each item at the till.
+
+### metaprogramming
+**Meaning:** Writing code that reads, generates or changes code, through macros, templates, reflection, decorators or code generators. It removes repetition, at the price of code that can be harder to follow and debug.
+**Usage:** "A bit of metaprogramming generates all the getters, but the stack traces get weird."
+**Related:** macro, reflection, code generation, decorator
+**Plain:** Programs that write or modify other programs, or themselves.
+**Simple:** Instead of writing a hundred invitations by hand, you design the machine that writes them.
+
+### abstract syntax tree (AST)
+**Meaning:** A tree representation of source code's structure, where nodes are things such as function calls, operators and declarations. Compilers, linters, formatters and macro systems read or transform it.
+**Usage:** "Don't rewrite that with regex, walk the AST and change the call nodes."
+**Related:** parser, macro, linter, compiler
+**Plain:** The computer's organized map of a program, showing which parts sit inside which.
+**Simple:** A family tree of a sentence: the whole line at the top, its parts branching below.
+
+### compile-time reflection
+**Meaning:** Inspecting types, fields or functions while the program is being compiled and generating code from that information, with no run-time lookup cost. Languages offer it through features such as Zig's comptime.
+**Usage:** "With compile-time reflection the serializer is generated per struct, no run-time type lookup."
+**Related:** runtime type information (RTTI, typeid), comptime (Zig comptime), metaprogramming, code generation
+**Plain:** The compiler looks at how your data is shaped and writes matching code before the program ever runs.
+**Simple:** A tailor measures you and sews the suit in advance, instead of pinning it while you're at the party.
+
+### comptime (Zig comptime)
+**Meaning:** Zig's feature for evaluating ordinary code during compilation, where types are values too. It covers what other languages do with generics, macros and constant expressions.
+**Usage:** "Build the lookup table at comptime, then it costs nothing at startup."
+**Related:** compile-time reflection, generics, constexpr, macro
+**Plain:** Some calculations are done while the program is being built, so the finished program doesn't have to do them.
+**Simple:** Printing a multiplication table once on the back of a notebook instead of working it out each time.
+
+### X macro
+**Meaning:** A C preprocessor technique where one list of entries is defined once and expanded several times with different macro definitions, for example to produce an enum and its matching name strings.
+**Usage:** "Use an X macro so the error codes and their messages can't drift apart."
+**Related:** C preprocessor, macro, enum, code generation
+**Plain:** A trick in C that writes a list once and lets the computer build several matching lists from it.
+**Simple:** One guest list used to print both the name cards and the seating chart, so they always agree.
+
+### conditional compilation
+**Meaning:** Including or leaving out code at build time based on platform, features or settings, with #ifdef in C or cfg in Rust. Excluded branches can silently rot if no build ever compiles them.
+**Usage:** "The Windows path is behind a conditional compile, so our Linux CI never checked it."
+**Related:** C preprocessor, feature flag, build configuration, cross-platform
+**Plain:** Choosing which parts of the code go into the finished program, depending on what it is built for.
+**Simple:** A printed manual where the chapter for the other model is simply left out of your copy.
+
+### template engine
+**Meaning:** A library that fills placeholders, loops and conditions in a text template with data, such as Jinja or Mustache. It produces web pages, emails, configuration or source code. Untrusted input should never become the template itself.
+**Usage:** "Generate the config files with a template engine instead of concatenating strings."
+**Related:** code generation, string interpolation, template injection, server-side rendering
+**Plain:** A tool that takes a document with blanks and fills them in with real information.
+**Simple:** A mail merge: one letter, and each copy gets its own name and date.
+
+### dynamic attribute access (getattr, method_missing)
+**Meaning:** Looking up members by name at run time, or answering for ones that don't exist, with getattr or __getattr__ in Python and method_missing in Ruby. It is flexible but hides members from editors and type checkers.
+**Usage:** "That method isn't defined anywhere, method_missing handles it."
+**Related:** reflection, duck typing, metaprogramming, proxy object
+**Plain:** A program can decide while running which part of an object to use, even making one up on request.
+**Simple:** A receptionist who takes messages for anyone you name, even people with no desk.
+
+### runtime type information (RTTI, typeid)
+**Meaning:** Data about an object's actual type kept available while the program runs. C++ uses it for dynamic_cast and typeid, and some builds disable it to save space.
+**Usage:** "The build turns off RTTI, so dynamic_cast won't compile."
+**Related:** reflection, dynamic_cast, polymorphism, compile-time reflection
+**Plain:** A running program can ask what kind of thing it is actually holding.
+**Simple:** A name badge on each visitor, so staff can check who someone really is before letting them through.
+
+### bytecode manipulation
+**Meaning:** Reading and changing compiled bytecode, often as classes are loaded, to add behavior without touching source. Mocking, profiling and persistence tools on the JVM use libraries such as ASM or Byte Buddy.
+**Usage:** "The mocking library rewrites the class with bytecode manipulation, which is why final classes can be tricky."
+**Related:** bytecode, instrumentation, aspect-oriented programming (AOP), JVM
+**Plain:** Editing a program after it has been translated, right before it runs.
+**Simple:** Adding an extra track to a finished recording, without bringing the band back into the studio.
+
+### aspect-oriented programming (AOP)
+**Meaning:** A style that puts cross-cutting concerns such as logging, security or transactions in separate aspects, which are applied around chosen methods by a compiler or framework. The added behavior isn't visible at the call site.
+**Usage:** "The transaction comes from an aspect, that's why you don't see a commit in the method."
+**Related:** cross-cutting concern, decorator, proxy object, bytecode manipulation
+**Plain:** Chores that many parts of a program need are written once and attached to those parts automatically.
+**Simple:** A building's door sensor logs every entry, so no employee has to remember to sign in.
+
+### embedded DSL (internal DSL)
+**Meaning:** A small task-specific language built from the syntax of a host language, using functions, blocks and operator tricks. Build scripts and test frameworks often read this way, and you keep the host's tools.
+**Usage:** "The routes file looks like its own language, but it's just a Ruby DSL."
+**Related:** domain-specific vs general-purpose language, fluent interface, metaprogramming, operator overloading
+**Plain:** Code shaped to read like a special mini-language, while really being an ordinary programming language underneath.
+**Simple:** Chess players use ordinary letters and numbers in a special way, and suddenly it's a language about chess.
+
+### quine
+**Meaning:** A program that outputs exactly its own source code without reading its file. It usually stores a description of itself and prints that both as data and as code, a classic programming puzzle.
+**Usage:** "Writing a quine in a new language is a fun way to learn its string escaping."
+**Related:** self-reference, metaprogramming, string literal, code golf
+**Plain:** A program whose only result is a perfect copy of its own text.
+**Simple:** A note that says how to write out this very note, word for word.
+
+### partial evaluation
+**Meaning:** Running the parts of a program whose inputs are already known ahead of time and leaving a specialized program for the rest. Constant folding is a small everyday case of the idea.
+**Usage:** "Since the format string is fixed, partial evaluation can turn the formatter into straight-line code."
+**Related:** constant folding, comptime (Zig comptime), compiler optimization, code specialization
+**Plain:** Doing early whatever can already be done, so less work is left for later.
+**Simple:** Chopping vegetables in the morning because you already know dinner needs them, leaving only the cooking.

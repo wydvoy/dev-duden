@@ -413,3 +413,388 @@
 **Related:** Quantum-Resistant Cryptography, Key Exchange, TLS 1.3, ClientHello
 **Plain:** Two different locks protect the connection. Even if a future computer breaks one, the other still holds.
 **Simple:** A bike secured with both a chain and a frame lock, so a thief needs two tools.
+
+### encryption in transit
+**Meaning:** Protecting data with encryption while it moves across a network, for example with TLS, SSH, IPsec or WireGuard. People along the path can see that traffic flows but cannot read or silently change it. It does not protect data stored at either end.
+**Usage:** "The database link inside the data center also needs encryption in transit, not just the public API."
+**Related:** TLS, encryption at rest, end-to-end encryption vs transport encryption, VPN
+**Plain:** Information is scrambled while it travels, so someone listening on the way cannot read it.
+**Simple:** A document carried across town in a locked case. It is safe on the road, but lies open again on the recipient's desk.
+
+### padlock icon (browser lock)
+**Meaning:** The browser's sign that a page was loaded over HTTPS with a valid certificate for that address. It says the connection is encrypted, not that the site is honest. Some browsers have replaced it with a neutral settings icon.
+**Usage:** "The phishing page had a padlock too, so don't tell users that the lock means safe."
+**Related:** HTTPS, certificate, phishing, domain validation
+**Plain:** The little lock means nobody on the way can read what you send. It does not mean the people receiving it can be trusted.
+**Simple:** A sealed envelope keeps others from reading your letter, even if you posted it to a swindler.
+
+### symmetric encryption (session encryption)
+**Meaning:** Encryption where the same secret key locks and unlocks the data. TLS, SSH and VPNs use it for the actual traffic because it is fast, after both sides have agreed on the key with public-key methods.
+**Usage:** "The handshake is the expensive part, the symmetric encryption of the traffic costs very little."
+**Related:** session key, AES-GCM, asymmetric encryption, Diffie-Hellman
+**Plain:** Both sides hold the same secret and use it to scramble and unscramble what they send.
+**Simple:** Two friends have copies of one key to a box they send back and forth.
+
+### asymmetric encryption (public-key cryptography)
+**Meaning:** Cryptography using a key pair, one public and one private. In network protocols it mainly proves identity with signatures and helps both sides agree on a shared secret. The bulk of the traffic is then protected with faster symmetric encryption.
+**Usage:** "The server proves itself with its key pair, and after that the connection switches to symmetric keys."
+**Related:** public key and private key, digital signature, Diffie-Hellman, certificate
+**Plain:** Each side has two linked keys, one to hand out and one to keep secret. This lets strangers set up a private connection.
+**Simple:** Anyone can drop mail through the slot in your door, but only your key opens the door to read it.
+
+### public key and private key
+**Meaning:** Two mathematically linked keys. The public key can be shared freely and sits in certificates, SSH authorized_keys files and VPN configs. The private key stays on its owner's machine and proves that the owner is who the public key says.
+**Usage:** "Send me your public key for the server, and never paste the private one into a chat."
+**Related:** asymmetric encryption, authorized_keys, certificate, digital signature
+**Plain:** One half you can show to anyone, the other half you keep to yourself. Together they let a computer check who you are.
+**Simple:** You give a building a copy of your fingerprint for the door reader. The print on file identifies you, but the finger stays with you.
+
+### session key
+**Meaning:** A temporary symmetric key created for one connection, derived during the TLS, SSH or VPN handshake. It encrypts that connection's traffic and is thrown away afterwards, and long connections may replace it from time to time.
+**Usage:** "Once you log the session keys, the packet analyzer can decrypt that capture."
+**Related:** symmetric encryption, forward secrecy, key exchange, TLS handshake
+**Plain:** A secret made for a single conversation and then discarded.
+**Simple:** A locker code that works for one visit and is reset when you leave.
+
+### digital signature
+**Meaning:** A value made with a private key that anyone can check with the matching public key. It shows who signed the data and that it has not changed. Certificates carry the authority's signature, and a TLS server signs the handshake to prove it holds the key.
+**Usage:** "The chain fails because the signature on the intermediate can't be verified with that root."
+**Related:** public key and private key, certificate authority, hash (fingerprint), TLS handshake
+**Plain:** A mathematical seal that shows who sent something and that nobody altered it on the way.
+**Simple:** A wax seal with a unique stamp: everyone knows the pattern, only the owner has the stamp, and a broken seal shows tampering.
+
+### hash (fingerprint)
+**Meaning:** A short fixed-length value calculated from data, where any change produces a different result. Network admins compare certificate and SSH host key fingerprints to confirm identity, and check download hashes to find damaged or replaced files.
+**Usage:** "Read me the fingerprint on the server console and I'll compare it before I type yes."
+**Related:** SHA-256, SSH host key, certificate pinning, checksum
+**Plain:** A short code that summarizes a file or key. If two codes match, you are looking at the same thing.
+**Simple:** Comparing the last digits of a serial number over the phone instead of describing the whole device.
+
+### forward secrecy
+**Meaning:** A property of key exchange where stealing a server's long-term private key later does not unlock earlier recorded connections. Each session uses fresh temporary keys that are deleted afterwards. TLS 1.3 certificate handshakes provide it by using ephemeral Diffie-Hellman.
+**Usage:** "Drop the static RSA suites so every connection gets forward secrecy."
+**Related:** Diffie-Hellman, session key, TLS 1.3, ephemeral key
+**Plain:** Even if the server's main secret is stolen one day, old conversations stay unreadable.
+**Simple:** Each meeting room gets a new lock that is destroyed after use, so a stolen master badge cannot reopen yesterday's rooms.
+
+### Diffie-Hellman (DHE, ECDHE)
+**Meaning:** A key exchange in which two sides each send a public value and compute the same shared secret, which never travels over the network. ECDHE is the elliptic curve form with temporary keys used in TLS. By itself it does not prove who the other side is.
+**Usage:** "The server signs its ECDHE share, that's what stops someone in the middle from swapping it."
+**Related:** forward secrecy, session key, digital signature, man-in-the-middle attack
+**Plain:** A clever method that lets two computers agree on a secret while others are listening, without ever sending the secret.
+**Simple:** Two people each mix a private color into a shared paint, swap the mixtures and add their own color again. Both end with the same shade.
+
+### AES-GCM
+**Meaning:** The AES block cipher run in Galois/Counter Mode, which encrypts data and produces an authentication tag that reveals any change. It is widely used in TLS, SSH and IPsec and is very fast on processors with AES instructions.
+**Usage:** "The load balancer prefers AES-GCM because the CPUs accelerate it in hardware."
+**Related:** AEAD, ChaCha20-Poly1305, TLS 1.3, cipher suite
+**Plain:** A very common way of scrambling network data that also notices if someone tampered with it. AES means Advanced Encryption Standard.
+**Simple:** A locked parcel with a tamper sticker: the lock hides the contents and the sticker shows whether anyone touched it.
+
+### ChaCha20-Poly1305
+**Meaning:** An encryption method that combines the ChaCha20 stream cipher with the Poly1305 authenticator. It is fast in plain software, so it suits phones and small devices without AES hardware. TLS 1.3, SSH and WireGuard use it.
+**Usage:** "On the old router, ChaCha20-Poly1305 gives much better throughput than AES."
+**Related:** AEAD, AES-GCM, WireGuard, cipher suite
+**Plain:** Another strong way to scramble data that stays quick on weaker hardware.
+**Simple:** A hand tool that works quickly anywhere, compared with a power tool that is only fast where there is a socket for it.
+
+### AEAD
+**Meaning:** Authenticated Encryption with Associated Data: one operation that keeps data secret and detects changes, and can also protect unencrypted fields such as headers from alteration. TLS 1.3 allows only AEAD ciphers.
+**Usage:** "The header stays readable for routing, but as associated data in the AEAD it can't be altered."
+**Related:** AES-GCM, ChaCha20-Poly1305, MAC (message authentication code), TLS 1.3
+**Plain:** Encryption that hides the content and also raises an alarm if anything was changed.
+**Simple:** A sealed clear-window envelope: the address can be read, the letter cannot, and changing either one breaks the seal.
+
+### MAC (message authentication code)
+**Meaning:** A short check value computed from a message and a shared secret key. The receiver computes it again, and a mismatch means the data was altered or came from someone without the key. It is unrelated to a MAC address.
+**Usage:** "The record fails the MAC check, so TLS drops the connection instead of passing bad data up."
+**Related:** HMAC, AEAD, hash (fingerprint), integrity
+**Plain:** A tag only someone with the secret could make, showing that a message arrived unchanged.
+**Simple:** Two people agree on a secret stamp. A letter without a matching stamp is thrown away.
+
+### RSA vs ECDSA certificate
+**Meaning:** Two key types for server certificates. RSA is older and accepted nearly everywhere but needs large keys. ECDSA uses elliptic curves, giving much smaller keys and signatures and cheaper signing on the server. Some servers offer both.
+**Usage:** "Serve the ECDSA certificate by default and keep RSA for the ancient clients."
+**Related:** certificate, digital signature, TLS handshake, elliptic curve cryptography
+**Plain:** Two kinds of website ID. The newer kind is smaller and faster to use, the older kind works with very old devices.
+**Simple:** A compact chip card and a bulky older pass: both open the door, but some old readers only accept the bulky one.
+
+### SSH (Secure Shell)
+**Meaning:** A protocol for logging in to remote machines and running commands over an encrypted connection, usually on TCP port 22. It also copies files and forwards ports. The client checks the server's host key and then proves its own identity with a key or password.
+**Usage:** "SSH into the edge router from the management network and check the interface counters."
+**Related:** SSH host key, ssh-agent, port forwarding, scp and rsync over SSH
+**Plain:** A safe way to type commands on a computer somewhere else. Everything sent between the two is encrypted.
+**Simple:** A private phone line to a machine in another building, where you tell it what to do and hear its answers.
+
+### SSH config (~/.ssh/config)
+**Meaning:** A text file that stores per-host settings for the SSH client, such as a short alias, real hostname, user, port, key file and jump host. It saves retyping long options and also applies to tools that use SSH.
+**Usage:** "Add a Host entry to your SSH config and then you only have to type ssh staging."
+**Related:** SSH (Secure Shell), SSH jump host (ProxyJump), identity file, known_hosts
+**Plain:** A list of saved shortcuts for the servers you connect to.
+**Simple:** Speed dial: you press one short name and the phone fills in the full number and dialing details.
+
+### ssh-agent
+**Meaning:** A background program that holds unlocked private keys in memory and signs login challenges for SSH clients, so the passphrase is typed once per session. Agent forwarding lets a remote host request signatures, which is risky on untrusted machines.
+**Usage:** "Add your key to ssh-agent and git stops asking for the passphrase on every push."
+**Related:** SSH (Secure Shell), passphrase, agent forwarding, ssh-add
+**Plain:** A helper that remembers your unlocked key while you work, so you don't enter its password again and again.
+**Simple:** An assistant who signs with your stamp whenever you need it, after you unlocked the drawer once in the morning.
+
+### SSH host key changed warning
+**Meaning:** The SSH client's alert that a server's host key differs from the one saved in known_hosts. It often follows a reinstall or a reused IP address, but can also mean someone is intercepting the connection. Verify the new fingerprint before removing the old entry.
+**Usage:** "The host key warning is expected, we rebuilt that VM yesterday, but compare the fingerprint anyway."
+**Related:** known_hosts, TOFU (trust on first use), hash (fingerprint), man-in-the-middle attack
+**Plain:** Your computer says the server does not look like the one it met before. Check why before you continue.
+**Simple:** The shop you always visit suddenly has a different owner behind the counter. Maybe it was sold, maybe not, so ask first.
+
+### Permission denied (publickey)
+**Meaning:** The SSH error shown when the server accepts none of the keys the client offered and allows no other login method. Common causes are a wrong user name, the wrong key file, a missing entry in authorized_keys or bad file permissions. Verbose mode shows which keys were tried.
+**Usage:** "Permission denied (publickey), run ssh -v and see whether it even offers your key."
+**Related:** SSH (Secure Shell), authorized_keys, ssh-agent, SSH config
+**Plain:** The server did not recognize any key your computer showed, so it refused the login.
+**Simple:** You try every key on your ring at a door and none fits. Maybe wrong door, wrong ring, or nobody ever fitted a lock for your key.
+
+### Ed25519 key
+**Meaning:** A modern public-key type based on an elliptic curve, widely recommended for SSH. Keys and signatures are very short and signing is fast. Very old servers and devices may not support it.
+**Usage:** "Generate an Ed25519 key for the new laptop and remove the old one from the servers."
+**Related:** SSH (Secure Shell), ssh-keygen, public key and private key, elliptic curve cryptography
+**Plain:** A newer, compact kind of digital key used to log in to servers.
+**Simple:** A small modern door key that is just as secure as a heavy old one and easier to carry.
+
+### SSH jump host (ProxyJump)
+**Meaning:** A reachable server used to get to machines on a private network. With the ProxyJump option the client opens a connection through it to the target, and the inner session stays encrypted end to end, so private keys need not be copied to the jump host.
+**Usage:** "The database box has no public IP, go through the bastion with ssh -J."
+**Related:** bastion host, SSH config, port forwarding, private network
+**Plain:** You first connect to a gatekeeper computer, which passes you on to machines that cannot be reached directly.
+**Simple:** You can't call an office extension directly, so the reception desk connects you through.
+
+### scp and rsync over SSH
+**Meaning:** Two command-line ways to copy files between machines through an SSH login. scp simply copies the named files. rsync compares both sides and sends only what changed, can resume partial transfers and suits repeated deployments.
+**Usage:** "Use rsync for the build folder, scp would upload all of it every single time."
+**Related:** SSH (Secure Shell), SFTP, delta transfer, deployment
+**Plain:** Tools that move files safely to or from another computer.
+**Simple:** scp photocopies the whole binder each time. rsync only replaces the pages that changed.
+
+### certificate signing request (CSR)
+**Meaning:** A file you send to a certificate authority to get a certificate. It holds your public key, the names the certificate should cover and a signature made with your private key. The private key itself stays on your machine.
+**Usage:** "Regenerate the CSR with the www name included, otherwise the new certificate won't cover it."
+**Related:** certificate authority, public key and private key, subject alternative name, certificate
+**Plain:** An application form for a website ID. You send the public part of your key and keep the secret part.
+**Simple:** A passport application with your photo: you submit what should be printed on the document, and your house keys stay home.
+
+### domain, organization and extended validation (DV, OV, EV)
+**Meaning:** Three levels of checking before a certificate is issued. DV only confirms control of the domain, OV also checks that the organization exists, and EV adds stricter legal checks. All three give the same encryption strength.
+**Usage:** "A DV certificate is enough for this API, nobody is going to inspect the company name."
+**Related:** certificate authority, certificate, ACME, padlock icon
+**Plain:** Some certificates only show that you control the web address. Others also show that a real company stands behind it.
+**Simple:** A library card may only check your address, while opening a bank account checks who you really are.
+
+### Certbot
+**Meaning:** A free command-line client that uses the ACME protocol to request and renew certificates, most often from Let's Encrypt. It proves domain control by an HTTP or DNS challenge and can configure some web servers.
+**Usage:** "Run a Certbot dry run so we know renewal works before the certificate runs out."
+**Related:** Let's Encrypt, ACME, certificate, DNS challenge
+**Plain:** A program that gets a website's security certificate for free and keeps renewing it.
+**Simple:** An assistant who renews your parking permit before it expires and sticks the new one on the windshield.
+
+### internal CA (private certificate authority)
+**Meaning:** A certificate authority run by an organization for its own services and devices. It issues certificates for internal names, and only machines that have its root installed trust them. Its private key needs strong protection.
+**Usage:** "The intranet tool uses our internal CA, so laptops need the root certificate before it loads cleanly."
+**Related:** trust store (root store), intermediate certificate, mTLS, client certificate
+**Plain:** A company's own office for issuing digital IDs that its computers accept. CA means certificate authority.
+**Simple:** A staff badge is accepted at every door in your firm but means nothing at the building next door.
+
+### trust store (root store)
+**Meaning:** The list of root certificates that an operating system, browser or runtime accepts as starting points of trust. A server certificate is valid only if its chain ends at one of them. Programs may use different stores on one machine.
+**Usage:** "The browser is happy but the Java service fails, it has its own trust store without our root."
+**Related:** certificate authority, certificate chain, internal CA, unable to get local issuer certificate
+**Plain:** A device's built-in list of organizations whose digital IDs it believes.
+**Simple:** A doorman's list of which ID issuers are accepted. A card from anyone else is turned away.
+
+### mkcert
+**Meaning:** A small tool for development that creates a local certificate authority, adds it to the machine's trust stores and issues certificates for names such as localhost. Its root key must not be shared, and it is not meant for production.
+**Usage:** "Use mkcert so the local site runs on HTTPS without browser warnings."
+**Related:** internal CA, trust store, localhost, self-signed certificate
+**Plain:** A helper that gives programmers a working secure address on their own computer for testing.
+**Simple:** A visitor badge you print for your own house: accepted at home, worthless anywhere else.
+
+### NET::ERR_CERT_AUTHORITY_INVALID
+**Meaning:** A Chromium browser error saying the certificate chain does not end in a trusted authority. Typical causes are a self-signed certificate, a missing intermediate, an internal CA that is not installed, or something intercepting traffic.
+**Usage:** "ERR_CERT_AUTHORITY_INVALID only on the office network, that smells like the inspecting proxy."
+**Related:** trust store, self-signed certificate, incomplete certificate chain, TLS inspection
+**Plain:** The browser does not trust whoever issued the site's ID, so it warns you before opening the page.
+**Simple:** A guard gets an ID card issued by a club he has never heard of and will not accept it.
+
+### NET::ERR_CERT_DATE_INVALID
+**Meaning:** A Chromium browser error meaning the current time is outside the certificate's validity period. Usually the certificate has expired, but a wrong clock on the visitor's device causes the same message.
+**Usage:** "Only one user sees ERR_CERT_DATE_INVALID, ask them to check the date on their laptop."
+**Related:** certificate expiry, NTP, Certbot, certificate
+**Plain:** The site's ID is out of date, or your device thinks it is a different day than it is.
+**Simple:** A ticket is refused because it ran out, or because the inspector's watch shows the wrong date.
+
+### NET::ERR_CERT_COMMON_NAME_INVALID
+**Meaning:** A Chromium browser error meaning the certificate does not cover the host name in the address bar. Modern browsers check the subject alternative names, not the old common name field.
+**Usage:** "We get ERR_CERT_COMMON_NAME_INVALID on the www host, the certificate only lists the bare domain."
+**Related:** subject alternative name, wildcard certificate, SNI, certificate signing request
+**Plain:** The site showed an ID made out to a different web address.
+**Simple:** You come to collect a parcel with an ID card that has a different name than the label.
+
+### unable to get local issuer certificate
+**Meaning:** An OpenSSL verification error, also seen in curl, Node.js, Python and git, meaning the program cannot find the certificate that signed the one it received. The server may omit an intermediate, or the client's trust store lacks the root.
+**Usage:** "curl says unable to get local issuer certificate, check whether the server sends the intermediate."
+**Related:** incomplete certificate chain, trust store (root store), intermediate certificate, OpenSSL
+**Plain:** The program cannot trace the site's ID back to anyone it already trusts.
+**Simple:** A reference letter is signed by someone unknown, and nobody included the note saying who vouches for that person.
+
+### incomplete certificate chain
+**Meaning:** A server setup that sends its own certificate without the needed intermediate certificates. Some browsers cover the gap from a cache or by fetching the missing one, while other clients fail, so the fault looks random.
+**Usage:** "It works in my browser but the mobile app rejects it, classic incomplete chain."
+**Related:** intermediate certificate, certificate chain, trust store, unable to get local issuer certificate
+**Plain:** The website shows its own ID but forgets the paper that connects it to a trusted issuer.
+**Simple:** A family tree with one generation missing: you cannot show that the youngest descends from the ancestor.
+
+### handshake failure (SSL_ERROR_HANDSHAKE_FAILURE_ALERT)
+**Meaning:** An error meaning one side aborted the TLS handshake, usually with a handshake_failure alert. Firefox shows it as SSL_ERROR_HANDSHAKE_FAILURE_ALERT. Often client and server share no protocol version or cipher suite, but a missing SNI name or a required client certificate can cause it too.
+**Usage:** "Handshake failure from the old terminal, it only speaks TLS 1.0 and we turned that off."
+**Related:** cipher suite mismatch, TLS version negotiation, SNI, TLS alert
+**Plain:** The two computers could not agree on how to talk securely, so they gave up right at the start.
+**Simple:** Two people want a private chat but share no language, so the conversation never starts.
+
+### wrong version number (TLS error)
+**Meaning:** An OpenSSL error that usually means the bytes received were not TLS at all. A typical cause is speaking HTTPS to a port that answers plain HTTP, or a proxy setting that uses https where the proxy expects http.
+**Usage:** "Wrong version number just means that port is serving plain HTTP, change the URL."
+**Related:** OpenSSL, HTTPS, HTTP_PROXY and NO_PROXY, ERR_SSL_PROTOCOL_ERROR
+**Plain:** One side expected a scrambled conversation and got ordinary text. The message is misleading about the cause.
+**Simple:** You expect a coded message, receive a normal postcard, and your decoder complains that the code is the wrong edition.
+
+### ERR_SSL_PROTOCOL_ERROR
+**Meaning:** A browser error saying the server's reply during the secure connection setup was invalid. Common reasons include TLS not being enabled on that port, a broken proxy or server configuration, or interference by security software.
+**Usage:** "ERR_SSL_PROTOCOL_ERROR right after the deploy, make sure the server block actually has ssl enabled."
+**Related:** TLS handshake, wrong version number (TLS error), reverse proxy, TLS alert
+**Plain:** The browser tried to open a private connection and got an answer that made no sense.
+**Simple:** You knock with the agreed signal and someone answers with gibberish, so you walk away.
+
+### TLS alert
+**Meaning:** A short TLS message reporting a problem or a normal closing. Names such as handshake_failure, unknown_ca or certificate_expired point to the cause. A close_notify alert says the sender is done, so truncation can be noticed.
+**Usage:** "The capture shows the client sending an unknown_ca alert, so it is the client that rejects us."
+**Related:** TLS handshake, handshake failure, packet capture, cipher suite
+**Plain:** A brief signal inside a secure connection that says what went wrong or that the talk is over.
+**Simple:** A referee's hand signal: one gesture tells everyone why play stopped.
+
+### TLS version negotiation
+**Meaning:** The part of the handshake where client and server settle on a protocol version. The client lists what it supports and the server picks one, normally the newest both allow. If none overlaps, the connection fails.
+**Usage:** "Negotiation lands on TLS 1.2 because the middle appliance doesn't handle 1.3."
+**Related:** TLS handshake, TLS 1.3, downgrade attack, cipher suite
+**Plain:** Before talking, both computers agree which edition of the security rules to use.
+**Simple:** Two players compare which game console they both own and then play on the newest shared one.
+
+### downgrade attack
+**Meaning:** An attack where someone in the path pushes both sides into an older or weaker version or cipher than they could use. It is prevented by disabling old versions, by TLS downgrade signals and by HSTS, which stops fallback to plain HTTP.
+**Usage:** "Turn off the legacy versions completely, then there is nothing to downgrade to."
+**Related:** TLS version negotiation, HSTS, man-in-the-middle attack, cipher suite
+**Plain:** An intruder tricks two computers into using weaker protection that is easier to break.
+**Simple:** Someone tells both of you the other one only has the flimsy old lock, so you both use it.
+
+### cipher suite mismatch
+**Meaning:** A connection failure where the client offers no set of encryption algorithms that the server is willing to use. It tends to appear after hardening a server, or with very old clients and devices.
+**Usage:** "After we trimmed the cipher list, the label printer can't connect, cipher suite mismatch."
+**Related:** cipher suite, handshake failure, TLS version negotiation, SSL Labs test
+**Plain:** The two computers have no scrambling method in common.
+**Simple:** One person only pays by check and the shop only takes cards, so no sale happens.
+
+### SSL Labs test
+**Meaning:** A free online check from Qualys SSL Labs that connects to a public HTTPS server and grades its certificate chain, protocol versions, cipher suites and known weaknesses. It cannot reach hosts on private networks.
+**Usage:** "Run the SSL Labs test after the change and make sure we didn't lose the A grade."
+**Related:** cipher suite, incomplete certificate chain, HSTS, TLS version negotiation
+**Plain:** A website that examines how safely another website sets up its connections and gives it a school-style grade.
+**Simple:** A home inspector tries the doors and windows and hands you a report card.
+
+### DTLS (Datagram TLS)
+**Meaning:** A version of TLS adapted to run over datagrams such as UDP, where packets can be lost or reordered. It adds its own handshake retransmission and sequence handling. WebRTC and some VPNs use it.
+**Usage:** "The call media is keyed over DTLS, so a blocked handshake means no audio."
+**Related:** TLS, UDP, WebRTC, SRTP
+**Plain:** The same kind of protection web pages use, made to fit quick messages that may get lost on the way.
+**Simple:** Secure mail sent as separate postcards: each is protected on its own, so one missing card doesn't stop the others.
+
+### STARTTLS
+**Meaning:** A command that turns an already open plain-text connection into a TLS one, used by mail and directory protocols such as SMTP, IMAP and LDAP. Unless TLS is required, an attacker can remove the offer and keep traffic readable.
+**Usage:** "Require STARTTLS on the submission port, don't just offer it."
+**Related:** opportunistic encryption, SMTP ports (25, 465, 587), implicit TLS, downgrade attack
+**Plain:** Two computers begin chatting openly and then agree to switch to a private mode.
+**Simple:** You start a talk in the hallway and say "let's step into the office" before anything private.
+
+### opportunistic encryption
+**Meaning:** Encrypting a connection whenever the other side supports it, and otherwise continuing unencrypted, often without strict identity checks. It stops casual eavesdropping but not an active attacker who blocks or impersonates.
+**Usage:** "Server-to-server mail is often only opportunistic encryption, unless a policy enforces it."
+**Related:** STARTTLS, MTA-STS, downgrade attack, man-in-the-middle attack
+**Plain:** Use a private channel if possible, but send anyway if not. It helps, but promises nothing.
+**Simple:** You close the office door if there is one, and talk in the open if there isn't.
+
+### end-to-end encryption vs transport encryption
+**Meaning:** Transport encryption protects each network hop, so servers in between can decrypt and read the data. End-to-end encryption locks content on the sender's device and unlocks it only on the recipient's, so relaying servers see only ciphertext and metadata.
+**Usage:** "We have TLS to the chat server, but that is transport encryption, not end-to-end."
+**Related:** encryption in transit, TLS, metadata, TLS re-encryption
+**Plain:** In one case the company in the middle can read your messages. In the other, only you and the person you write to can.
+**Simple:** A courier who opens and reseals your letter at each depot, compared with a locked box only your friend can open.
+
+### TLS passthrough
+**Meaning:** A proxy or load balancer setting that forwards the encrypted stream to the backend without decrypting it. The backend holds the certificate. The proxy can route by SNI but cannot see paths or headers.
+**Usage:** "Use passthrough for that service, it needs to see the client certificate itself."
+**Related:** TLS termination, SNI, layer 4 load balancer, client certificate
+**Plain:** The middle server hands the sealed traffic straight on without opening it.
+**Simple:** A mailroom reads the name on the envelope and forwards it unopened.
+
+### TLS re-encryption (edge to origin)
+**Meaning:** A setup where a proxy or CDN ends the client's TLS connection, reads the request, then opens a second TLS connection to the origin server. The traffic is protected on both legs but visible inside the proxy. The origin certificate should be verified.
+**Usage:** "Don't let the CDN talk plain HTTP to us, turn on re-encryption and verify our certificate."
+**Related:** TLS termination, reverse proxy, CDN, origin server
+**Plain:** A middle server unlocks your message, looks at it, and locks it again before sending it on.
+**Simple:** A secretary opens a sealed letter, sorts it, puts it in a new sealed envelope and sends it to the boss.
+
+### client certificate
+**Meaning:** A certificate that a client presents during the TLS handshake to prove which device, service or user it is. The server checks it against an authority it trusts. Using certificates on both sides is called mutual TLS.
+**Usage:** "The partner API answers with a 400 until our client certificate is configured."
+**Related:** mTLS, internal CA, TLS handshake, API key
+**Plain:** A digital ID that the visitor shows to the server, not only the other way round.
+**Simple:** A gym that checks your member card at the door, while you already see its sign above it.
+
+### OpenSSL, BoringSSL and LibreSSL
+**Meaning:** Libraries that implement TLS and cryptographic functions. OpenSSL is the widely used original line, BoringSSL is Google's trimmed fork used in Chrome and Android, and LibreSSL is a cleanup fork from the OpenBSD project. Their options and APIs differ.
+**Usage:** "That command flag fails on your Mac because the system tool is LibreSSL, not OpenSSL."
+**Related:** TLS, cipher suite, Heartbleed, cryptographic library
+**Plain:** Ready-made code that programs use to set up secure connections, in three related versions.
+**Simple:** Three editions of one cookbook: mostly the same dishes, with some pages removed or rewritten.
+
+### Heartbleed
+**Meaning:** A flaw in OpenSSL disclosed in 2014 that let a remote party read pieces of server memory through the TLS heartbeat feature, possibly including keys and passwords. It is fixed by updating, then replacing exposed certificates and secrets.
+**Usage:** "That appliance still runs a build from before the Heartbleed fix, patch it and reissue the certificate."
+**Related:** OpenSSL, buffer over-read, certificate revocation, patching
+**Plain:** A famous mistake in widely used security software that could spill private information from servers.
+**Simple:** You ask a clerk to repeat one word but claim it was a long one, and they read on into their private notes.
+
+### POODLE and BEAST
+**Meaning:** Attacks on old encryption modes in SSL 3.0 and early TLS that could reveal parts of protected data, such as session cookies. The defense is to disable SSL 3.0 and TLS 1.0 and 1.1 and to use modern AEAD ciphers.
+**Usage:** "The scanner still mentions POODLE because one listener accepts SSL 3.0."
+**Related:** downgrade attack, TLS version negotiation, AEAD, CBC mode
+**Plain:** Two well-known weaknesses that showed the oldest secure connection rules should no longer be used.
+**Simple:** Once an old lock model is shown to open with a trick, you replace it everywhere.
+
+### ML-KEM and ML-DSA
+**Meaning:** Two lattice-based algorithms standardized by NIST to resist attacks by future quantum computers. ML-KEM establishes shared keys and ML-DSA makes signatures. TLS and SSH deployments often pair ML-KEM with a classical exchange in a hybrid.
+**Usage:** "Our browser traffic already uses a hybrid with ML-KEM, signatures are the next step."
+**Related:** post-quantum cryptography, Diffie-Hellman, harvest now, decrypt later, digital signature
+**Plain:** Newer math for locking and signing data that is designed to hold up against very powerful future computers.
+**Simple:** Changing to a new kind of lock before anyone has built the tool that opens the old one.
+
+### harvest now, decrypt later
+**Meaning:** The strategy of recording encrypted traffic today in order to break it once stronger methods, such as large quantum computers, exist. It matters for data that must stay secret for many years, and is countered by post-quantum key exchange now.
+**Usage:** "These records are sensitive for decades, so harvest now, decrypt later is a real concern for us."
+**Related:** ML-KEM and ML-DSA, forward secrecy, post-quantum cryptography, packet capture
+**Plain:** Someone saves your scrambled messages today, hoping to unscramble them years later.
+**Simple:** A thief carries off a locked safe and waits until a tool that opens it is invented.
+
+### TOFU (trust on first use)
+**Meaning:** Accepting a server's identity on the first connection without outside proof, saving it, and warning if it ever changes. SSH host keys often work this way. The weak point is the very first contact.
+**Usage:** "With TOFU the first login is the risky one, publish the host fingerprints so people can check."
+**Related:** known_hosts, SSH host key changed warning, hash (fingerprint), certificate pinning
+**Plain:** You believe who someone is the first time you meet and notice if a different one shows up later.
+**Simple:** You don't check a new neighbor's ID, but you would notice a stranger opening their door next month.

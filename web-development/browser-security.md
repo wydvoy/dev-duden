@@ -442,3 +442,143 @@ Same-origin policy, XSS, CSRF, CORS, CSP, clickjacking, cookies and embedding at
 **Related:** Secure cookie, cookie scope, session fixation, SameSite cookie
 **Plain:** A special beginning of a cookie's name that makes the browser apply strict rules to it.
 **Simple:** A registered letter: the post office refuses it unless every rule is met.
+
+### No 'Access-Control-Allow-Origin' header is present
+**Meaning:** A console error saying the browser blocked your script from reading a response from another origin, because the server didn't send a header permitting your site. The fix belongs on that server, or behind your own backend, not in frontend headers.
+**Usage:** "No Access-Control-Allow-Origin header, add our domain to the API's CORS config."
+**Related:** CORS, preflight request, same-origin policy, CORS proxy
+**Plain:** The browser won't let your page read data from another website unless that website says it's allowed.
+**Simple:** A librarian won't hand you another member's file unless that member has signed a note allowing it.
+
+### Refused to load because it violates the Content Security Policy
+**Meaning:** A console error naming a script, style or other resource the browser blocked because the page's Content Security Policy doesn't allow its source. Check which directive is named, then add the exact source, a nonce or a hash.
+**Usage:** "The analytics script is refused by CSP, add its host to script-src."
+**Related:** Content Security Policy, nonce, strict-dynamic, report-only mode
+**Plain:** The website told the browser which sources it trusts, and something from elsewhere was turned away.
+**Simple:** A party with a guest list: someone not on it is stopped at the door, even if you meant to invite them.
+
+### unsafe-inline and unsafe-eval
+**Meaning:** Content Security Policy keywords that relax protection. unsafe-inline allows inline scripts or styles, including injected ones; unsafe-eval allows turning strings into code. Prefer nonces or hashes and remove code that needs eval.
+**Usage:** "With unsafe-inline in script-src, the CSP barely stops any XSS."
+**Related:** Content Security Policy, XSS, nonce, eval()
+**Plain:** Two settings that loosen a website's safety rules. They make things work easily but let attackers' code run more easily too.
+**Simple:** Telling a guard to accept any note found inside the building, including one an intruder just wrote.
+
+### strict-dynamic
+**Meaning:** A Content Security Policy keyword that extends the trust of a script allowed by nonce or hash to the scripts it creates. Browsers that support it then ignore host allowlists, which suits apps with loaders that add scripts dynamically.
+**Usage:** "Use a per-request nonce with strict-dynamic instead of maintaining that long host list."
+**Related:** Content Security Policy, nonce, script-src, XSS
+**Plain:** A trusted script may bring in further scripts, and the browser accepts them without listing every address.
+**Simple:** A verified contractor may bring their own crew inside without each person being on the list.
+
+### eval()
+**Meaning:** A JavaScript function that executes a string as code. With user-controlled text it opens the door to script injection, it hinders optimization and strict CSPs block it. Use JSON.parse for data and plain object lookups for choosing behavior.
+**Usage:** "Don't eval the response, it's JSON, just parse it."
+**Related:** XSS, Content Security Policy, JSON.parse, code injection
+**Plain:** A command that runs whatever text it is given as if it were program code, which is dangerous with text from strangers.
+**Simple:** A robot that does whatever is written on any note handed to it.
+
+### secure context
+**Meaning:** A page delivered in a way the browser trusts, mainly HTTPS or localhost. Powerful features such as service workers, geolocation, camera access and the Web Crypto subtle API only work there.
+**Usage:** "The clipboard call fails on the phone because the LAN IP over http isn't a secure context."
+**Related:** HTTPS, localhost, service worker, mixed content
+**Plain:** Some browser abilities only work on websites with an encrypted connection, or on your own computer while developing.
+**Simple:** A bank only discusses your account in a private room, not shouted across the street.
+
+### Not secure warning
+**Meaning:** The browser's address bar label for pages loaded over plain HTTP, or with certain certificate and content problems. Serve the site over HTTPS with a valid certificate and redirect HTTP traffic.
+**Usage:** "The new domain shows Not secure, the certificate hasn't been issued yet."
+**Related:** HTTPS, TLS certificate, HSTS, mixed content
+**Plain:** The browser is warning that what you type on this page could be read or changed on the way.
+**Simple:** Sending a postcard instead of a sealed letter: anyone handling it can read it.
+
+### browser sandbox
+**Meaning:** The restrictions that keep web page code away from your computer. Scripts can't read arbitrary files, run programs or touch other sites' data; access to cameras, files or location goes through browser APIs and user permission.
+**Usage:** "A web app can't just scan the disk, the sandbox only gives you files the user picks."
+**Related:** same-origin policy, site isolation, permissions, File System Access API
+**Plain:** Websites run in a fenced area, so visiting one doesn't give it control of your computer.
+**Simple:** A children's sandbox: they can build anything inside it, but the sand doesn't belong in the living room.
+
+### DOMPurify
+**Meaning:** A JavaScript library that removes dangerous elements and attributes from untrusted HTML before it is inserted into the page, protecting against cross-site scripting. Sanitize right before use and keep the library updated.
+**Usage:** "Run the comment HTML through DOMPurify before it goes into innerHTML."
+**Related:** XSS, sanitization, innerHTML, Trusted Types
+**Plain:** A cleaning tool for text with formatting that users submit, which strips out anything that could run as harmful code.
+**Simple:** Airport security for a suitcase: the clothes pass through, the dangerous items are taken out.
+
+### iframe embedding policy (allow attribute)
+**Meaning:** The allow attribute on an iframe grants the embedded page specific features such as camera, microphone, fullscreen or payment. It works together with the Permissions-Policy header, and the sandbox attribute can restrict the frame further.
+**Usage:** "The video call widget can't use the mic until you add it to the iframe's allow list."
+**Related:** iframe, Permissions-Policy, sandbox attribute, cross-origin
+**Plain:** A website that shows another page inside it decides which abilities, like using the camera, that inner page gets.
+**Simple:** A host tells a visiting repair person which rooms they may enter and which tools they may use.
+
+### public suffix list (eTLD+1, same-site)
+**Meaning:** A community-maintained list of endings under which different owners register names, such as co.uk or github.io. Browsers use it to find a site, the suffix plus one label (eTLD+1), which governs cookie limits and same-site rules.
+**Usage:** "You can't set a cookie for all of github.io, it's on the public suffix list."
+**Related:** same-site, SameSite cookie, cookie domain, origin
+**Plain:** A list that helps browsers tell where one owner's web addresses end and another's begin.
+**Simple:** Apartments sharing a street address belong to different people, so the mail rules treat each apartment separately.
+
+### subdomain takeover
+**Meaning:** A DNS record still points a subdomain to a hosting service where the resource was deleted, so someone else can claim it and serve content under your name. Audit DNS records and remove them before deleting the service.
+**Usage:** "The old campaign CNAME still points to a removed app, delete it before someone claims it."
+**Related:** CNAME record, dangling DNS, cookie domain, phishing
+**Plain:** A forgotten web address of yours still points to an empty spot that a stranger could move into.
+**Simple:** Your old sign still directs visitors to a rented stall you gave up, and someone else now rents it.
+
+### Storage Access API
+**Meaning:** A browser API that lets an embedded third-party iframe ask to use its own cookies when they're blocked by default, through document.requestStorageAccess. Browsers may require a user click and prior visits, and can show a permission prompt.
+**Usage:** "The embedded player thinks you're logged out, call requestStorageAccess on click."
+**Related:** third-party cookies, iframe, tracking prevention, CHIPS
+**Plain:** A way for a service shown inside another website to ask permission to recognize you there.
+**Simple:** A visiting doctor asks before opening your file from their own practice while at another clinic.
+
+### tracking prevention (ITP, Total Cookie Protection)
+**Meaning:** Browser features that limit following users across sites, such as Safari's Intelligent Tracking Prevention and Firefox's Total Cookie Protection. They block or partition third-party cookies and may shorten some storage lifetimes, which can break embeds and logins.
+**Usage:** "Login in the iframe works in Chrome but not Safari, that's tracking prevention."
+**Related:** third-party cookies, cookie partitioning, Storage Access API, privacy
+**Plain:** Browsers stop companies from following you from website to website, which sometimes also breaks features that relied on it.
+**Simple:** Giving each shop its own separate loyalty card, so they can't compare where else you've been.
+
+### Private Network Access (local network access)
+**Meaning:** Browser restrictions on public websites sending requests to devices on your home or office network or to your own computer, such as routers and printers. Chrome's current version, Local Network Access, asks the user for permission. It replaced the earlier Private Network Access plan, in which the device itself had to approve by CORS preflight.
+**Usage:** "Our hosted dashboard can't reach the device on the LAN anymore, the browser wants permission."
+**Related:** CORS, private IP address, CSRF, permissions
+**Plain:** Browsers keep internet websites from quietly talking to gadgets in your home.
+**Simple:** A delivery driver can ring the front door but can't wander through to your appliances without being let in.
+
+### malicious browser extension
+**Meaning:** An add-on that abuses its permissions to read page content, steal session cookies, inject ads or change what you submit. It may have turned bad after an update. Sites can't fully defend against it; users should limit and review extensions.
+**Usage:** "That injected banner isn't ours, check the customer's extensions."
+**Related:** extension permissions, session hijacking, script injection, content script
+**Plain:** A small browser add-on that secretly spies on or alters the websites you visit.
+**Simple:** A helper you let into your house to water plants who also reads your mail.
+
+### Magecart attack (web skimming)
+**Meaning:** Malicious JavaScript planted on a shop, often through a compromised third-party script, that copies card and personal data from checkout forms. Defenses include strict CSP, subresource integrity, script inventories, monitoring changes and hosted payment fields.
+**Usage:** "An unknown domain appears in the checkout requests, treat it as possible skimming."
+**Related:** XSS, subresource integrity, Content Security Policy, PCI DSS
+**Plain:** Criminals sneak code into an online shop that copies your card details while you type them.
+**Simple:** A hidden camera over the payment terminal that records card numbers while the shop carries on as normal.
+
+### security.txt
+**Meaning:** A text file at /.well-known/security.txt that tells security researchers how to report vulnerabilities, with contact details, an expiry date and optional policy links. It is defined in RFC 9116.
+**Usage:** "Add a security.txt so the next person who finds a bug doesn't have to guess who to email."
+**Related:** responsible disclosure, well-known URI, vulnerability report, bug bounty
+**Plain:** A small file on a website saying whom to tell if you find a security problem.
+**Simple:** A sign by the door: "Found a broken window? Call this number."
+
+### secrets in frontend code (exposed API key)
+**Meaning:** Private keys or passwords included in JavaScript or config sent to browsers, where anyone can read them, even minified. Keep secrets on the server and proxy the calls; a key that has leaked must be revoked, not just removed.
+**Usage:** "The admin key is in the bundle, rotate it now and move the call server-side."
+**Related:** environment variables, API key, secret rotation, backend for frontend
+**Plain:** Anything a website sends to your browser can be looked at, so passwords for services must never be in it.
+**Simple:** Taping the safe's code inside a brochure you hand to every visitor.
+
+### client-side validation isn't security
+**Meaning:** Checks in the browser, such as required fields or price limits, only help honest users. Anyone can change the page or send requests directly, so the server has to validate every value and permission again.
+**Usage:** "The discount limit is only in the form, someone can just send 100 percent to the API."
+**Related:** request validation, server-side validation, access control, parameter tampering
+**Plain:** Rules checked only on your own screen can be skipped, so the website's server must check them too.
+**Simple:** A "please pay here" sign works for honest shoppers, but the shop still needs a cashier who checks.

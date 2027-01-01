@@ -539,3 +539,192 @@
 **Related:** Port Forwarding, Reverse Proxy, webhook, SSH tunneling
 **Plain:** It gives a program running on your own computer a public web address through an outside service.
 **Simple:** A friend with a shop window displays your work, so nobody has to come to your basement.
+
+### tunnel (network tunnel)
+**Meaning:** A connection that wraps packets of one network or protocol inside another, so they cross a network that would not otherwise carry or route them. Tunnels may be encrypted, as in a VPN, or not, as with plain GRE.
+**Usage:** "Both sites use private addresses, so we route between them through a tunnel."
+**Related:** encapsulation, VPN, GRE, SSH port forwarding
+**Plain:** Data is packed inside other data so it can travel across a network as if there were a direct private path.
+**Simple:** Your car rides on a train through the mountain: the train carries it, and it drives on at the other end.
+
+### VPN client and VPN server
+**Meaning:** The client is the software on a device that starts a VPN connection. The server, or gateway, accepts it, checks its identity and forwards its traffic into the protected network or to the internet.
+**Usage:** "The client connects fine, but the server isn't pushing the route to the file share."
+**Related:** VPN, VPN concentrator, full tunnel, split tunneling
+**Plain:** One end is the app on your laptop, the other is the machine that lets you in. VPN means virtual private network.
+**Simple:** A walkie-talkie in your hand and the base station at the office that answers it.
+
+### VPN provider (commercial VPN)
+**Meaning:** A company that sells access to its VPN servers so a customer's internet traffic appears to come from them. It hides traffic from the local network and the access provider, but the VPN company can see connection details instead.
+**Usage:** "A commercial VPN won't help you reach the office, it only moves your exit point."
+**Related:** VPN, exit node, logging policy, IP address
+**Plain:** A paid service that sends your internet use through its own computers, so websites see its address instead of yours.
+**Simple:** A mail forwarding service: others see its address, but the service knows where your mail goes.
+
+### kill switch (VPN kill switch)
+**Meaning:** A VPN client or firewall setting that blocks normal internet traffic whenever the tunnel is down, so data does not silently leave over the unprotected connection with your real address.
+**Usage:** "No network at all? The VPN dropped and the kill switch is doing its job."
+**Related:** VPN, full tunnel, IP leak, always-on VPN
+**Plain:** If the protected connection breaks, the internet is cut off until it is back.
+**Simple:** A train's brake that grips automatically if the driver lets go.
+
+### always-on VPN
+**Meaning:** A configuration where a device builds the VPN connection automatically, often before or right after sign-in, and rebuilds it after network changes. Organizations use it to keep managed devices under the same policies everywhere.
+**Usage:** "With always-on VPN the laptop gets updates and policies even at a hotel."
+**Related:** VPN client, kill switch, device tunnel, mobile device management
+**Plain:** The protected connection turns itself on and stays on, without the user doing anything.
+**Simple:** A seat belt that buckles itself whenever you sit down.
+
+### full tunnel
+**Meaning:** A VPN setup that sends all of a device's traffic through the tunnel, including ordinary web browsing. It gives central filtering and protection on untrusted networks, at the cost of extra delay and load on the VPN gateway.
+**Usage:** "Video calls lag because we force full tunnel and everything hairpins through headquarters."
+**Related:** split tunneling, default route, VPN concentrator, hairpinning
+**Plain:** Everything your device sends goes through the protected connection first.
+**Simple:** Every errand, even buying milk next door, starts with a detour past the office.
+
+### VPN concentrator
+**Meaning:** A dedicated device or gateway that terminates large numbers of VPN connections at once, handling authentication, encryption and address assignment. The role is now often filled by firewalls or cloud gateways.
+**Usage:** "The concentrator hit its session limit on Monday morning."
+**Related:** VPN client and VPN server, IPsec, VPN IP pool, firewall
+**Plain:** A central box that lets many remote workers connect securely at the same time.
+**Simple:** A stadium entrance with many turnstiles checking tickets at once, instead of a single house door.
+
+### pre-shared key for VPN
+**Meaning:** A secret configured in advance on both ends of a VPN and used to authenticate them, common in site-to-site IPsec. A short or widely shared value can be guessed or leaked, so use long random ones or certificates.
+**Usage:** "The tunnel stays down because the pre-shared keys on the two firewalls don't match."
+**Related:** IPsec, IKE, client certificate, site-to-site VPN
+**Plain:** A password both sides already know, which they use to recognize each other.
+**Simple:** A club password agreed beforehand: say the right word and the door opens.
+
+### WireGuard peer
+**Meaning:** The other end of a WireGuard tunnel, identified by its public key. Each peer entry lists the IP ranges allowed for it and optionally an endpoint address. WireGuard has no fixed client or server roles.
+**Usage:** "Add the laptop as a peer with its public key and a single address in AllowedIPs."
+**Related:** WireGuard, AllowedIPs, PersistentKeepalive, public key and private key
+**Plain:** A partner device in this kind of VPN, known by its public digital key.
+**Simple:** A contact in your phone: you save who they are and which messages are expected from them.
+
+### PersistentKeepalive
+**Meaning:** A WireGuard peer setting that sends a small packet every given number of seconds, even when idle. It keeps NAT and firewall mappings open so the other side can still reach a device behind a router. A value of 25 is common.
+**Usage:** "The phone is only reachable right after it sends something, set PersistentKeepalive to 25."
+**Related:** WireGuard peer, NAT, UDP timeout in NAT, keepalive
+**Plain:** A regular tiny "still here" message so routers do not forget the connection.
+**Simple:** Tapping the computer mouse now and then so the screen doesn't lock.
+
+### WireGuard handshake did not complete
+**Meaning:** A log message saying a WireGuard peer got no valid reply to its handshake and will retry. Check that the public keys match, the endpoint address and port are right, UDP is not blocked and clocks have not jumped backwards.
+**Usage:** "Handshake did not complete, I bet the UDP port isn't open on the cloud firewall."
+**Related:** WireGuard peer, UDP, firewall rule, NAT
+**Plain:** One device keeps calling and never gets a proper answer.
+**Simple:** You ring a doorbell again and again: wrong house, broken bell, or the people inside don't recognize you.
+
+### wg-quick
+**Meaning:** A helper command that brings a WireGuard interface up or down from one configuration file. It creates the interface, sets addresses, MTU, routes and DNS, and can run commands before or after. It ships with wireguard-tools.
+**Usage:** "Run wg-quick up wg0 and then check for a recent handshake with wg."
+**Related:** WireGuard, AllowedIPs, network interface, systemd service
+**Plain:** One command that switches the VPN on with all its settings from a file.
+**Simple:** A single scene button that sets lights, blinds and music at once.
+
+### OpenVPN config file (.ovpn)
+**Meaning:** A text file with the settings an OpenVPN client needs, such as server address, port, protocol and options, with certificates and keys either referenced or embedded. Because it may contain a private key, treat it like a credential.
+**Usage:** "Import the .ovpn file into the client, and please don't mail it around."
+**Related:** OpenVPN, client certificate, VPN client and VPN server, TUN / TAP interface
+**Plain:** One file that tells the VPN app where to connect and how to prove who you are.
+**Simple:** A boarding pass file: it says where you are going and also lets whoever holds it get on.
+
+### tunnel MTU problem
+**Meaning:** Tunnel headers reduce the room for data, so full-size packets no longer fit. If path MTU discovery is blocked, small requests work while large pages or transfers hang. Fixes are a lower tunnel MTU or MSS clamping.
+**Usage:** "SSH logs in but freezes on a long listing, that's the tunnel MTU."
+**Related:** MTU, MSS clamping, path MTU discovery, encapsulation
+**Plain:** Wrapping data for the protected connection makes some pieces too big to get through, so they vanish. MTU means the largest packet size allowed.
+**Simple:** A parcel fits the truck until you put it in a protective crate, and then the crate won't go through the door.
+
+### VPN obfuscation
+**Meaning:** Disguising VPN traffic so that it looks like ordinary HTTPS or random data and is harder to identify. Providers use it where networks block known VPN protocols. It adds overhead and does not strengthen encryption.
+**Usage:** "The hotel blocks plain OpenVPN, try the obfuscated mode on port 443."
+**Related:** deep packet inspection, SSTP, OpenVPN, VPN
+**Plain:** The protected connection is dressed up to look like normal web traffic.
+**Simple:** Putting a gift in a plain grocery bag so nobody guesses what is inside.
+
+### TCP over TCP meltdown
+**Meaning:** A slowdown when a TCP-based tunnel carries TCP connections. Both layers detect loss and resend with their own timers and back off against each other, so throughput can collapse on lossy paths. UDP-based tunnels avoid this.
+**Usage:** "Switch the VPN to UDP, on that flaky link we're getting TCP over TCP meltdown."
+**Related:** retransmission timeout, OpenVPN, congestion control, tunnel (network tunnel)
+**Plain:** Two layers both try to fix lost data and get in each other's way.
+**Simple:** Two helpers both rush to pick up a dropped plate, bump into each other and drop more.
+
+### double VPN (multi-hop)
+**Meaning:** Routing traffic through two VPN servers in sequence, so no single server sees both your own address and the sites you visit. It costs speed and latency, and gains little if one company runs both.
+**Usage:** "Multi-hop doubled our ping, turn it off unless the threat model needs it."
+**Related:** VPN provider (commercial VPN), Tor, latency, encapsulation
+**Plain:** Your internet traffic makes two protected stops instead of one before reaching its goal.
+**Simple:** Changing taxis halfway so neither driver knows the whole trip.
+
+### subnet router (VPN route advertisement)
+**Meaning:** A device in a mesh VPN that advertises a local subnet and forwards traffic into it, so other members reach machines that run no VPN software. The route usually must be approved, and IP forwarding enabled.
+**Usage:** "Make the office mini PC a subnet router and you can reach the printer from home."
+**Related:** mesh VPN, IP forwarding, route advertisement, site-to-site VPN
+**Plain:** One computer acts as the doorway from the private VPN into a whole home or office network.
+**Simple:** One neighbor with a gate key lets visitors into the whole courtyard, so the others don't need keys.
+
+### strongSwan and Libreswan
+**Meaning:** Two open-source IPsec implementations for Linux and similar systems. They run the IKE daemon that authenticates peers and negotiates keys, and hand the resulting security associations to the kernel for encryption.
+**Usage:** "The Linux side runs strongSwan, check its log for the proposal mismatch."
+**Related:** IPsec, IKE, security association, site-to-site VPN
+**Plain:** Two free programs that set up a common kind of secure network link on Linux.
+**Simple:** Two different brands of negotiator who follow the same rulebook and agree the terms before business starts.
+
+### L2TP
+**Meaning:** Layer 2 Tunneling Protocol, which carries PPP sessions across an IP network over UDP. It provides no encryption of its own, so VPNs normally run it inside IPsec. Newer protocols have largely replaced it for remote access.
+**Usage:** "L2TP without IPsec is just a tunnel, anyone on the path can read it."
+**Related:** IPsec, PPP, encapsulation, VPN
+**Plain:** An older way to build a private path that needs a second tool to keep it secret.
+**Simple:** A transparent tube for messages: it gets them there, but you need locked capsules inside.
+
+### SSTP
+**Meaning:** Secure Socket Tunneling Protocol, a Microsoft VPN protocol that carries PPP traffic inside TLS on TCP port 443. It passes most firewalls because it resembles HTTPS, and is mainly used with Windows.
+**Usage:** "IPsec is blocked at the client site, so fall back to SSTP."
+**Related:** TLS, PPP, VPN, TCP over TCP meltdown
+**Plain:** A VPN that travels the same route as secure websites, so it is rarely blocked.
+**Simple:** Using the front door everyone uses when the side entrances are locked.
+
+### VPN vs proxy
+**Meaning:** A VPN routes traffic at network level, usually for the whole device, through an encrypted tunnel. A proxy relays requests only for programs or protocols set to use it, and does not necessarily encrypt anything.
+**Usage:** "Your browser goes through the proxy, but the database client ignores it, you need the VPN."
+**Related:** VPN, HTTP proxy, SOCKS, split tunneling
+**Plain:** A VPN protects everything your device sends. A proxy passes along only what a particular program gives it.
+**Simple:** A private road from your whole house, compared with a messenger who runs errands for one family member.
+
+### VPN vs zero trust access
+**Meaning:** A classic VPN puts a user's device on the network, where it can often reach many systems. Zero trust access checks identity and device for each application and grants only that, so one stolen login exposes less.
+**Usage:** "Contractors only need the ticket tool, give them zero trust access instead of the VPN."
+**Related:** zero trust, least privilege, identity-aware proxy, network segmentation
+**Plain:** One gives a key to the building, the other checks you again at each room you are allowed to enter.
+**Simple:** A master badge for the whole office, compared with a pass that opens only the room for your meeting.
+
+### autossh and persistent tunnels
+**Meaning:** autossh is a tool that starts an SSH session, watches it and restarts it when it dies, keeping port forwards alive. Similar results come from SSH keepalive options with a service manager that restarts the process.
+**Usage:** "Run the reverse tunnel with autossh so it comes back after the router reboots."
+**Related:** SSH (Secure Shell), reverse tunnel, port forwarding, systemd service
+**Plain:** A helper that reconnects a secure link whenever it drops.
+**Simple:** Someone who redials the moment a call cuts out, so the line stays open.
+
+### frp and self-hosted tunnels
+**Meaning:** frp is an open-source reverse proxy that exposes services behind NAT: a client at home connects out to a server you run publicly, and visitors reach the service through it. Anything exposed this way needs its own authentication.
+**Usage:** "No port forwarding possible at home, so I run frp on a small cloud VM."
+**Related:** reverse tunnel, NAT traversal, CGNAT, reverse proxy
+**Plain:** A way to reach a computer at home through a server of your own on the internet.
+**Simple:** A friend with a public shop counter takes requests and passes them through a hatch into your back room.
+
+### VTI and route-based VPN
+**Meaning:** A virtual tunnel interface presents an IPsec tunnel as a network interface, so the routing table decides what enters it. This differs from policy-based VPNs that match address pairs, and it allows dynamic routing over the tunnel.
+**Usage:** "Use a VTI so we can run BGP over the tunnel instead of editing selectors."
+**Related:** IPsec, policy-based VPN, dynamic routing, traffic selector
+**Plain:** The protected connection behaves like an extra network cable that traffic can be directed into.
+**Simple:** A new road on the map that signs can point to, instead of a guard with a list of allowed trips.
+
+### VPN IP pool
+**Meaning:** The range of internal addresses a VPN server hands to connected remote users. It must not overlap the office network or common home subnets, and must be large enough for peak use and known to internal routing.
+**Usage:** "New users connect but get no address, the VPN pool is exhausted."
+**Related:** DHCP scope (address pool), VPN concentrator, subnet overlap, route
+**Plain:** A stock of temporary internal addresses lent to people while they are connected from outside.
+**Simple:** A box of numbered visitor badges: one per guest, and when the box is empty nobody else gets in.

@@ -503,3 +503,185 @@
 **Related:** Evidence, Reproduction, Severity, Remediation
 **Plain:** Writing up a confirmed problem with steps to reproduce it, evidence, its impact and how to fix it. Mobile reports also list the exact app build and device used.
 **Simple:** A note to the landlord: which tap leaks, when, a photo of the puddle, and how to fix it.
+
+### reverse engineering an app
+**Meaning:** Studying a finished mobile app, without its source code, by unpacking it, decompiling code, reading resources and watching its behavior and traffic. Developers and security testers use it to find leaked secrets and weaknesses, within legal limits.
+**Usage:** "Reverse engineering our own app took ten minutes to reveal the hardcoded API key."
+**Related:** decompiler, obfuscation, app security test (mobile pentest), APK
+**Plain:** Taking a finished app apart to figure out how it works inside.
+**Simple:** Tasting a sauce and examining it to work out the ingredients when you don't have the recipe.
+
+### app security test (mobile pentest)
+**Meaning:** An authorized check of a mobile app and its backend for weaknesses, covering stored data, network traffic, authentication and platform use. The scope is agreed in writing, and findings are reported with fixes, often measured against OWASP MASVS.
+**Usage:** "Book a mobile pentest before launch and give the testers a build and test accounts."
+**Related:** OWASP MASVS, reverse engineering an app, MobSF (Mobile Security Framework), penetration testing
+**Plain:** Hired experts try, with permission, to find the weak points in an app before criminals do.
+**Simple:** Asking a locksmith to try your doors and windows and tell you which ones give way.
+
+### IPA decryption
+**Meaning:** Obtaining an unencrypted copy of an iOS app binary. App Store downloads are encrypted with FairPlay and only decrypted in memory on a device, so static analysis needs a decrypted copy or, for your own app, the original build.
+**Usage:** "No need for IPA decryption on our own app, analyze the archive from Xcode."
+**Related:** IPA, FairPlay DRM, class-dump, jailbreak
+**Plain:** Store apps for iPhone are scrambled. Analysts need the unscrambled version before they can read it.
+**Simple:** A book sold in a locked cover that only opens on the buyer's desk. To study it, you need the pages out.
+
+### class-dump
+**Meaning:** A command-line tool that reads the Objective-C runtime information in an iOS or Mac binary and prints class, method and property declarations. Pure Swift types largely don't show, and encrypted App Store binaries must be decrypted first.
+**Usage:** "Run class-dump on the build and see how much our method names give away."
+**Related:** IPA decryption, Objective-C runtime, Hopper, obfuscation
+**Plain:** A tool that lists the names of the parts inside an Apple app, like a table of contents.
+**Simple:** Reading the labels on every drawer in a cabinet without opening any of them.
+
+### otool and nm
+**Meaning:** Apple command-line tools for inspecting Mach-O binaries. otool shows headers, load commands, linked libraries and disassembly, while nm lists symbols. Mobile developers use them to check architectures, dependencies and what a release build exposes.
+**Usage:** "Use otool -L to see which frameworks the binary links, and nm to check the symbols were stripped."
+**Related:** Mach-O, symbol stripping, Hopper, dynamic linking
+**Plain:** Two small text-based tools that tell you what an Apple program is built from.
+**Simple:** One reads the ingredients and packaging label, the other prints the index of names used inside.
+
+### Hopper
+**Meaning:** A commercial disassembler and decompiler for macOS and Linux that is popular for iOS and Mac binaries. It shows assembly, control flow graphs and rough pseudocode, and understands Objective-C metadata.
+**Usage:** "Open the crashing framework in Hopper and see what runs before the failing call."
+**Related:** disassembler, class-dump, radare2 and Cutter, Mach-O
+**Plain:** A program that turns an app's machine code back into something a person can read with effort.
+**Simple:** A translator working from a language with no dictionary, producing a rough but followable version.
+
+### radare2 and Cutter
+**Meaning:** radare2 is an open-source command-line framework for disassembling, debugging and patching binaries. Cutter is a graphical reverse engineering tool built on Rizin, a fork of radare2. Both can examine native code in Android and iOS apps.
+**Usage:** "Load the .so into Cutter and follow the cross-references to that string."
+**Related:** disassembler, Hopper, Ghidra, native library (.so file)
+**Plain:** Free tools for looking inside compiled programs, one typed by command and one with windows and buttons.
+**Simple:** A microscope for software: one with manual knobs, the other with a screen and menus.
+
+### MobSF (Mobile Security Framework)
+**Meaning:** An open-source tool that automatically analyzes Android and iOS apps and produces a report on permissions, configuration, code patterns and trackers. It also offers dynamic analysis. Findings need human review, since some are false positives.
+**Usage:** "Run MobSF on the release APK in CI and triage anything marked high."
+**Related:** static analysis, app security test (mobile pentest), OWASP MASVS, third-party tracker detection (Exodus Privacy)
+**Plain:** An automatic checker that scans an app and lists possible security problems.
+**Simple:** A spell checker for security. It underlines suspicious spots, but you still decide which ones are real mistakes.
+
+### Androguard
+**Meaning:** A Python toolkit for analyzing Android packages. It parses the manifest, resources and DEX code, so you can script questions such as which apps request a permission or call a certain method.
+**Usage:** "I wrote a short Androguard script to list every exported component across our builds."
+**Related:** Dex, AndroidManifest decoding (binary XML), static analysis, dex2jar and JD-GUI
+**Plain:** A set of ready-made tools, used from the Python programming language, for looking inside Android apps.
+**Simple:** Instead of opening a hundred boxes by hand, you send a helper with a checklist to report what's in each.
+
+### dex2jar and JD-GUI
+**Meaning:** An older pair of tools for reading Android code: dex2jar converts DEX files to a JAR, and JD-GUI decompiles the classes into Java. Newer tools such as jadx do both steps and usually cope better.
+**Usage:** "Skip dex2jar and JD-GUI, jadx opens the APK directly."
+**Related:** jadx, Dex, decompiler, obfuscation
+**Plain:** Two tools used together to turn a packed Android app back into roughly readable code.
+**Simple:** First you copy a faded tape to a CD, then you play the CD to hear what was on it.
+
+### blutter and reFlutter
+**Meaning:** Tools for examining release Flutter apps, whose Dart code is compiled to native machine code. blutter recovers class and function information from the compiled library, and reFlutter patches the Flutter engine to help dynamic analysis and traffic inspection.
+**Usage:** "jadx shows almost nothing for a Flutter app, try blutter on libapp.so."
+**Related:** libapp.so and index.android.bundle, AOT compilation, Frida, reverse engineering an app
+**Plain:** Special tools for looking inside apps made with Flutter, which normal Android tools can't read well.
+**Simple:** A letter written in shorthand needs someone who knows that particular shorthand, not an ordinary reader.
+
+### hermes-dec
+**Meaning:** An open-source tool that disassembles and partly decompiles Hermes bytecode, the compiled format many React Native apps ship instead of plain JavaScript. It helps review what an app's bundle exposes.
+**Usage:** "The bundle isn't plain text, run hermes-dec to search it for hardcoded secrets."
+**Related:** Hermes, libapp.so and index.android.bundle, JS bundle, reverse engineering an app
+**Plain:** A tool that turns the packed code of some phone apps back into something people can read.
+**Simple:** Turning shorthand notes back into full sentences. Not word perfect, but the key phrases come through.
+
+### libapp.so and index.android.bundle
+**Meaning:** Where cross-platform app logic usually sits in an Android package. Flutter release builds compile Dart into libapp.so, while React Native ships JavaScript or Hermes bytecode as index.android.bundle in assets.
+**Usage:** "Check the APK contents: libapp.so means Flutter, index.android.bundle means React Native."
+**Related:** native library (.so file), JS bundle, blutter and reFlutter, hermes-dec
+**Plain:** The files that hold the actual behavior of apps built with Flutter or React Native, two popular app tool kits.
+**Simple:** Knowing which drawer the recipe is in tells you which cookbook the chef used.
+
+### native library (.so file)
+**Meaning:** Compiled C, C++ or similar code packaged in an Android app under a folder for each CPU architecture and loaded at runtime. It is harder to read than DEX code and can contain memory bugs.
+**Usage:** "The install fails on the emulator because the APK has no .so file for x86_64."
+**Related:** NDK, JNI, ABI, radare2 and Cutter
+**Plain:** A chunk of ready-to-run code inside an app, written for a particular kind of phone processor.
+**Simple:** A pre-built engine dropped into a car. It needs to match the car's size, and you can't easily see inside.
+
+### resources.arsc
+**Meaning:** The binary resource table inside an APK that maps resource IDs to values or file paths for each configuration, such as language and screen density. Tools like apktool and jadx decode it back into readable XML.
+**Usage:** "The translated strings aren't in res/values, they're compiled into resources.arsc."
+**Related:** R class (R.id, R.string), APK, apktool, resource qualifier (values-night, layout-land)
+**Plain:** The app's packed lookup table of texts, colors and other values in every language it supports.
+**Simple:** A phrasebook index: find the phrase number, then pick the column for your language.
+
+### META-INF folder
+**Meaning:** A folder inside an APK that holds the JAR-style (v1) signature files along with library metadata. Newer APK signature schemes keep the signature in a separate signing block, so META-INF alone doesn't prove how an app is signed.
+**Usage:** "Duplicate files in META-INF break the build, exclude them in the packaging options."
+**Related:** APK signature, APK signing block, apksigner, packaging options
+**Plain:** A bookkeeping folder inside an app package, including older-style proof of who made it.
+**Simple:** The envelope of paperwork in a parcel: lists, notes and an old-fashioned signature slip.
+
+### AndroidManifest decoding (binary XML)
+**Meaning:** Converting the compiled binary XML manifest inside an APK back into readable text. Tools such as apktool, jadx or aapt2 do it, and it reveals permissions, components and settings like debuggable.
+**Usage:** "Decode the AndroidManifest from the release APK and check nothing is exported by mistake."
+**Related:** AndroidManifest.xml, apktool, exported component, resources.arsc
+**Plain:** Unpacking the app's ID card, a file listing what it contains and asks for, so you can read it.
+**Simple:** Running a barcode through a scanner to see the product details it stands for.
+
+### app repackaging check
+**Meaning:** A runtime or server-side test that the installed app hasn't been modified and re-signed, for example by comparing the signing certificate or asking Play Integrity. Local checks can be patched out, so the server should verify the result.
+**Usage:** "The repackaging check only runs on the device, anyone can just delete it."
+**Related:** APK signature, Play Integrity API, obfuscation, fake app (app clone)
+**Plain:** A way for an app to tell whether someone has tampered with it and passed it on.
+**Simple:** Checking the seal on a medicine bottle, ideally by a pharmacist, not by the label itself.
+
+### Corellium
+**Meaning:** A commercial platform that runs virtual iPhones and Android devices on Arm servers for security research and testing. It gives deep access, such as root, without physical hardware, which helps analyze apps on many system versions.
+**Usage:** "We reproduced the crash on an older iOS version in Corellium instead of hunting for a phone."
+**Related:** iOS Simulator, jailbreak, dynamic analysis, Genymotion
+**Plain:** A service that provides pretend phones on a server, so researchers can examine apps without real devices.
+**Simple:** A flight simulator for phones: you can break things and reset without risking a real aircraft.
+
+### Genymotion
+**Meaning:** A commercial Android emulator offering virtual devices on a desktop or in the cloud. Testers and analysts use it for quick device configurations with root access, though it isn't identical to real hardware.
+**Usage:** "Spin up a rooted Genymotion device to capture the traffic."
+**Related:** Android Emulator, virtual device, dynamic analysis, Corellium
+**Plain:** A program that imitates an Android phone on your computer.
+**Simple:** A practice kitchen set up to look like the real one. Great for trying things, though the oven behaves a bit differently.
+
+### LSPosed and Xposed
+**Meaning:** Frameworks for rooted Android that let modules hook Java methods at runtime and change app or system behavior without editing APKs. Xposed is the original, and LSPosed is a later implementation based on Zygisk or Riru.
+**Usage:** "Some users bypass our checks with an LSPosed module, so don't trust the client."
+**Related:** method hooking, Magisk, Frida, Zygisk
+**Plain:** Add-on systems that change how apps behave on a phone where the owner has unlocked full control.
+**Simple:** Slipping a translator between two people, who can quietly change what is said, while neither rewrites their own script.
+
+### proxy settings on a phone
+**Meaning:** The Wi-Fi network option that sends a phone's HTTP traffic through an inspection tool on a computer, such as mitmproxy or Burp Suite. Some apps ignore the system proxy, and HTTPS needs a trusted test certificate.
+**Usage:** "Set the proxy settings on the phone to my laptop's IP and watch the requests."
+**Related:** mitmproxy, user CA certificate (trusted certificate install), certificate pinning, HTTPS
+**Plain:** A phone setting that routes internet traffic through another computer first, so a developer can see it.
+**Simple:** Having all your mail delivered to an office that logs each envelope before forwarding it.
+
+### user CA certificate (trusted certificate install)
+**Meaning:** A certificate authority the user adds to a phone so tools can decrypt test HTTPS traffic. Android apps don't trust user CAs by default since Android 7, and iOS needs full trust enabled manually. Remove it after testing.
+**Usage:** "Add a debug-only network security config so the app trusts the user CA certificate."
+**Related:** Proxy settings on a phone, Network Security Configuration, certificate pinning, mitmproxy
+**Plain:** A certificate you install yourself that lets a test tool read the app's protected traffic.
+**Simple:** Telling your office to accept badges from a new issuer. Handy for a test, risky if left in place.
+
+### third-party tracker detection (Exodus Privacy)
+**Meaning:** Finding known advertising and analytics libraries inside an app by matching code signatures or network domains. Exodus Privacy is a nonprofit service that reports trackers and permissions in Android apps. A match shows presence, not necessarily data collection.
+**Usage:** "Exodus lists a tracker in our app that nobody on the team remembers adding."
+**Related:** third-party SDK, software bill of materials for apps (mobile SBOM), data safety form, MobSF (Mobile Security Framework)
+**Plain:** Checking an app for hidden helpers that may report what you do to other companies.
+**Simple:** Reading a food label to spot added ingredients you didn't expect in the jar.
+
+### software bill of materials for apps (mobile SBOM)
+**Meaning:** A machine-readable inventory of the libraries and SDKs, with versions, that ship in a mobile app, including transitive dependencies. It lets a team find quickly which releases contain a vulnerable or disallowed component.
+**Usage:** "Generate the SBOM from Gradle and CocoaPods for every release, so we can answer the next advisory fast."
+**Related:** transitive dependency, CycloneDX, SPDX, dependency scanning
+**Plain:** A full parts list of the ready-made code inside an app.
+**Simple:** When a car maker recalls one faulty part, the parts list shows at once which models used it.
+
+### taint analysis (source to sink)
+**Meaning:** Tracing whether data from a sensitive or untrusted source in an app, such as an incoming intent or the contacts list, can reach a risky sink such as a log, a network call or a WebView without proper checks.
+**Usage:** "Taint analysis shows the deep link parameter flowing straight into the WebView's loadUrl."
+**Related:** static analysis, intent, deep link, WebView security settings
+**Plain:** Following a piece of data through the app to see whether it ends up somewhere it shouldn't.
+**Simple:** Putting dye in a pipe at the entrance and watching which taps turn colored.

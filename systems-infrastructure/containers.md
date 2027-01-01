@@ -580,3 +580,689 @@
 **Related:** Container, ephemeral container, Container filesystem write layer, immutable infrastructure
 **Plain:** It lets you step into a running package to look around. Changes made there do not last.
 **Simple:** Rearranging the furniture in a hotel room: by the next guest it is all back.
+
+### containerization
+**Meaning:** Packaging an application with its libraries and configuration defaults into an image that runs as an isolated process sharing the host's kernel. The same image behaves consistently across machines with a compatible CPU and kernel.
+**Usage:** "We're containerizing the old service so it stops depending on that one hand-tuned server."
+**Related:** docker build, Docker Engine (dockerd), image size (image bloat), non-root container
+**Plain:** Putting a program in a sealed package with everything it needs, so it runs the same on different computers.
+**Simple:** A lunch box with food and cutlery inside: wherever you open it, you have what you need to eat.
+
+### image size (image bloat)
+**Meaning:** How much data a container image adds up to. Extra build tools, caches and files slow pushes, pulls and startup and give vulnerabilities more places to hide. Multi-stage builds and smaller base images reduce it.
+**Usage:** "The image is two gigabytes because the compiler and the test data ship with it."
+**Related:** dive (image layer explorer), Alpine image (musl base image), docker history
+**Plain:** A package that carries things it doesn't need takes longer to move around and has more that can go wrong.
+**Simple:** Going on a day trip with your entire wardrobe: slow to carry, and more to lose.
+
+### image digest pinning (pin by digest)
+**Meaning:** Referring to an image by its content hash, as in name@sha256:..., instead of only by tag. The exact same content is pulled every time, so updates, including security fixes, must be made deliberately.
+**Usage:** "Pin the base image by digest and let Renovate bump it in a pull request."
+**Related:** latest tag, Dependabot and Renovate (dependency update bots), image tagging scheme (commit SHA tag), supply chain attack (CI/CD compromise)
+**Plain:** You ask for a package by its unique fingerprint, so it can't be swapped for something else under the same name.
+**Simple:** Ordering a book by the exact printing rather than just the title, which might get a new edition.
+
+### latest tag
+**Meaning:** The tag Docker assumes when none is given. It is an ordinary label that doesn't have to point to the newest version, and it can move, so two machines may run different images under the same name.
+**Usage:** "Prod is on latest and nobody knows which build that actually is."
+**Related:** image digest pinning (pin by digest), image tagging scheme (commit SHA tag), docker tag
+**Plain:** "latest" is just a default name on a package. It doesn't guarantee you get the newest one.
+**Simple:** A folder called "final" on a desktop: it says nothing about whether a newer file exists elsewhere.
+
+### image tagging scheme (commit SHA tag)
+**Meaning:** A naming convention for image tags, commonly the Git commit hash, sometimes alongside a version number. It lets anyone trace a running container back to its source, provided tags are never reused.
+**Usage:** "The tag is the commit SHA, so just check out that commit to see what's running."
+**Related:** image digest pinning (pin by digest), latest tag, build number, docker tag
+**Plain:** Each package is named after the exact version of the code it was made from.
+**Simple:** A batch code on a food package that tells you exactly which production run it came from.
+
+### Docker Hub
+**Meaning:** Docker's hosted image registry and the default one used when an image name has no registry host. It holds official and community images, and pull limits depend on whether and how you are signed in.
+**Usage:** "Log in to Docker Hub in CI so we don't hit the anonymous pull limit."
+**Related:** Docker Official Image, toomanyrequests (Docker Hub rate limit), GitHub Container Registry (GHCR), docker push and docker pull
+**Plain:** A big online library of ready-made application packages that the container tool looks in first.
+**Simple:** The default app store on a phone: when you name an app, that's where it searches.
+
+### Docker Official Image
+**Meaning:** A curated set of images on Docker Hub, such as nginx, postgres and python, maintained through a review process with Docker. Their names have no user or organization prefix, and they are common base images.
+**Usage:** "Start from the official python image, not a random one with a similar name."
+**Related:** Docker Hub, Alpine image (musl base image), image digest pinning (pin by digest)
+**Plain:** A vetted starter package for popular software, kept up to date under a shared set of rules.
+**Simple:** The brand's own replacement part, rather than a look-alike from an unknown seller.
+
+### toomanyrequests (Docker Hub rate limit)
+**Meaning:** The registry error returned with HTTP status 429 when pull limits are exceeded, often by CI runners pulling anonymously from shared IP addresses. Authenticating, caching or mirroring images fixes it.
+**Usage:** "The build failed with toomanyrequests, our runners all share one outgoing address."
+**Related:** Docker Hub, docker login, Nexus and Artifactory (repository managers)
+**Plain:** The image library refuses more downloads for a while because too many came from you.
+**Simple:** A free water station limiting refills per group, so a crowd arriving in one bus runs out quickly.
+
+### docker run
+**Meaning:** The command that creates a new container from an image and starts it, pulling the image first if it isn't present. Options set ports, volumes, environment variables and whether it runs in the background.
+**Usage:** "docker run --rm -it gives you a throwaway shell in that image."
+**Related:** docker ps, docker stop and docker kill, docker logs, port is already allocated (port conflict)
+**Plain:** This command starts a fresh running copy of a packaged application.
+**Simple:** Using a cake mold to bake a new cake: each run makes another one from the same mold.
+
+### docker build
+**Meaning:** The command that creates an image by executing a Dockerfile's instructions with files from the build context. Unchanged layers are reused from cache, and a .dockerignore file keeps unwanted files out of the context.
+**Usage:** "docker build is slow because the context includes node_modules, add a .dockerignore."
+**Related:** RUN instruction, COPY and ADD, cache mount (RUN --mount=type=cache), Docker Bake (docker buildx bake)
+**Plain:** This command follows a written recipe and turns your files into a ready-to-run package.
+**Simple:** Packing a meal kit by following the card: gather the ingredients, prepare them, seal the box.
+
+### docker ps
+**Meaning:** The command that lists containers with their image, status, ports and names. It shows running ones by default, and -a includes stopped ones, which is where crashed containers turn up.
+**Usage:** "It's not in docker ps, try docker ps -a and look at the exit code."
+**Related:** docker logs, docker inspect, exit code 0 (container exits immediately)
+**Plain:** A command that shows which packaged applications are running right now.
+**Simple:** A list of occupied hotel rooms, with an option to also see who has already checked out.
+
+### docker logs
+**Meaning:** The command that prints what a container's main process wrote to standard output and standard error, including from stopped containers that still exist. It depends on the logging driver, and files written inside the container don't appear.
+**Usage:** "Run docker logs -f while you hit the endpoint."
+**Related:** docker ps, docker inspect, exit code 0 (container exits immediately)
+**Plain:** A command that shows the messages a packaged application printed while running.
+**Simple:** Reading the notes someone called out loud while working. What they only wrote in a private notebook isn't included.
+
+### docker inspect
+**Meaning:** The command that returns detailed JSON about a container, image, volume or network, such as mounts, environment variables, IP address, exit code and health status. A format template extracts single fields.
+**Usage:** "docker inspect shows it was killed for running out of memory."
+**Related:** docker logs, docker ps, docker history
+**Plain:** A command that prints every technical detail about one package or running copy.
+**Simple:** A car's full service record, with every setting and the note on why it last stopped.
+
+### docker stop and docker kill
+**Meaning:** docker stop sends the main process a termination signal, SIGTERM by default, and forces it with SIGKILL after a grace period. docker kill sends SIGKILL immediately unless another signal is given, so the process can't clean up.
+**Usage:** "Use stop, not kill, so the database can flush to disk."
+**Related:** docker run, docker ps, connection draining (deregistration delay)
+**Plain:** Stop asks a running application to finish up and quit. Kill ends it on the spot.
+**Simple:** Telling guests the party is ending in ten seconds versus switching off the power.
+
+### docker cp
+**Meaning:** The command that copies files or directories between the host and a container's filesystem, even if the container is stopped. Changes made this way are lost when the container is replaced, so it suits debugging, not delivery.
+**Usage:** "Grab the crash dump with docker cp before you remove the container."
+**Related:** VOLUME instruction, docker commit, docker inspect
+**Plain:** A command that moves files into or out of a packaged application's private space.
+**Simple:** Passing a document through a hatch into a sealed room, or getting one handed back out.
+
+### docker stats
+**Meaning:** The command that shows a live view of CPU, memory, network and disk input and output per running container. It helps spot a container near its memory limit, but keeps no history.
+**Usage:** "Watch docker stats while the import runs and see which container grows."
+**Related:** docker ps, docker inspect, Docker disk usage (docker system df, /var/lib/docker)
+**Plain:** A live meter showing how much of the computer each running application is using.
+**Simple:** The household power meter per appliance: you see who is drawing right now, not last week.
+
+### docker login
+**Meaning:** The command that authenticates to a registry and saves the credentials for later push and pull. Without a credential helper they may be stored only base64 encoded in the config file, and CI should pass secrets with --password-stdin.
+**Usage:** "The push says denied, did you docker login to the right registry?"
+**Related:** docker push and docker pull, Docker Hub, GitHub Container Registry (GHCR)
+**Plain:** Signing in to an online package store so you're allowed to download and upload.
+**Simple:** Showing your library card once at the desk, after which you can borrow and return.
+
+### docker push and docker pull
+**Meaning:** docker push uploads a tagged image to a registry, and docker pull downloads one. Only layers the other side lacks are transferred, and the registry is determined by the image name.
+**Usage:** "Push it from your machine and pull it on the server."
+**Related:** docker tag, docker login, Docker Hub, docker save and docker load
+**Plain:** Commands for sending a packaged application to an online store and fetching it from there.
+**Simple:** Updating a shared photo album: only the pictures the other side doesn't already have get sent.
+
+### docker tag
+**Meaning:** The command that gives an existing image an additional name without copying it. Adding a registry host and repository to the name determines where a later push will send it.
+**Usage:** "Tag it with the registry path first, otherwise push tries Docker Hub."
+**Related:** docker push and docker pull, image tagging scheme (commit SHA tag), latest tag
+**Plain:** Adding another label to a package you already have.
+**Simple:** Sticking a shipping label on a box: the contents stay the same, but now it knows where to go.
+
+### docker save and docker load
+**Meaning:** docker save writes one or more images, with their layers and tags, to a tar archive, and docker load imports it. Used to move images to machines without registry access. It differs from export, which flattens a container's filesystem.
+**Usage:** "The customer network is offline, so we docker save the images onto a drive."
+**Related:** docker push and docker pull, docker commit, docker tag
+**Plain:** Packing application packages into a single file you can carry, then unpacking them on another computer.
+**Simple:** Copying music onto a USB stick for a car that has no internet.
+
+### docker commit
+**Meaning:** The command that creates an image from a container's current filesystem changes. The result has no record of how it was made and can't be rebuilt reliably, so a Dockerfile is preferred except for quick debugging snapshots.
+**Usage:** "Someone docker committed the fix, and now nobody knows what's in that image."
+**Related:** docker build, docker history, reproducible build
+**Plain:** Saving a changed running application as a new package. It is quick, but nobody can see how it was put together.
+**Simple:** Freezing a soup you kept adjusting by taste: you have the soup, but no recipe to make it again.
+
+### docker history
+**Meaning:** The command that lists an image's layers with the instruction that created each one and its size. It helps find bloat, and it can also reveal secrets passed as build arguments.
+**Usage:** "docker history shows a single COPY adding eight hundred megabytes."
+**Related:** dive (image layer explorer), image size (image bloat), RUN instruction
+**Plain:** A command that shows the steps that built a package and how big each step made it.
+**Simple:** An itemized receipt showing which purchase made the total so high.
+
+### Docker context
+**Meaning:** A saved set of connection settings that tells the Docker CLI which engine to talk to, such as the local one or a remote host over SSH. Commands affect whichever context is active.
+**Usage:** "Check docker context ls, you might be removing containers on the server."
+**Related:** Docker Engine (dockerd), Docker Desktop, OrbStack and Colima (Docker Desktop alternatives)
+**Plain:** A named setting for which computer your container commands are sent to.
+**Simple:** The input button on a TV remote: same buttons, but they act on whichever device is selected.
+
+### Docker Desktop
+**Meaning:** Docker's application for Mac, Windows and Linux that bundles the engine, CLI, build tools and Compose with a graphical interface, running containers in a lightweight virtual machine. Professional use in larger organizations needs a paid subscription.
+**Usage:** "Give Docker Desktop more memory, the VM is what's running out."
+**Related:** OrbStack and Colima (Docker Desktop alternatives), Docker Engine (dockerd), Docker context
+**Plain:** An app that lets you run containers on an everyday computer, with a window to manage them.
+**Simple:** A game console emulator on a laptop: a pretend machine inside so that software meant for another system can run.
+
+### OrbStack and Colima (Docker Desktop alternatives)
+**Meaning:** Tools that run Linux containers on a Mac in a lightweight virtual machine and work with the usual Docker CLI. OrbStack is a commercial app, while Colima is an open source command-line tool.
+**Usage:** "I switched to Colima, my docker commands work the same."
+**Related:** Docker Desktop, Docker context, Docker Engine (dockerd)
+**Plain:** Other programs that do the job of Docker's desktop app, letting a Mac run containers.
+**Simple:** Two other brands of travel adapter: different boxes, but your plug fits and works the same.
+
+### Docker Engine (dockerd)
+**Meaning:** The client-server core of Docker: the dockerd daemon exposes an API, manages images, containers, networks and volumes, and uses containerd and a low-level runtime to start containers. The docker command is only a client of it.
+**Usage:** "The CLI is installed, but dockerd isn't running."
+**Related:** Cannot connect to the Docker daemon, nerdctl and ctr, crun and youki (alternative OCI runtimes), Docker context
+**Plain:** The background program that does the actual work of running containers when you type commands.
+**Simple:** A waiter takes your order, but the kitchen cooks it. The engine is the kitchen.
+
+### nerdctl and ctr
+**Meaning:** Command-line clients for containerd. nerdctl offers a Docker-like interface, including Compose support, while ctr ships with containerd as a low-level debugging tool with a less friendly interface.
+**Usage:** "There's no Docker on that node, use nerdctl to look at the containers."
+**Related:** crictl, Docker Engine (dockerd), crun and youki (alternative OCI runtimes)
+**Plain:** Two tools for controlling containers without Docker, one comfortable and one bare-bones.
+**Simple:** A proper TV remote versus the tiny buttons on the back of the set, both controlling the same screen.
+
+### crictl
+**Meaning:** A command-line tool for inspecting and debugging runtimes that implement Kubernetes' Container Runtime Interface, used on a node to list pods, containers and images and read logs. Containers created with it by hand may be removed by the kubelet.
+**Usage:** "The API server is down, so SSH in and check with crictl ps."
+**Related:** nerdctl and ctr, Docker Engine (dockerd), docker ps
+**Plain:** A repair tool for looking at the containers on one machine of a Kubernetes cluster.
+**Simple:** A mechanic's diagnostic reader plugged straight into one car when the fleet dashboard is offline.
+
+### crun and youki (alternative OCI runtimes)
+**Meaning:** Low-level runtimes that follow the Open Container Initiative (OCI) specification and can replace runc, the component that sets up namespaces and cgroups and starts the process. crun is written in C and youki in Rust.
+**Usage:** "Podman on this host uses crun instead of runc."
+**Related:** Docker Engine (dockerd), nerdctl and ctr, containerization
+**Plain:** Different versions of the small engine part that actually starts a container, all following the same standard.
+**Simple:** Several brands of spark plug that fit the same socket and do the same job.
+
+### Cannot connect to the Docker daemon
+**Meaning:** The error the Docker CLI prints when it can't reach the engine. Common causes are a stopped daemon, no permission on its socket, or a wrong DOCKER_HOST or context.
+**Usage:** "Cannot connect to the Docker daemon in CI usually means the job has no engine available."
+**Related:** Docker Engine (dockerd), Docker context, Docker-in-Docker (DinD)
+**Plain:** The command you typed couldn't reach the background program that does the work.
+**Simple:** Pressing a doorbell with nobody home, or being at the wrong house altogether.
+
+### port is already allocated (port conflict)
+**Meaning:** A start failure because the requested host port is already taken, by another container or a program on the host. Stop the other listener or map a different host port. The port inside the container can stay the same.
+**Usage:** "Port is already allocated, my local Postgres is still running on 5432."
+**Related:** docker run, EXPOSE, docker ps, container name conflict
+**Plain:** Two programs want the same numbered entrance on the computer, and only one can have it.
+**Simple:** Two shops can't share one street number. The second one has to take another.
+
+### Docker disk usage (docker system df, /var/lib/docker)
+**Meaning:** Docker keeps images, containers, volumes and build cache on the host, traditionally under /var/lib/docker on Linux, while newer installs keep image data in containerd's own directory. docker system df shows what uses space, and prune commands free it. Pruning volumes deletes data.
+**Usage:** "The disk is full, run docker system df before you prune anything."
+**Related:** image size (image bloat), VOLUME instruction, docker history
+**Plain:** Old packages, leftovers and logs pile up and can fill the computer's storage.
+**Simple:** A garage filling with empty boxes and spare parts: check the shelves before throwing things out, or you may toss something you need.
+
+### exec format error
+**Meaning:** The kernel's error when it can't execute a file in its format. With containers it usually means the image was built for another CPU architecture, such as arm64 run on amd64, or an entry script lacks a shebang line.
+**Usage:** "Exec format error on the server because I built the image on my ARM laptop."
+**Related:** QEMU emulation builds (binfmt), exit code 127 and 126, static binary in scratch image
+**Plain:** The computer was handed a program it can't understand, often one made for a different kind of processor.
+**Simple:** Trying to play a vinyl record in a CD player.
+
+### exit code 127 and 126
+**Meaning:** Shell conventions also used by Docker: 127 means the command wasn't found, and 126 means it was found but couldn't be executed, for example because the execute permission is missing.
+**Usage:** "Exit 127, that base image doesn't have bash, use sh."
+**Related:** exec format error, exit code 0 (container exits immediately), Alpine image (musl base image)
+**Plain:** Number codes saying the program either isn't there or is there but isn't allowed or able to run.
+**Simple:** 127: the tool isn't in the drawer. 126: it's in the drawer, but locked in its case.
+
+### exit code 0 (container exits immediately)
+**Meaning:** A container lives only as long as its main process. If that process finishes successfully, for instance a script that ends or a server that forks into the background, the container stops with exit code 0.
+**Usage:** "It exits with 0 right away because the web server daemonizes, run it in the foreground."
+**Related:** docker ps, docker logs, docker run
+**Plain:** The application finished its job without errors, so its container closed. That's a problem only if it was meant to keep running.
+**Simple:** A taxi meter that stops when the ride ends: nothing broke, there's just nothing left to do.
+
+### container name conflict
+**Meaning:** The error when docker run or create asks for a name another container already has, even a stopped one. Remove or rename the old container, or use --rm for throwaway runs.
+**Usage:** "The name is still taken by yesterday's stopped container, remove it and rerun."
+**Related:** docker ps, docker run, port is already allocated (port conflict)
+**Plain:** You can't have two containers with the same name, even if one of them is switched off.
+**Simple:** A seat with a coat left on it is still taken, although nobody is sitting there.
+
+### COPY and ADD
+**Meaning:** Dockerfile instructions that put files into the image. COPY copies from the build context or another stage. ADD can also fetch URLs and unpacks local tar archives, so COPY is preferred unless you need that behavior.
+**Usage:** "Copy the lock file first, so the dependency layer stays cached."
+**Related:** docker build, WORKDIR, RUN instruction
+**Plain:** Instructions that place your files inside the package being built.
+**Simple:** COPY puts items into the suitcase as they are. ADD may also unzip a bundle on the way in.
+
+### RUN instruction
+**Meaning:** A Dockerfile instruction that executes a command while the image is built and saves the filesystem changes as a new layer. Files deleted in a later instruction still take up space in the earlier layer.
+**Usage:** "Clean the package lists in the same RUN, or they stay in the image."
+**Related:** heredoc in Dockerfile, cache mount (RUN --mount=type=cache), docker history
+**Plain:** A step in the recipe that performs a command during building and keeps the result.
+**Simple:** Layers of paint: painting over a color hides it, but the wall is still carrying it.
+
+### WORKDIR
+**Meaning:** A Dockerfile instruction that sets the working directory for the following instructions and for the container's process, creating it if needed. It is clearer than chaining cd commands, which don't carry over between RUN steps.
+**Usage:** "Set WORKDIR /app once instead of cd-ing in every step."
+**Related:** RUN instruction, COPY and ADD, USER instruction
+**Plain:** It picks the folder in which the following steps and the application do their work.
+**Simple:** Choosing which desk you'll sit at, so every later paper lands there unless you say otherwise.
+
+### EXPOSE
+**Meaning:** A Dockerfile instruction that records which port the application is expected to listen on. It publishes nothing. To reach the port from outside, map it with -p or the Compose ports setting.
+**Usage:** "EXPOSE 8080 alone won't help, you still need -p."
+**Related:** docker run, port is already allocated (port conflict), docker inspect
+**Plain:** A note saying which numbered entrance the application uses. It doesn't open that entrance.
+**Simple:** A sign reading "entrance at the side" tells you where the door is, but doesn't unlock it.
+
+### USER instruction
+**Meaning:** A Dockerfile instruction that sets the user, and optionally the group, for the following build steps and for the container's process. Switching from root limits what a compromised application can do, and file ownership must match.
+**Usage:** "After adding USER app we got permission errors, chown the data directory."
+**Related:** non-root container, WORKDIR, COPY and ADD
+**Plain:** It chooses which account the application runs as, ideally one without full powers.
+**Simple:** Giving a temp worker their own limited login instead of the manager's.
+
+### VOLUME instruction
+**Meaning:** A Dockerfile instruction that marks a path as a mount point, so Docker creates a volume for it when a container starts without one. This can leave anonymous volumes behind, so many teams declare volumes at run time instead.
+**Usage:** "All those random volumes come from the VOLUME line in the base image."
+**Related:** docker cp, Docker disk usage (docker system df, /var/lib/docker), docker run
+**Plain:** It says that data in a certain folder should be stored outside the disposable part of the container.
+**Simple:** A rented food stall with its own locker: the stall gets torn down, the locker's contents stay.
+
+### LABEL (image label, OCI annotations)
+**Meaning:** The Dockerfile instruction that attaches key-value metadata to an image, such as source repository, revision and license. The Open Container Initiative defines standard keys under org.opencontainers.image, which tools and registries can read.
+**Usage:** "Add the source label so the registry links the image back to the repo."
+**Related:** image tagging scheme (commit SHA tag), docker inspect, GitHub Container Registry (GHCR)
+**Plain:** Notes stuck on a package that say things like where it came from.
+**Simple:** The tag sewn into a shirt listing who made it and what it's made of.
+
+### ONBUILD and SHELL (rare Dockerfile instructions)
+**Meaning:** ONBUILD stores an instruction in an image that runs later, when another build uses it as a base. SHELL changes the default shell for shell-form instructions, for example to PowerShell on Windows images.
+**Usage:** "That base image has an ONBUILD COPY, which is why our build grabs files we never asked for."
+**Related:** RUN instruction, COPY and ADD, docker history
+**Plain:** Two seldom used recipe lines: one sets up a step for whoever builds on top, the other picks which command interpreter to use.
+**Simple:** A cake base with a note inside, "add frosting when used", and a choice of which spoon to stir with.
+
+### cache mount (RUN --mount=type=cache)
+**Meaning:** A BuildKit option that mounts a persistent directory, such as a package manager cache, during one RUN step. It speeds up rebuilds without ending up in the image, though its contents aren't guaranteed to be there.
+**Usage:** "Add a cache mount for the npm cache, so a lock file change doesn't download everything again."
+**Related:** RUN instruction, registry cache (cache-to, cache-from), incremental build
+**Plain:** A scratch shelf that survives between builds to save downloading, without being packed into the final product.
+**Simple:** A pantry in the workshop: ingredients stay there for next time, but aren't shipped with the meal.
+
+### registry cache (cache-to, cache-from)
+**Meaning:** Exporting the BuildKit build cache to a registry with --cache-to and importing it with --cache-from, so fresh CI runners can reuse layers. The mode setting controls whether intermediate stages are cached too.
+**Usage:** "Use mode=max for the registry cache, or the builder stage is rebuilt every time."
+**Related:** remote build cache, cache mount (RUN --mount=type=cache), hosted runner (cloud runner)
+**Plain:** Build leftovers are saved online, so the next computer doesn't start from scratch.
+**Simple:** A shared folder of finished puzzle sections that the next person can drop straight into place.
+
+### heredoc in Dockerfile
+**Meaning:** Syntax such as <<EOF that lets a RUN or COPY instruction contain a multi-line script or file body directly in the Dockerfile. It avoids long chains of && and backslashes, and scripts should still stop on errors.
+**Usage:** "Use a heredoc with set -e instead of that twelve-line && chain."
+**Related:** RUN instruction, COPY and ADD, docker build
+**Plain:** A way to write several lines of commands or text as one block inside the recipe.
+**Simple:** Writing a note as a normal list instead of cramming everything into one run-on sentence.
+
+### hadolint (Dockerfile linter)
+**Meaning:** An open source linter that checks Dockerfiles against best practice rules, such as unpinned packages or running as root, and uses ShellCheck on the commands inside RUN. It is often a CI step.
+**Usage:** "hadolint complains that the apt packages have no pinned versions."
+**Related:** lint stage, RUN instruction, USER instruction, latest tag
+**Plain:** A tool that reads a container recipe and points out common mistakes before you build.
+**Simple:** A spell checker, but for the instructions that build a container.
+
+### dive (image layer explorer)
+**Meaning:** An open source terminal tool that shows an image layer by layer, which files each one added, changed or removed, and estimates wasted space. It can fail a CI job if efficiency is too low.
+**Usage:** "dive shows the cache was deleted in a later layer, so we still ship it."
+**Related:** docker history, image size (image bloat), RUN instruction
+**Plain:** A tool for looking inside a package to see what takes up room.
+**Simple:** Unpacking a suitcase one layer at a time to find what makes it so heavy.
+
+### docker init
+**Meaning:** A Docker CLI command that asks about your project and generates a starter Dockerfile, Compose file and .dockerignore. Treat the output as a starting point and review it.
+**Usage:** "Run docker init and then trim what we don't need."
+**Related:** docker build, Docker Desktop, Docker Bake (docker buildx bake)
+**Plain:** A helper that writes the first version of the files needed to put your app in a container.
+**Simple:** A form letter generator: answer a few questions, get a draft, then edit it.
+
+### Docker Bake (docker buildx bake)
+**Meaning:** A Buildx feature that builds one or many image targets from a definition file in HCL, JSON or Compose format, running them in parallel with shared settings. It replaces long sets of build flags.
+**Usage:** "docker buildx bake builds all five services with the same platforms and cache settings."
+**Related:** docker build, registry cache (cache-to, cache-from), monorepo CI
+**Plain:** One file describes several packages to build, and a single command builds them all.
+**Simple:** One baking plan for the whole party menu instead of reading out each recipe's oven settings every time.
+
+### QEMU emulation builds (binfmt)
+**Meaning:** Building images for a different CPU architecture by running its binaries through the QEMU emulator, registered with the Linux kernel's binfmt_misc. It needs no extra hardware but can be far slower than native builds or cross-compilation.
+**Usage:** "The arm64 build takes forty minutes under QEMU, get a native ARM runner."
+**Related:** exec format error, runner label (runner tag), docker build
+**Plain:** One kind of processor imitates another to build software for it, which works but slowly.
+**Simple:** Reading a foreign cookbook with a dictionary: you can follow it, but every line takes longer.
+
+### Alpine image (musl base image)
+**Meaning:** A very small Linux base image that uses the musl C library and BusyBox instead of glibc and the GNU tools. Binaries and packages built for glibc may fail or need compiling from source.
+**Usage:** "The Python build takes ages on Alpine because there's no prebuilt wheel for that package."
+**Related:** static binary in scratch image, image size (image bloat), exit code 127 and 126
+**Plain:** A tiny starting package for containers. It saves space but doesn't get along with every program.
+**Simple:** A compact car parks anywhere, but some of your usual luggage won't fit.
+
+### static binary in scratch image
+**Meaning:** A self-contained executable copied into the empty scratch base, with no shell, libraries or package manager. The image is tiny, but you must add what the program needs, such as CA certificates or time zone data.
+**Usage:** "HTTPS calls fail in the scratch image because we forgot the CA certificates."
+**Related:** Alpine image (musl base image), non-root container, image size (image bloat)
+**Plain:** A package holding just one program that carries everything it needs, with no operating system files around it.
+**Simple:** A wind-up music box: one self-contained thing on an empty table, needing nothing else to play.
+
+### non-root container
+**Meaning:** A container whose process runs as an unprivileged user instead of root. This reduces what an attacker can do after exploiting the application, though it is one layer among others such as dropped capabilities.
+**Usage:** "The cluster policy rejects the pod because the image isn't built to run as non-root."
+**Related:** USER instruction, containerization, Docker-in-Docker (DinD)
+**Plain:** The application inside runs without administrator powers, so a break-in can do less damage.
+**Simple:** A delivery driver gets a code for the lobby only, not the master key to every flat.
+
+### read-only root filesystem
+**Meaning:** A container setting that mounts the image's filesystem without write access, so the process can only change mounted volumes and temporary filesystems. It stops attackers and bugs from altering program files at runtime.
+**Usage:** "We turned on the read-only root filesystem and had to mount a tmpfs for /tmp before the app would start."
+**Related:** tmpfs mount, volume, security context, drop capabilities (cap-drop ALL)
+**Plain:** The program in the container cannot change its own files. It can only write into the few folders you open up on purpose.
+**Simple:** A museum display case: visitors can look at everything, but they can only write in the guest book set out for them.
+
+### drop capabilities (cap-drop ALL)
+**Meaning:** Removing Linux capabilities, the separate pieces of root power, from a container so it keeps only what it needs. A common pattern is to drop all of them and add back single ones such as NET_BIND_SERVICE.
+**Usage:** "Run it with cap-drop ALL and only add NET_BIND_SERVICE, it just needs to listen on port 80."
+**Related:** Linux capabilities, privileged container, no-new-privileges, seccomp
+**Plain:** You take away the special powers a container gets by default and hand back only the ones the program really uses.
+**Simple:** A visiting plumber gets the key to the bathroom, not the whole ring of keys to every room in the building.
+
+### no-new-privileges
+**Meaning:** A kernel flag, set through the container's security options, that stops a process and its children from gaining more rights than they started with. Setuid binaries such as sudo then no longer raise privileges.
+**Usage:** "Add no-new-privileges to the service so a stray setuid binary in the image can't get anyone to root."
+**Related:** setuid, drop capabilities (cap-drop ALL), seccomp, rootless container
+**Plain:** Whatever powers a program has at the start is the most it will ever have. It cannot promote itself later.
+**Simple:** A day pass that cannot be upgraded at any desk inside the building, even if someone there usually hands out upgrades.
+
+### container user ID mismatch (volume permission denied)
+**Meaning:** A write error that happens when the user ID inside a container differs from the owner of a mounted host folder or volume. The kernel compares the numbers, not the user names.
+**Usage:** "The permission denied is a UID mismatch: the app runs as 1001 but the folder on the host belongs to 1000."
+**Related:** bind mount, volume, user namespace remapping (userns-remap), chown
+**Plain:** Every user on Linux is really a number. If the number in the container doesn't match the number that owns the folder, saving files fails.
+**Simple:** Your locker is registered to badge 1000. You arrive with badge 1001 and the same name, and the door stays shut.
+
+### user namespace remapping (userns-remap)
+**Meaning:** A Docker daemon setting that maps user IDs inside containers to a different, unprivileged range on the host. Root in the container then has no root rights on the host if something escapes.
+**Usage:** "With userns-remap on, container root shows up on the host as UID 100000, so the old volume files need new ownership."
+**Related:** user namespace, rootless container, subuid, container escape
+**Plain:** The container believes its user is the all-powerful administrator, but to the real machine it is just an ordinary account.
+**Simple:** A child is "the boss" in a play kitchen. Outside the playroom, that title opens no doors.
+
+### anonymous volume
+**Meaning:** A volume Docker creates without a name you chose, usually because an image declares a VOLUME or a mount lists only the container path. It gets a random ID, can be left behind when containers are removed, and slowly fills the disk.
+**Usage:** "There are forty anonymous volumes on the build server, prune them before the disk runs full."
+**Related:** named volume, volume, docker system prune
+**Plain:** A storage space that Docker creates by itself and labels with a random code. It is easy to forget and hard to recognize later.
+**Simple:** Unlabeled moving boxes piling up in the basement. Nobody knows what is inside, so nobody dares to throw them out.
+
+### volume backup (Docker volume backup)
+**Meaning:** Copying the data of a container volume to safe storage, typically by starting a short-lived helper container that mounts the volume and writes an archive. Databases should be stopped or dumped with their own tools first to get a consistent copy.
+**Usage:** "The volume backup is a tar from a throwaway container, but for Postgres we take a dump instead."
+**Related:** named volume, database dump, bind mount, restore test
+**Plain:** Removing a container doesn't save its data anywhere else, so you copy the storage it uses to another place.
+**Simple:** Before replacing a phone you copy the photos off it. The phone is replaceable, the photos are not.
+
+### Compose profile
+**Meaning:** A label on Compose services that keeps them switched off unless that profile is activated, for example with --profile or COMPOSE_PROFILES. It lets one file hold optional tools such as a debugger or a seed job.
+**Usage:** "The mail catcher sits behind the dev profile, so it never starts on the server."
+**Related:** Compose service, Compose override file, docker compose up and down
+**Plain:** A way to mark extra parts of your setup so they only start when you ask for them.
+**Simple:** The guest bed stays folded in the closet and only comes out on nights when someone actually stays over.
+
+### depends_on
+**Meaning:** A Compose setting that declares which services must start before another. With the condition service_healthy, Compose also waits until the dependency passes its health check, not only until its container has started.
+**Usage:** "Add depends_on with service_healthy, the API keeps crashing because Postgres isn't ready yet."
+**Related:** health check, Compose service, restart policy
+**Plain:** It tells the tool what to start first, and can make it wait until that first part is actually ready.
+**Simple:** You wait for the water to boil before adding pasta. Merely having switched on the stove is not enough.
+
+### Compose override file
+**Meaning:** A second Compose file whose settings are merged over the base file. A file named compose.override.yaml is picked up automatically, and others are added with -f, which keeps local and production differences out of the main file.
+**Usage:** "Put the source code mount in the override file so production doesn't get it."
+**Related:** Compose profile, Compose service, env file (.env, env_file)
+**Plain:** An add-on file that changes or adds a few settings without copying the whole configuration.
+**Simple:** The printed timetable stays the same, and a sticky note on top lists this week's changes.
+
+### Compose service
+**Meaning:** One entry under services in a Compose file, describing the image, ports, volumes and settings for a part of an application. Compose can run several identical containers from one service.
+**Usage:** "Scale the worker service to three, the queue is backing up."
+**Related:** Compose project name, depends_on, replica
+**Plain:** A description of one building block of your application, such as the website or the database, from which containers are started.
+**Simple:** A job description for "cashier". The shop can hire one person or three against the same description.
+
+### env file (.env, env_file)
+**Meaning:** A text file of KEY=value lines. In Compose, a .env file fills in variables inside the Compose file itself, while env_file hands the listed values to the container's environment.
+**Usage:** "The password is in .env but the app can't see it, you still need env_file or an environment entry."
+**Related:** environment variable (env var in deployments), hardcoded secret, Compose override file
+**Plain:** A small file holding settings and passwords separately from the code, so each machine can have its own values.
+**Simple:** The recipe stays the same in every household, but each one keeps its own note with the oven's quirks.
+
+### Compose project name
+**Meaning:** The prefix Compose puts on the containers, networks and volumes of one stack. It defaults to the folder name and can be set with -p, so two copies of the same file can run side by side.
+**Usage:** "My volume looks empty because I renamed the folder and got a new project name."
+**Related:** Compose service, named volume, docker compose up and down
+**Plain:** A name tag on everything that belongs to one setup, so different setups don't get mixed up.
+**Simple:** Two school classes use the same worksheet, but every sheet is marked 5a or 5b.
+
+### docker compose up and down
+**Meaning:** The two everyday Compose commands: up creates and starts the services, networks and volumes a file describes, and down stops and removes the containers and networks. Named volumes survive down unless you add -v.
+**Usage:** "Just do a compose down and up -d again, and leave off -v or you lose the database."
+**Related:** Compose service, named volume, detached and interactive mode (-d, -it)
+**Plain:** One command builds the whole set of containers and one command takes it apart again. Saved data normally stays.
+**Simple:** Pitching and packing up a tent. The photos you took on the trip don't vanish when the tent comes down.
+
+### Compose watch (develop: watch)
+**Meaning:** A Compose feature that watches source files and reacts to changes, by syncing them into the running container, rebuilding the image or restarting the service. The rules live under develop: watch.
+**Usage:** "Set up Compose watch to sync the src folder and rebuild only when package.json changes."
+**Related:** bind mount, hot reload, Compose service
+**Plain:** While you write code, the running application picks up your changes automatically instead of you restarting it by hand.
+**Simple:** A shared online notebook that updates on your partner's screen as you type, without you sending it again.
+
+### user-defined bridge network
+**Meaning:** A Docker network you create yourself on one host. Containers attached to it reach each other by name through built-in DNS and are separated from containers on other networks, unlike on the default bridge, which has no name lookup.
+**Usage:** "Put both containers on the same user-defined network and connect to db by name instead of an IP."
+**Related:** container DNS (embedded DNS server), overlay network (Swarm network), published port
+**Plain:** A private network for selected containers on one machine, where they can call each other by name.
+**Simple:** An office phone system where you dial a colleague by name, and people from the other company next door aren't in it.
+
+### overlay network (Swarm network)
+**Meaning:** A virtual network that spans several Docker hosts, used by Swarm so containers on different machines talk as if they shared one network. Traffic is wrapped in VXLAN packets between hosts and can optionally be encrypted.
+**Usage:** "The services can't reach each other across nodes, check that the overlay ports are open in the firewall."
+**Related:** Docker Swarm, VXLAN, user-defined bridge network
+**Plain:** A network laid on top of the real one, so containers on separate computers act like neighbors.
+**Simple:** Two offices in different cities share one internal extension list, and calls between them travel over the public phone lines.
+
+### host.docker.internal
+**Meaning:** A special hostname containers use to reach services running on the host machine. Docker Desktop provides it automatically, while on Linux you usually add it yourself with an extra host entry pointing to host-gateway.
+**Usage:** "The database runs on your laptop, so use host.docker.internal instead of localhost."
+**Related:** localhost in a container, extra_hosts, user-defined bridge network
+**Plain:** A ready-made name that means "the computer this container is running on".
+**Simple:** A tenant dials "reception" to reach the building's front desk, without knowing its actual phone number.
+
+### container DNS (embedded DNS server)
+**Meaning:** The small DNS server Docker runs for containers on user-defined networks, reachable inside them at 127.0.0.11. It resolves container and service names to current addresses and forwards other lookups to outside resolvers.
+**Usage:** "The name lookup fails because the container is on the default bridge, the embedded DNS doesn't serve names there."
+**Related:** user-defined bridge network, service discovery, Compose service
+**Plain:** A built-in address book that lets containers find each other by name, even when their network addresses change.
+**Simple:** Colleagues swap desks often, but the office directory always shows where each name sits today.
+
+### localhost in a container
+**Meaning:** Inside a container, localhost means the container's own network namespace, not the host or a neighboring container. Connecting to a database in another container through localhost therefore fails.
+**Usage:** "Classic mistake: the app connects to localhost:5432, but Postgres is in a different container."
+**Related:** host.docker.internal, network namespace, connection refused, user-defined bridge network
+**Plain:** When a program in a container says "myself", it means only that container, not the computer around it.
+**Simple:** "Check the fridge" said in your flat means your fridge, not the neighbor's, even though you share a building.
+
+### veth pair (virtual Ethernet pair)
+**Meaning:** Two linked virtual network interfaces where anything sent into one comes out of the other. Container runtimes put one end inside the container's network namespace and attach the other to a bridge on the host.
+**Usage:** "Run ip link on the host and you'll see one veth interface for every running container."
+**Related:** network namespace, bridge network, CNI
+**Plain:** A pretend network cable made in software that plugs an isolated container into the machine's network.
+**Simple:** A speaking tube between two rooms: whatever you say into one end comes out at the other.
+
+### Docker and iptables (published ports bypassing firewall)
+**Meaning:** Docker adds its own packet filtering and NAT rules for published ports, and these take effect before tools like ufw see the traffic. A port can be reachable from outside although the firewall appears to block it.
+**Usage:** "Bind the database to 127.0.0.1 when you publish it, ufw won't protect it from Docker's rules."
+**Related:** published port, iptables, DOCKER-USER chain, localhost and 0.0.0.0 (bind address)
+**Plain:** When you open a container to the network, Docker changes the firewall itself, so your own blocking rule may not apply.
+**Simple:** You locked the front gate, but the delivery company built its own side door straight to the parcel room.
+
+### logging driver (json-file, local, journald)
+**Meaning:** The Docker setting that decides where a container's standard output and error go. The default json-file does not rotate unless configured, local rotates by default, and journald sends lines to the system journal.
+**Usage:** "Switch the logging driver to local, the json files are eating the whole disk."
+**Related:** container log rotation (max-size, max-file), stdout, journald
+**Plain:** It chooses where everything a container prints gets saved.
+**Simple:** Choosing whether incoming mail goes into a drawer, a filing system that clears itself, or the building's central archive.
+
+### container log rotation (max-size, max-file)
+**Meaning:** Limits that cap the size of each container log file and how many old files are kept. Without them a chatty service can fill the host's disk. Changed daemon defaults only apply to newly created containers.
+**Usage:** "We set max-size to 10m and max-file to 3, then recreated the containers so it actually applies."
+**Related:** logging driver (json-file, local, journald), log rotation, disk usage
+**Plain:** You tell Docker to keep only a limited amount of log text and throw away the oldest.
+**Simple:** A security camera that records over last week's footage once the memory card is full.
+
+### docker events
+**Meaning:** A command that streams what the Docker engine is doing in real time, such as containers being created, started, killed for running out of memory or dying with an exit code. Filters narrow it to one container or event type.
+**Usage:** "Leave docker events running, I want to see what keeps killing that container."
+**Related:** exit code, OOM kill, restart policy, health check
+**Plain:** A live news feed of everything happening to your containers.
+**Simple:** The departures board at a station, showing each train as it arrives, leaves or gets cancelled.
+
+### Portainer
+**Meaning:** A web interface for managing containers, images, volumes and stacks on Docker, Swarm and Kubernetes. Teams use it to inspect logs, restart services and deploy Compose files without working on the command line.
+**Usage:** "Open Portainer and restart the stack, you don't need SSH access for that."
+**Related:** Docker Swarm, Compose service, Harbor
+**Plain:** A website you run yourself that shows your containers and lets you control them with buttons.
+**Simple:** A TV remote with labeled buttons, compared with opening the set and flipping switches inside.
+
+### Watchtower (automatic container updates)
+**Meaning:** A tool that checks whether newer versions of running images exist, pulls them and recreates the containers with the same settings. The original project is archived, and unattended updates can bring breaking changes overnight.
+**Usage:** "Watchtower updated the database to a new major version at night, so pin your tags."
+**Related:** image tag, image digest, rolling update
+**Plain:** A helper that swaps your containers for newer versions on its own, which is handy until a new version breaks something.
+**Simple:** A phone that installs every app update overnight. Convenient, until one morning an app looks different and stops working.
+
+### Harbor
+**Meaning:** An open-source container registry you host yourself, with access control per project, vulnerability scanning, image signing support and replication to other registries. It is a Cloud Native Computing Foundation project.
+**Usage:** "Push it to Harbor, the cluster isn't allowed to pull from public registries."
+**Related:** container registry, image scanning, image signing, OCI artifact (ORAS)
+**Plain:** Your own private warehouse for container images that checks them for known security problems and controls who may take them.
+**Simple:** A company tool store where every item is inspected on arrival and only signed-in staff can borrow it.
+
+### Dev container (devcontainer.json)
+**Meaning:** A development environment described in a devcontainer.json file and run as a container that the editor connects to. Everyone on a project gets the same tools, runtimes and extensions.
+**Usage:** "Just reopen the repo in the dev container, you don't need to install Go on your machine."
+**Related:** Dockerfile, bind mount, cloud development environment
+**Plain:** A ready-equipped workspace for programmers, written down in a file so each person gets an identical one.
+**Simple:** A toolbox packed the same way for every new mechanic, so nobody spends the first day hunting for a wrench.
+
+### Testcontainers
+**Meaning:** A family of libraries that start real dependencies such as databases or message brokers in throwaway containers from test code and remove them afterwards. CI runners need access to a container runtime for it.
+**Usage:** "We dropped the mocked database and run the integration tests against a real Postgres with Testcontainers."
+**Related:** integration test, ephemeral environment, CI runner
+**Plain:** Your automated tests get a fresh, real database just for the test, which is thrown away when they finish.
+**Simple:** A fire drill with a practice building that is set up for the exercise and dismantled right after.
+
+### Skopeo and crane (registry tools)
+**Meaning:** Command-line tools that work directly with container registries: inspecting manifests, reading tags and digests, and copying images between registries. Neither needs a running Docker daemon.
+**Usage:** "Use crane to copy the image to our registry, no need to pull it onto the runner first."
+**Related:** container registry, image digest, image manifest
+**Plain:** Small tools that look at or move container images stored online without downloading and running them.
+**Simple:** A forwarding service sends your parcel from one warehouse to another, so it never has to pass through your home.
+
+### OCI artifact (ORAS)
+**Meaning:** A file other than a container image, such as a Helm chart, signature or software bill of materials, stored in a registry using the Open Container Initiative formats. ORAS is a tool for pushing and pulling such artifacts.
+**Usage:** "We publish the charts as OCI artifacts, so one registry handles images and charts."
+**Related:** container registry, Helm chart, SBOM, Harbor
+**Plain:** Registries built for container images can also store other kinds of files, with the same logins and version labels.
+**Simple:** A wine cellar's shelving and catalog turn out to work just as well for storing olive oil.
+
+### WebAssembly containers (Wasm runtime, runwasi)
+**Meaning:** Running WebAssembly modules through container tooling in place of Linux processes built from an image filesystem. Projects such as runwasi plug Wasm runtimes into containerd, giving small artifacts and fast startup with limited system access.
+**Usage:** "The edge functions run as Wasm through containerd, they start much faster than the Linux containers."
+**Related:** containerd, OCI runtime, WASI, sandbox
+**Plain:** A lighter kind of package that runs in a tightly controlled sandbox and is started by the same tools that start containers.
+**Simple:** A pocket card game next to a full board game: it unpacks in seconds on the same table, but does fewer things.
+
+### Windows container
+**Meaning:** A container that runs Windows programs and shares a Windows kernel. With process isolation the image version generally has to match the host's Windows version, while Hyper-V isolation runs each container in a lightweight virtual machine.
+**Usage:** "The Windows container won't start on that node, the base image is newer than the host."
+**Related:** Hyper-V isolation, base image, container host, node pool
+**Plain:** A container for Windows software. It needs a Windows machine underneath, and their versions must fit together.
+**Simple:** A spare part made for one car model year: fit it to a different one and it may simply not go on.
+
+### GPU container (NVIDIA Container Toolkit)
+**Meaning:** A container given access to the host's graphics processors. With NVIDIA cards, the driver stays on the host and the Container Toolkit exposes the devices and driver libraries inside the container.
+**Usage:** "nvidia-smi fails inside the container, did anyone install the Container Toolkit on that host?"
+**Related:** GPU server (accelerator node), device plugin, CUDA
+**Plain:** A way to let a program in a container use the machine's graphics card, which is much faster for AI and rendering.
+**Simple:** A hobby club member can't take the big workshop machine home, but gets a pass to use it from their own bench.
+
+### containerd snapshotter
+**Meaning:** The containerd plugin that turns image layers into the filesystem a container runs on, commonly with overlayfs. Other snapshotters use filesystem features or fetch layer contents on demand.
+**Usage:** "Disk usage looks odd because the overlayfs snapshotter keeps unpacked layers next to the compressed ones."
+**Related:** containerd, image layer, overlayfs, lazy image pulling (stargz, SOCI)
+**Plain:** The part of the container software that stacks the pieces of an image into the folder tree a container sees.
+**Simple:** Stacking transparent sheets on a projector: each adds details, and you see one complete picture.
+
+### lazy image pulling (stargz, SOCI)
+**Meaning:** Starting a container before its image has fully downloaded and fetching files only when they are read. eStargz images and SOCI indexes make single files inside compressed layers retrievable.
+**Usage:** "The model image is huge, with lazy pulling the pod starts long before the download finishes."
+**Related:** containerd snapshotter, image layer, cold start
+**Plain:** The application starts right away and downloads the rest of its files as it needs them.
+**Simple:** Streaming a film: you start watching at once instead of waiting for the whole file.
+
+### container lifecycle (created, running, paused, exited)
+**Meaning:** The states a container moves through: created but not started, running, paused with its processes frozen, and exited once the main process ends. An exited container keeps its filesystem and logs until removed.
+**Usage:** "It's not gone, it's just exited, run docker ps -a and read the logs."
+**Related:** exit code, restart policy, docker events, stop_grace_period (stop timeout)
+**Plain:** The stages in a container's life, from set up, to working, to stopped, to deleted.
+**Simple:** A board game is set out, played, paused for dinner, finished, and only later put back in the box.
+
+### detached and interactive mode (-d, -it)
+**Meaning:** Two ways of running a container. With -d it runs in the background and prints its ID. With -it your keyboard is connected to a terminal inside it, which is what you want for a shell.
+**Usage:** "Start it with -d, and if you need a shell later use exec -it."
+**Related:** docker exec, docker logs, TTY
+**Plain:** You can either let a container work quietly in the background or sit inside it and type commands.
+**Simple:** Putting a washing machine on and walking away, versus standing at the stove and stirring.
+
+### container ID
+**Meaning:** The long hexadecimal identifier the engine gives each container, usually shown shortened to twelve characters. Commands accept the ID, a unique prefix of it, or the container's name.
+**Usage:** "Paste me the container ID from docker ps, the first few characters are enough."
+**Related:** docker ps, image digest, container lifecycle (created, running, paused, exited)
+**Plain:** A unique code that tells one container apart from all others.
+**Simple:** The tracking number of a parcel: two boxes may look identical, but their numbers differ.
+
+### container host
+**Meaning:** The physical or virtual machine that runs the container engine and whose kernel all its containers share. Its kernel version, disk space and memory set limits for every container on it.
+**Usage:** "All containers restarted because the container host ran out of memory."
+**Related:** container runtime, node, kernel, resource limits
+**Plain:** The computer that the containers actually run on. If it has trouble, all of them do.
+**Simple:** Flats in one house share the same boiler. When it breaks, every flat goes cold.
+
+### one process per container
+**Meaning:** The common practice of giving each container a single job, so it can be scaled, updated, restarted and logged on its own. It means one concern rather than strictly one operating system process.
+**Usage:** "Don't cram cron and the web server together, one process per container."
+**Related:** sidecar, init process, Compose service, microservices
+**Plain:** Each container does one thing, so you can fix or copy that thing without touching the rest.
+**Simple:** Separate lamps instead of one fused light fitting: a broken bulb doesn't leave the whole house dark.
+
+### stop_grace_period (stop timeout)
+**Meaning:** The time a container gets to shut down after receiving its stop signal, normally SIGTERM, before it is killed with SIGKILL. Docker defaults to ten seconds, and Compose changes it per service with stop_grace_period.
+**Usage:** "Raise stop_grace_period to a minute, the worker gets killed in the middle of a job."
+**Related:** graceful shutdown, SIGTERM, SIGKILL, exit code
+**Plain:** How long a program has to finish up politely before it is forced to stop.
+**Simple:** The shop announces closing time, gives customers a few minutes to pay, then switches off the lights.

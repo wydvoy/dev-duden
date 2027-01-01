@@ -720,3 +720,108 @@
 **Related:** DRM (digital rights management), anti-cheat, code obfuscation, storefront requirements (store metadata and policies)
 **Plain:** Protection built into a game to stop people copying it without paying, mostly to delay pirated versions in the first weeks after release.
 **Simple:** Like a tamper-proof seal and lock on a box, meant to keep it shut for the first weeks in the shop.
+
+### export and build settings (target platform)
+**Meaning:** The engine options that decide what kind of build you produce: target platform, included scenes, icon, product name, version, architecture and compression. Wrong settings often cause builds that won't start or miss content.
+**Usage:** "Check the build settings, the new level isn't in the scene list."
+**Related:** build, build profile, target platform, packaging
+**Plain:** The choices you make before turning a game project into something people can install and run, including which devices it's for.
+**Simple:** Ordering a printed photo album: you pick the size, the cover and which pictures go in before it's made.
+
+### SDK setup for Android builds (JDK, NDK, keystore)
+**Meaning:** Installing what an engine needs to build for Android: the Android SDK, a Java Development Kit, often the NDK for native code, and a keystore with the key that signs the app. Version mismatches are a common cause of failed builds.
+**Usage:** "The export fails because the engine can't find the JDK, set the path in the editor settings."
+**Related:** Android SDK, keystore, APK, Android App Bundle
+**Plain:** Before a game can be made into a phone app, a few extra tools have to be installed, plus a digital signature that proves who made it.
+**Simple:** Before baking for a market you need the oven, the tins and your own name sticker for the packaging.
+
+### iOS build from an engine (Xcode project, signing)
+**Meaning:** Engines typically export an Xcode project for iOS, which is then built on a Mac with Xcode. Installing or publishing it requires code signing with a certificate and provisioning profile from an Apple developer account.
+**Usage:** "The engine export worked, but Xcode fails on signing because the profile expired."
+**Related:** Xcode, code signing, provisioning profile, TestFlight
+**Plain:** Putting a game on an iPhone takes an extra step in Apple's own software and a digital stamp showing you're allowed to.
+**Simple:** You assemble the parcel at home, but the courier only accepts it once it has their official label with your account on it.
+
+### Windows SmartScreen warning (unsigned game)
+**Meaning:** A Windows prompt that warns players before running a downloaded program it doesn't recognize, common with unsigned or newly released indie games. Code signing and accumulated reputation, or distribution through a store, reduce it.
+**Usage:** "Testers think the build is a virus because SmartScreen blocks it."
+**Related:** code signing, installer, code signing certificate, distribution
+**Plain:** A safety message from Windows saying it doesn't know this program yet, which can scare players off even when the game is harmless.
+**Simple:** A guard stops a visitor nobody has seen before. With a known badge, or after many visits, they walk straight in.
+
+### Linux and Steam Deck builds (Proton)
+**Meaning:** A game can ship a native Linux build or rely on Proton, Valve's compatibility layer that runs Windows builds on Linux and Steam Deck. Either way, test controls, text size, video playback and anti-cheat on the device.
+**Usage:** "It runs fine through Proton, so maybe skip the native Linux build for now."
+**Related:** Proton, Steam Deck, Wine, anti-cheat
+**Plain:** To play on Linux computers and the Steam Deck handheld, a game is either made for them or run through a translator.
+**Simple:** A film can be dubbed into your language or shown with an interpreter. Both can work, but someone should watch it first.
+
+### works in editor but not in build
+**Meaning:** A common situation where the game runs in the engine editor but fails once exported. Typical causes are editor-only code or paths, scenes or files left out of the build, code stripping, letter case in paths and different startup order.
+**Usage:** "Save files work in the editor but not in the build, I bet we're writing into the install folder."
+**Related:** build, code stripping, log file, export and build settings
+**Plain:** The game behaves on the developer's machine inside the tools, but breaks in the finished version players get.
+**Simple:** A play runs well in the rehearsal room, then on tour a prop is missing because nobody packed it.
+
+### case-sensitive file paths (Linux, Android, web)
+**Meaning:** On Linux, Android and most web servers, Hero.png and hero.png are different files, while Windows and default macOS setups usually ignore case. A mismatched reference loads on the developer's PC and fails on the target.
+**Usage:** "The texture is missing on Android because the code says Enemy and the folder says enemy."
+**Related:** file path, asset loading, build, naming convention
+**Plain:** Some devices treat capital and small letters in file names as different, so a tiny typo can make a picture or sound vanish.
+**Simple:** One front desk accepts "smith" for "Smith". A stricter one says nobody by that name lives here.
+
+### game log file (Player.log)
+**Meaning:** A text file where a shipped game writes messages, warnings and errors with stack traces. Unity calls it Player.log, and developers ask players to attach such files to bug reports.
+**Usage:** "Can you send your Player.log from right after the crash?"
+**Related:** stack trace, crash report, logging, debugging
+**Plain:** A diary the game keeps while running. When something goes wrong, developers read it to find out what happened.
+**Simple:** A ship's logbook: after trouble, you flip to the last entries to see what happened just before.
+
+### asset (game asset)
+**Meaning:** Any content file a game uses, such as a model, texture, sound, animation, font or level. Engines import assets, give them settings and track references between them, and artists and programmers share them through version control.
+**Usage:** "Don't rename that asset in the file explorer, you'll break every reference to it."
+**Related:** asset pipeline, asset import settings, asset store, Git LFS
+**Plain:** Any ingredient of a game that isn't program code, like a picture, a sound or a character model.
+**Simple:** Props, costumes and music for a school play: none of them is the script, but the show needs them all.
+
+### asset import settings (importer)
+**Meaning:** Per-asset options that control how an engine converts a source file into its runtime format, such as texture compression and maximum size, model scale or audio streaming. They strongly affect quality, memory use and load time.
+**Usage:** "The build is huge because every UI icon is imported uncompressed."
+**Related:** asset, texture compression, asset pipeline, mipmaps
+**Plain:** Choices about how the game engine should prepare each file, trading sharpness or sound quality against size.
+**Simple:** Saving a holiday photo to email it: you choose full size or smaller before it goes out.
+
+### project template (starter project)
+**Meaning:** A prepared project with settings, basic scripts and sometimes sample content for a type of game, such as first person or 2D platformer. It saves setup time, but you inherit its choices and should know what's in it.
+**Usage:** "Start from the third person template and rip out what we don't need."
+**Related:** engine, sample project, boilerplate, prototyping
+**Plain:** A ready-made starting point so you don't build a new game from a blank page.
+**Simple:** A coloring book gives you the outlines. You fill them your way, but the shapes were chosen for you.
+
+### console development kit (devkit)
+**Meaning:** Special console hardware from the platform holder for running and debugging unreleased builds, with tools a retail console lacks. Access requires being an approved developer and accepting confidentiality terms.
+**Usage:** "We only have two devkits, so book one before you test the memory crash."
+**Related:** platform holder, certification, test kit, SDK
+**Plain:** A special version of a game console that developers use to try out their unfinished games.
+**Simple:** A test kitchen with extra thermometers and hatches, which you only get into if the restaurant chain has approved you.
+
+### headless server build (dedicated server export)
+**Meaning:** A build of the game that runs the simulation and networking without rendering, audio or a window, made to host matches on servers. Stripping graphics assets cuts memory use and cost.
+**Usage:** "Export a headless build and put it in a container for the match servers."
+**Related:** dedicated server, netcode, server authority, containerization
+**Plain:** A version of the game with no picture or sound that only runs the rules, so a computer in a data center can host players.
+**Simple:** A referee who keeps score and enforces the rules by radio, without needing to watch from a seat with a view.
+
+### command-line arguments for games (launch options)
+**Meaning:** Text parameters passed when a game starts, used to set resolution or window mode, enable debugging or start a server. Developers read them in code, and players add them through launcher settings.
+**Usage:** "Add a launch argument that skips the intro so testing goes faster."
+**Related:** launch options, dedicated server, debug build, configuration file
+**Plain:** Extra instructions you give a game before it starts, such as open in a window.
+**Simple:** Telling the taxi driver "take the back roads" as you get in, before the ride begins.
+
+### scene file format (text vs binary scenes)
+**Meaning:** How an engine stores scenes and levels on disk. Text formats, such as YAML-based or Godot's .tscn files, can be diffed and sometimes merged in version control, while binary files are smaller or faster to load but opaque.
+**Usage:** "Force text serialization so we can see what actually changed in that scene."
+**Related:** serialization, version control, merge conflict, scene
+**Plain:** Levels can be saved as readable text or as compact machine data. Readable files make teamwork and fixing mistakes easier.
+**Simple:** A handwritten recipe shows what was crossed out and changed. A sealed ready meal doesn't tell you what's different this time.

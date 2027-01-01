@@ -824,3 +824,416 @@
 **Related:** model-based reinforcement learning, Reinforcement learning (RL), robot learning, simulation
 **Plain:** An AI's internal guess of how the world works, which lets it picture what would happen before it actually acts.
 **Simple:** Like imagining how a glass would fall before you nudge it off the table.
+
+### robot safety
+**Meaning:** Everything done so that a robot does not hurt people or damage things, from the design of the arm and the layout of the cell to sensors, stop functions and work rules. The whole application is assessed, including the tool and the workpiece, not just the robot.
+**Usage:** "The arm is rated as collaborative, but robot safety still fails with that sharp cutter on the end."
+**Related:** risk reduction, hazard, safety function, Collaborative Robot (Cobot)
+**Plain:** Making sure a moving machine can't injure the people around it. It covers the machine itself, its surroundings and how people are told to work with it.
+**Simple:** A gentle dog holding a sharp stick can still hurt someone. You have to judge what the robot carries, too.
+
+### functional safety
+**Meaning:** The part of robot safety that depends on sensors, logic and actuators reacting correctly, such as stopping the arm when a door opens. Standards rate how reliable each such function must be and require that its own faults are handled safely.
+**Usage:** "A plain software check won't do for the door stop, functional safety needs a rated path down to the motors."
+**Related:** safety function, Performance Level (PL), Safety Integrity Level (SIL), safety PLC
+**Plain:** Safety that only works if electronics and software do their job at the right moment. It also has to stay safe when one of those parts breaks.
+**Simple:** An elevator door that reopens when someone is in the way protects you only if its sensor and controller actually work.
+
+### hazard
+**Meaning:** Anything about a robot or its task that could cause harm, such as a crushing movement, a sharp tool, a falling part, hot surfaces or stored energy. A hazard exists even before anyone is near it. Risk describes how likely and how bad the harm would be.
+**Usage:** "List the gripper dropping a part as a hazard, even if the robot itself never touches anyone."
+**Related:** Hazard Analysis, Risk Assessment, risk reduction, pinch point (crush hazard)
+**Plain:** A hazard is something that could hurt a person. Finding all of them is the first job before deciding how to protect people.
+**Simple:** A wet floor is a hazard while the room is still empty. The risk depends on who walks through and how fast.
+
+### pinch point (crush hazard)
+**Meaning:** A place where moving robot parts close a gap against each other or against a fixed object, so a hand or body can be squeezed. Typical spots are elbow joints, grippers and the space between the arm and a table or wall.
+**Usage:** "There's a pinch point between the forearm and the fixture, move the fixture or block the access."
+**Related:** hazard, transient vs quasi-static contact, safety fence (robot cage)
+**Plain:** A spot where something moving can trap your fingers or body. It is dangerous because you have nowhere to pull away to.
+**Simple:** The hinge side of a closing door: harmless while open, painful if your fingers are in the gap when it shuts.
+
+### risk reduction
+**Meaning:** Lowering the risk of a robot application in a fixed order of priority: first remove the danger by design, then add guards and safety functions, and only then rely on warnings, training and instructions. The remaining risk is assessed again after each change.
+**Usage:** "A warning sticker isn't enough risk reduction here, round off the edges and cap the speed first."
+**Related:** Risk Assessment, Safeguarding, ISO 12100, hazard
+**Plain:** Making a dangerous situation safer, best fixes first. Removing the danger beats fencing it off, and fencing it off beats putting up a sign.
+**Simple:** For a sharp table corner, rounding it off is best, a foam cover is second, and a note saying watch out comes last.
+
+### safety function
+**Meaning:** One defined protective reaction of a machine: a specific trigger leads to a specific safe result, such as opening the gate stops the robot. Each function has its own required reliability level and is tested on its own.
+**Usage:** "We have five safety functions in this cell, and the validation report needs a test for each one."
+**Related:** functional safety, safety PLC, Performance Level (PL), Safe State
+**Plain:** A promise that when a certain thing happens, the machine reacts in a certain safe way. Each such promise is written down and checked.
+**Simple:** A microwave switches off when you open its door. That one trigger and reaction pair is a safety function.
+
+### safety PLC
+**Meaning:** A programmable controller certified for safety signals, which in a robot cell collects emergency stops, gate switches and scanners and decides when the robot must stop or slow down. It runs redundant processing with self-checks and keeps its safety program separate from ordinary logic.
+**Usage:** "The scanner zones go into the safety PLC, the normal PLC only gets a status bit for the display."
+**Related:** safety relay, safety function, dual-channel circuit, Safe Torque Off (STO)
+**Plain:** A PLC (programmable logic controller) is a small industrial computer. The safety version is built to react correctly even if part of it fails.
+**Simple:** A referee who only watches for fouls, separate from the coach who runs the play, and who may stop the game at any moment.
+
+### safety relay
+**Meaning:** A small certified device that watches one or a few safety inputs, such as an emergency stop button, and switches off power or enable signals to the robot when they trip. It detects wiring faults and welded contacts and refuses to reset if it finds one.
+**Usage:** "For a single gate and one E-stop a safety relay is plenty, no need for a safety PLC."
+**Related:** safety PLC, dual-channel circuit, reset button (manual reset), Emergency Stop (E-Stop)
+**Plain:** A simple box whose only job is to cut power when a safety button or switch is triggered. It also notices if its own wiring is broken.
+**Simple:** Like the residual current switch in a fuse box: it does one job, and when something is wrong it just cuts the power.
+
+### dual-channel circuit
+**Meaning:** A safety wiring scheme where a button or switch reports over two independent paths that are continuously compared. If only one path changes or the two disagree for too long, the controller treats it as a fault and stays stopped.
+**Usage:** "One E-stop contact is stuck, the dual-channel circuit flagged a discrepancy and won't let us reset."
+**Related:** safety relay, safety PLC, Redundancy, Diagnostic Coverage
+**Plain:** The same safety signal is sent over two separate wires. If the two don't agree, the machine knows something is broken and does not run.
+**Simple:** Two people each count the cash in a register. If their numbers differ, nothing gets signed off until someone finds out why.
+
+### protective stop
+**Meaning:** A stop triggered by a safeguard, such as a light curtain, scanner, gate or force limit, rather than by a person hitting the emergency button. Once the cause is gone, the robot can resume after a reset or, where the risk assessment allows it, automatically.
+**Usage:** "The arm went into protective stop because someone walked through the scanner field."
+**Related:** Emergency Stop (E-Stop), reset button (manual reset), Safety-Rated Stop, Safeguarding
+**Plain:** The robot stops by itself because a safety sensor noticed something. It can carry on once the area is clear again.
+**Simple:** A garage door that halts when something blocks its beam, then moves again after the obstacle is gone and you press the button.
+
+### reset button (manual reset)
+**Meaning:** A deliberate control that a person presses to confirm the danger area is clear after a safety stop. Resetting only permits a restart and must not start motion by itself. It is placed outside the cell with a view of the protected area.
+**Usage:** "Don't mount the reset button inside the fence, someone could reset while still standing by the robot."
+**Related:** Restart Interlock, protective stop, safety gate (guard door)
+**Plain:** A button that tells the machine a person has checked and it is allowed to start again. Pressing it does not make anything move yet.
+**Simple:** After closing a washing machine door you still have to press start. Closing the door alone does not set the drum spinning.
+
+### hold-to-run control
+**Meaning:** A control that allows robot movement only while a person keeps actively pressing it, and stops the motion as soon as it is released. An enabling device only permits motion, while this control also commands it. It is used for jogging, setup and testing, where someone watches the machine closely.
+**Usage:** "In setup mode the axis is hold-to-run, so let go of the key and it stops."
+**Related:** Enabling Device, jogging (jog mode), manual mode T1 and T2, Teach Pendant
+**Plain:** The machine moves only as long as you hold the button. If you let go for any reason, even by accident, it stops.
+**Simple:** A handheld power drill spins while your finger squeezes the trigger and stops when you drop it.
+
+### safety gate (guard door)
+**Meaning:** A door in the fence around a robot cell, fitted with a monitored switch or interlock so that opening it stops the dangerous motion. Where the robot needs time to stop, the door can stay locked until it is at rest.
+**Usage:** "Request entry at the panel first, the safety gate unlocks once the robot has stopped."
+**Related:** Interlock, safety fence (robot cage), Trapped Key Interlock, reset button (manual reset)
+**Plain:** The entrance to a robot's fenced area. Opening it makes the robot stop, so nobody walks in on a moving arm.
+**Simple:** A front-loading dryer stops tumbling when you open it. The guard door does the same for a whole robot area.
+
+### safety fence (robot cage)
+**Meaning:** A physical barrier around an industrial robot that keeps people out of reach of fast motion and stops thrown parts. Its height and distance from the danger zone are chosen so nobody can reach over, under or through it.
+**Usage:** "At that speed and payload the arm stays inside a safety fence, collaborative mode isn't an option."
+**Related:** safety gate (guard door), Safeguarding, Light Curtain, Collaborative Robot (Cobot)
+**Plain:** A fence that separates people from a fast or heavy robot. As long as you are outside, the robot cannot hit you.
+**Simple:** The netting around a hammer throw circle lets people watch while keeping the swinging weight away from them.
+
+### safety mat (pressure mat)
+**Meaning:** A floor mat with built-in switching elements that reports when someone is standing on it, used to stop or slow a robot while a person is in a defined spot. It must cover every way of approaching the danger at a sufficient distance.
+**Usage:** "The operator can't reach the table without stepping on the safety mat, so the positioner won't turn."
+**Related:** Safety Scanner, Light Curtain, Safeguarding, protective stop
+**Plain:** A mat on the floor that notices your weight. While you stand on it, the machine behind it knows not to move.
+**Simple:** Like the mat in front of an old automatic shop door, but here stepping on it makes the machine stop instead of open.
+
+### warning field and protective field
+**Meaning:** The two kinds of zones configured on a safety laser scanner. An object in the outer warning field makes the robot slow down or signal, while an object in the inner protective field triggers a safe stop. Zone sizes can switch with speed or direction.
+**Usage:** "The AMR creeps when someone is in the warning field and stops dead when they enter the protective field."
+**Related:** Safety Scanner, stopping distance (braking distance), Speed and Separation Monitoring (SSM), protective stop
+**Plain:** An invisible outer ring where the robot gets careful and an inner ring where it stops. Both are watched by a laser sensor.
+**Simple:** When someone approaches your desk you look up and pause typing. If they lean right over your cup, you freeze.
+
+### collision detection on cobots (contact detection)
+**Meaning:** A collaborative arm noticing unexpected contact, usually from joint torque sensors or motor current that differ from what its dynamic model predicts, and then stopping or backing off. It reacts after touching, so speed, payload and shape must already keep the impact tolerable.
+**Usage:** "The collision detection trips during fast moves because the payload mass is entered wrong."
+**Related:** Power and Force Limiting (PFL), Torque Sensor, transient vs quasi-static contact, payload rating (robot payload, payload identification)
+**Plain:** The robot arm feels that it has bumped into something it did not expect and stops. It does not see the obstacle beforehand.
+**Simple:** Walking in the dark with your hand out, you stop as soon as your fingers meet a wall that you did not know was there.
+
+### transient vs quasi-static contact
+**Meaning:** Two kinds of human-robot contact. Transient contact is a brief bump where the body part can move away. Quasi-static contact clamps the person between the robot and something solid, so the force lasts. Collaborative guidance allows lower limits for clamping than for bumps.
+**Usage:** "Above the table this is quasi-static contact, so the speed limit for a free-space bump doesn't apply."
+**Related:** ISO/TS 15066, Power and Force Limiting (PFL), pinch point (crush hazard), collision detection on cobots (contact detection)
+**Plain:** A quick knock you can bounce away from is less dangerous than being pressed against a table or wall with no way out.
+**Simple:** A swinging door bumping your shoulder is one thing. The same door pinning your hand against the frame is much worse.
+
+### stopping distance (braking distance)
+**Meaning:** How far a robot or one of its axes still travels between the stop signal and standstill, including reaction time and braking. It grows with speed, payload and arm extension, and decides how far away safety sensors and fences must be.
+**Usage:** "With the new gripper the stopping distance went up, so the light curtain has to move further out."
+**Related:** Speed and Separation Monitoring (SSM), warning field and protective field, Stop Category 1
+**Plain:** A robot can't stop instantly. This is how much further it moves after being told to stop.
+**Simple:** A cyclist who squeezes the brakes still rolls a few meters, and rolls further when riding fast with a heavy load.
+
+### lockout/tagout (LOTO)
+**Meaning:** A maintenance procedure in which every energy source of a robot cell, such as electricity, compressed air and hydraulics, is switched off, physically locked and labeled by the person working on it. Stored energy is released and the absence of power is checked before work starts.
+**Usage:** "Lockout/tagout before you reach into the gripper, there's still air pressure in that line."
+**Related:** Safe State, holding brake (fail-safe motor brake), Trapped Key Interlock
+**Plain:** Before repairing a machine, you switch it off and put your own padlock on the switch, so nobody can turn it back on while you work.
+**Simple:** Taking the ignition key with you while you work under a car means nobody can start it with you underneath.
+
+### manual mode T1 and T2
+**Meaning:** The teaching and test modes of an industrial robot, operated with the pendant and its enabling switch held. T1 caps the speed at a low safe value for programming close up. T2 runs the program at full speed for verification and is used only under stricter conditions.
+**Usage:** "Step through the path in T1 first, we only switch to T2 once everyone is clear."
+**Related:** Teach Pendant, Enabling Device, automatic mode, Reduced Speed Mode
+**Plain:** Two settings for testing a robot by hand: a slow one for working near it and a full-speed one for checking the real motion.
+**Simple:** A new driving route is first walked through slowly in a parking lot, then driven at normal speed once it is clear nobody is in the way.
+
+### automatic mode
+**Meaning:** The normal production mode in which the robot runs its program on its own, without anyone holding an enabling switch. It is only permitted when all guards and safety functions are active, for example with the gate closed and reset.
+**Usage:** "The robot won't start in automatic mode while the gate circuit is still open."
+**Related:** manual mode T1 and T2, safety gate (guard door), robot program
+**Plain:** The robot works by itself at production speed. Before it may do that, all protective equipment has to be in place.
+**Simple:** A dishwasher runs its whole cycle unattended, but only after you close the door and press start.
+
+### ISO 13849
+**Meaning:** An international standard for the safety-related parts of machine control systems. It rates each safety function with a Performance Level from a to e, based on circuit architecture, component reliability, diagnostics and protection against common failures.
+**Usage:** "The risk assessment asks for PL d, so check the gate circuit against ISO 13849."
+**Related:** Performance Level (PL), safety function, IEC 62061, Diagnostic Coverage
+**Plain:** A rulebook for building the parts of a machine's control that keep people safe, including a scale for how dependable each one must be.
+**Simple:** Climbing gear is rated for how much it must withstand. Here the rating says how dependable a stop circuit must be.
+
+### ISO 13482
+**Meaning:** A safety standard for robots that work near or in contact with people outside industrial production, at home or in commercial use. It began with personal care robots, such as mobile servants, wearable assistance robots and person carriers, and its revision widens the scope to service robots in general. Industrial and medical robots are covered by other standards.
+**Usage:** "Our walking-assist exoskeleton falls under ISO 13482, not the industrial robot standard."
+**Related:** ISO 10218, exoskeleton (wearable robot), Risk Assessment
+**Plain:** An international rulebook for keeping robots safe when they help ordinary people, for example by carrying them or supporting their movements.
+**Simple:** Toys and factory tools have different safety rules. A robot that helps someone walk needs its own set too.
+
+### ISO 3691-4
+**Meaning:** A safety standard for driverless industrial trucks and their systems, which includes AGVs and many warehouse AMRs. It covers person detection, braking, operating modes and how the operating zones on the site must be prepared and marked.
+**Usage:** "For ISO 3691-4 we have to assess and mark that narrow aisle before the truck may run there."
+**Related:** mobile robot (AMR, AGV), Safety Scanner, warning field and protective field
+**Plain:** An international rulebook for self-driving transport vehicles in factories and warehouses, so they don't run into people.
+**Simple:** Like traffic rules plus road markings, written for vehicles without drivers that share a warehouse with workers on foot.
+
+### IEC 62061
+**Meaning:** A machinery standard for safety-related control systems that states the required reliability as a Safety Integrity Level. It is an alternative route to ISO 13849 for designing and verifying functions such as safe stops on robot cells.
+**Usage:** "The supplier certified the drive to IEC 62061, so we get a SIL value instead of a Performance Level."
+**Related:** Safety Integrity Level (SIL), ISO 13849, IEC 61508, safety function
+**Plain:** A rulebook for the electronic safety controls of machines. It grades how trustworthy each safety reaction needs to be.
+**Simple:** Two school systems grade the same work, one with letters and one with numbers. This standard is the one using numbered levels.
+
+### SOTIF (ISO 21448)
+**Meaning:** Safety of the intended functionality: preventing danger when nothing is broken but the system is still not good enough, such as a camera failing to recognize a pedestrian in glare. The standard is written for road vehicles, and robotics teams borrow its thinking.
+**Usage:** "No component failed, the detector just missed the white trailer, so that's a SOTIF case."
+**Related:** ISO 26262, Operational Design Domain (ODD), scenario library, UL 4600
+**Plain:** Sometimes every part works as designed and the machine still makes a dangerous mistake. This is about finding and reducing those cases.
+**Simple:** A perfectly healthy person can still misjudge a distance in thick fog. Nothing is broken, but the ability isn't enough for the situation.
+
+### ANSI/RIA R15.06
+**Meaning:** The American national safety standard for industrial robots and robot systems, based on ISO 10218. It covers both the robot and its integration into a cell. Newer editions are published under A3, the automation association that RIA merged into.
+**Usage:** "The US customer wants the cell validated against R15.06 before acceptance."
+**Related:** ISO 10218, Risk Assessment, Safeguarding
+**Plain:** The United States rulebook for making factory robots safe. ANSI is the national standards institute and RIA was a robot industry association.
+**Simple:** Like a country's own edition of international building rules, used when you install the robot there.
+
+### EU Machinery Regulation
+**Meaning:** The European Union law that replaces the Machinery Directive and sets safety requirements for machines, including robots, sold or put into service in the EU. It explicitly addresses safety software, self-evolving behavior, cybersecurity and autonomous mobile machinery.
+**Usage:** "Check the EU Machinery Regulation before shipping, our learned safety module may need a third-party assessment."
+**Related:** Machinery Directive, CE Marking, cybersecurity for robots, Risk Assessment
+**Plain:** The EU law that says what a machine must fulfill to be sold safely in Europe. It also covers software that affects safety.
+**Simple:** Like a roadworthiness requirement for machines: without meeting it, you may not put your robot into use in the EU.
+
+### single point of failure
+**Meaning:** One component whose failure alone disables the robot or removes its protection, such as the only lidar, one power connector or the single computer running the controller. Designers find these and add a backup or a safe reaction.
+**Usage:** "That one USB hub is a single point of failure, lose it and both cameras are gone."
+**Related:** Redundancy, Fail-Operational, Failsafe, fault tree analysis (FTA)
+**Plain:** A part with no backup. If it breaks, the whole robot stops working or loses an important protection.
+**Simple:** A drone with four rotors and one battery cable: if that cable comes loose, every motor stops at once.
+
+### fault detection and isolation (FDI)
+**Meaning:** Noticing that something in the robot is behaving wrongly and working out which part causes it, typically by comparing sensor readings with each other or with a model's prediction. The result decides whether to continue, switch to a backup or stop.
+**Usage:** "FDI points at the left wheel encoder, its speed disagrees with both the IMU and the motor current."
+**Related:** Health Monitoring, plausibility check, Redundancy, fault-tolerant control
+**Plain:** The robot notices that something is off and figures out which part is to blame.
+**Simple:** Your bathroom scale, your belt and your doctor's scale disagree. Since two match, you suspect the third is the faulty one.
+
+### fault tree analysis (FTA)
+**Meaning:** A top-down analysis that starts from one unwanted event, such as the arm moving while someone is inside, and breaks it into combinations of causes with AND and OR gates. It shows which single faults or combinations can produce the event.
+**Usage:** "The fault tree analysis shows one relay fault is enough to lose the stop, we need a second channel."
+**Related:** FMEA (Failure Mode and Effects Analysis), single point of failure, Hazard Analysis, HAZOP
+**Plain:** You write down the bad outcome at the top, then keep asking what could cause it, until you reach the basic faults.
+**Simple:** A lamp stays dark: either no power OR a dead bulb. No power could mean a blown fuse OR a pulled plug.
+
+### HAZOP
+**Meaning:** Hazard and operability study: a structured team review that walks through each step or signal of a system and applies guide words such as none, more, less, late or reverse to find dangerous deviations. In robotics it is applied to motions, tasks and interfaces.
+**Usage:** "In the HAZOP someone asked what happens if the gripper-open signal arrives late."
+**Related:** Hazard Analysis, FMEA (Failure Mode and Effects Analysis), fault tree analysis (FTA), Safety Case
+**Plain:** A meeting where a team goes through a machine step by step and asks what could go wrong in each way.
+**Simple:** Planning a party, you ask for every item: what if there is too little, too much, or it arrives too late?
+
+### plausibility check
+**Meaning:** A test that rejects sensor values or estimates that cannot be true for this robot, such as a position jumping several meters in one cycle or two encoders disagreeing. Rejected data is ignored or triggers a safe reaction.
+**Usage:** "Add a plausibility check on the GPS fix, the robot can't have teleported across the field."
+**Related:** fault detection and isolation (FDI), Sensor Fusion, Health Monitoring
+**Plain:** Before trusting a measurement, the robot asks whether it makes sense. Impossible values are thrown out.
+**Simple:** If a thermometer says your living room is 300 degrees while you sit there comfortably, you don't believe it.
+
+### remote takeover (teleassistance)
+**Meaning:** A remote person helping a robot that is stuck or unsure, either by answering a question, approving a plan, drawing a path or driving it directly for a short time. The robot must stay safe while waiting and if the connection drops.
+**Usage:** "The delivery robot asked for teleassistance at a blocked crosswalk and an operator drew it a way around."
+**Related:** Teleoperation, Remote Operator Station, Supervised Autonomy, loss of link (lost-link behavior)
+**Plain:** When a robot does not know what to do, a person somewhere else steps in to guide it, then lets it carry on.
+**Simple:** A new courier phones the office at a confusing address, gets directions and continues the round alone.
+
+### takeover request
+**Meaning:** A signal from an automated driving system asking the human driver to resume control because the system is reaching its limits or has a fault. The driver needs time to regain awareness, and the system needs a fallback if nobody responds.
+**Usage:** "The takeover request fired before the construction zone, but the driver took too long to react."
+**Related:** SAE Levels (Driving Automation), Minimum Risk Manoeuvre (MRM), Disengagement, Situational Awareness
+**Plain:** The car warns the person in the driver's seat that it needs them to drive again.
+**Simple:** A friend holding your ladder says they have to let go soon, so grab the railing now.
+
+### supervisor node (safety supervisor)
+**Meaning:** A separate software process that watches the robot's state and commands and can slow, block or replace them when limits are broken or a component stops responding. It is kept simple so it can be tested thoroughly, and it does not replace certified safety hardware.
+**Usage:** "The supervisor node zeroes the velocity command if the localization heartbeat goes quiet."
+**Related:** Heartbeat Monitor, Watchdog, control barrier function (CBF), Failsafe
+**Plain:** A small watchdog program that keeps an eye on the rest of the robot's software and overrules it when something looks dangerous.
+**Simple:** A driving instructor with a second brake pedal: the student drives, but the instructor can stop the car.
+
+### intervention
+**Meaning:** Any moment a person has to correct or stop an autonomous robot, such as pushing it free, restarting a task or taking the controls. Teams count and label interventions to measure progress and to collect training data from the failures.
+**Usage:** "We're down to one intervention every two hours, mostly the gripper snagging on the bin edge."
+**Related:** Disengagement, Supervised Autonomy, DAgger (dataset aggregation), incident report (near miss)
+**Plain:** A time when a human had to step in because the robot could not manage on its own.
+**Simple:** A parent steadying a child's bike. The fewer times they must grab the saddle, the better the child rides.
+
+### kill switch (RC kill)
+**Meaning:** A control that cuts motor power or disables actuators immediately, often a switch on a radio transmitter for drones and test robots. It works independently of the autonomy software. On a flying vehicle it causes a fall, so it is the last resort.
+**Usage:** "Keep your thumb on the RC kill switch during the first outdoor flight."
+**Related:** Emergency Stop (E-Stop), arming (motor arming), Failsafe Mode, return to home (RTH)
+**Plain:** A switch that makes a robot go powerless right away, used when it behaves wildly.
+**Simple:** Pulling the plug on a runaway fan. It stops no matter what the fan thinks it should be doing.
+
+### return to home (RTH)
+**Meaning:** A drone function that flies the aircraft back to a recorded home point and usually lands, started by the pilot or automatically on low battery or lost radio link. The return altitude must clear obstacles, and it depends on a good position fix.
+**Usage:** "Raise the RTH altitude before flying here, the default is below the treetops."
+**Related:** loss of link (lost-link behavior), Failsafe Mode, GNSS / GPS (Global Navigation Satellite System), Geofence
+**Plain:** A button or automatic reaction that makes the drone come back to where it started.
+**Simple:** A child told that if they lose sight of their parents, they walk back to the meeting spot agreed at the start.
+
+### loss of link (lost-link behavior)
+**Meaning:** The planned reaction of a remotely supervised robot when communication with the operator drops, such as holding position, returning home, landing or stopping. It is triggered by a timeout on expected messages and must be chosen for the place of operation.
+**Usage:** "Test loss of link on the ground: switch off the transmitter and check the rover stops."
+**Related:** Heartbeat Monitor, return to home (RTH), Minimum Risk Condition (MRC), Failsafe
+**Plain:** What the robot does when it can no longer hear from the person in charge. This is decided in advance.
+**Simple:** Hikers agree that if their phones lose signal, everyone waits at the last hut instead of wandering on.
+
+### beyond visual line of sight (BVLOS)
+**Meaning:** Flying a drone farther than the pilot can see it with their own eyes, relying on telemetry, cameras and automation. It generally needs special approval from aviation authorities and a way to handle other air traffic and lost communication.
+**Usage:** "The pipeline inspection is BVLOS, so we need the approval and a detect and avoid concept."
+**Related:** detect and avoid, loss of link (lost-link behavior), Geofence
+**Plain:** Flying a drone that is too far away to see. You only know where it is and what it does from the data it sends back.
+**Simple:** Guiding a friend through a city by phone and map, without being able to see them.
+
+### detect and avoid
+**Meaning:** The ability of a drone to sense other aircraft and obstacles, judge whether they are a threat and change course in time. It takes over the see-and-avoid duty of a human pilot, using cameras, radar, transponder receivers or ground sensors.
+**Usage:** "Our detect and avoid picks up the transponder of the rescue helicopter and descends."
+**Related:** beyond visual line of sight (BVLOS), radar (mmWave radar), Obstacle Avoidance, Velocity Obstacle
+**Plain:** The drone notices other flying things and gets out of their way by itself.
+**Simple:** A pedestrian spots an approaching cyclist, guesses where they are heading and steps aside in time.
+
+### cybersecurity for robots
+**Meaning:** Protecting a robot and its network against unauthorized access and manipulation, which here can cause physical harm, not only data loss. Typical measures are authenticated and encrypted communication, separated networks, signed updates and disabled default logins. Unexpected commands and logins are monitored.
+**Usage:** "Anyone on this Wi-Fi can publish velocity commands, we need cybersecurity for the robots before the demo."
+**Related:** SROS2, DDS Security, EU Machinery Regulation, Remote Operator Station
+**Plain:** Keeping strangers from taking control of a robot or spying through it. A hijacked robot can move and hurt someone.
+**Simple:** You lock your car so no one can drive it away. A connected robot needs locks on every way of giving it orders.
+
+### human-robot interaction (HRI)
+**Meaning:** The field that studies and designs how people and robots communicate and share space, covering controls, speech, gestures, lights, sounds, motion that signals intent and how much people trust the robot. Designs are usually tested with real users.
+**Usage:** "HRI testing showed people step in front of the robot because nothing signals it is about to move."
+**Related:** Human-Machine Interface (HMI), human-robot collaboration (HRC), Situational Awareness, Shared Autonomy
+**Plain:** How people and robots understand each other, for example how a robot shows where it is going next.
+**Simple:** A car's turn signal tells others what is coming. A delivery robot needs a way to do the same.
+
+### human-robot collaboration (HRC)
+**Meaning:** A person and a robot working on the same task in a shared space without a separating fence, such as the robot holding a part while the worker fastens it. It needs safety methods like force limiting or separation monitoring chosen for that application.
+**Usage:** "This is a good HRC station: the arm does the heavy lift and the worker handles the cable."
+**Related:** Collaborative Robot (Cobot), Power and Force Limiting (PFL), Hand Guiding, human-robot interaction (HRI)
+**Plain:** A human and a robot doing a job together side by side, each doing the part they are good at.
+**Simple:** Two people hanging a shelf: one holds it level while the other drives the screws.
+
+### incident report (near miss)
+**Meaning:** A written record of an event where a robot caused harm or nearly did, such as stopping just short of a person. It notes what happened, the conditions and the logged data, so the cause is fixed and the scenario is tested again.
+**Usage:** "File an incident report for that near miss and save the bag file before it gets overwritten."
+**Related:** intervention, rosbag, scenario library, Safety Case
+**Plain:** A note about something that went wrong or almost did, written so it does not happen again.
+**Simple:** A car brakes just in time at a blind corner. Writing it down leads to a mirror being put up before someone is hit.
+
+### scenario library
+**Meaning:** An organized collection of driving or operating situations, such as a child stepping out between parked cars, each with parameters and pass criteria. New software is run against it in simulation or on a track, and field problems are added to it.
+**Usage:** "Turn yesterday's cut-in into a case for the scenario library so it runs on every release."
+**Related:** Test Scenario, Regression Testing, Software-in-the-Loop (SIL), Operational Design Domain (ODD)
+**Plain:** A stored set of tricky situations that every new version of the robot has to handle correctly before it is used.
+**Simple:** A driving school's list of exercises: hill start, sudden braking, tight parking. Each learner is checked against all of them.
+
+### end-to-end driving
+**Meaning:** A driving approach where one learned model maps sensor input to a trajectory or to steering and pedal commands, instead of separate hand-built modules for perception, prediction and planning. It learns from large amounts of driving data and is harder to inspect and verify.
+**Usage:** "The end-to-end driving model handles roundabouts well, but we can't tell why it hesitated there."
+**Related:** sense-plan-act pipeline (perception-planning-control, autonomy stack), imitation learning (learning from demonstration, behavior cloning), VLA (vision-language-action model)
+**Plain:** A single trained system looks through the car's sensors and decides how to drive, with no separate hand-written steps in between.
+**Simple:** A skilled cyclist steers without consciously naming every object, then struggles to explain exactly why they swerved.
+
+### mission planner
+**Meaning:** The top layer of robot autonomy that turns a large job, such as inspecting a site, into an ordered list of goals and tasks and adjusts it when something fails or the battery runs low. In drone work it also names ground station software for laying out flights.
+**Usage:** "The mission planner skipped the blocked room and queued it again after charging."
+**Related:** Task Planning, Behavior Tree, Global Planner, flight controller (autopilot, PX4, ArduPilot)
+**Plain:** The part that decides what the robot should do in which order. Other parts work out how to move.
+**Simple:** Your list for a day of errands: bank, then shop, then pharmacy, reshuffled when the bank is closed.
+
+### skill (robot skill)
+**Meaning:** A reusable, named ability of a robot, such as pick, open door or dock, with inputs, success checks and failure handling. It may be scripted or learned, and a task planner combines skills into longer jobs.
+**Usage:** "Wrap the door opening as a skill with a handle pose as input, then the planner can call it."
+**Related:** skill library, precondition (action precondition), Motion Primitive, Task Planning
+**Plain:** One thing the robot knows how to do, packaged so it can be used again in different jobs.
+**Simple:** Once you can tie a bow, you use it for shoes, gift ribbons and aprons without learning it again.
+
+### skill library
+**Meaning:** The set of tested skills a robot has available, each described with its parameters and conditions so that a developer or planner can select and chain them. Adding a skill widens what the system can do without rewriting existing tasks.
+**Usage:** "Don't hardcode the drawer motion, check whether the skill library already has a pull skill."
+**Related:** skill (robot skill), LLM task planner, Behavior Tree, Motion Primitive
+**Plain:** A collection of things the robot already knows how to do, ready to be combined.
+**Simple:** A box of building bricks with known shapes. You make new models by putting the same pieces together differently.
+
+### behavior tree tick
+**Meaning:** One evaluation pass through a behavior tree, starting at the root and visiting nodes according to their rules, with each returning success, failure or running. Ticking at a steady rate lets the robot react quickly to changed conditions.
+**Usage:** "Don't block inside a node, it stalls the behavior tree tick and the battery check never runs."
+**Related:** Behavior Tree, sequence node, fallback node (selector), BehaviorTree.CPP (Groot)
+**Plain:** A regular check-in where the robot walks through its decision chart and works out what to do right now.
+**Simple:** A babysitter looking in every few minutes: is the child safe, fed, asleep? Each visit ends in an answer.
+
+### fallback node (selector)
+**Meaning:** A behavior tree node that tries its children in order until one succeeds or is still running. It returns failure only when all of them fail, which makes it the usual place for recovery options.
+**Usage:** "Put the replan and back-up actions under a fallback node after the normal path follower."
+**Related:** sequence node, Behavior Tree, Recovery Behavior, behavior tree tick
+**Plain:** A list of options tried one after another until one works.
+**Simple:** To get into your house you try your key, then the spare under the pot, then you call a locksmith.
+
+### sequence node
+**Meaning:** A behavior tree node that runs its children in order and moves on only when the previous one succeeds. It fails as soon as any child fails, and reports running while a child is still working.
+**Usage:** "The sequence node is drive to table, detect cup, grasp, and it aborts if detection fails."
+**Related:** fallback node (selector), Behavior Tree, precondition (action precondition)
+**Plain:** Steps that must happen in order. If one step fails, the rest are not attempted.
+**Simple:** Making tea: boil water, add the bag, wait. With no water there is no point carrying on.
+
+### blackboard
+**Meaning:** A shared key-value store in a behavior tree or decision system where nodes write and read data such as the goal pose or detected object. It passes information between steps without wiring the nodes directly to each other.
+**Usage:** "The detector node writes the cup pose to the blackboard and the grasp node reads it from there."
+**Related:** Behavior Tree, BehaviorTree.CPP (Groot), Finite State Machine (FSM)
+**Plain:** A common notice board where parts of the robot's decision logic leave information for each other.
+**Simple:** A note on the fridge saying the parcel is in the garage lets whoever comes next act on it.
+
+### precondition (action precondition)
+**Meaning:** A condition that must be true before a robot starts an action or skill, such as the gripper being empty before a pick. Planners use preconditions to order steps, and executors check them again at run time.
+**Usage:** "The place skill fails because its precondition, object in gripper, is not actually true."
+**Related:** skill (robot skill), Task Planning, Task and Motion Planning (TAMP), sequence node
+**Plain:** Something that has to be the case before the robot is allowed to do a step.
+**Simple:** You can't pour from a bottle until the cap is off.
+
+### LLM task planner
+**Meaning:** A large language model that turns a spoken or written request into a sequence of robot skills or a behavior tree. Its output can name impossible or unsafe steps, so it is checked against available skills, preconditions and safety limits before execution.
+**Usage:** "The LLM task planner asked for a fold skill we don't have, so validate every step against the library."
+**Related:** skill library, Task Planning, precondition (action precondition), VLA (vision-language-action model)
+**Plain:** An LLM (large language model) is an AI that works with text. Here it turns a request like tidy the table into steps the robot can do.
+**Simple:** A helper who reads your request and writes the to-do list. You still check that every item can really be done.
+
+### decentralized control (distributed coordination)
+**Meaning:** Several robots each deciding for themselves from local sensing and messages with neighbors, instead of following one central controller. It tolerates the loss of single robots and scales well, but makes global behavior harder to predict and optimize.
+**Usage:** "We use decentralized control for the drone swarm, so losing the ground link doesn't freeze them."
+**Related:** swarm robotics, multi-robot coordination (robot fleet management), multi-robot task allocation (MRTA)
+**Plain:** No single boss tells the robots what to do. Each one decides based on what it sees and hears nearby.
+**Simple:** People on a crowded sidewalk avoid each other without anyone directing traffic.

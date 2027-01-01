@@ -734,3 +734,59 @@
 **Related:** hardware identity, modchip, sign-in, service errors
 **Plain:** A certain console is no longer allowed online, no matter who uses it.
 **Simple:** A stolen car's number plate on a list: every barrier stays closed, whoever is driving.
+
+### platform token exchange
+**Meaning:** The console gets a token proving the signed-in user, and the game backend validates it with the platform and returns its own session token. The game then uses that session instead of the platform proof.
+**Usage:** "After resume the platform token has expired, redo the exchange before calling our backend."
+**Related:** authentication ticket (server-side token verification), session token (service session), session expiry (token expiry), account linking (cross-platform linking)
+**Plain:** The game trades your console sign-in for its own pass to the game's online services.
+**Simple:** At a hotel you show your passport at reception and get a room key to use from then on.
+
+### rich presence
+**Meaning:** A status line in a player's platform profile describing what they are doing, such as the map or mode, sometimes with a way to join. Strings are defined and localized in the platform portal or SDK.
+**Usage:** "Rich presence still says main menu while the player is in a boss fight."
+**Related:** presence (online status), friends list (friend graph), activities and game help (deep-linked activity cards), localisation services (language services)
+**Plain:** Your friends can see a short note about what you are doing in the game right now.
+**Simple:** A status card on a colleague's door saying "in a meeting, room two".
+
+### achievement unlock (stat-based achievement)
+**Meaning:** The game reporting an event or progress value so the platform grants an achievement or trophy. It should fire once the condition is met, survive offline play and not re-trigger wrongly after loading a save.
+**Usage:** "The kill count resets on load, so the stat-based achievement never reaches its target."
+**Related:** achievements (platform achievements), trophy sync (award synchronisation), offline queue (queued service calls), achievement/trophy compliance
+**Plain:** When you reach a goal, the game tells the console, which records an award on your profile.
+**Simple:** A coffee card that fills up stamp by stamp and gives a reward at the tenth.
+
+### cloud gaming (Xbox Cloud Gaming)
+**Meaning:** The game runs on console hardware in a data center and streams video to phones, browsers or TVs, sending input back. Developers should consider small screens, touch controls and added delay.
+**Usage:** "On cloud gaming the tiny inventory text is unreadable on a phone."
+**Related:** Remote Play (home streaming, PlayStation Remote Play), Game Pass and PlayStation Plus, input latency (system latency), PlayStation Portal
+**Plain:** The game runs on a computer far away, and you see it as live video while your button presses travel there.
+**Simple:** Steering a remote-controlled boat while watching it through a camera.
+
+### tournament support (esports integration)
+**Meaning:** Features that let organized competitions run with a console game, such as custom lobbies, bracket or platform event integration, locked settings and verified results. Online and on-site events may need different paths.
+**Usage:** "Add a private lobby with locked rules, organizers can't run brackets through public matchmaking."
+**Related:** spectator mode, lobby (pre-game session), LAN play (local wireless play), leaderboards (online rankings)
+**Plain:** These are the tools that let people hold proper competitions with a game.
+**Simple:** A sports hall that provides a scoreboard, fixed rules and a referee's table for match day.
+
+### spectator mode
+**Meaning:** Joining a match to watch without affecting it, with camera controls and sometimes a short delay to prevent passing on information. On consoles it adds session slots, extra network data and privacy considerations.
+**Usage:** "Delay the spectator feed, or a friend watching can call out where enemies are."
+**Related:** tournament support (esports integration), broadcasting (live streaming from console), session (online session, game session), interpolation (network interpolation)
+**Plain:** You can watch others play from inside the game without joining in.
+**Simple:** Sitting in the stands: you see the whole match but can't touch the ball.
+
+### broadcasting (live streaming from console)
+**Meaning:** Sending live gameplay to a video platform using the console's built-in features. Games can use the SDK to block scenes or audio that may not be shared, such as licensed music or private information.
+**Usage:** "Flag the licensed-music cutscene so it's excluded from broadcasting."
+**Related:** video capture (gameplay recording), screenshots (capture and share), privacy settings (data preferences), spectator mode
+**Plain:** Your console can show your game live on the internet while you play.
+**Simple:** A live radio show from your living room, with a cover-up button for things that mustn't go on air.
+
+### spoiler block (recording restriction)
+**Meaning:** A restriction a console title places on chosen scenes, such as an ending, so players cannot screenshot, record or broadcast them through the system's capture features. The game switches it on through the platform SDK and off again when the scene is over.
+**Usage:** "Turn the spoiler block on before the final boss cutscene and remember to release it in the credits."
+**Related:** video capture, screenshot, broadcasting, certification requirements
+**Plain:** The game tells the console not to record certain parts, so story secrets don't spread through clips made with the built-in recording button.
+**Simple:** A theater asks the audience to put phones away during the twist at the end.

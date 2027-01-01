@@ -284,3 +284,66 @@
 **Related:** memory-mapped file, Shared Memory, MDL (Memory Descriptor List)
 **Plain:** A Windows way to share one block of memory, or a file, between several programs, each seeing it through its own window.
 **Simple:** One whiteboard in a shared room that several teams can see through their own windows.
+
+### pool (kernel heap)
+**Meaning:** The Windows kernel's dynamic memory, split mainly into nonpaged pool, which always stays in RAM, and paged pool, which may be paged out. Drivers allocate with ExAllocatePool2 and a four-character tag that identifies the owner in leak and crash analysis.
+**Usage:** "Check poolmon, our tag keeps growing, so something in the driver isn't freeing its pool."
+**Related:** ExAllocatePool2, pool tag, nonpaged pool, lookaside list
+**Plain:** A shared store of memory from which drivers borrow pieces and must give them back.
+**Simple:** A tool crib where each borrower signs with initials, so missing items can be traced.
+
+### memory allocation failure (NULL check)
+**Meaning:** Kernel allocation functions can return NULL at any time, and a driver must check every result, undo partial work and return an error such as STATUS_INSUFFICIENT_RESOURCES or -ENOMEM. An unchecked pointer crashes the whole system.
+**Usage:** "Add the NULL check and unwind the earlier allocations, low resources simulation will hit it."
+**Related:** Driver Verifier, fault injection in Linux (failslab), error path, ExAllocatePool2
+**Plain:** Asking for memory can fail, and the driver must notice and back out cleanly instead of carrying on.
+**Simple:** Before sitting down, you check that the chair you requested was actually brought.
+
+### memory corruption
+**Meaning:** A driver writing to memory it shouldn't, through overflow, use-after-free or a bad pointer. In the shared kernel address space the crash often happens later in unrelated code, so tools such as Driver Verifier special pool or KASAN are used to catch it at the moment of the write.
+**Usage:** "The crash is in the file system, but I suspect corruption from our driver, turn on special pool."
+**Related:** special pool, KASAN, use-after-free, buffer overflow
+**Plain:** One part of the system scribbles over data that belongs to another, and the damage shows up later.
+**Simple:** Someone writes on the wrong page of a shared notebook. The mistake is only found days later by whoever reads that page.
+
+### segment heap in the kernel
+**Meaning:** The heap design that modern Windows versions use underneath the kernel pool, adopted from the user-mode segment heap. It serves different sizes through separate sub-allocators. It changes block layout, which matters when reading pool structures in a debugger.
+**Usage:** "That old blog's pool header layout doesn't apply, the kernel uses the segment heap now."
+**Related:** pool (kernel heap), pool header, lookaside list, !pool
+**Plain:** The newer way Windows organizes the memory it hands out inside its core.
+**Simple:** A warehouse rearranged with separate aisles for small, medium and large boxes.
+
+### secure pool
+**Meaning:** A kind of Windows kernel pool whose memory the normal kernel can read but not write directly, enforced through virtualization-based security. The owning driver changes it only through ExSecurePoolUpdate, so a stray or malicious kernel write can't alter it. Not every Windows version offers it.
+**Usage:** "Keep the policy table in secure pool so another driver can't just patch it."
+**Related:** virtualization-based security (VBS), HVCI, pool (kernel heap)
+**Plain:** A protected area of memory that can be looked at but changed only through one controlled route.
+**Simple:** A display case: everyone can see the items, but only the curator's procedure can change them.
+
+### locked pages
+**Meaning:** Pages pinned in physical memory so they can't be paged out or moved while hardware or high-IRQL code uses them. In Windows, MmProbeAndLockPages locks the buffer described by an MDL, and MmUnlockPages must release it.
+**Usage:** "Lock the pages before starting DMA, and don't forget to unlock them when the IRP completes."
+**Related:** MDL (memory descriptor list), MmProbeAndLockPages, IRQL, DMA
+**Plain:** Memory that is nailed in place so a device can use it without it being moved away.
+**Simple:** Reserving a parking spot with a barrier, so the delivery truck finds it free and in the same place.
+
+### scatter-gather from an MDL
+**Meaning:** Turning the physical pages listed in an MDL into a list of address and length pairs that a DMA-capable device can walk. Windows DMA routines or WDF DMA transactions build it, respecting IOMMU mappings and the device's limits.
+**Usage:** "Don't read the PFN array yourself, let the DMA transaction build the scatter-gather list from the MDL."
+**Related:** MDL (memory descriptor list), scatter-gather list, WdfDmaTransaction, DMA adapter
+**Plain:** A buffer is usually spread over many places in memory, and the device gets a list of where each piece is.
+**Simple:** A shopping route listing each shelf to visit, because the items for one order aren't stored together.
+
+### working set
+**Meaning:** The set of a process's pages currently resident in physical memory. The Windows memory manager trims working sets under pressure, and touching a trimmed page causes a page fault. That is why pageable or user memory can't be accessed at DISPATCH_LEVEL.
+**Usage:** "It only crashes under memory pressure because the page was trimmed from the working set."
+**Related:** page fault, paged pool, IRQL, locked pages
+**Plain:** The part of a program's memory that is actually in RAM right now.
+**Simple:** The papers on your desk, not in the filing cabinet. When space is short, some go back into the cabinet.
+
+### resume order (parent before child)
+**Meaning:** The order in which the operating system powers devices back up after sleep: it walks the device hierarchy so a parent, such as a bus controller, is running before its children. One slow or hanging driver delays everything below it.
+**Usage:** "Our device can't resume before the hub above it, that's just the resume order."
+**Related:** power IRP, device stack, suspend and resume callbacks (dev_pm_ops), D0 state
+**Plain:** When the computer wakes, devices switch on from the top down, each after the one it hangs from.
+**Simple:** You restore power to the main fuse box before expecting the lamp in the bedroom to light.

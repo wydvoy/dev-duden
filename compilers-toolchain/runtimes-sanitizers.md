@@ -557,3 +557,227 @@
 **Related:** clang-tidy, symbolic execution, abstract interpretation, warning flags
 **Plain:** A tool that thinks through what a program could do and points out where it might go wrong.
 **Simple:** A chess player who sees the losing move several turns ahead without playing the game.
+
+### memory leak
+**Meaning:** Memory a program allocated but never releases although it is no longer needed, so usage grows over time. Toolchains find leaks with tools such as LeakSanitizer or Valgrind, and garbage-collected runtimes leak through references that are kept.
+**Usage:** "LeakSanitizer says the AST nodes from the error path are never freed."
+**Related:** LeakSanitizer, Valgrind, garbage collector, RAII
+**Plain:** The program keeps reserving memory and forgets to give it back, until the computer runs short.
+**Simple:** Borrowing a new cup for every drink and never returning any, until the cupboard is empty.
+
+### dangling pointer
+**Meaning:** A pointer or reference that still refers to memory that has been freed or gone out of scope. Using it is undefined behavior, which sanitizers can detect at runtime and borrow checking prevents at compile time.
+**Usage:** "You return the address of a local, so the caller gets a dangling pointer."
+**Related:** use-after-free, AddressSanitizer, lifetime, undefined behavior
+**Plain:** The program still holds the location of something that is no longer there and might now hold something else.
+**Simple:** An old address in your contacts: someone else lives there now, and your letter goes to them.
+
+### buffer overflow
+**Meaning:** Writing or reading past the bounds of a block of memory. It can corrupt nearby data or be exploited, and compilers and runtimes counter it with bounds checks, stack protectors and sanitizers.
+**Usage:** "AddressSanitizer reports a heap buffer overflow one byte past the token buffer."
+**Related:** bounds checking, AddressSanitizer, stack canary, memory safety
+**Plain:** More data is put into a space than it can hold, and it spills over into whatever sits next to it.
+**Simple:** Writing past the end of a form field and scribbling over the answers in the next box.
+
+### memory safety
+**Meaning:** The guarantee that a program never accesses memory it shouldn't, such as out of bounds or after freeing. Languages enforce it with compile-time rules, runtime checks or garbage collection, and unsafe languages rely on tools and discipline.
+**Usage:** "We're rewriting the parser in a language with memory safety, it handles untrusted files."
+**Related:** borrow checker, garbage collection, buffer overflow, dangling pointer
+**Plain:** The language or tools make sure a program only touches memory that really belongs to what it is working on.
+**Simple:** Hotel key cards open only your own room, so you can't wander into someone else's by mistake.
+
+### memory corruption
+**Meaning:** Data in memory changed by a write that shouldn't have happened, for example through an overflow or a dangling pointer. Symptoms often appear far from the cause, so sanitizers and watchpoints are used to catch the first bad write.
+**Usage:** "The crash is in the allocator, but that's memory corruption from earlier, run it under ASan."
+**Related:** buffer overflow, use-after-free, AddressSanitizer, watchpoint
+**Plain:** Part of the program scribbles over data it doesn't own, and something unrelated misbehaves later.
+**Simple:** Someone changes a number on the wrong line of a spreadsheet, and the error only shows up in next month's totals.
+
+### null pointer dereference
+**Meaning:** Reading or writing through a pointer that points to nothing. It typically crashes, but in C and C++ it is undefined behavior, so the optimizer may assume it never happens and remove later null checks.
+**Usage:** "The compiler deleted your check because you dereferenced the pointer one line above it."
+**Related:** undefined behavior, null safety, segmentation fault, static analysis
+**Plain:** The program tries to use something through a link that leads nowhere.
+**Simple:** Dialing an empty entry in your contacts: there is no number, so the call can't happen.
+
+### heap (heap allocation)
+**Meaning:** The memory region from which a program requests blocks at runtime whose lifetime isn't tied to one function call. An allocator or garbage collector manages it, and compilers use escape analysis to move some allocations to the stack.
+**Usage:** "Escape analysis keeps that object off the heap, so the loop allocates nothing."
+**Related:** stack, memory allocator, escape analysis, garbage collector
+**Plain:** A large pool of memory a program can ask for pieces of while it runs and keep as long as needed.
+**Simple:** A storage room where you rent shelf space when needed, unlike your desk, which is cleared after each task.
+
+### memory allocator (malloc, jemalloc, mimalloc)
+**Meaning:** The library code that hands out heap blocks and recycles freed ones, such as the system malloc, jemalloc or mimalloc. Designs differ in speed, fragmentation and multithreaded scaling, so swapping one can change performance noticeably.
+**Usage:** "Linking mimalloc cut the compiler's run time with no code changes."
+**Related:** heap, memory fragmentation, arena allocation, thread-local cache
+**Plain:** The part of a program that hands out pieces of memory on request and takes them back for reuse.
+**Simple:** A parking attendant decides which free spot each car gets, and a good one keeps the lot from getting messy.
+
+### deadlock detection
+**Meaning:** Finding threads or tasks that wait on each other in a cycle and can't proceed. Some runtimes and tools report it, for example by building a wait-for graph or flagging inconsistent lock order before it hangs.
+**Usage:** "ThreadSanitizer warns about a lock order inversion even though the test didn't hang."
+**Related:** deadlock, lock ordering, ThreadSanitizer, wait-for graph
+**Plain:** A tool or system notices that parts of a program are stuck waiting for one another and reports it.
+**Simple:** Two people each hold one half of a pair of chopsticks and wait. An onlooker spots the stalemate and says so.
+
+### Valgrind (Memcheck)
+**Meaning:** A framework that runs an unmodified program on a synthetic CPU to analyze it. Its default tool, Memcheck, detects invalid accesses, use of uninitialized values and leaks, at a large slowdown.
+**Usage:** "We can't rebuild that binary with sanitizers, so run it under Valgrind."
+**Related:** AddressSanitizer, memory leak, dynamic binary instrumentation, debug symbols
+**Plain:** A checking tool that watches a program run very closely and reports memory mistakes. The program runs much slower under it.
+**Simple:** A slow-motion replay referee who catches fouls that happen too fast to see live.
+
+### fuzzing (fuzz testing)
+**Meaning:** Automatically feeding a program large numbers of generated or mutated inputs to trigger crashes, hangs or wrong results. Compilers are fuzzed with random programs, and coverage feedback guides the search toward new code paths.
+**Usage:** "An hour of fuzzing the parser turned up a crash on an unclosed comment."
+**Related:** fuzz target, seed corpus, sanitizers, differential testing
+**Plain:** A computer throws huge amounts of odd input at a program to see what makes it break.
+**Simple:** A toddler pressing every button in random order finds the combination the designers never tried.
+
+### libFuzzer and AFL++
+**Meaning:** Coverage-guided fuzzing engines for native code. libFuzzer runs in the same process and calls your fuzz target repeatedly, while AFL++ drives an instrumented program with its own mutation and scheduling strategies.
+**Usage:** "Write one fuzz target and run it with both libFuzzer and AFL++, they find different bugs."
+**Related:** fuzzing, fuzz target, code coverage, AddressSanitizer
+**Plain:** Two tools that invent test inputs for programs and keep the ones that reach new parts of the code.
+**Simple:** Two explorers mapping a cave: each remembers which turns led somewhere new and pushes further from there.
+
+### fuzz target (fuzz harness)
+**Meaning:** A small function that takes a buffer of bytes from a fuzzer and passes it into the code under test. It should be fast, deterministic and keep no state between calls.
+**Usage:** "The fuzz target writes to a temp file on every run, feed the parser from memory instead."
+**Related:** fuzzing, libFuzzer, seed corpus, test harness
+**Plain:** The adapter that connects the random-input machine to the piece of software you want to test.
+**Simple:** A funnel that directs whatever the machine throws into exactly the opening you want to stress.
+
+### seed corpus
+**Meaning:** The initial set of sample inputs a fuzzer starts mutating, ideally small and varied valid examples. Good seeds help reach deep code such as the type checker instead of failing at the first syntax error.
+**Usage:** "Add the test suite's source files as a seed corpus so the fuzzer gets past the parser."
+**Related:** fuzzing, fuzz target, mutation, code coverage
+**Plain:** A starter collection of example inputs that the testing tool changes in many ways.
+**Simple:** A cook inventing variations starts from a few working recipes, not from random ingredients.
+
+### test case reduction (creduce, delta debugging)
+**Meaning:** Automatically shrinking a failing input while it still triggers the same failure. Delta debugging removes chunks systematically, and C-Reduce (creduce) applies language-aware transformations to C and C++ programs.
+**Usage:** "Run creduce on it, nobody wants a bug report with eight thousand lines."
+**Related:** delta debugging, miscompilation, minimal reproducible example, fuzzing
+**Plain:** A tool cuts away everything that isn't needed to make a bug happen, leaving a tiny example.
+**Simple:** Removing ingredients one at a time until you find the smallest dish that still upsets your stomach.
+
+### compiler test suite (regression tests, lit)
+**Meaning:** The collection of programs and IR snippets with expected outputs that a compiler is checked against after changes. Each fixed bug usually adds a regression test, and LLVM runs its tests with the lit tool.
+**Usage:** "Add a regression test for that crash and run lit before sending the patch."
+**Related:** FileCheck, regression testing, conformance test, continuous integration
+**Plain:** A big set of examples that confirms the compiler still behaves correctly after someone changes it.
+**Simple:** After repairing one leak, a plumber opens every tap again to make sure nothing else started dripping.
+
+### FileCheck
+**Meaning:** An LLVM testing tool that verifies a program's textual output against patterns written as CHECK comments in the test file. It matches lines in order and supports variables and negative checks.
+**Usage:** "Loosen the FileCheck pattern, the register number shouldn't matter to this test."
+**Related:** compiler test suite, lit, LLVM IR, regression testing
+**Plain:** A tool that checks whether the expected lines appear in the output, in the expected order.
+**Simple:** Ticking off landmarks on a route list as you pass them, without caring what else you see along the way.
+
+### git bisect for miscompiles (opt-bisect-limit)
+**Meaning:** Two binary searches for the cause of broken output. git bisect finds the compiler commit that introduced it, and LLVM's -opt-bisect-limit option stops optimization passes after a chosen number to find the faulty pass execution.
+**Usage:** "Bisect with opt-bisect-limit first, that tells us which pass breaks it without rebuilding the compiler."
+**Related:** miscompilation, optimization pass, git bisect, test case reduction
+**Plain:** By repeatedly halving the list of suspects, you find which change or which step ruined the program.
+**Simple:** One bulb in a string is bad, so you test half the string at a time until only that bulb remains.
+
+### code coverage
+**Meaning:** A measure of which lines, branches or regions ran during tests. Compilers collect it by inserting counters, and the same instrumentation feedback can guide fuzzers. Covered code isn't necessarily tested well.
+**Usage:** "Coverage shows the error recovery branch of the parser never runs in our tests."
+**Related:** instrumentation, gcov, fuzzing, regression testing
+**Plain:** A report showing which parts of a program were actually exercised by the tests.
+**Simple:** A floor plan marked with the rooms the cleaner visited. A mark doesn't say how well the room was cleaned.
+
+### GC roots
+**Meaning:** The references a garbage collector starts tracing from, such as local variables on thread stacks, global fields and runtime handles. Anything reachable from a root stays alive, and compilers emit stack maps so the roots can be found.
+**Usage:** "The objects survive because a static list is a GC root and still holds them."
+**Related:** garbage collector, reachability, stack map, memory leak
+**Plain:** The starting points the cleanup system follows. Whatever can be reached from them is kept, and the rest is thrown away.
+**Simple:** Balloons tied to a post stay, including those tied to other balloons. Any balloon with no string back to the post floats off.
+
+### weak reference
+**Meaning:** A reference that lets you reach an object without keeping it alive. Once no strong references remain, the runtime may reclaim the object and the weak reference reads as empty.
+**Usage:** "Hold the parent with a weak reference so the tree doesn't keep itself alive."
+**Related:** reference counting, garbage collector, reference cycle, finalizer
+**Plain:** A way to keep track of something without insisting that it stays around.
+**Simple:** Knowing a café's name doesn't keep it in business. When you go back, it may have closed.
+
+### finalizer
+**Meaning:** Code the runtime may run around the time an object is garbage collected, to release outside resources. Its timing and even execution aren't reliably guaranteed, so explicit closing is preferred.
+**Usage:** "Don't rely on the finalizer to close the socket, we'll run out of file handles first."
+**Related:** garbage collector, destructor, RAII, weak reference
+**Plain:** A last-minute cleanup step that may happen when the system gets rid of an unused object, at a time you can't predict.
+**Simple:** Returning a key only when someone eventually clears out your old desk. It could be tomorrow or never.
+
+### memory fragmentation
+**Meaning:** Free memory split into scattered pieces so that a large request fails or wastes space although the total would suffice. Compacting collectors move objects to fix it, and native allocators limit it with size classes.
+**Usage:** "The heap isn't full, fragmentation just left no gap big enough for that array."
+**Related:** heap, memory allocator, compacting garbage collector, arena allocation
+**Plain:** There is enough free memory in total, but it is in small separate gaps that are hard to use.
+**Simple:** A cinema with single empty seats everywhere can't seat a group of six together.
+
+### Boehm GC (conservative garbage collector)
+**Meaning:** A garbage collector library for C and C++ that treats any word looking like a heap address as a possible pointer. It needs no type information from the compiler, but may keep some dead objects alive and doesn't move objects.
+**Usage:** "Our toy compiler just links the Boehm GC, so we don't have to emit stack maps yet."
+**Related:** garbage collector, GC roots, stack map, mark and sweep
+**Plain:** A cleanup system that, when unsure whether a number points to something, keeps that thing to be safe.
+**Simple:** Clearing out a house, you keep every box whose number appears on any scrap of paper, just in case.
+
+### automatic reference counting (ARC)
+**Meaning:** A memory management scheme where the compiler inserts retain and release operations and an object is freed when its count drops to zero. Swift and Objective-C use it, and reference cycles must be broken with weak or unowned references.
+**Usage:** "ARC won't free these two, they hold strong references to each other."
+**Related:** reference counting, weak reference, reference cycle, garbage collection
+**Plain:** The compiler adds bookkeeping that counts how many users an item has and removes it when nobody is left.
+**Simple:** The last person to leave a room turns off the light, and everyone is counted automatically at the door.
+
+### card table (remembered set)
+**Meaning:** A generational garbage collector's record of places in the old generation that may point to young objects. A compiler-inserted write barrier marks them, so a young collection need not scan the whole old generation.
+**Usage:** "All those reference writes dirty the card table and make young collections slower."
+**Related:** write barrier, generational garbage collection, GC roots, minor collection
+**Plain:** A small list of spots the cleanup system needs to check, so it doesn't have to search everything.
+**Simple:** A gardener puts flags by old beds where new seedlings appeared, and only checks the flagged ones.
+
+### bump-pointer allocation (TLAB)
+**Meaning:** Allocating by advancing a pointer through a free region, which costs only a few instructions. With thread-local allocation buffers (TLABs), each thread has its own region and rarely needs synchronization.
+**Usage:** "Allocation is cheap here, it's a bump pointer in the TLAB until the buffer runs out."
+**Related:** arena allocation, heap, garbage collector, memory allocator
+**Plain:** New items are simply placed one after another in a reserved stretch of memory, which is very fast. Each thread gets its own stretch.
+**Simple:** Each writer has their own notepad and writes on the next empty line, without searching for space or asking others.
+
+### FORTIFY_SOURCE
+**Meaning:** A macro, _FORTIFY_SOURCE, that makes the C library and compiler use checked versions of functions such as memcpy and strcpy where buffer sizes can be determined. It needs optimization enabled and catches some overflows.
+**Usage:** "Build releases with _FORTIFY_SOURCE defined so that copy aborts instead of smashing the stack."
+**Related:** buffer overflow, stack canary, compiler hardening, glibc
+**Plain:** A safety setting that adds size checks to some risky copying operations and stops the program if one would overflow.
+**Simple:** A kettle that cuts out when overfilled, wherever the kettle knows how much it can hold.
+
+### memory tagging (MTE)
+**Meaning:** A hardware feature, Arm's Memory Tagging Extension, that gives memory blocks and pointers small tags and faults or reports when they don't match. It catches many use-after-free and overflow errors with lower overhead than software sanitizers.
+**Usage:** "On hardware with MTE we can leave tag checking on in test builds."
+**Related:** HWAddressSanitizer, use-after-free, buffer overflow, memory safety
+**Plain:** The processor puts matching labels on memory and on the references to it, and complains when the labels differ.
+**Simple:** A locker and its key share a color. A key of another color is refused, even if it fits the hole.
+
+### abort (std::terminate)
+**Meaning:** Ending a program immediately when it can't continue safely. abort raises a signal that usually produces a core dump, and C++ calls std::terminate, which by default aborts, for cases such as an uncaught exception.
+**Usage:** "An exception escaped a noexcept function, so we went straight to std::terminate."
+**Related:** noexcept, core dump, panic, assertion
+**Plain:** The program stops on the spot because carrying on could do more harm. It usually leaves evidence for finding the cause.
+**Simple:** Pulling the emergency stop on a machine instead of letting it finish the cycle with something jammed inside.
+
+### noexcept (exception specification)
+**Meaning:** A C++ declaration that a function won't let exceptions escape, with std::terminate as the consequence if one does. It lets the compiler and library drop unwinding paths and choose moves over copies.
+**Usage:** "Mark the move constructor noexcept or the vector will copy on reallocation."
+**Related:** exception handling, move semantics, stack unwinding, std::terminate
+**Plain:** A promise in the code that a function never passes an error upward this way. Breaking the promise ends the program.
+**Simple:** A courier who promises never to return a parcel lets you skip preparing a shelf for returns.
+
+### unwinding vs abort on panic
+**Meaning:** Two strategies for a fatal error such as a Rust panic. Unwinding walks back up the stack running destructors and can be caught at a boundary, while aborting ends the process at once and yields smaller binaries.
+**Usage:** "We set panic to abort for the embedded target, there's no room for unwind tables."
+**Related:** stack unwinding, RAII, panic, code size
+**Plain:** When something goes badly wrong, the program can either tidy up step by step on the way out or just stop immediately.
+**Simple:** Leaving a burning kitchen by switching things off one by one, or hitting the main breaker and walking out.

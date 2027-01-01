@@ -433,3 +433,255 @@
 **Related:** conformal coating, Accelerated life test, Edge device / edge gateway
 **Plain:** A code that tells you how well a device is protected against dust and water.
 **Simple:** A watch label telling you whether it survives rain or a swim.
+
+### industrial automation
+**Meaning:** Running machines and processes with sensors, controllers, drives and software instead of manual operation. The electronics must tolerate noise, heat and long service lives, and safety functions are designed separately with their own rules.
+**Usage:** "In industrial automation they'd rather use a proven PLC for fifteen years than the newest board."
+**Related:** PLC tag (variable, data block), Industry 4.0 (IIoT), safety relay, digital and analog I/O module
+**Plain:** Factories and plants where equipment is controlled automatically by electronics.
+**Simple:** A bottling line fills, caps and labels by itself, while sensors check that each bottle is where it should be.
+
+### Industry 4.0 (IIoT)
+**Meaning:** The connection of factory machines to networks and software so their data can be used for monitoring, planning and maintenance. IIoT, the industrial Internet of Things, refers to the connected devices and gateways that make this possible.
+**Usage:** "For the Industry 4.0 project we only need a gateway that reads the old PLC and publishes over MQTT."
+**Related:** OEE (overall equipment effectiveness), predictive maintenance (condition monitoring), Sparkplug B, MES (manufacturing execution system)
+**Plain:** Machines in a factory report what they are doing over a network, so people can make better decisions.
+**Simple:** Instead of walking past every machine with a clipboard, the manager sees on one screen which has stopped and why.
+
+### Siemens S7 (TIA Portal)
+**Meaning:** A widely used family of programmable logic controllers from Siemens, such as the S7-1200 and S7-1500. TIA Portal is the engineering software used to configure the hardware, program it and design operator screens.
+**Usage:** "Open the project in TIA Portal and go online with the S7-1500 to see why the step is stuck."
+**Related:** PLC tag (variable, data block), IEC 61131-3, PROFIBUS, PROFINET
+**Plain:** A popular line of rugged control computers for factory machines, together with the program used to set them up.
+**Simple:** A game console and its development kit, except the "game" decides when a conveyor starts and a valve opens.
+
+### Allen-Bradley (Studio 5000, Rockwell)
+**Meaning:** The controller brand of Rockwell Automation, very common in North American plants, with families such as ControlLogix and CompactLogix. They are programmed in Studio 5000 and typically communicate over EtherNet/IP.
+**Usage:** "This line runs on a CompactLogix, so you need a Studio 5000 license to change it."
+**Related:** Siemens S7 (TIA Portal), IEC 61131-3, PLC tag (variable, data block), EtherNet/IP
+**Plain:** A well-known make of factory control computers, especially in the United States and Canada.
+**Simple:** Like a dominant car make in one country: local mechanics know it well and stock its parts.
+
+### CODESYS
+**Meaning:** A vendor-independent development system for programming controllers in the IEC 61131-3 languages. Many manufacturers build their PLCs and programming tools on it, and a runtime can also turn a Linux board into a soft PLC.
+**Usage:** "The drive maker's tool is rebranded CODESYS, so our libraries mostly carry over."
+**Related:** IEC 61131-3, structured text (ST language), TwinCAT (Beckhoff)
+**Plain:** One programming environment that works for control computers from many different makers.
+**Simple:** One text editor for many kinds of documents: learn it once and you can work on machines from several brands.
+
+### TwinCAT (Beckhoff)
+**Meaning:** Beckhoff's control software that turns an industrial PC into a real-time PLC and motion controller. Projects are edited in a Visual Studio based environment, and EtherCAT is its usual connection to field devices.
+**Usage:** "TwinCAT lost real-time on that laptop, reserve a CPU core for it."
+**Related:** EtherCAT, CODESYS, servo drive, IEC 61131-3
+**Plain:** Software that lets a sturdy PC act as the controller of a machine, with precise timing.
+**Simple:** An ordinary computer promoted to conductor: it must give the beat to every motor exactly on time.
+
+### IEC 61131-3
+**Meaning:** The international standard defining programming languages for industrial controllers, including ladder diagram, function block diagram, structured text and sequential function chart. Vendors follow it to different degrees, so code is not automatically portable.
+**Usage:** "It's all IEC 61131-3, but you still can't just paste the project into another vendor's tool."
+**Related:** ladder logic, structured text (ST language), sequential function chart (SFC, GRAFCET), CODESYS
+**Plain:** An agreed rulebook for the ways factory controllers can be programmed.
+**Simple:** Road signs look similar across countries, so a driver copes abroad, though small local differences remain.
+
+### structured text (ST language)
+**Meaning:** A text-based controller language from IEC 61131-3 with Pascal-like syntax, including if, case and loops. It suits calculations, data handling and complex logic that would be hard to read as ladder diagrams.
+**Usage:** "Write the scaling and averaging in structured text and call it from the ladder."
+**Related:** IEC 61131-3, ladder logic, sequential function chart (SFC, GRAFCET)
+**Plain:** A way of programming factory controllers by writing lines of code rather than drawing diagrams.
+**Simple:** Written directions instead of a drawn map: better when there are many conditions and sums to explain.
+
+### sequential function chart (SFC, GRAFCET)
+**Meaning:** A graphical language that describes a machine sequence as steps linked by transitions. Each step runs actions, and the next step starts when its transition condition is true. It is standardized in IEC 61131-3 and closely related to GRAFCET.
+**Usage:** "The chart is stuck before step 4, the clamp-closed sensor never comes on."
+**Related:** IEC 61131-3, limit switch, finite state machine table (state transition table)
+**Plain:** A flow drawing of a machine's job: do this, wait until that has happened, then do the next thing.
+**Simple:** A washing program: fill until full, wash until the time is up, drain until empty, then spin.
+
+### PLC tag (variable, data block)
+**Meaning:** A named value inside a programmable logic controller, such as an input, a motor command or a temperature. Siemens projects group related data in data blocks, and screens and external systems read and write tags by name or address.
+**Usage:** "Add the tag to the data block and expose it to the HMI."
+**Related:** Siemens S7 (TIA Portal), HMI, Ignition (Inductive Automation)
+**Plain:** A labeled slot in the machine's controller that holds one piece of information. PLC means programmable logic controller.
+**Simple:** Labeled jars on a shelf: "tank level" holds a number, "pump on" holds yes or no.
+
+### digital and analog I/O module
+**Meaning:** A card or block that connects field wiring to a controller. Digital modules handle on or off signals such as switches and relays, while analog modules measure or output continuous signals, commonly 0 to 10 V or 4 to 20 mA.
+**Usage:** "The pressure transmitter gives 4 to 20 mA, so it goes on the analog input card."
+**Related:** 24 V logic (industrial signal level), NPN and PNP sensor (sinking, sourcing), ADC
+**Plain:** The connection board where sensors and switches plug into the control computer. I/O means input and output.
+**Simple:** A light switch is digital, just on or off. A dimmer knob is analog, with every level in between.
+
+### 24 V logic (industrial signal level)
+**Meaning:** The common 24 V DC signaling used by industrial sensors and controller inputs and outputs. The higher voltage tolerates noise and long cables better than 3.3 V logic, and microcontrollers need protection or isolation circuits to connect to it.
+**Usage:** "Don't wire that sensor straight to the ESP32, it's 24 V, use an optocoupler."
+**Related:** optocoupler, level shifter, digital and analog I/O module
+**Plain:** Factory equipment usually signals "on" with 24 volts, far more than small hobby chips can stand.
+**Simple:** A shout carries across a noisy workshop better than a whisper, but you wouldn't shout directly into someone's ear.
+
+### NPN and PNP sensor (sinking, sourcing)
+**Meaning:** Two output types of three-wire industrial sensors. A PNP sensor sources current, switching the signal to positive supply when active, and an NPN sensor sinks it, switching to ground. The controller input must be wired to match.
+**Usage:** "The input LED never lights because you fitted an NPN sensor on a PNP card."
+**Related:** proximity sensor (inductive sensor), 24 V logic (industrial signal level), digital and analog I/O module
+**Plain:** Two kinds of sensor that report "detected" in opposite electrical ways, so they are not simply interchangeable.
+**Simple:** One doorbell button connects the plus side, the other the minus side. Wire for the wrong one and nothing rings.
+
+### proximity sensor (inductive sensor)
+**Meaning:** A sensor that detects an object nearby without touching it. An inductive sensor creates an alternating magnetic field and reacts when metal disturbs it, while capacitive or optical types can also detect nonmetals.
+**Usage:** "The inductive sensor counts the gear teeth, no contact and nothing to wear out."
+**Related:** limit switch, NPN and PNP sensor (sinking, sourcing), light curtain
+**Plain:** A sensor that notices when something comes close, without being touched.
+**Simple:** An automatic tap that runs when your hands come near works on the same no-touch idea, though it uses a different sensing trick.
+
+### limit switch
+**Meaning:** A mechanical switch operated by a moving part to mark an end position or presence, such as the top of a lift or the home point of an axis. Safety-related ones are wired normally closed so a broken wire is noticed.
+**Usage:** "The axis drives into the frame because the limit switch bracket is bent."
+**Related:** proximity sensor (inductive sensor), debounce, emergency stop (E-stop)
+**Plain:** A small switch that a machine part bumps into when it has gone as far as it should.
+**Simple:** The button in a fridge door frame that the door presses to switch off the light.
+
+### emergency stop (E-stop)
+**Meaning:** A manually operated red mushroom button, usually on a yellow background, that brings a machine to a safe state. It acts through safety-rated wiring and devices rather than ordinary software, and releasing it must not restart the machine by itself.
+**Usage:** "Resetting the E-stop only allows a start, someone still has to press the start button."
+**Related:** safety relay, light curtain, contactor, ISO 13849 (performance level)
+**Plain:** The big red button you hit when something is going wrong, to stop dangerous movement.
+**Simple:** The red stop button beside an escalator: one slap halts it, and it stays still until someone deliberately starts it again.
+
+### safety relay
+**Meaning:** A device that monitors safety inputs such as emergency stops and guard switches and disconnects power or enable signals when they trip. Its redundant, self-monitored design detects faults like a welded contact or shorted wire and blocks restarting.
+**Usage:** "The safety relay won't reset, one of the two contactors is probably welded."
+**Related:** emergency stop (E-stop), contactor, light curtain, IEC 61508
+**Plain:** A special switch box that cuts power when something unsafe happens and checks itself for faults.
+**Simple:** Two guards who must both agree it is safe, and who also notice if one of them has fallen asleep.
+
+### light curtain
+**Meaning:** A safety device made of a row of infrared beams between a transmitter and a receiver. If a hand or body breaks a beam, it switches its safety outputs off to stop the dangerous motion, and it must be mounted far enough from the hazard.
+**Usage:** "Move the light curtain farther out, the press takes too long to stop."
+**Related:** safety relay, emergency stop (E-stop), ISO 13849 (performance level)
+**Plain:** An invisible fence of light in front of a machine. Reach through it and the machine stops.
+**Simple:** An elevator door that reopens when your arm crosses its beam, applied to a dangerous press.
+
+### variable frequency drive (VFD)
+**Meaning:** A power converter that controls the speed of an AC motor by changing the frequency and voltage it supplies. It gives soft starts and saves energy on pumps and fans, and its fast switching can cause electrical noise.
+**Usage:** "Since we installed the VFD the sensor readings jump, check the cable shielding."
+**Related:** contactor, PWM, servo drive, EMC Directive (emissions and immunity)
+**Plain:** A box that lets you choose how fast an electric motor spins instead of only switching it on and off.
+**Simple:** A gas pedal for a fan motor: press lightly for a breeze, fully for a storm.
+
+### servo drive
+**Meaning:** An electronic unit that controls a servo motor's current, speed and position in closed loops using encoder feedback. It follows commands from a motion controller with high precision, as in packaging machines and machine tools.
+**Usage:** "The servo drive trips on following error when we raise the acceleration."
+**Related:** encoder, variable frequency drive (VFD), EtherCAT, PID controller
+**Plain:** The electronics that make a special motor move exactly to the position and at the speed you ask for.
+**Simple:** A driver who keeps checking the speedometer and road markings and corrects constantly to stay exactly on the line.
+
+### contactor
+**Meaning:** A heavy-duty electrically operated switch for motors, heaters and other large loads. A small control signal energizes its coil, which closes the power contacts, and an auxiliary contact can report its state back.
+**Usage:** "The PLC output drives the contactor coil, never the motor current itself."
+**Related:** relay, safety relay, variable frequency drive (VFD), DIN rail (control cabinet)
+**Plain:** A big switch that a small signal can turn on, used to power heavy equipment.
+**Simple:** A finger taps a button, and a strong arm inside pulls the large lever nobody wants to pull by hand.
+
+### DIN rail (control cabinet)
+**Meaning:** A standardized metal mounting rail, most often 35 mm wide, used inside control cabinets. Breakers, power supplies, terminals and controllers clip onto it, so they can be arranged and replaced without drilling each one.
+**Usage:** "Order the DIN rail version of the gateway, the cabinet has no room for a loose box."
+**Related:** contactor, PLC tag (variable, data block), terminal block
+**Plain:** A metal strip in an electrical cabinet that parts snap onto in a neat row.
+**Simple:** A curtain rail for electronics: each piece hooks on, slides into place and comes off again.
+
+### PROFIBUS
+**Meaning:** An older fieldbus for factory automation, usually running over RS-485 wiring, where a master such as a PLC cyclically exchanges data with devices. Many plants still use it, while new installations often choose PROFINET.
+**Usage:** "One station drops off the PROFIBUS now and then, check the terminating resistor."
+**Related:** PROFINET, RS-485, Siemens S7 (TIA Portal), termination resistor
+**Plain:** A long-established type of cable network that lets a factory controller talk to its sensors and motors.
+**Simple:** One teacher calls on pupils along a single shared line, each answering only when their name comes up.
+
+### EtherCAT
+**Meaning:** An Ethernet-based industrial network for fast, precisely synchronized control. A frame passes through the devices one after another, and each reads and inserts its data on the fly, which gives very short cycle times for motion.
+**Usage:** "All eight axes are on EtherCAT with distributed clocks, so they move in step."
+**Related:** TwinCAT (Beckhoff), servo drive, time-sensitive networking (TSN), PROFINET
+**Plain:** A very quick network that keeps many motors in a machine moving together.
+**Simple:** A train that never stops: at each station, mail is dropped off and picked up while it rolls through.
+
+### BACnet (building automation)
+**Meaning:** A standard protocol for building automation, connecting controllers for heating, ventilation, air conditioning, lighting and alarms. Devices expose data as objects with properties, and it runs over IP or serial wiring.
+**Usage:** "The building management system reads the room temperatures as BACnet analog input objects."
+**Related:** KNX, DALI, Modbus
+**Plain:** A common language that lets the heating, air and lighting equipment in a large building share information.
+**Simple:** Devices from different makers each post their readings in the same agreed format, so one control room can read them all.
+
+### KNX
+**Meaning:** A standard for home and building control in which sensors and actuators communicate directly over a bus without a central controller. It is mostly wired with a twisted pair, also has radio and IP variants and is configured with the ETS software.
+**Usage:** "The wall switch and the blind motor are linked by a group address in KNX."
+**Related:** BACnet (building automation), DALI, group address
+**Plain:** A system in which light switches, blinds and heating in a building send messages to each other over their own cable.
+**Simple:** A switch announces "living room down", and every blind that cares about the living room moves, with no boss in between.
+
+### DALI
+**Meaning:** Digital Addressable Lighting Interface, a two-wire bus for controlling and monitoring lamps and their drivers. Devices can be addressed individually or in groups, dimmed, assigned to scenes and asked to report faults.
+**Usage:** "Put the corridor lamps in DALI group 2 and dim them at night."
+**Related:** KNX, BACnet (building automation), PWM
+**Plain:** A way to control each light in a building individually over a pair of wires, including how bright it is.
+**Simple:** Instead of one switch for a whole row of lamps, each lamp has its own name and answers when called.
+
+### HART protocol (Highway Addressable Remote Transducer)
+**Meaning:** A protocol that superimposes a small digital frequency-shift signal on a 4 to 20 mA current loop. The analog current still carries the main measurement while HART adds configuration, diagnostics and extra values over the same two wires.
+**Usage:** "Connect the HART communicator and change the transmitter's range without touching the wiring."
+**Related:** current loop, Modbus, digital and analog I/O module
+**Plain:** A trick that lets an older sensor wire carry extra digital information on top of its normal measurement signal.
+**Simple:** A friend waves to show the water level while softly humming extra details that only a trained ear picks up.
+
+### Sparkplug B
+**Meaning:** An open specification from the Eclipse Foundation that sets a topic structure, binary payload format and online or offline signaling for industrial data over MQTT. Plain MQTT leaves those choices to each project.
+**Usage:** "With Sparkplug B the SCADA system discovers new tags from the birth message."
+**Related:** MQTT topic (publish and subscribe), MQTT broker (Mosquitto), Industry 4.0 (IIoT), Ignition (Inductive Automation)
+**Plain:** An agreement on how factory devices should label and pack their messages, so different systems understand each other.
+**Simple:** Everyone could send parcels any way they like, but a standard label with sender, contents and "I'm open" saves much sorting.
+
+### Ignition (Inductive Automation)
+**Meaning:** A server-based industrial software platform from Inductive Automation for building operator screens, SCADA, data logging and connections to controllers and databases. Screens can be opened by many clients, including web browsers.
+**Usage:** "Build the line overview in Ignition and log the tags to the SQL database."
+**Related:** SCADA, HMI, PLC tag (variable, data block), MES (manufacturing execution system)
+**Plain:** Software for making the control screens of a factory and saving the data behind them.
+**Simple:** A dashboard builder for a whole plant: drag on a tank, link it to its sensor and watch it fill on screen.
+
+### MES (manufacturing execution system)
+**Meaning:** Software between business planning and machine control that manages production on the shop floor: orders, work steps, material, quality records and traceability. It collects data from machines and operators and reports results upward.
+**Usage:** "The MES won't release the next unit until the test station uploads a pass."
+**Related:** OEE (overall equipment effectiveness), Industry 4.0 (IIoT), SCADA, ERP
+**Plain:** The system that keeps track of what is being made in a factory right now, by whom and with what.
+**Simple:** Like a parcel tracker for products on the line: you can see where each one is and which steps it has passed.
+
+### OEE (overall equipment effectiveness)
+**Meaning:** A production measure calculated by multiplying availability, performance and quality. It shows how much of the planned time produced good parts at the ideal speed, and the three factors point to where losses occur.
+**Usage:** "OEE is low mostly because of availability, the feeder keeps jamming."
+**Related:** MES (manufacturing execution system), predictive maintenance (condition monitoring), downtime
+**Plain:** One score for how well a machine is used: was it running, was it fast enough and were the products good.
+**Simple:** A bakery oven idle half the morning, baking slowly and burning some loaves, scores poorly on all three counts.
+
+### predictive maintenance (condition monitoring)
+**Meaning:** Using measurements such as vibration, temperature or motor current to detect developing wear and plan repair before a machine fails. Condition monitoring supplies the data, and rules or models estimate when action is needed.
+**Usage:** "The vibration sensor shows the bearing getting worse, swap it at the weekend stop."
+**Related:** OEE (overall equipment effectiveness), sensor drift, edge AI (on-device inference)
+**Plain:** Watching a machine for early warning signs, so it gets fixed before it breaks down.
+**Simple:** You hear a new grinding noise from your bike and change the chain before it snaps halfway to work.
+
+### IEC 62443
+**Meaning:** A series of standards for the cybersecurity of industrial automation and control systems. It covers requirements for plant operators, integrators and product makers, groups assets into zones and conduits and defines security levels.
+**Usage:** "The customer requires IEC 62443, so we need a secure update process and documented zones."
+**Related:** zones and conduits, attack surface of a device, ETSI EN 303 645
+**Plain:** A set of security rules for the computers and networks that run factories and plants.
+**Simple:** A building split into locked areas with guarded doors between them, so a break-in at reception doesn't reach the control room.
+
+### time-sensitive networking (TSN)
+**Meaning:** A set of IEEE 802.1 additions to standard Ethernet that synchronize clocks and reserve or schedule transmission so critical traffic arrives within bounded time, even while ordinary data shares the network.
+**Usage:** "With TSN we could run motion control and camera traffic over the same switches."
+**Related:** EtherCAT, PROFINET, determinism (predictable timing)
+**Plain:** Extra rules for normal network cables so that urgent messages always get through on time.
+**Simple:** A bus lane with timed green lights: buses keep their schedule although the rest of the street is full.
+
+### smart meter (pulse counter, S0 output)
+**Meaning:** A meter that records electricity, gas or water use and can report it electronically. Many simpler meters offer an S0 pulse output, where each pulse stands for a fixed amount, and a microcontroller counts the pulses.
+**Usage:** "This meter gives 1000 pulses per kWh on S0, count them in an interrupt."
+**Related:** external interrupt (EXTI, attachInterrupt), optocoupler, debounce
+**Plain:** A utility meter that can tell other devices how much has been used, sometimes by sending a short blip for each small amount.
+**Simple:** Dropping a marble in a jar for every cup of water used, then counting marbles to know the total.

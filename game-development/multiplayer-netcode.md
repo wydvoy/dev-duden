@@ -679,3 +679,542 @@
 **Related:** bandwidth budget, interest management, replication graph / dormancy, delta compression
 **Plain:** A fair way to choose which updates go first when not everything fits.
 **Simple:** Like an emergency room: urgent cases first, but waiting long enough also moves you up.
+
+### multiplayer (online multiplayer)
+**Meaning:** Several people playing in one shared game over a network. It requires keeping their views in agreement despite delay and lost data, handling joins and drops, resisting cheating and designing play that still works with uneven skill.
+**Usage:** "Decide on multiplayer now, bolting it onto a finished single-player game means rewriting half of it."
+**Related:** netcode, client-server model, latency, matchmaking
+**Plain:** Playing together with other people, often over the internet, in the same game.
+**Simple:** A board game by phone: everyone has their own board, and all must be kept matching as moves arrive late.
+
+### matchmaking
+**Meaning:** The system that groups waiting players into matches based on skill rating, connection delay, region, party size and mode. It trades match quality against waiting time, often loosening limits the longer someone waits.
+**Usage:** "Matchmaking widens the skill range after a minute, that's why that game felt unfair."
+**Related:** skill rating, latency, lobby (pre-game lobby), party system (squad, pre-made group)
+**Plain:** The game finds suitable people for you to play with or against.
+**Simple:** Like a tennis club pairing you with someone near your level who is free now, not a champion across town.
+
+### lobby (pre-game lobby)
+**Meaning:** The waiting stage before a match where players gather, choose teams, characters, maps or settings and mark themselves ready. It must handle people leaving, a departing host and the handover to the match.
+**Usage:** "If the host leaves the lobby, pass the role on instead of kicking everyone."
+**Related:** matchmaking, ready check, host migration, party system (squad, pre-made group)
+**Plain:** A virtual waiting room where players get set up before the game starts.
+**Simple:** Standing around the table choosing game pieces until everyone says "ready".
+
+### client (game client)
+**Meaning:** The copy of the game running on a player's device that reads input, draws the world, plays sound and predicts results. In server-authoritative games it sends requests, and the server decides what really happened.
+**Usage:** "Never trust the client for damage, it only reports that the player pressed fire."
+**Related:** dedicated server, client-side prediction, server authority, netcode
+**Plain:** The game program on your own computer or console, which talks to the game's server.
+**Simple:** Like a customer ordering: the client says what it wants, and the server behind the counter decides what's served.
+
+### packet (network packet)
+**Meaning:** One small unit of data sent over the network, such as inputs or a state update. Packets can be lost, delayed, duplicated or arrive out of order, so netcode numbers them and keeps them small.
+**Usage:** "Keep the snapshot under one packet, fragmented updates get lost much more."
+**Related:** packet loss, UDP, snapshot interpolation, MTU
+**Plain:** A small parcel of game information sent between your device and the server.
+**Simple:** Numbered postcards: some arrive late or never, but the numbers show which is newest.
+
+### UDP vs TCP (game transport protocol)
+**Meaning:** TCP delivers everything in order and resends losses, which can stall newer data. UDP sends independent messages with no guarantees, so fast games use it and add reliability only for things like chat or purchases.
+**Usage:** "Positions go over unreliable UDP, the match result goes on the reliable channel."
+**Related:** reliable UDP, head-of-line blocking (TCP stall in games), packet loss, latency
+**Plain:** Two ways of sending data: one makes sure everything arrives in order, the other is quicker and lets losses go.
+**Simple:** In a live radio broadcast a missed word is just gone. Replaying it would put you behind everyone else.
+
+### WebSocket multiplayer (browser game networking)
+**Meaning:** Using a persistent two-way WebSocket connection between a browser game and a server. It is simple and widely supported, but runs over TCP, so lost packets delay later messages. It suits turn-based and moderately fast games.
+**Usage:** "For the card game WebSocket multiplayer is plenty, no need for WebRTC."
+**Related:** WebSocket, WebRTC data channel (peer connections in games), head-of-line blocking (TCP stall in games), HTML5
+**Plain:** A connection that stays open so a game in your web browser can swap messages with a server at any time.
+**Simple:** A phone call left on, where both sides can speak whenever they like, instead of redialing for every sentence.
+
+### WebRTC data channel (peer connections in games)
+**Meaning:** A browser channel for sending game data directly between peers or to a server, which can be set to unordered and without retransmission. It needs a signaling server to connect, and a relay when direct connection fails.
+**Usage:** "Use an unreliable WebRTC data channel for positions, and keep WebSocket for signaling."
+**Related:** WebRTC, peer-to-peer, NAT traversal, TURN server
+**Plain:** A way for two web browsers to send game information straight to each other quickly.
+**Simple:** A mutual friend gives you each other's numbers, then you talk directly without going through that friend.
+
+### head-of-line blocking (TCP stall in games)
+**Meaning:** When one lost packet on an ordered stream makes all later data wait until it is resent, even though newer positions would replace the old ones. Players see a freeze followed by a burst of catching up.
+**Usage:** "That rubber band after a hiccup is head-of-line blocking on our TCP connection."
+**Related:** UDP vs TCP (game transport protocol), packet loss, jitter, reliable UDP
+**Plain:** One missing message holds up all the newer ones behind it, so the game stutters.
+**Simple:** One stalled car in a single lane stops everyone behind, even those in more of a hurry.
+
+### RNG synchronization (shared random seed)
+**Meaning:** Giving all machines the same seed for their random number generator (RNG) so they produce identical results without sending each one. Every machine must draw numbers in the same order, and secret outcomes should stay on the server.
+**Usage:** "We desynced because a particle effect pulled from the gameplay RNG on one client."
+**Related:** random seed, deterministic lockstep, desync, procedural generation
+**Plain:** All players' games start their "dice" the same way, so they all roll the same numbers.
+**Simple:** Two people with identical shuffled decks draw the same cards, as long as neither takes an extra one.
+
+### friends list
+**Meaning:** A player's saved contacts in a game or platform, showing who is online and what they're doing, with options to invite or join. It needs consent to add, blocking, privacy settings and often platform account integration.
+**Usage:** "Show which friends are in a joinable match right at the top of the friends list."
+**Related:** game invite (join request), party system (squad, pre-made group), presence status, cross-play
+**Plain:** A list of people you know in a game, showing who is online so you can play together.
+**Simple:** Like phone contacts with a little light showing who is free right now.
+
+### party system (squad, pre-made group)
+**Meaning:** Grouping players so they stay together through menus, matchmaking and matches. A leader usually picks the mode, and the code must handle invites, disconnects, size limits and placing the group on one team.
+**Usage:** "The party system splits us up if one member loads too slowly."
+**Related:** matchmaking, lobby (pre-game lobby), game invite (join request), voice chat
+**Plain:** A way for friends to team up and stay together from one game to the next.
+**Simple:** A group booking at a restaurant: everyone gets seated at the same table, not scattered around.
+
+### game invite (join request)
+**Meaning:** A message or link that brings another player into a specific session, or a request to join a friend's. It must work when the game is closed and check that the session still exists, has room and matches versions.
+**Usage:** "Accepting a game invite from a cold start drops you in the main menu instead of the lobby."
+**Related:** friends list, party system (squad, pre-made group), deep link, session
+**Plain:** A message asking you to join a friend's game, which takes you straight there.
+**Simple:** A party invitation with the address built in: tap it and you're at the right door, if there's still room.
+
+### crossplay (cross-platform play)
+**Meaning:** Letting players on different platforms, such as PC, consoles and phones, join the same matches and parties. The game needs a shared account or lobby service, compatible builds across platforms and rules for mixing different input devices.
+**Usage:** "Crossplay is on, so console players can't join until their patch passes certification and versions match again."
+**Related:** cross-progression, input-based matchmaking, account linking, matchmaking
+**Plain:** Crossplay means friends can play together even if one uses a computer and another uses a game console.
+**Simple:** Like a phone call between two different phone brands. It doesn't matter which device each person holds, they still talk to each other.
+
+### cross-progression (cross-save)
+**Meaning:** Keeping a player's progress, unlocks and purchases in one account on the game's servers, so they carry over between platforms. Teams must decide how to merge old separate saves, and platform rules can limit where paid currency may be spent.
+**Usage:** "Before we ship cross-progression, decide what happens when someone links two accounts that both have level 50 characters."
+**Related:** account linking, cloud save, crossplay, entitlement
+**Plain:** Your progress follows you. You can play on your console in the evening and continue on your phone the next day.
+**Simple:** A gym membership that works at every branch. Your record is stored centrally, so it doesn't matter which door you walk in through.
+
+### input-based matchmaking (controller and mouse pools)
+**Meaning:** Grouping players into matches by the input device they use, so that mouse and keyboard players and controller players mostly face their own kind. It is common in shooters with crossplay. Parties with mixed devices are usually placed in the more competitive pool.
+**Usage:** "With input-based matchmaking, a controller player who plugs in a mouse gets moved into the mouse pool."
+**Related:** crossplay, aim assist, skill-based matchmaking, matchmaking queue
+**Plain:** The game puts people who play with the same kind of controls together, so nobody has an unfair advantage just from their device.
+**Simple:** In a drawing contest, people with pencils compete against pencils and people with finger paint against finger paint.
+
+### ready check
+**Meaning:** A prompt that asks every player to confirm they are present before a match or raid starts, usually with a short countdown. If someone declines or stays silent, the start is canceled and the others often go back to the queue.
+**Usage:** "The ready check timed out, so put the other nine players back at the front of the queue."
+**Related:** lobby, matchmaking queue, AFK, party
+**Plain:** Before the game starts, everyone has to press a button to show they are really there and ready.
+**Simple:** A driver asking "everyone buckled in?" and waiting for each passenger to say yes before pulling away.
+
+### private match (custom game, room code)
+**Meaning:** A match that only invited players can join, often through a short room code or an invite link, where the host picks the map, rules and team sizes. It usually doesn't count toward rank or rewards, to stop people from farming them.
+**Usage:** "Make a private match and paste the room code in chat, so QA can all join the same session."
+**Related:** lobby, party, game mode, self-hosted server
+**Plain:** A private match is a game just for you and your friends, with your own rules. Strangers can't get in.
+**Simple:** Renting a sports court for your group. You decide who comes and whether the usual rules apply.
+
+### quick play (quick match)
+**Meaning:** A menu option that puts the player into any suitable match with one press, without choosing a server, map or settings. The matchmaker trades some preference for a short wait and may fill a match that is already running.
+**Usage:** "Most new players hit quick play, so don't let it drop them into a match that's almost over."
+**Related:** matchmaking queue, backfill, server browser, private match
+**Plain:** One button that gets you playing right away. The game picks the match for you.
+**Simple:** Asking a taxi driver for any good place to eat nearby instead of reading through every menu in town.
+
+### matchmaking queue (queue time)
+**Meaning:** The waiting pool of players looking for a match, and the time they spend in it. The matchmaker usually widens the allowed skill gap or ping the longer someone waits. More modes, regions and filters split the players into smaller pools and make waits longer.
+**Usage:** "Queue times at night are over five minutes, so maybe we merge the two smaller playlists."
+**Related:** skill-based matchmaking, ready check, quick play, region lock
+**Plain:** It is the waiting line for an online game. The game waits until it has found enough suitable players.
+**Simple:** Waiting at a tennis club for a partner. The longer nobody of your level shows up, the less picky you get.
+
+### Elo rating
+**Meaning:** A number for each player that goes up after a win and down after a loss, by more when the result was unexpected. It comes from chess. Games use it for one-on-one ladders and often adapt or replace it for team modes.
+**Usage:** "Beating a much stronger opponent gives them plenty of Elo, but farming beginners barely moves it."
+**Related:** Glicko, TrueSkill, skill-based matchmaking, K-factor
+**Plain:** A score that shows how good you are at a game. Beating strong players raises it more than beating weak ones.
+**Simple:** If the local champion loses to a newcomer, people change their opinion a lot. If the champion wins, nobody is surprised.
+
+### Glicko (Glicko-2, rating deviation)
+**Meaning:** A rating system that stores a rating deviation next to each rating, saying how unsure the system is. New or long-absent players have a high deviation, so their rating moves quickly. Glicko-2 adds volatility, which measures how erratic a player's results are.
+**Usage:** "With Glicko-2, someone returning after a long break gets bigger rating swings until the deviation shrinks again."
+**Related:** Elo rating, TrueSkill, placement matches, skill-based matchmaking
+**Plain:** It rates players and also remembers how sure it is about each rating. Unsure ratings change faster.
+**Simple:** You judge a new colleague's cooking after one dish only loosely, and change your mind easily. After fifty dinners, one bad soup changes little.
+
+### TrueSkill
+**Meaning:** A Bayesian rating system developed at Microsoft for online games. It models each player's skill as an estimate with an uncertainty and can update ratings from team matches and free-for-all results, not only from one-on-one games.
+**Usage:** "Elo falls apart in our four-team mode, so the prototype uses a TrueSkill-style model instead."
+**Related:** Elo rating, Glicko, skill-based matchmaking, team balancing
+**Plain:** A method for guessing how skilled each player is, even when people play in teams. The guess gets more certain with every match.
+**Simple:** After watching someone in many different football teams, you can tell whether teams tend to do better when that person plays.
+
+### region lock
+**Meaning:** A restriction that keeps players on servers or in matchmaking for their own geographic area, or blocks a game or feature in some countries. In online play it protects ping and limits some abuse, but it can stop friends abroad from playing together.
+**Usage:** "Don't hard region lock the parties, just warn them that the ping will be high."
+**Related:** server region, ping, matchmaking queue, geoblocking
+**Plain:** The game only lets you play with people from your part of the world, or is not offered in certain countries.
+**Simple:** A local amateur league that only accepts teams from nearby towns, so nobody has to travel for hours to a match.
+
+### server capacity (max players per server)
+**Meaning:** How many players one game server process can handle while still finishing each tick on time. It depends on simulation cost, how much state must be sent to each client and the host's CPU and bandwidth. Load tests with bots show the real limit.
+**Usage:** "At 80 players the tick starts running long, so we cap the server at 64."
+**Related:** tick rate, interest management, load test, dedicated server
+**Plain:** The highest number of people one game computer on the internet can serve before the game starts to lag.
+**Simple:** One bus driver can take sixty passengers. Squeeze in more and every stop takes so long that the bus falls behind schedule.
+
+### login queue (server queue)
+**Meaning:** A waiting line that admits players gradually when a game's servers are full or its login services are overloaded, typically at launch or after a big update. It protects the backend from crashing and should show the player's position or an estimated wait.
+**Usage:** "Turn on the login queue before the launch hour, or the auth service will fall over."
+**Related:** server capacity, matchmaking queue, load test, rate limiting
+**Plain:** When too many people want to play at once, the game makes you wait in line before you can enter.
+**Simple:** A popular museum lets new visitors in only as others leave, so the rooms never get dangerously crowded.
+
+### server maintenance (scheduled downtime)
+**Meaning:** A planned period when a game's online services are taken offline to deploy patches, migrate databases or repair hardware. Good practice is to announce it early, stop new matches before it starts and let running ones finish.
+**Usage:** "Stop matchmaking thirty minutes before maintenance so nobody gets cut off mid-match."
+**Related:** backend outage, patch, live service game, database migration
+**Plain:** The game's online part is switched off for a while, on purpose and announced in advance, so the team can update or fix it.
+**Simple:** A swimming pool closes for a day each season for cleaning, and puts up a sign the week before.
+
+### netgraph (network stats overlay)
+**Meaning:** An on-screen readout or graph of live connection data, such as ping, jitter, packet loss, bandwidth and server tick timing. Players and developers use it to tell a network problem apart from a low frame rate.
+**Usage:** "Send me a clip with the netgraph on, I want to see whether that rubber banding was packet loss."
+**Related:** ping, packet loss, jitter buffer, tick rate
+**Plain:** A small display during the game that shows how good your internet connection to the server is right now.
+**Simple:** A car dashboard for your connection. When something feels wrong, the gauges tell you which part is struggling.
+
+### full mesh topology (peer mesh)
+**Meaning:** A network layout in which every player's machine connects directly to every other one, with no central server. It avoids server costs, but connections and upload traffic grow quickly with player count, every peer learns the others' IP addresses and cheating is harder to control.
+**Usage:** "A full mesh is fine for our four-player fighting game, but it won't scale to sixteen."
+**Related:** peer-to-peer, listen server, dedicated server, lockstep
+**Plain:** Every player's computer talks straight to all the others, without a central computer in the middle.
+**Simple:** Four friends each calling the other three. With four people that works, with twenty everyone would be holding nineteen phones.
+
+### NAT type (open, moderate, strict NAT)
+**Meaning:** A label that games and consoles show for how easily a player's router lets other players connect directly. An open type can connect to almost anyone, while two strict players often can't reach each other and need a relay server or can't join.
+**Usage:** "The player's NAT type is strict, so the direct connection fails and we should fall back to the relay."
+**Related:** NAT traversal, STUN and TURN servers, port forwarding, peer-to-peer
+**Plain:** NAT is how your home router shares one internet address among your devices. The type says how hard it is for other players to reach you through it.
+**Simple:** Some apartment doors open for any visitor who rings, others only for people the resident already called. Two of the second kind never meet.
+
+### port forwarding (hosting a home server)
+**Meaning:** A router setting that passes incoming traffic on a chosen port to one computer in the home network, so players outside can reach a game server running there. The port and protocol, often UDP, must match the server's settings, and the firewall must allow it.
+**Usage:** "Your friends can't join because you forwarded TCP, but the game server listens on UDP."
+**Related:** self-hosted server, NAT type, UDP, firewall
+**Plain:** You tell your home router that visitors looking for the game should be sent to the computer that is running it.
+**Simple:** Telling the front desk of a building that every parcel marked "game night" goes straight to apartment three.
+
+### STUN and TURN servers
+**Meaning:** Helper servers for peer connections through home routers. A STUN server tells a client which public address and port it appears as, so peers can try to connect directly. A TURN server relays all traffic when a direct connection fails, which costs bandwidth.
+**Usage:** "The web build connects fine at home but not on office Wi-Fi, we probably need a TURN server."
+**Related:** NAT traversal, NAT type, WebRTC, relay server
+**Plain:** STUN helps two players' computers find each other. TURN passes the messages along when they can't connect directly.
+**Simple:** STUN is asking a friend what your address looks like from outside. TURN is handing your letters to that friend to deliver.
+
+### LAN party (local network play)
+**Meaning:** Players bringing or gathering computers in one place and playing over a local area network. Ping is very low, and games find each other through network discovery or a typed IP address. Supporting it means the game can't depend entirely on online services.
+**Usage:** "The LAN mode should still start a match when the venue has no internet."
+**Related:** listen server, LAN discovery, self-hosted server, offline mode
+**Plain:** People meet in one room, connect their computers to each other and play together. LAN means local area network.
+**Simple:** Playing with walkie-talkies in one house instead of calling through a phone company. Everything stays close and answers instantly.
+
+### hotseat (pass and play)
+**Meaning:** Local multiplayer for turn-based games where players share one device and take turns. The game hides private information between turns, often with a handover screen, and needs no networking at all.
+**Usage:** "Add a blank handover screen in hotseat mode, or the next player sees everyone's cards."
+**Related:** turn-based game, local multiplayer, play by mail, fog of war
+**Plain:** Several people play on the same computer or phone, one after the other.
+**Simple:** Passing one tablet around the table: you make your move, hand it on and look away.
+
+### play by mail (asynchronous turns)
+**Meaning:** Turn-based play where each player moves when they have time, hours or days apart. The name comes from games played by post. Today a server or an emailed save file holds the game state and notifies the next player.
+**Usage:** "For play by mail, validate each submitted turn on the server so nobody edits the save file."
+**Related:** asynchronous multiplayer, turn-based game, hotseat, push notification
+**Plain:** You take your turn whenever it suits you, and the other player answers later. Nobody has to be online at the same time.
+**Simple:** A chess game on the office fridge: each person moves a piece when passing by, and it can last a week.
+
+### asynchronous multiplayer (async PvP)
+**Meaning:** Competing or cooperating through data other players left behind, such as a ghost lap, a saved defense layout or a recorded team, while they are offline. It needs no low-latency connection, but the server should check submitted data against cheating.
+**Usage:** "Make the arena async PvP, so players attack a snapshot of another team and nobody waits in a queue."
+**Related:** play by mail, ghost data, leaderboard, server authority
+**Plain:** You play against what another person built or did earlier. They don't need to be online while you play.
+**Simple:** Trying to beat the high jump mark someone chalked on the wall yesterday. You compete with them, but they've gone home.
+
+### self-hosted server (community server)
+**Meaning:** A game server that players or communities run on their own hardware or rented hosting, using server software or tools the studio provides. Owners set rules, mods and who may join, and the game can live on after official servers close.
+**Usage:** "If we ship the dedicated server binary, people can run self-hosted servers with their own rules."
+**Related:** dedicated server, server admin, server browser, port forwarding
+**Plain:** A game server run by players instead of the company that made the game. The owner decides the house rules.
+**Simple:** A neighborhood football pitch that a club looks after itself, with its own opening hours and its own rules.
+
+### server admin (game server moderator)
+**Meaning:** A person with extra rights on a game server who enforces its rules, mutes, kicks or bans players and changes settings such as map rotation. Games support this with role permissions, admin commands and a log of actions.
+**Usage:** "Give server admins a kick command but keep map and config changes for the owner role."
+**Related:** self-hosted server, vote kick, content moderation, permissions
+**Plain:** Someone in charge of a game server who can remove troublemakers and change how the server is set up.
+**Simple:** A referee who can also redraw the lines of the pitch and send a rude spectator home.
+
+### vote kick
+**Meaning:** A feature that lets players vote to remove someone from the current match, for example for griefing or being idle. To prevent abuse, games require a minimum share of votes, add cooldowns and limit votes from premade groups.
+**Usage:** "A party of three can vote kick anyone on a five-player team, so we need a higher threshold."
+**Related:** griefing, player reporting, server admin, AFK
+**Plain:** The players decide together whether someone who is spoiling the game should be removed.
+**Simple:** A board game group voting that the person who keeps flipping the table has to leave for the evening.
+
+### text chat (in-game chat)
+**Meaning:** Typed messages between players during or around a match, split into channels such as team, party, global and private whisper. It needs server-side delivery, rate limits against spam, filtering, mute options and care that markup typed by players is not interpreted.
+**Usage:** "Team chat is leaking to the enemy because the client picks the recipients, move that to the server."
+**Related:** chat filter, mute and block, voice chat, content moderation
+**Plain:** Players type short messages to each other inside the game, either to everyone or only to their team.
+**Simple:** Passing notes in class: some are for your whole table, some for one friend, and someone makes sure nobody floods the room.
+
+### voice chat
+**Meaning:** Spoken communication between players. The game or a voice service captures the microphone, suppresses noise and echo, compresses the audio, often with Opus, and plays it back per channel or by distance in the game world. Players need mute and volume controls.
+**Usage:** "Proximity voice chat should fade with distance and go muffled when there's a wall in between."
+**Related:** push-to-talk, mute and block, proximity chat, Opus codec
+**Plain:** Players talk to each other with microphones while they play, like a phone call built into the game.
+**Simple:** A walkie-talkie for your team. In some games your voice only carries to whoever stands near your character.
+
+### chat filter (profanity filter)
+**Meaning:** A system that blocks, masks or flags offensive words in chat, player names and other typed text. Simple word lists are easy to dodge with odd spellings and can wrongly catch harmless words, so games add normalization, context checks, per-language lists and player reports.
+**Usage:** "The chat filter is starring out half of a normal town name, add it to the allow list."
+**Related:** text chat, content moderation, player reporting, display name
+**Plain:** The game automatically hides rude or hurtful words so other players don't have to read them.
+**Simple:** A friend who covers the swear words in a magazine with tape before handing it to the kids, and sometimes covers too much.
+
+### push-to-talk (PTT)
+**Meaning:** A voice chat mode where the microphone transmits only while a key or button is held. It keeps keyboard noise and background conversations out, at the cost of one input that could be used for something else.
+**Usage:** "Make push-to-talk the default on PC so open mics don't fill the lobby with fan noise."
+**Related:** voice chat, voice activity detection, key binding, mute and block
+**Plain:** Others only hear you while you hold down a button.
+**Simple:** A walkie-talkie: press the button, speak, let go. Your sneeze between messages stays private.
+
+### mute and block
+**Meaning:** Tools that let a player protect themselves from another. Muting hides that person's voice or text for the listener. Blocking goes further and usually stops invites, private messages and, where matchmaking allows, future matches together.
+**Usage:** "Mute and block have to carry over between sessions, not reset when the match ends."
+**Related:** player reporting, voice chat, text chat, friends list
+**Plain:** Mute means you stop hearing or reading someone. Block means they also can't contact you anymore.
+**Simple:** Mute is putting in earplugs at a party. Block is not inviting that person again and not answering when they call.
+
+### player reporting (report button)
+**Meaning:** A feature for flagging another player's cheating, abuse or offensive content, ideally with a category and automatic evidence such as chat logs or a match ID. Reports are prioritized for automated checks or human review, and the count alone shouldn't ban anyone.
+**Usage:** "Attach the match ID and the last chat lines to every player report, otherwise moderators can't verify anything."
+**Related:** content moderation, ban appeal, mute and block, anti-cheat
+**Plain:** A button to tell the game's staff that someone is cheating or behaving badly, so they can check.
+**Simple:** Telling a lifeguard that someone is pushing people into the pool. The lifeguard looks into it before throwing anyone out.
+
+### content moderation (games trust and safety)
+**Meaning:** The people, tools and rules that check what players say, name themselves and create, such as custom maps or logos, and act on violations. It combines automated filters, player reports and human review, with graded penalties and a way to appeal.
+**Usage:** "Before we open the level editor to sharing, content moderation needs a review queue for uploads."
+**Related:** player reporting, chat filter, ban appeal, user-generated content
+**Plain:** Checking that what players write and make follows the game's rules, and stepping in when it doesn't.
+**Simple:** The staff of a public art wall who remove offensive drawings and talk to whoever keeps painting them.
+
+### account linking
+**Meaning:** Connecting a player's platform accounts, such as a console or store account, to one account on the game's backend. It enables crossplay, friends and cross-progression, and needs verified sign-in plus clear rules for unlinking and for conflicting progress.
+**Usage:** "If account linking finds two profiles with progress, ask the player which one to keep before merging anything."
+**Related:** cross-progression, crossplay, guest account, OAuth
+**Plain:** You tell the game that your account on one device and your account on another belong to the same person.
+**Simple:** Registering your old and new loyalty cards under one name, so the points from both shops end up in one place.
+
+### guest account (anonymous login)
+**Meaning:** An account created automatically so someone can play without registering, usually tied to an ID stored on the device. It lowers the entry barrier, but progress is lost with the device or a reinstall unless the player later upgrades to a real account.
+**Usage:** "Start everyone on a guest account and offer to save their progress after the first win."
+**Related:** account linking, cloud save, device ID, onboarding
+**Plain:** You can start playing right away without signing up. Your progress stays only on that device until you create a real account.
+**Simple:** A visitor badge gets you into the building at once, but lose it and nobody knows you were ever there.
+
+### display name (gamertag, player ID)
+**Meaning:** The name other players see. It is separate from the internal player ID that the database uses and that never changes. Games decide whether names must be unique, often add a number suffix, limit renames and filter offensive or impersonating names.
+**Usage:** "Key the save data on the player ID, not the display name, people rename themselves."
+**Related:** player profile, chat filter, account linking, unique identifier
+**Plain:** Your public nickname in the game. Behind it, the game keeps a hidden number that stays the same even if you rename yourself.
+**Simple:** Friends call you by a nickname you can change, while your passport number stays the same.
+
+### player profile (profile page)
+**Meaning:** A page that shows a player's identity and record, such as avatar, level, badges, statistics and recent matches. Its data comes from the game's backend, and privacy settings should let players choose what others can see.
+**Usage:** "The player profile loads slowly because we recalculate every stat on each visit instead of caching totals."
+**Related:** match history, display name, achievement, leaderboard
+**Plain:** A page about you inside the game, showing your picture, your level and what you've achieved.
+**Simple:** A trading card of yourself, with your picture on the front and your numbers underneath.
+
+### match history
+**Meaning:** A stored list of a player's past matches with date, mode, result and key statistics. Players use it to review performance, and support teams use it to check reports. Storage grows quickly, so games often keep full detail only for recent matches.
+**Usage:** "Pull up their match history, I want to see whether the reported game really ended in thirty seconds."
+**Related:** player profile, replay, leaderboard, player reporting
+**Plain:** A list of the games you have played, showing who won and how you did.
+**Simple:** A notebook where a darts club writes down every evening's scores, so disputes can be settled later.
+
+### leaderboard (online ranking)
+**Meaning:** A server-side ranking of players by score, time or rating, shown globally, by region or among friends. Submitted values need validation because faked scores quickly fill the top places, and views usually show the entries around the player's own rank.
+**Usage:** "Send the replay with the lap time so the server can verify it before it goes on the leaderboard."
+**Related:** rating, leaderboard reset, server authority, match history
+**Plain:** A list that shows who is best, with the highest scores or fastest times at the top.
+**Simple:** The chalkboard at a pub with the best quiz scores, where you look first for your own team and the one just above.
+
+### leaderboard reset (seasonal reset)
+**Meaning:** Clearing or archiving a ranking at fixed intervals, often with each season, so newcomers can compete and old records or exploits don't dominate forever. Ratings are often only pulled toward the middle instead of wiped, and rewards are granted before the reset.
+**Usage:** "Snapshot the standings and hand out rewards before the leaderboard reset job runs."
+**Related:** leaderboard, ranked season, battle pass, cron job
+**Plain:** The ranking list starts over every so often, so everyone gets a new chance at the top.
+**Simple:** A sports league starts each year with every team at zero points, while last year's champion keeps the trophy photo.
+
+### packet sniffing (reading game traffic)
+**Meaning:** Capturing and inspecting the data a game sends over the network. Developers use it to debug protocols and bandwidth, while cheaters look for hidden information or messages to forge. Encrypting traffic, checking messages on the server and not sending secrets limit the damage.
+**Usage:** "Anyone sniffing packets can read opponents' hands, so the server should only send each player their own cards."
+**Related:** server authority, encryption, Wireshark, visibility culling
+**Plain:** Looking at the messages a game sends over the internet. Scrambling them and never sending secrets makes this much less useful to cheaters.
+**Simple:** Holding postcards to read them on their way. A sealed envelope helps, and not writing the secret down at all helps more.
+
+### memory editing (trainer, cheat table)
+**Meaning:** Cheating by changing values such as health or money in the memory of the running game, often through a ready-made trainer. It works on anything the client alone decides, so online games keep important values on the server and watch for tampering.
+**Usage:** "Gold is stored only on the client, so memory editing gets anyone a million coins."
+**Related:** server authority, anti-cheat, obfuscation, speedhack
+**Plain:** A cheat that reaches into the running game and rewrites numbers, for example to give endless lives.
+**Simple:** Secretly changing the score on a scoreboard. It fails if the referee keeps the official count in their own notebook.
+
+### macro cheating (scripted input)
+**Meaning:** Using software or programmable hardware to send input sequences that give an unfair edge, such as perfect rapid fire or recoil control. Servers can detect some of it through timing that is too regular or too fast for a human, and by enforcing action rate limits.
+**Usage:** "This player clicks exactly every 50 milliseconds for ten minutes straight, that looks like a macro."
+**Related:** anti-cheat, cooldown, aimbot, rate limiting
+**Plain:** A program or special mouse presses buttons for the player, faster and more precisely than a person could.
+**Simple:** Someone drumming with a machine in a band contest. The beats are so perfectly even that judges get suspicious.
+
+### hardware ban (HWID ban)
+**Meaning:** A ban tied to identifiers of a player's computer or console instead of only the account, so that making a new account doesn't get around it. PC identifiers can be faked, and second-hand or shared machines can be hit unfairly, so appeals matter.
+**Usage:** "Repeat cheaters get a hardware ban, because account bans just send them to a fresh free account."
+**Related:** anti-cheat, ban appeal, trust factor, ban wave
+**Plain:** The game blocks the cheater's device itself, not just their login name. HWID means hardware ID.
+**Simple:** A shop that refuses entry to a person, however many different names they give at the door.
+
+### ban appeal
+**Meaning:** A process that lets a banned player ask for a review, usually through a web form tied to the account. A person checks the evidence and logs, lifts or shortens the ban if it was wrong and records the outcome to improve detection.
+**Usage:** "The ban appeal shows they were flagged by a broken driver check, so unban them and fix the rule."
+**Related:** hardware ban, anti-cheat, player reporting, content moderation
+**Plain:** A way to say "I was banned by mistake" and have someone look at it again.
+**Simple:** Contesting a parking ticket: you explain your side, someone checks the photos, and the fine stays or goes.
+
+### DDoS on game servers
+**Meaning:** A distributed denial of service attack floods a game server or its network with traffic so that players lag or disconnect, sometimes to sabotage a match. Hosts counter it with upstream traffic filtering, relay networks that hide server IPs and monitoring that spots sudden traffic spikes.
+**Usage:** "Route matches through relays so players never see the server IP, that makes DDoS much harder."
+**Related:** relay server, Steam Datagram Relay, rate limiting, backend outage
+**Plain:** DDoS means many computers sending junk to a server at once, so real players can't get through.
+**Simple:** Hundreds of prank callers keeping a shop's phone busy so that actual customers never reach anyone.
+
+### visibility culling for cheats (server-side fog of war)
+**Meaning:** The server only sends a client data about enemies and objects that the player could see or soon see. A wallhack or map hack then has little to reveal. The checks cost server time and need a safety margin so enemies don't pop in late.
+**Usage:** "Add server-side fog of war, right now every client gets the positions of all enemies on the map."
+**Related:** interest management, wallhack, server authority, fog of war
+**Plain:** Your device is never told where hidden opponents are, so a cheat has nothing to show.
+**Simple:** A game host who only hands you the cards you may see. Peeking at your own hand can't reveal anyone else's.
+
+### packet batching (message aggregation)
+**Meaning:** Collecting many small game messages over a tick and sending them together in one network packet. This avoids paying header overhead for each message and lowers the number of packets, as long as the batch stays under the size limit and urgent data isn't delayed.
+**Usage:** "We send one packet per bullet right now, batch everything per tick and the overhead drops a lot."
+**Related:** MTU, bandwidth, send rate, snapshot
+**Plain:** Instead of sending lots of tiny messages one by one, the game bundles them and sends them together.
+**Simple:** Carrying all the dirty plates to the sink on one tray instead of walking back and forth for each spoon.
+
+### MTU (maximum packet size in games)
+**Meaning:** The largest packet a network link can carry in one piece, often about 1500 bytes on home internet and sometimes less. Game networking keeps UDP packets below a safe size, because fragmented packets are lost more easily: losing one fragment loses the whole packet.
+**Usage:** "The join snapshot is way over the MTU, split it into our own chunks and resend the missing ones."
+**Related:** packet batching, UDP, packet loss, fragmentation
+**Plain:** MTU means maximum transmission unit, the biggest parcel of data the network can carry at once. Games keep their parcels small enough.
+**Simple:** A sofa too big for the elevator gets taken apart, and if one part goes missing you have no sofa.
+
+### acks (acknowledgements)
+**Meaning:** Small confirmations that tell the sender which packets arrived. Game protocols built on UDP often put a sequence number on every packet and send back the latest number received plus a bit field for earlier ones, then resend only the important data that is missing.
+**Usage:** "We haven't had an ack for that spawn message, send it again with the next packet."
+**Related:** UDP, reliable ordered messages, packet loss, sequence number
+**Plain:** The receiver answers "got it" so the sender knows what arrived and what needs to be sent again.
+**Simple:** Reading a phone number to someone who repeats the parts they heard, so you only say the missing digits again.
+
+### heartbeat (keep-alive message)
+**Meaning:** A small message sent at regular intervals when there may be nothing else to say, so both sides know the connection is alive. It also keeps router mappings open. A server can likewise report to the backend by heartbeat that it can still take matches.
+**Usage:** "The lobby drops people who sit still because we stopped sending the heartbeat from the menu."
+**Related:** connection timeout, NAT traversal, ping, health check
+**Plain:** A tiny "I'm still here" signal sent again and again, so the other side notices when someone disappears.
+**Simple:** On a long phone call you say "mm-hm" now and then. If the other person hears nothing for a while, they ask whether you're there.
+
+### connection timeout (timed out, lost connection)
+**Meaning:** Ending a connection after no packets have arrived for a set time. Too short a limit drops players over brief hiccups or long level loads, too long leaves frozen characters in the match. Games often show a warning first and allow reconnecting.
+**Usage:** "Players time out while the map loads because the main thread stops answering for too long."
+**Related:** heartbeat, reconnection, packet loss, loading screen
+**Plain:** If the game hears nothing from you for a while, it decides you are gone and removes you.
+**Simple:** Waiting for a friend at a café: after a certain while you give up the second chair.
+
+### jitter buffer (network jitter smoothing)
+**Meaning:** A short holding area where received updates or voice packets wait a moment before use, so that uneven arrival times become a steady stream. A bigger buffer hides more jitter but adds delay, and many games adjust its size to the connection.
+**Usage:** "Remote players stutter on Wi-Fi, grow the jitter buffer by a tick or two when arrivals get uneven."
+**Related:** interpolation, jitter, packet loss, input delay
+**Plain:** The game waits a tiny bit and lines up incoming messages, so things move smoothly even when the messages arrive unevenly.
+**Simple:** A water tank on a roof: rain arrives in bursts, but the tap below runs evenly.
+
+### send rate (update rate)
+**Meaning:** How many times per second a server or client sends state updates or input over the network. It can be lower than the simulation tick rate to save bandwidth, and distant or less important objects are often updated less often than nearby ones.
+**Usage:** "Simulate at 60 ticks but keep the send rate at 30, and interpolate on the client."
+**Related:** tick rate, interpolation, bandwidth, relevancy
+**Plain:** How often the game sends news about what is happening to the other players.
+**Simple:** A sports reporter watches every second of the match but sends a text update only once a minute.
+
+### trust factor (behavior score)
+**Meaning:** A hidden or visible score built from signals such as reports, abandoned matches and account history. Matchmaking tends to group players with similar scores, which keeps likely cheaters and abusive players together. Studios usually keep the exact formula secret so it is harder to game.
+**Usage:** "Leavers get a lower behavior score, so they mostly queue with other leavers."
+**Related:** matchmaking, player reporting, hardware ban, shadow ban
+**Plain:** The game keeps a private note on how well you behave and prefers to pair well-behaved players with each other.
+**Simple:** A host who quietly seats the loud guests at one table, so everyone else can eat in peace.
+
+### team balancing (auto-balance)
+**Meaning:** Distributing players so both teams have similar size and skill, either when the match is formed or by moving someone during it. Parties should stay together, and a forced switch mid-match often annoys people, so games usually pick recent joiners or dead players.
+**Usage:** "Auto-balance shouldn't move someone who just spent ten minutes building up their character."
+**Related:** skill-based matchmaking, TrueSkill, backfill, party
+**Plain:** The game mixes players so one side doesn't crush the other.
+**Simple:** Picking teams for a park football game, then sending one player across when three people suddenly go home.
+
+### backend outage (server down status)
+**Meaning:** A failure of online services such as login, matchmaking or the store that the game depends on. The client should detect it, show a clear message and a status source, retry with growing delays and keep offline parts usable instead of hanging on a spinner.
+**Usage:** "During the backend outage every client retried instantly and kept the login service from coming back up."
+**Related:** exponential backoff, server maintenance, offline mode, login queue
+**Plain:** The computers behind the online game have broken down. A good game tells you so instead of just loading forever.
+**Simple:** A closed road with a clear sign and a detour is annoying. The same road with no sign has drivers circling for an hour.
+
+### offline mode (single-player fallback)
+**Meaning:** A way to keep playing without a connection, usually solo or against bots, with progress saved locally. Online features such as leaderboards, shops and events are disabled, and anything earned offline needs rules before it may sync into online accounts.
+**Usage:** "Progress from offline mode stays in a separate save, otherwise people edit it and upload it."
+**Related:** always-online requirement, cloud save, bot, save file
+**Plain:** The game still works without internet, though some features that need other players are switched off.
+**Simple:** A music app playing your downloaded songs on a plane: the basics work, but nothing new arrives until you land.
+
+### always-online requirement (online-only)
+**Meaning:** A design in which the game won't run, even solo, without a live connection to the publisher's servers. It helps enforce server-side saves and limit cheating or piracy, but players lose access during outages, on bad connections and once the servers shut down.
+**Usage:** "If the campaign is online-only, plan now what happens to it when the servers are retired."
+**Related:** offline mode, DRM, live service game, backend outage
+**Plain:** You can't play at all without internet, even when you are playing by yourself.
+**Simple:** A vending machine that only sells a drink after phoning head office. No signal, no drink.
+
+### Steam Networking Sockets (Steam Datagram Relay)
+**Meaning:** Valve's networking library for games, with message-based connections that can be reliable or unreliable, fragmentation and encryption. On Steam it can route traffic through Valve's relay network, Steam Datagram Relay, which hides player IP addresses. An open-source version of the library also exists.
+**Usage:** "Use Steam Networking Sockets with relays, then we don't have to do our own NAT punching."
+**Related:** relay server, UDP, NAT traversal, Steamworks
+**Plain:** A ready-made toolkit from the company behind the Steam game store for sending game data safely between computers.
+**Simple:** A private courier network: you hand over the parcel, and it travels through the courier's own depots without revealing your home address.
+
+### Epic Online Services (EOS)
+**Meaning:** A free set of online services from Epic Games that works with different engines and platforms. It offers accounts, friends, lobbies, matchmaking, peer-to-peer relay, voice, leaderboards, achievements and anti-cheat, so a small team doesn't have to build that backend itself.
+**Usage:** "We use EOS lobbies for crossplay, so friends on different stores can still join each other."
+**Related:** crossplay, lobby, matchmaking, account linking
+**Plain:** A bundle of ready-made online features, such as friend lists and matchmaking, that game makers can plug into their own game.
+**Simple:** Renting an office with reception, phones and security already in place instead of setting all of it up yourself.
+
+### FishNet (Fish-Networking)
+**Meaning:** A free networking library for Unity with server authority, remote procedure calls, synchronized variables, interest management and built-in client-side prediction. It supports swappable transports, so the same game code can run over different connection services.
+**Usage:** "We prototyped with FishNet because prediction comes built in and we didn't want to write it ourselves."
+**Related:** Unity, Netcode for GameObjects, Mirror, client-side prediction
+**Plain:** An add-on that gives games made with Unity the parts needed to play together over the internet.
+**Simple:** A plumbing kit for a house: the pipes and valves are ready, and you decide where the water goes.
+
+### Playroom Kit
+**Meaning:** A library that adds room-based multiplayer to web and other games with little backend work. It handles room codes or links, joining, player profiles and shared state, which suits party games where phones act as controllers.
+**Usage:** "For the jam we used Playroom Kit and had phones joining our browser game by room code the same day."
+**Related:** room code, lobby, WebSocket, web game
+**Plain:** A ready-made helper that lets friends join your game with a link or a code, without you running servers yourself.
+**Simple:** A party organizer who handles the invitations and the guest list, so you only have to plan the games.
+
+### Edgegap
+**Meaning:** A hosting service that runs containerized game servers on demand at locations close to the players in a match. A matchmaker or backend asks it for a server through an API, and the instance can be shut down when the match ends.
+**Usage:** "Package the headless server as a Docker image and let Edgegap start one near the players."
+**Related:** dedicated server, edge computing, Docker, server region
+**Plain:** A service that starts a game computer near the players only when a match needs one.
+**Simple:** A pop-up stall that appears on whichever street the customers are on and packs up when they leave.

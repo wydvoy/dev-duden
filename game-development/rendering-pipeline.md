@@ -732,3 +732,367 @@
 **Related:** cutscene (cinematic, in-engine cinematic), video playback, skybox, matte painting
 **Plain:** Pictures or videos made ahead of time and played back in the game, instead of being drawn live by the game.
 **Simple:** A stage play with a painted backdrop behind the live actors.
+
+### GPU (graphics card)
+**Meaning:** The processor that draws the game picture, running thousands of small calculations in parallel for vertices and pixels. Its power and video memory largely set the resolution, effects and frame rate a player can use, so games offer quality settings.
+**Usage:** "We're GPU bound at high resolution, turning shadows down helps more than anything on the CPU."
+**Related:** VRAM, shader, draw call, GPU bound
+**Plain:** GPU means graphics processing unit. It's the chip that paints the game's images, many times per second.
+**Simple:** The CPU is a director giving orders. The GPU is a large crew painting millions of tiny squares all at once.
+
+### CPU vs GPU work in games
+**Meaning:** The CPU usually runs game logic, AI and much of the physics and prepares draw commands, while the GPU transforms geometry and shades pixels. The slower side limits the frame rate, so optimizing starts by finding which one it is.
+**Usage:** "Lowering the resolution did nothing, so it's the CPU, not the GPU."
+**Related:** draw call, CPU bound, GPU bound, profiler
+**Plain:** The main processor decides what happens in the game, and the graphics chip draws it. Either one can slow things down.
+**Simple:** One person writes the orders and another paints the signs. If orders arrive slowly, a faster painter doesn't help.
+
+### graphics API
+**Meaning:** The programming interface a game or engine uses to send textures, shaders and draw commands to the GPU through its driver, such as Direct3D, Vulkan, Metal or OpenGL. Which ones exist depends on the platform, so engines often support several.
+**Usage:** "The bug only happens on one graphics API, force the other backend and compare."
+**Related:** driver, Vulkan, DirectX 12, render backend
+**Plain:** API means application programming interface. This one is the agreed set of commands a game uses to talk to the graphics card.
+**Simple:** Like the buttons on a printer: your program presses them and doesn't need to know how the inside works.
+
+### DirectX 12 (Direct3D 12, DX12)
+**Meaning:** Microsoft's low-level graphics API for Windows and Xbox, part of DirectX. Compared with Direct3D 11 it gives the engine more direct control over memory, synchronization and command recording on several threads, and more responsibility for getting it right.
+**Usage:** "Our DX12 path crashes because a texture is read before the barrier transitions it."
+**Related:** graphics API, command list, resource barrier, HLSL
+**Plain:** It's Microsoft's way for games to control the graphics card very directly on Windows and Xbox.
+**Simple:** Like a manual gearbox: you can drive more efficiently, but you can also stall the car.
+
+### Vulkan
+**Meaning:** A low-level, cross-platform graphics and compute API from the Khronos Group, used by games on Windows, Linux and Android. The application manages memory, synchronization and command buffers itself, which lowers driver overhead but takes much more code.
+**Usage:** "The Vulkan renderer needs a semaphore between acquiring the swapchain image and drawing to it."
+**Related:** graphics API, command buffer, SPIR-V, validation layer
+**Plain:** Vulkan is a set of detailed commands for graphics chips that works on many kinds of devices.
+**Simple:** Like cooking from raw ingredients instead of a ready mix: far more steps, and you decide every one.
+
+### Metal
+**Meaning:** Apple's low-level graphics and compute API for its platforms, with its own shading language. Games targeting iPhone, iPad or Mac use it directly or through an engine or translation layer, and it exposes features suited to Apple's tile-based GPUs.
+**Usage:** "The shader compiles for Vulkan but the Metal translation fails on this array."
+**Related:** graphics API, Metal Shading Language, tile-based GPU, MoltenVK
+**Plain:** Metal is how games talk to the graphics chip on Apple devices.
+**Simple:** A different power plug for Apple devices: the appliance is the same, but it needs the right plug or an adapter.
+
+### OpenGL (OpenGL ES)
+**Meaning:** A long-established cross-platform graphics API, with OpenGL ES as its variant for phones and embedded devices. Many older games and learning tutorials use it. The driver handles much bookkeeping, which is easier to start with but gives less control than Vulkan.
+**Usage:** "Keep the OpenGL ES fallback, some old phones have poor Vulkan drivers."
+**Related:** GLSL, graphics API, Vulkan, WebGL
+**Plain:** OpenGL is an older and widely used way for programs to draw graphics, and a common starting point for learners.
+**Simple:** Like an automatic car: fewer things to handle yourself, less say over what happens under the hood.
+
+### rendering pipeline (graphics pipeline)
+**Meaning:** The sequence of steps that turns 3D data into pixels: the vertex shader places points, triangles are assembled, clipped and rasterized into fragments, the fragment shader colors them, and depth testing and blending write the result.
+**Usage:** "Follow it through the graphics pipeline: vertices look right, so the problem is in the fragment stage."
+**Related:** vertex shader, rasterization, fragment shader, depth buffer
+**Plain:** It's the assembly line that turns a 3D model into the flat picture on your screen.
+**Simple:** First mark the corners, then outline the shape, then color it in, then check what's hidden behind what.
+
+### rendering (render)
+**Meaning:** Producing the image for a frame from scene data: meshes, materials, lights and the camera. In games it happens again every frame within a tight time budget, so much of graphics work is choosing what to draw and what to fake.
+**Usage:** "Rendering takes most of the frame, mainly shadows and the water pass."
+**Related:** rendering pipeline, frame budget, draw call, culling
+**Plain:** Rendering is the computer drawing the picture you see from its description of the game world.
+**Simple:** Like taking a photo of a toy scene: the toys are the data, and the photo is the rendered picture.
+
+### frame (rendered frame)
+**Meaning:** One complete image the game shows. The game updates its state and draws a new frame many times per second, and the time each one takes determines frame rate and smoothness. At 60 frames per second there are about 16.7 milliseconds for each.
+**Usage:** "The spike shows up on one frame every few seconds, capture that one."
+**Related:** frame rate, frame time, frame budget, vsync
+**Plain:** A frame is a single still picture. Showing many of them quickly creates movement.
+**Simple:** Like one page of a flipbook: flip fast enough and the drawing seems to move.
+
+### real-time vs offline rendering
+**Meaning:** Real-time rendering must finish each image in milliseconds so the player can interact, so games rely on approximations. Offline rendering, used for films and some cutscenes, may spend minutes or hours per image for more accurate light.
+**Usage:** "That trailer shot was rendered offline, don't promise the same look in real time."
+**Related:** frame budget, path tracing, pre-rendered cutscene, lightmap baking
+**Plain:** Games draw pictures instantly as you play. Films can take a very long time for each picture.
+**Simple:** A quick sketch made while you watch, compared with an oil painting finished over days.
+
+### fragment (pixel candidate)
+**Meaning:** The data the rasterizer creates where a triangle covers a pixel position or sample, with interpolated values such as depth and UVs. It becomes a visible pixel only if it survives tests like depth and stencil, possibly blending with what's there.
+**Usage:** "Discard the fragment when the alpha is below the cutoff, so leaves get hard edges."
+**Related:** rasterization, fragment shader, depth test, overdraw
+**Plain:** A fragment is a possible pixel. It might end up on screen or be thrown away because something is in front.
+**Simple:** Like an entry in a contest for one spot on the wall: several may apply, but not all get hung.
+
+### G-buffer (geometry buffer)
+**Meaning:** A set of screen-sized images that deferred rendering fills first, holding for each pixel values such as base color, normal, roughness and depth. A later lighting pass reads them, so lighting cost depends on pixels and lights, not on scene geometry.
+**Usage:** "Pack roughness and metallic into one channel pair to keep the G-buffer small."
+**Related:** deferred rendering, multiple render targets, lighting pass, depth buffer
+**Plain:** The game first notes what is at every spot on the screen, and works out the lighting afterwards.
+**Simple:** Like a coloring page with notes in each area, "shiny, red, tilted left", which you shade once the lamps are chosen.
+
+### double buffering (front and back buffer)
+**Meaning:** Drawing the next image into a hidden back buffer while the display shows the front buffer, then swapping them. This stops players from seeing half-drawn frames, and with vsync the swap waits for the screen's refresh to avoid tearing.
+**Usage:** "The flicker is because we draw straight to the front buffer, switch to double buffering."
+**Related:** vsync, screen tearing, swap chain, triple buffering
+**Plain:** The game paints the next picture out of sight and shows it only once it's finished.
+**Simple:** A teacher with two boards writes on the hidden one, then flips it around for the class.
+
+### triple buffering
+**Meaning:** Using one front buffer and two back buffers so the GPU can keep drawing while a finished frame waits for the screen's refresh. With vsync it avoids sharp frame rate drops, at the cost of memory and, depending on the present mode, extra input delay.
+**Usage:** "Make triple buffering an option, some players would rather have less latency."
+**Related:** double buffering, vsync, input lag, swap chain
+**Plain:** A third picture in reserve lets the graphics card keep working while it waits for the screen.
+**Simple:** A baker with a spare tray can start the next batch while one waits to go into the shop window.
+
+### clear color and clear flags (background clear)
+**Meaning:** Before drawing, a render target is usually reset: color to a chosen value, and depth and stencil to defaults. Camera settings often control what gets cleared. Skipping it leaves old content, which shows as smeared trails where nothing new is drawn.
+**Usage:** "The weapon camera should clear only depth, otherwise it wipes the whole world behind it."
+**Related:** depth buffer, stencil buffer, skybox, render target
+**Plain:** Before painting a new picture, the game wipes the canvas, often to a single background color.
+**Simple:** Wiping a whiteboard before the next drawing, or else the old lines show through.
+
+### blit (fullscreen copy, full-screen triangle)
+**Meaning:** Copying one image into another, often through a shader that can scale or change it. Post-processing typically draws a single triangle large enough to cover the screen, which avoids the diagonal seam work of two triangles.
+**Usage:** "Blit the scene texture to the backbuffer at the end, with the color grading in the same pass."
+**Related:** post-processing, render target, render pass, fragment shader
+**Plain:** A blit copies a whole picture from one place in graphics memory to another, sometimes changing it on the way.
+**Simple:** Like photocopying a page and choosing "lighter" or "bigger" on the way through.
+
+### ping-pong buffers (swap textures)
+**Meaning:** Two images that take turns as input and output across repeated passes, because a pass usually can't safely read and write the same texture. It's used for multi-step blurs, simulations such as water ripples and other iterative effects.
+**Usage:** "Ping-pong between the two targets for each blur iteration."
+**Related:** render target, Gaussian blur, compute shader, feedback effect
+**Plain:** The game reads from one picture and writes to another, then swaps their roles and repeats.
+**Simple:** Copying a drawing onto fresh paper with small changes, then using that copy as the next original.
+
+### multiple render targets (MRT)
+**Meaning:** Letting one fragment shader write several output images in the same pass, for example color, normals and material values. It's the usual way to fill a G-buffer without drawing the geometry once per image.
+**Usage:** "With MRT we get the normals for outlines for free in the main pass."
+**Related:** G-buffer, deferred rendering, render target, fragment shader
+**Plain:** One drawing step produces several pictures at once, each holding different information.
+**Simple:** Like a form with carbon sheets, except each copy records something different from one pass of the pen.
+
+### indirect draw (GPU-driven rendering)
+**Meaning:** A draw command whose arguments, such as vertex and instance counts, are read from a GPU buffer. A compute shader can cull objects and fill that buffer itself, which reduces CPU work for scenes with huge numbers of objects.
+**Usage:** "Do the grass culling in compute and issue one indirect draw for the survivors."
+**Related:** compute shader, GPU instancing, frustum culling, draw call
+**Plain:** The graphics card gets a list it wrote itself that says what to draw, so the main processor has less to do.
+**Simple:** The painting crew checks which walls are visible and writes its own work list, without asking the boss each time.
+
+### bindless textures (bindless resources)
+**Meaning:** A technique where shaders choose textures or buffers by index from a very large table, not by binding a few to fixed slots before each draw. It cuts state changes and suits GPU-driven rendering, but needs hardware and API support.
+**Usage:** "Store a texture index per instance and go bindless, then everything batches together."
+**Related:** descriptor, texture atlas, indirect draw, draw call batching
+**Plain:** All pictures stay available in one big numbered list, and the shader just picks a number.
+**Simple:** A jukebox with every record loaded, so you press a number instead of swapping discs.
+
+### render graph (frame graph)
+**Meaning:** A description of a frame's render passes and which resources each reads and writes. From it the engine can order passes, insert barriers, reuse memory for temporary textures and drop passes whose output nobody uses.
+**Usage:** "Declare the blur output in the render graph, then it gets aliased with the bloom buffer."
+**Related:** render pass, resource barrier, transient resource, render target
+**Plain:** It's a plan of all drawing steps and what each needs, so the engine can organize them well.
+**Simple:** A cooking plan showing which dish needs which pot, so one pot gets washed and reused.
+
+### geometry pass and lighting pass
+**Meaning:** The two main stages of deferred rendering. The geometry pass draws visible objects and stores their surface data in the G-buffer. The lighting pass then computes light per screen pixel from that data, for each light or light group.
+**Usage:** "The geometry pass is cheap, the lighting pass is where the two hundred torches hurt."
+**Related:** deferred rendering, G-buffer, forward rendering, light culling
+**Plain:** First the game records what every visible surface looks like, then it adds the light.
+**Simple:** Set up a whole stage first, then switch on the spotlights and only light what the audience can see.
+
+### opaque and transparent pass (render order)
+**Meaning:** Engines usually draw solid objects first, often front to back so the depth test skips hidden pixels, and see-through objects afterwards, back to front so blending looks right. Wrong order causes the typical transparency glitches.
+**Usage:** "The window disappears behind smoke because both are transparent and sorted by their centers."
+**Related:** alpha blending, depth test, transparency sorting, overdraw
+**Plain:** Solid things are drawn first, and glass or smoke are layered on top, farthest first.
+**Simple:** You place the furniture in a dollhouse first, and only then hang the thin curtains in front.
+
+### painter's algorithm
+**Meaning:** Drawing objects from farthest to nearest so that closer ones cover those behind. It's common in 2D layering and transparency, but fails when objects overlap in a cycle or intersect, which is why 3D rendering of solids uses a depth buffer.
+**Usage:** "For the 2D village we just sort sprites by their feet and use the painter's algorithm."
+**Related:** depth buffer, Y-sorting, draw order, transparency sorting
+**Plain:** Things far away are painted first, and nearer things are painted over them.
+**Simple:** A painter does the sky, then the mountains, then the tree in front.
+
+### winding order (clockwise, counterclockwise)
+**Meaning:** The order in which a triangle's three vertices appear on screen, clockwise or counterclockwise, which the GPU uses to tell front from back. Backface culling discards one side, so a wrong or mirrored order makes surfaces vanish.
+**Usage:** "The mirrored mesh looks inside out because the negative scale flipped the winding order."
+**Related:** backface culling, vertex, index buffer, normals
+**Plain:** By the direction in which a triangle's corners are listed, the computer knows which side faces you.
+**Simple:** Numbers on a clear sheet of glass run clockwise from one side and counterclockwise from the other.
+
+### clip space and NDC (normalized device coordinates)
+**Meaning:** Clip space is the four-component position a vertex shader outputs, used to cut away what's outside view. Dividing by w gives NDC, a small fixed box that is then mapped to pixels. The depth range and Y direction differ between graphics APIs.
+**Usage:** "Depth is broken after porting because one API expects NDC z from zero to one."
+**Related:** projection matrix, perspective divide, screen space, vertex shader
+**Plain:** These are in-between coordinates, used before positions turn into actual pixels on your screen.
+**Simple:** Like fitting every photo into the same square frame first, then enlarging that frame to whatever wall you have.
+
+### screen space (pixel coordinates)
+**Meaning:** The 2D coordinate system of the final image, measured in pixels or from 0 to 1. Mouse picking, HUD markers and post-processing work here, and the corner that counts as zero differs between engines and APIs.
+**Usage:** "Convert the enemy's position to screen space and put the health bar there."
+**Related:** world space, view space, viewport, world to screen projection
+**Plain:** These are positions on the flat screen: how far across and how far down or up.
+**Simple:** Like seat numbers on a flat cinema chart, no matter how deep the film's scenery looks.
+
+### view space (camera space)
+**Meaning:** Coordinates measured relative to the camera, which sits at the origin looking along one axis. The view matrix converts world positions into it. Lighting, fog and screen space effects often calculate here. Which axis points forward depends on the convention.
+**Usage:** "Fog should use the distance in view space, not the height in world space."
+**Related:** world space, view matrix, projection matrix, clip space
+**Plain:** It describes where things are as seen from the camera: to its left, above it or in front of it.
+**Simple:** "The chair is two steps ahead of me and one to the right", not "the chair is in the north corner".
+
+### camera field of view (FOV)
+**Meaning:** The angle the camera can see, given vertically or horizontally depending on the engine. A wider FOV shows more but distorts the edges, and a narrow one zooms in. PC players often expect a slider, especially in first-person games.
+**Usage:** "Add an FOV slider, some testers get motion sick at the narrow default."
+**Related:** perspective projection, aspect ratio, motion sickness, frustum
+**Plain:** FOV means field of view: how much of the world fits on your screen at once.
+**Simple:** Looking through a cardboard tube shows very little. Looking without it shows almost the whole room.
+
+### aspect ratio
+**Meaning:** The ratio of screen width to height, such as 16:9 or 21:9. Games have to decide whether wider screens see more, get black bars or crop the view, and the UI needs anchoring so it stays in place.
+**Usage:** "On ultrawide the minimap drifts toward the middle, anchor it to the corner."
+**Related:** screen resolution, letterboxing, UI anchor, camera field of view (FOV)
+**Plain:** It's the shape of the screen: how wide it is compared with how tall.
+**Simple:** A square photo and a long panorama of the same view: the shape decides what fits in.
+
+### screen resolution (1080p, 1440p, 4K)
+**Meaning:** The number of pixels in an image, such as 1920×1080 (1080p), 2560×1440 (1440p) or 3840×2160 (4K UHD). More pixels look sharper but cost more GPU time and memory, so many games render lower and upscale.
+**Usage:** "At 4K the fill rate kills us, render the 3D at 1440p and keep the UI native."
+**Related:** render scale, upscaling, fill rate, aspect ratio
+**Plain:** Resolution is how many tiny dots make up the picture. More dots show finer detail but take more work.
+**Simple:** A mosaic made of more, smaller tiles looks sharper and takes longer to lay.
+
+### depth precision (16, 24 or 32-bit depth)
+**Meaning:** How finely the depth buffer can tell distances apart. With perspective projection most precision sits near the camera, so far surfaces can flicker. A larger near plane distance, a deeper format or reversed-Z improves it.
+**Usage:** "Push the near plane out a bit, the distant roofs are z-fighting."
+**Related:** depth buffer, z-fighting, near plane, reversed-Z
+**Plain:** The game stores how far away each dot is, and with too little accuracy far objects start to shimmer.
+**Simple:** A ruler with wide marks can't say which of two nearly equal sticks is longer.
+
+### linear depth (linearize depth)
+**Meaning:** Converting the value in a perspective depth buffer, which is not spread evenly over distance, into real distance from the camera using the near and far plane settings. Effects like soft particles, fog and depth of field need it.
+**Usage:** "The soft edge looks wrong because we're comparing raw depth, linearize it first."
+**Related:** depth buffer, view space, near plane, depth of field
+**Plain:** The stored depth numbers are stretched unevenly, so the game turns them back into normal distances before using them.
+**Simple:** Like reading a thermometer with unevenly spaced marks: convert the reading before you compare two of them.
+
+### warp and wavefront (GPU thread group)
+**Meaning:** The batch of threads a GPU core runs in lockstep, called a warp by NVIDIA and a wavefront by AMD, often 32 or 64 wide. When threads in it take different branches, the hardware runs both paths, which wastes time.
+**Usage:** "Keep the thread group size a multiple of the wavefront or some lanes sit idle."
+**Related:** compute shader, numthreads, branching in shaders, occupancy
+**Plain:** The graphics chip works on small teams of pixels or items that all do the same step at the same time.
+**Simple:** A rowing crew: everyone strokes together, so if some need to do something else, the rest wait.
+
+### software rasterizer (software renderer)
+**Meaning:** A renderer that draws triangles with ordinary CPU code, without using the graphics card's drawing hardware. People write one to learn how projection, rasterization and depth testing work, and engines sometimes use one for special jobs such as occlusion culling.
+**Usage:** "I wrote a tiny software rasterizer over the weekend and finally understood perspective correct UVs."
+**Related:** rasterization, barycentric coordinates, depth buffer, occlusion culling
+**Plain:** It's a program that calculates every dot of a 3D picture itself, mostly as a learning project.
+**Simple:** Doing long division by hand: slower than a calculator, but you learn what actually happens.
+
+### raycaster engine (Wolfenstein-style renderer)
+**Meaning:** A simple pseudo-3D renderer that casts one ray per screen column across a 2D grid map and draws a wall slice whose height depends on the distance. Early first-person games used it, and it's a popular beginner project.
+**Usage:** "The raycaster shows fisheye distortion until you use the perpendicular distance."
+**Related:** ray casting, DDA algorithm, tile map, sprite billboarding
+**Plain:** It fakes a 3D maze from a flat floor plan by drawing near walls tall and far walls short.
+**Simple:** Looking at a map, you measure how far the wall is in each direction and draw a taller strip when it's closer.
+
+### Mode 7
+**Meaning:** A Super Nintendo background mode that can rotate and scale one tile layer. Changing its settings on every scanline creates a flat ground stretching into the distance, known from racing games. Developers recreate the look today with a small shader.
+**Usage:** "For the world map, let's fake Mode 7 with a perspective shader on one big texture."
+**Related:** scanline effect, affine transformation, parallax scrolling, retro rendering
+**Plain:** It's an old console trick that tilts a flat picture so it looks like ground stretching away from you.
+**Simple:** Tip a printed map away from your eyes and turn it: it starts to feel like driving over it.
+
+### tile-based GPU (mobile tile memory)
+**Meaning:** A GPU design common in phones that splits the screen into small tiles and renders each in fast on-chip memory before writing it out. Extra passes that store and reload images cost bandwidth and battery, so mobile renderers avoid them.
+**Usage:** "That extra fullscreen pass is painful on a tile-based GPU, merge it into the main one."
+**Related:** load and store actions, render pass, overdraw, thermal throttling
+**Plain:** Many phone graphics chips draw the screen in small squares, one at a time, to save power.
+**Simple:** Tiling a wall while keeping only one section's supplies on your small table. Every trip back to the storeroom costs time.
+
+### load and store actions (render pass load ops)
+**Meaning:** Settings for a render pass that say whether the old contents of each target are loaded, cleared or ignored at the start, and kept or discarded at the end. On tile-based GPUs, choosing discard where possible saves much bandwidth.
+**Usage:** "Set depth to don't care on store, nothing reads it after this pass."
+**Related:** render pass, tile-based GPU, render target, memory bandwidth
+**Plain:** The game tells the graphics chip which old pictures it still needs and which it may throw away.
+**Simple:** Before washing up, you say which leftovers go back in the fridge and which go in the bin.
+
+### HDR render buffer (R11G11B10, RGBA16F)
+**Meaning:** A floating point image format that can store color values brighter than white, used before tone mapping. RGBA16F has an alpha channel and more precision, while R11G11B10 uses half the memory but has no alpha or negative values.
+**Usage:** "Bloom clips at one because that buffer is 8-bit, switch it to an HDR format."
+**Related:** HDR, tone mapping, bloom, render target
+**Plain:** HDR means high dynamic range. This image type remembers very bright light instead of cutting it off at white.
+**Simple:** A kitchen scale that still reads correctly with a heavy pot, instead of stopping at its top mark.
+
+### bit depth of render targets (8-bit, 10-bit)
+**Meaning:** The number of bits stored per color channel. Eight bits give 256 steps, which can show bands in dark gradients and fog. Ten or more bits give finer steps, and dithering can hide banding when the format stays small.
+**Usage:** "The night sky shows stripes, add some dithering or render to a 10-bit target."
+**Related:** color banding, dithering, HDR render buffer, gamma correction
+**Plain:** It's how many shades of each color the game can store. Too few shades make visible stripes in smooth areas.
+**Simple:** A staircase with few tall steps looks jagged. Many small steps look almost like a smooth ramp.
+
+### UI rendering pass (overlay UI)
+**Meaning:** Drawing menus, HUD and text after the 3D scene and most post-processing, so they stay sharp and aren't affected by blur or tone mapping. It uses its own camera or canvas and can still run at native resolution when the scene is upscaled.
+**Usage:** "The subtitles get blurred by depth of field, move them into the UI pass."
+**Related:** HUD, post-processing, render scale, canvas
+**Plain:** The buttons and health bars are drawn last, on top of the game world.
+**Simple:** Like writing a caption on a printed photo, so the photo's blur doesn't affect your words.
+
+### mesh disappears at screen edge (wrong bounds)
+**Meaning:** An object vanishes while still partly visible because culling tests its bounding volume, not its actual triangles. Skinned animation or vertex shader displacement can move vertices outside the stored bounds, so the bounds need to be enlarged or updated.
+**Usage:** "The flag pops out at the screen edge, the wind shader moves it past its bounds."
+**Related:** frustum culling, bounding box, vertex displacement, skinned mesh
+**Plain:** The game thinks the object is off screen because the invisible box around it is too small.
+**Simple:** A guard checks only whether your body is in the doorway, decides you've left and switches off the light, though your arm is still inside.
+
+### missing texture (purple checkerboard, pink texture)
+**Meaning:** A loud placeholder the engine shows when something fails to load or compile, such as a purple and black checkerboard or solid magenta. It usually points to a wrong path, a file left out of the build or a shader unsupported by the platform.
+**Usage:** "Everything is pink in the build, the shader variant must have been stripped."
+**Related:** asset pipeline, fallback shader, shader stripping, material
+**Plain:** Bright pink or checkered surfaces mean the game couldn't find or use the right picture or shader.
+**Simple:** A neon "item missing" card on an empty shelf, ugly on purpose so that someone notices.
+
+### GPU crash (device removed, TDR)
+**Meaning:** The graphics device stops responding or is reset, often because a draw or compute job ran too long or accessed memory wrongly. Windows calls its recovery Timeout Detection and Recovery (TDR). Games lose the device and must recreate it or exit.
+**Usage:** "We get device removed on one effect, there's a loop in that compute shader that can run forever."
+**Related:** driver, validation layer, crash dump, compute shader
+**Plain:** The graphics chip gets stuck, so the system restarts it and the game often closes.
+**Simple:** A frozen washing machine you have to unplug, losing the load that was running.
+
+### validation layer (Vulkan validation layers)
+**Meaning:** An optional layer that checks the game's graphics API calls during development and reports mistakes such as missing synchronization or invalid parameters. Vulkan drivers do little checking themselves, and the layers are turned off in release builds for speed.
+**Usage:** "Run it once with validation layers on, the log will name the bad image layout."
+**Related:** Vulkan, debug layer, graphics debugger, driver
+**Plain:** It's a checker that watches how your program talks to the graphics card and points out mistakes.
+**Simple:** A driving instructor with a second brake who comments on errors, and isn't there after you pass.
+
+### LearnOpenGL (graphics programming tutorial)
+**Meaning:** A widely used free online tutorial site that teaches graphics programming with OpenGL, starting with a window and a triangle and continuing through lighting and model loading to topics such as physically based rendering (PBR). Its ideas carry over to other APIs.
+**Usage:** "Follow LearnOpenGL up to the lighting chapter before you touch our renderer."
+**Related:** OpenGL, GLFW, hello triangle, shader
+**Plain:** It's a popular website with step-by-step lessons on how to draw 3D graphics with code.
+**Simple:** Like a cookbook that starts with boiling an egg and ends with a full dinner.
+
+### hello triangle
+**Meaning:** The first exercise in graphics programming: getting a single triangle on screen. It already needs a window, a device or context, vertex data, shaders and a draw call, so success shows that the whole chain works.
+**Usage:** "My Vulkan hello triangle is finally up, only took a few hundred lines."
+**Related:** rendering pipeline, vertex buffer, shader, Hello World
+**Plain:** It's the beginner's first picture: one plain triangle, which proves the setup works.
+**Simple:** The first light bulb you wire yourself: small, but the whole circuit has to be right.
+
+### porting Shadertoy shaders (coordinate differences)
+**Meaning:** Adapting shaders from the Shadertoy website to an engine: its inputs such as iTime and iResolution must be replaced, and its pixel origin is bottom-left while some targets use top-left. Check the shader's license before shipping it.
+**Usage:** "The ported fire burns downward, flip the y coordinate."
+**Related:** GLSL, UV coordinates, fragment shader, HLSL
+**Plain:** Shader examples from that website need small changes, such as new names and sometimes turning upside down, to work in a game.
+**Simple:** Using a recipe from another country: convert the units and check which oven settings mean what.
+
+### wgpu and bgfx (graphics abstraction libraries)
+**Meaning:** Libraries that give one interface over several graphics APIs, so the same renderer runs on more platforms. wgpu is a Rust implementation based on the WebGPU standard, and bgfx is a C++ library with its own shader tooling.
+**Usage:** "Write the renderer against wgpu and we get desktop and browser from one codebase."
+**Related:** graphics API, WebGPU, render backend, Vulkan
+**Plain:** These are helper libraries: you write your drawing code once, and they translate it for different systems.
+**Simple:** A universal travel adapter: one plug on your side, many socket types on the other.
+
+### GLFW and window creation (GLFW, GLAD)
+**Meaning:** GLFW is a small library that opens windows, creates OpenGL contexts and reads input across desktop systems, and it also works with Vulkan. GLAD is a loader that fetches the OpenGL function addresses. Custom engines and tutorials often pair them.
+**Usage:** "Black screen and a crash on the first gl call usually means GLAD wasn't loaded after the context."
+**Related:** OpenGL, SDL, hello triangle, input handling
+**Plain:** These are helpers that open the game's window and connect your code to the graphics functions.
+**Simple:** Before you can paint, someone has to set up the easel and open the paint tubes.

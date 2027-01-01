@@ -552,3 +552,297 @@
 **Related:** NIST SP 800-61 (Computer Security Incident Handling Guide), IR lifecycle (NIST phases), MITRE ATT&CK framework
 **Plain:** A widely used outline of what good cybersecurity covers, from planning through to recovering after an attack.
 **Simple:** A school report with six subjects, showing where you are strong and where you need tutoring.
+
+### data breach
+**Meaning:** A confirmed incident where protected information was accessed, taken, disclosed or lost without authorization. It can trigger legal duties to notify regulators and affected people, so legal and privacy staff decide that label, not the analyst alone.
+**Usage:** "Call it an incident in writing until legal decides whether it's a data breach."
+**Related:** security breach vs data breach, data protection authority, breach notification letter (customer notification)
+**Plain:** Private information got into hands it shouldn't have, which may have to be reported by law.
+**Simple:** A clinic's patient files turn up on the sidewalk. Even if nobody stole them on purpose, people must be told.
+
+### security breach vs data breach
+**Meaning:** A security breach is any successful violation of defenses, such as an intruder on a server. A data breach means protected information was actually accessed or exposed. The difference affects notification duties, so evidence about data access matters.
+**Usage:** "We had a security breach for sure, whether it's a data breach depends on what the logs show."
+**Related:** data breach, data exfiltration, breach coach (legal counsel in incidents)
+**Plain:** One means someone got in. The other means private information was actually seen or taken.
+**Simple:** A burglar in the hallway is one thing. A burglar who opened the drawer with your documents is another.
+
+### breach notification letter (customer notification)
+**Meaning:** The message telling affected people what happened, which of their data was involved, what has been done and what they should do. Laws may set its content and deadline, and legal staff review the wording.
+**Usage:** "We need the exact list of exposed fields before anyone drafts the notification letter."
+**Related:** data breach, data protection authority, breach coach (legal counsel in incidents)
+**Plain:** A letter or email warning people that their information was exposed and what to do now.
+**Simple:** A product recall notice: what went wrong, whether yours is affected and what you should do.
+
+### breach coach (legal counsel in incidents)
+**Meaning:** A lawyer experienced in cyber incidents who advises on legal duties, notification deadlines, privilege, hiring forensic firms and public wording. Cyber insurers often require or provide one, so engage early.
+**Usage:** "Loop in the breach coach before we send anything outside the company."
+**Related:** attorney-client privilege (incident reports), data protection authority, law enforcement contact (police report)
+**Plain:** A specialist lawyer who guides a company through the legal side of a hacking incident.
+**Simple:** A guide on a mountain who has done the route many times and says where not to step.
+
+### attorney-client privilege (incident reports)
+**Meaning:** A legal protection that can keep communications with lawyers, and sometimes work done at their direction, from being disclosed in disputes. It varies by country and is easily lost, so follow counsel's instructions on what to write and share.
+**Usage:** "Stick to observed facts in the channel and keep theories for the call with counsel."
+**Related:** breach coach (legal counsel in incidents), forensic report (expert report), incident report (final report)
+**Plain:** Some talks with your lawyer can stay private in court. This affects how teams write about an incident.
+**Simple:** What you tell your lawyer behind a closed door may stay there. Repeat it in the café and it may not.
+
+### data protection authority
+**Meaning:** The public regulator for privacy law that receives reports of personal data breaches and can investigate or fine. Under the GDPR a notifiable breach must generally be reported within 72 hours of becoming aware of it.
+**Usage:** "The clock for the data protection authority started when we confirmed the access."
+**Related:** data breach, breach notification letter (customer notification), breach coach (legal counsel in incidents)
+**Plain:** The government office that watches over how personal information is protected. GDPR is the European privacy law.
+**Simple:** A food safety inspector for personal data: serious problems must be reported to them quickly.
+
+### law enforcement contact (police report)
+**Meaning:** Reporting an incident to police or a national cybercrime unit, decided with leadership and legal. Prepare a factual summary, timeline and preserved evidence, and know the contact before an incident happens.
+**Usage:** "File the police report with the wallet address and timeline, the insurer will ask for the case number."
+**Related:** evidence (digital evidence), breach coach (legal counsel in incidents), contact list (call tree)
+**Plain:** Telling the police about a cyber crime, with the facts and clues ready.
+**Simple:** After a burglary you call the police with a list of what is missing and you leave the scene as it was.
+
+### containment strategy (watch or block)
+**Meaning:** The decision whether to cut off attacker access immediately or observe briefly to learn the full extent. Watching risks more damage, while blocking too early may alert them and leave footholds, so leadership should agree.
+**Usage:** "They're near the backups, so we stop watching and block now."
+**Related:** eviction (attacker eviction), re-compromise (reinfection), VLAN quarantine (network access control, NAC)
+**Plain:** Choosing between stopping the intruder at once or watching a little longer to find everything they have.
+**Simple:** Spotting one wasp: swat it now, or follow it to find the nest before it stings someone.
+
+### eviction (attacker eviction)
+**Meaning:** A coordinated step that removes all known attacker access at the same time: isolating hosts, revoking sessions, resetting credentials, deleting persistence and blocking C2. Done piece by piece, the attacker notices and uses what is left.
+**Usage:** "Eviction is Saturday night, everything at once, then heavy monitoring."
+**Related:** containment strategy (watch or block), re-compromise (reinfection), secrets rotation (key rotation after breach)
+**Plain:** Throwing the intruder out of every place they reached, all in one go.
+**Simple:** Changing all the locks in the same hour, so the intruder can't move from a changed door to an old one.
+
+### re-compromise (reinfection)
+**Meaning:** The attacker or malware returning after cleanup because a way in, a persistence mechanism or a stolen credential was missed, or a backup already contained it. Increased monitoring after recovery is meant to catch this quickly.
+**Usage:** "The beacon is back on a rebuilt server, so we missed a foothold or restored it from backup."
+**Related:** eviction (attacker eviction), persistence, root cause analysis (RCA, five whys)
+**Plain:** The problem comes back after you thought it was fixed, because something was left behind.
+**Simple:** Mice return a week later because one hole behind the fridge was never sealed.
+
+### password reset vs session revocation
+**Meaning:** A reset changes what is needed for the next login, but existing sessions and tokens may keep working. Revocation ends them. After a compromise do both, and also check added MFA methods and app grants.
+**Usage:** "Resetting wasn't enough, the attacker's session is still alive, revoke all sessions."
+**Related:** session hijacking (cookie theft), token theft (stolen refresh token), MFA method tampering (attacker-registered device)
+**Plain:** Changing your password may not log out someone who is already in. That needs a separate step.
+**Simple:** Changing the door code stops newcomers, but the person already sitting on your sofa stays until you show them out.
+
+### secrets rotation (key rotation after breach)
+**Meaning:** Replacing every password, API key, token and certificate that may have been exposed and disabling the old ones. Inventory where each is used first, and do it from clean systems so the attacker doesn't capture the new values.
+**Usage:** "Rotate everything that server could read, starting with the cloud keys."
+**Related:** leaked access key (exposed cloud credentials), credential theft, eviction (attacker eviction)
+**Plain:** Swapping all possibly stolen passwords and digital keys for new ones and switching off the old.
+**Simple:** After losing a key ring, you change every lock it fitted, not only the front door.
+
+### emergency patching (virtual patching)
+**Meaning:** Fixing an actively exploited flaw outside the normal schedule. A virtual patch is a temporary shield, such as a firewall or intrusion prevention rule, that blocks exploitation until the real fix is installed.
+**Usage:** "Put a virtual patch on the web firewall tonight and do the emergency patching tomorrow."
+**Related:** remote code execution (RCE), Suricata rule (Snort rule), containment strategy (watch or block)
+**Plain:** Rushing out a fix for a weakness attackers are already using, or putting up a temporary barrier meanwhile.
+**Simple:** Taping plywood over a broken window tonight, and fitting new glass when it arrives.
+
+### sinkhole (DNS sinkhole)
+**Meaning:** Answering lookups for malicious domains with an address you control, so infected machines can't reach the attacker. The attempts that hit the sinkhole also show which devices are infected.
+**Usage:** "Sinkhole the domain and see which clients keep asking for it."
+**Related:** command and control (C2, C&C), blocklist (denylist), DNS tunneling
+**Plain:** Redirecting a dangerous web address to a harmless place, and noting who tried to go there.
+**Simple:** Forwarding a scammer's phone number to your own desk: victims no longer reach them, and you learn who called.
+
+### email recall (message purge, search and purge)
+**Meaning:** Searching all mailboxes for a malicious message and removing it with administrator tools. This differs from a user's recall button. Then check who had already opened, clicked or replied, because removal doesn't undo that.
+**Usage:** "Purge that message from every mailbox, then give me the list of people who clicked."
+**Related:** phishing, email evidence (PST, EML, MSG), mailbox rule abuse (malicious inbox rule)
+**Plain:** The IT team deletes a dangerous email from everyone's inbox at once.
+**Simple:** Collecting a bad flyer back from every desk, then asking who already called the number on it.
+
+### VLAN quarantine (network access control, NAC)
+**Meaning:** Moving a suspicious device onto a restricted network segment where it can reach only what cleanup needs. Network access control can do this automatically from device health or alerts. It helps with devices that have no EDR agent.
+**Usage:** "No agent on that printer, so have NAC push its port into the quarantine VLAN."
+**Related:** quarantine (file quarantine), containment strategy (watch or block), IoT and OT monitoring (agentless monitoring)
+**Plain:** Putting a suspect device in a fenced-off part of the network so it can't harm others. VLAN means virtual network.
+**Simple:** A sick pupil waits in the nurse's room, away from the classroom, but can still be treated.
+
+### clean room recovery (isolated recovery environment)
+**Meaning:** Restoring systems and data in a separate environment cut off from the compromised one, then scanning and verifying them before they return to production. It avoids rebuilding straight back into the attacker's reach.
+**Usage:** "Bring the domain controllers up in the clean room and check them before reconnecting anything."
+**Related:** backup restore test, re-compromise (reinfection), disaster recovery (DR)
+**Plain:** Rebuilding computers in a safe, separate area and checking them before using them again.
+**Simple:** Washing salvaged belongings in the garage before carrying them back into a fumigated house.
+
+### backup restore test
+**Meaning:** Actually restoring data or systems from backup to prove it works, is complete and meets the time limits. For ransomware readiness, also check that attackers with admin rights couldn't delete or encrypt the backups.
+**Usage:** "The job reports success every night, but when did we last do a restore test?"
+**Related:** recovery time objective (RTO, RPO), clean room recovery (isolated recovery environment), disaster recovery (DR)
+**Plain:** Practicing getting files back from the saved copies, before you really need them.
+**Simple:** Trying the spare tire now, not discovering it's flat on the roadside.
+
+### recovery time objective (RTO, RPO)
+**Meaning:** RTO is the agreed maximum time a service may stay down. RPO, recovery point objective, is how much recent data, measured in time, may be lost. Together they set backup frequency and the order of restoration.
+**Usage:** "The RPO is one hour, so last night's backup isn't good enough for the order database."
+**Related:** business continuity plan (BCP), backup restore test, disaster recovery (DR)
+**Plain:** How quickly a system must be back, and how much recent work the company can afford to lose.
+**Simple:** For a bakery: ovens running again within four hours, and at most one hour of orders forgotten.
+
+### business continuity plan (BCP)
+**Meaning:** The plan for keeping essential work going while systems, sites or suppliers are unavailable, with manual fallbacks, owners and priorities. In a cyber incident it runs alongside technical response, so keep a copy reachable offline.
+**Usage:** "Warehouse is shipping on paper per the continuity plan while we rebuild."
+**Related:** disaster recovery (DR), recovery time objective (RTO, RPO), contact list (call tree)
+**Plain:** A prepared plan for how the company keeps working when something important stops.
+**Simple:** When the card reader dies, the shop already has a cash box and a paper receipt book ready.
+
+### disaster recovery (DR)
+**Meaning:** The procedures and infrastructure for bringing IT services back after a major outage or attack. After an intrusion, replicas and recent backups may carry the compromise, so DR must pick a trusted restore point.
+**Usage:** "Don't fail over to the DR site yet, replication copied the encrypted files there too."
+**Related:** business continuity plan (BCP), clean room recovery (isolated recovery environment), backup restore test
+**Plain:** The plan and tools for getting computer systems running again after something big goes wrong.
+**Simple:** Rebuilding after a fire from stored blueprints and supplies, after checking they aren't smoke damaged too.
+
+### break-glass account (emergency access)
+**Meaning:** A highly privileged account kept for emergencies, such as when single sign-on or MFA is down or admins are locked out. Protect its credentials strongly, test it and alert on every use.
+**Usage:** "Any sign-in by the break-glass account pages the on-call, no exceptions."
+**Related:** secrets rotation (key rotation after breach), identity detection (risky sign-in rule), disaster recovery (DR)
+**Plain:** A spare master login locked away for emergencies, with an alarm if anyone uses it.
+**Simple:** The fire axe behind glass: ready when needed, and everyone notices when the glass is broken.
+
+### jump bag (IR toolkit, go bag)
+**Meaning:** A prepared kit for responders: clean laptop, storage drives, write blocker, cables, forms and offline copies of contacts and procedures. Check it periodically so software, drives and credentials still work.
+**Usage:** "Grab the jump bag, we're imaging on site this afternoon."
+**Related:** forensic workstation (analysis machine), contact list (call tree), evidence (digital evidence)
+**Plain:** A packed bag with everything needed to investigate an incident, ready to take at any moment. IR means incident response.
+**Simple:** A midwife's bag by the door: no hunting for equipment when the call comes.
+
+### contact list (call tree)
+**Meaning:** A current list of who to reach during an incident and in what order, including deputies, out-of-hours numbers, vendors, insurer and counsel. Keep it available offline, since company mail and chat may be down or watched.
+**Usage:** "Mail is compromised, so use the printed call tree and phone people."
+**Related:** jump bag (IR toolkit, go bag), business continuity plan (BCP), law enforcement contact (police report)
+**Plain:** A list of people to phone in an emergency and who calls whom.
+**Simple:** The parent phone chain for a cancelled school day: each person calls the next.
+
+### situation report (sitrep)
+**Meaning:** A short, regular update during an incident: what is known, what changed, current actions, risks, decisions needed and when the next one comes. It separates confirmed facts from suspicion and spares responders repeated questions.
+**Usage:** "Next sitrep is at four, even if the only news is that we're still imaging."
+**Related:** executive briefing (management update), incident report (final report), contact list (call tree)
+**Plain:** A brief status note sent at set times so everyone knows where things stand.
+**Simple:** The regular announcement on a delayed train: what happened, what is being done, when you'll hear more.
+
+### executive briefing (management update)
+**Meaning:** A plain-language update for leaders on business impact, current status, risks and the decisions they must make, such as shutting down a service or notifying customers. Avoid technical detail they can't act on.
+**Usage:** "For the executive briefing, skip the hashes and say what's down, what's at risk and what we need approved."
+**Related:** situation report (sitrep), incident report (final report), containment strategy (watch or block)
+**Plain:** A short explanation for the bosses of what happened, how bad it is and what they need to decide.
+**Simple:** A vet telling the owner what is wrong, the options and the cost, not reciting the lab values.
+
+### incident report (final report)
+**Meaning:** The complete record written after an incident: timeline, root cause, scope, impact, actions taken, open questions and improvements with owners and dates. It informs leaders, auditors, insurers and future responders.
+**Usage:** "The final report needs an owner and a due date on every action item."
+**Related:** root cause analysis (RCA, five whys), forensic report (expert report), attorney-client privilege (incident reports)
+**Plain:** The full write-up of what happened, why, what it cost and what will change.
+**Simple:** An accident investigation report, written so the same crash doesn't happen twice.
+
+### root cause analysis (RCA, five whys)
+**Meaning:** Working back from an incident to the conditions that made it possible, for example by asking why repeatedly. Aim for fixable gaps in systems and processes, not blame, and expect more than one cause.
+**Usage:** "The user clicked, sure, but why did one click give access to every file share?"
+**Related:** incident report (final report), re-compromise (reinfection), privilege escalation
+**Plain:** Asking "why" again and again until you find what really needs fixing.
+**Simple:** The floor is wet. Why? A leak. Why? A cracked pipe. Why? It froze. Insulate it, don't just mop.
+
+### incident category (incident classification)
+**Meaning:** The label that groups a case, such as malware, phishing, unauthorized access, data loss or misuse. It chooses the playbook and owner and supports trend reporting. Update it as the investigation learns more.
+**Usage:** "Reclassify it from phishing to account compromise, they entered the password."
+**Related:** incident report (final report), situation report (sitrep), account compromise investigation
+**Plain:** Sorting incidents into types so the right people follow the right steps.
+**Simple:** A triage desk marking each patient as burn, fracture or allergy, and changing it if tests say otherwise.
+
+### third-party notification (external breach report)
+**Meaning:** Learning about a compromise from outside, such as from a customer, researcher, partner or police. Verify the sender through independent channels, collect the evidence they offer and preserve logs while checking the claim.
+**Usage:** "A researcher says our customer data is on a forum, verify the sample before we reply with details."
+**Related:** vulnerability disclosure (security.txt), law enforcement contact (police report), data breach
+**Plain:** Someone outside the company tells you that you may have been hacked. You check both the claim and the messenger.
+**Simple:** A neighbor calls to say your back door is open. You thank them and go and look.
+
+### vulnerability disclosure (security.txt)
+**Meaning:** A published way for researchers to report flaws. The security.txt file, served under /.well-known/, gives contact details and policy. Route reports into triage, acknowledge them and check logs for earlier exploitation.
+**Usage:** "The report came in through the address in our security.txt, open a ticket and reply today."
+**Related:** third-party notification (external breach report), emergency patching (virtual patching), remote code execution (RCE)
+**Plain:** A clear way for outsiders to tell a company about a security weakness they found.
+**Simple:** A sign on the building saying whom to call if you notice a broken lock.
+
+### account compromise investigation
+**Meaning:** A check of everything one account did and what was done to it: sign-ins, devices, tokens, MFA methods, mailbox rules, app grants, files accessed and messages sent, starting from before the first suspicious event.
+**Usage:** "Start the account investigation a week before the alert, the first login may be older."
+**Related:** account takeover (ATO), password reset vs session revocation, mailbox rule abuse (malicious inbox rule)
+**Plain:** Going through one person's account to see whether someone else used it and what they did.
+**Simple:** After losing your bank card, you go through every transaction, not just the one that caught your eye.
+
+### lost or stolen device
+**Meaning:** An incident where a work laptop or phone is gone. Confirm it was encrypted and locked, send a remote lock or wipe, revoke its sessions and certificates and record the report, which may matter for notification duties.
+**Usage:** "Was the disk encrypted? If MDM confirms it, wipe it and close as low risk."
+**Related:** MDM (mobile device management), full disk encryption (BitLocker recovery key), password reset vs session revocation
+**Plain:** A work computer or phone went missing. The team locks or erases it remotely and cuts off its access.
+**Simple:** You lose your wallet: block the cards, report it and note what was inside.
+
+### web server compromise (website defacement)
+**Meaning:** An attacker has control of a web server, visible through changed pages, web shells or odd processes. Preserve logs and a copy, find the entry flaw, rebuild from clean sources and rotate secrets the server held.
+**Usage:** "Restoring the homepage isn't enough, rebuild the server and find the web shell's entry point."
+**Related:** web shell, remote code execution (RCE), snapshot (cloud disk snapshot, VM snapshot)
+**Plain:** A website was broken into, sometimes with its pages visibly altered. It needs investigating and a fresh rebuild.
+**Simple:** Graffiti on the shopfront is easy to repaint. The real question is how they got in and what else they touched.
+
+### insider incident (HR involvement)
+**Meaning:** A case where an employee or contractor is suspected of misusing access. Involve HR and legal early, keep the circle small, stick to authorized monitoring and preserve evidence without tipping off or prejudging the person.
+**Usage:** "Keep this one off the general channel, it's an insider case with HR and legal only."
+**Related:** mass file download alert, USB history (USBSTOR), attorney-client privilege (incident reports)
+**Plain:** A possible problem caused by someone inside the company, handled quietly and fairly.
+**Simple:** Money is missing from a till: the manager checks records discreetly before accusing anyone.
+
+### supply chain incident (vendor breach response)
+**Meaning:** The response when a supplier or dependency is compromised: find where their product, access or data touches you, disable or restrict connections, rotate shared secrets, hunt for published indicators and ask the vendor for facts.
+**Usage:** "Their breach notice is vague, so cut the vendor's VPN account and start hunting on our side."
+**Related:** supply chain attack, secrets rotation (key rotation after breach), third-party notification (external breach report)
+**Plain:** One of your suppliers was hacked, and you work out whether it affects you and close the links.
+**Simple:** Your cleaning company loses its key ring. You find out which of your doors those keys open and change them.
+
+### cloud incident response (AWS account compromise)
+**Meaning:** Handling a break-in to a cloud account, mostly through the provider's APIs and logs. Responders disable leaked access keys, revoke active role sessions, isolate affected workloads, snapshot disks for evidence and look for new users, keys or resources the attacker created.
+**Usage:** "That access key ended up in a public repo, so deactivate it and check CloudTrail for everything it did."
+**Related:** CloudTrail, access key, IAM role, containment
+**Plain:** What a team does when someone breaks into the online account that runs a company's servers. They shut off the stolen keys and check what the intruder changed or built.
+**Simple:** You lose your house keys with your address attached. You change the locks, then check every room, including for new spare keys someone left for themselves.
+
+### denial-of-service response (DDoS mitigation)
+**Meaning:** The steps taken when a flood of traffic or requests threatens to take a service offline. The team works out which kind of flood it is, then filters or rate limits it, often by routing traffic through a provider that can absorb large volumes.
+**Usage:** "The link is saturated, so call the provider and turn on scrubbing before we touch anything else."
+**Related:** DDoS, rate limiting, traffic scrubbing, CDN
+**Plain:** DDoS means distributed denial of service, where many machines flood a website until real visitors can't get in. The response filters out the junk so normal users get through again.
+**Simple:** Thousands of prank callers jam a pizza shop's phone. The phone company screens the calls, so hungry customers can reach the shop again.
+
+### OODA loop (observe, orient, decide, act)
+**Meaning:** A repeating decision cycle used during incidents: look at the evidence, make sense of it in context, choose a step and carry it out, then observe what changed. Responders use it to keep moving while facts are still incomplete.
+**Usage:** "We isolated the laptop, now go around the OODA loop again and see whether the beaconing actually stopped."
+**Related:** incident response, containment, triage
+**Plain:** A way of making decisions fast by repeating four steps: look, understand, choose, do. After each action you look again, because the situation may have changed.
+**Simple:** Crossing a busy street: you look, judge the cars' speed, decide to go, step out, and keep looking while you walk.
+
+### SANS incident handler's handbook
+**Meaning:** A free paper from the SANS Institute that walks through incident handling in six steps: preparation, identification, containment, eradication, recovery and lessons learned. Teams often use it as a starting point for their own response plan and checklists.
+**Usage:** "For our first playbook, just follow the six steps from the SANS handbook and fill in who does what."
+**Related:** incident response plan, playbook, NIST SP 800-61, lessons learned
+**Plain:** A free guide that explains what to do, in order, when a computer attack happens. SANS is a well-known security training organization.
+**Simple:** Like a first aid booklet: it doesn't make you a doctor, but it tells you what to check first and what comes next.
+
+### near miss (blocked attack review)
+**Meaning:** An attack that got partway before a control or a person stopped it, reviewed as if it had succeeded. The team looks at which earlier defenses failed, which one saved them and how far the attacker would have got without it.
+**Usage:** "The proxy blocked the download, but the macro still ran, so let's write it up as a near miss."
+**Related:** post-incident review, defense in depth, lessons learned
+**Plain:** An attack that almost worked. The team studies it to fix the weak spots before the next attempt succeeds.
+**Simple:** A burglar gets through the gate and the front door and is only stopped by the dog. You still fix the gate and the door.
+
+### crisis management (crisis team)
+**Meaning:** Company-wide leadership of an incident that has become a business emergency, such as ransomware halting operations or a major data leak. A crisis team of executives, legal, communications and security makes the business decisions, while responders keep doing the technical work.
+**Usage:** "This is past a SOC ticket now, get the crisis team on a call within the hour."
+**Related:** incident commander, business continuity, communication plan, CISO
+**Plain:** When an attack threatens the whole company, its leaders step in to decide what to shut down, what to tell customers and how to keep the business running.
+**Simple:** When a fire spreads, firefighters handle the flames while the school principal decides about sending children home and informing parents.

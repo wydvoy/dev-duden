@@ -806,3 +806,563 @@ Terms for converting guest machine code into host-executable code, whether offli
 **Related:** cycle-accurate emulation, LLE, ROM set verification, full-system emulation
 **Plain:** A project that imitates thousands of old arcade machines so that they are not forgotten.
 **Simple:** A museum workshop that rebuilds old machines down to every screw, because the exact inner workings matter most.
+
+### emulator
+**Meaning:** A program that imitates another machine's processor and hardware closely enough that the machine's original software runs unmodified. In porting work it also serves as the reference for how the original behaves.
+**Usage:** "Compare it against the emulator, if the bug happens there too it's in the original game."
+**Related:** emulation, guest and host, static recompilation, emulator core
+**Plain:** A program that pretends to be another device, so software made for that device runs on your computer.
+**Simple:** An actor playing a telephone operator so well that callers carry on as if nothing had changed.
+
+### emulation
+**Meaning:** Imitating a foreign processor and hardware in software while the original program runs. Unlike recompiling or porting, the program is not turned into a new native application, so accuracy and speed depend on the emulator.
+**Usage:** "Emulation gets it running today, a native port would take us much longer."
+**Related:** emulator, static recompilation, dynamic recompilation, source port
+**Plain:** Running old software by imitating the machine it was made for, instead of changing the software.
+**Simple:** Rather than rewriting a foreign play, you hire an interpreter who translates while the actors perform it unchanged.
+
+### recompilation (recompiling)
+**Meaning:** Producing a new native program from software built for another platform, either by compiling recovered source or by translating the existing binary into code the host compiler can build. The result runs without interpreting the original instructions.
+**Usage:** "With recompilation we get a real PC executable, so adding widescreen and high frame rates is much easier."
+**Related:** static recompilation, dynamic recompilation, decompilation project, source port
+**Plain:** Rebuilding a program so it runs directly on a different kind of machine.
+**Simple:** Instead of reading a foreign book with a dictionary every evening, you translate it once and read the new edition.
+
+### binary translation
+**Meaning:** Converting machine code for one instruction set into machine code for another, without needing source code. It can happen ahead of time (static) or while the program runs (dynamic), and underlies many emulators and compatibility tools.
+**Usage:** "The x86 app runs on the ARM laptop through binary translation."
+**Related:** static recompilation, dynamic recompilation, instruction set architecture (ISA), Rosetta
+**Plain:** Turning a program's chip instructions into those of another chip, without having the original code.
+**Simple:** Converting sheet music written for one instrument into parts for another, working only from the printed notes.
+
+### guest and host
+**Meaning:** The guest is the machine or program being imitated; the host is the real computer and system doing the work. The terms keep the two sets of registers, addresses, clocks and instructions apart in emulators and recompilers.
+**Usage:** "That address is on the guest side, you can't dereference it on the host."
+**Related:** guest code, host code, guest memory (emulated RAM), emulator
+**Plain:** The host is your real computer. The guest is the pretend machine living inside it.
+**Simple:** A theater and the play staged in it: the castle on stage is the guest, the building holding it is the host.
+
+### guest code
+**Meaning:** The original program's machine instructions, written for the emulated platform. An emulator interprets them or translates them, and they can't run directly on a host with a different processor.
+**Usage:** "The crash is in guest code, so look at the disassembly of the original binary."
+**Related:** host code, guest and host, binary translation, interpreter
+**Plain:** The instructions of the old program, written for the machine being imitated.
+**Simple:** The original foreign recipe, which the cook can only follow after it has been translated.
+
+### host code
+**Meaning:** Native instructions for the real machine that a translator produces from guest code, or that the emulator itself consists of. In a dynamic recompiler it is generated into a code cache and executed directly.
+**Usage:** "One guest instruction expands to about five instructions of host code here."
+**Related:** guest code, code cache, dynamic recompilation, guest and host
+**Plain:** The instructions your own computer understands, made from the old program's instructions.
+**Simple:** The translated copy of a manual that the local technician actually works from.
+
+### translator output (generated C code)
+**Meaning:** The source files a static recompiler writes, typically very large C or C++ where each guest function becomes a host function operating on an emulated register context. It is compiled, not edited by hand; fixes go into the tool or its configuration.
+**Usage:** "Don't patch the generated C, it gets overwritten, add a hook in the config instead."
+**Related:** static recompilation, compile time explosion, register file (emulated registers), function hook in recompilation
+**Plain:** The huge pile of machine-written code a converter produces, which a compiler then turns into the new program.
+**Simple:** A word-for-word translation printed by a machine: long and clumsy to read, but complete enough to work from.
+
+### instruction decoder
+**Meaning:** The part of an emulator or recompiler that reads raw instruction bits and determines the operation, registers and constants. Its result selects the emulation routine or the code to generate.
+**Usage:** "The decoder misreads the signed immediate, so every negative offset goes wrong."
+**Related:** opcode table (opcode dispatch table), fetch-decode-execute loop, disassembler, instruction set architecture (ISA)
+**Plain:** The part that looks at a raw instruction number and works out what it asks the processor to do.
+**Simple:** A postal sorter reading the code on a parcel to see what kind it is and where its details go.
+
+### disassembler
+**Meaning:** A tool that turns machine code bytes into readable assembly instructions. Porters use it to study guest functions, check what a recompiler translated and track down the instruction where behavior differs.
+**Usage:** "Run the guest address through the disassembler and see which instruction we got wrong."
+**Related:** decompiler, assembler, instruction decoder, Capstone
+**Plain:** A tool that shows a program's raw instructions in a form people can read.
+**Simple:** Writing out the notes of a music box by looking at the pins on its cylinder.
+
+### instruction set architecture (ISA)
+**Meaning:** The definition of the instructions, registers and behavior a processor family offers to software. Moving a binary from one ISA, such as PowerPC or MIPS, to another is the central job of emulators and recompilers.
+**Usage:** "The console's ISA has paired-single instructions the host doesn't, so we emulate them."
+**Related:** binary translation, guest and host, opcode, ABI (application binary interface)
+**Plain:** The language a particular kind of processor speaks. Programs built for one don't run on another as they are.
+**Simple:** Records and cassettes hold the same songs, but each needs its own kind of player.
+
+### fetch-decode-execute loop
+**Meaning:** The core cycle of an interpreter: read the instruction at the guest program counter, work out what it is, perform it on the emulated state and advance. It is simple and accurate but spends much time on overhead.
+**Usage:** "Profile the interpreter, most time goes into the fetch-decode-execute loop itself."
+**Related:** interpreter, instruction decoder, program counter tracking (guest PC), dynamic recompilation
+**Plain:** The basic routine of reading one instruction, understanding it, doing it and moving to the next.
+**Simple:** Following a recipe line by line: read a step, understand it, do it, then look for the next one.
+
+### opcode table (opcode dispatch table)
+**Meaning:** A lookup table that maps instruction bit patterns to the functions that emulate or translate them. Interpreters and recompilers use it to jump to the right handler quickly instead of testing many conditions.
+**Usage:** "Add the new handler to the opcode table, slot 0x1F is still pointing at the fallback."
+**Related:** instruction decoder, jump table, unimplemented opcode (unknown opcode), interpreter
+**Plain:** A list that says which piece of code handles which instruction number.
+**Simple:** A jukebox: press the number and the machine goes straight to that record without checking the others.
+
+### unimplemented opcode (unknown opcode)
+**Meaning:** A guest instruction the emulator or recompiler has no handler for yet. It typically stops with the address and instruction bits, which tells the developer what to add; it can also mean data is being executed by mistake.
+**Usage:** "We hit an unknown opcode in the intro, looks like a vector instruction we never wrote."
+**Related:** opcode table (opcode dispatch table), illegal instruction (invalid opcode), instruction decoder, unimplemented import
+**Plain:** The imitated machine met a command that nobody has taught the emulator yet.
+**Simple:** A new employee reaches a task that isn't in the training manual and has to stop and ask.
+
+### illegal instruction (invalid opcode)
+**Meaning:** A fault raised when the processor meets bytes it can't execute. In ports and translators it usually means the build used CPU features the machine lacks, a code generator emitted bad output, or execution jumped into data.
+**Usage:** "Illegal instruction on the older laptop, we compiled with AVX2 enabled."
+**Related:** compiler flags, unimplemented opcode (unknown opcode), SIGILL, AVX2
+**Plain:** The program gave the processor a command it doesn't understand, so it was stopped.
+**Simple:** Asking an old vending machine to take a payment card: it has no such function and the sale just ends.
+
+### program counter tracking (guest PC)
+**Meaning:** Keeping the emulated program counter, the address of the current guest instruction, correct enough for branches, exceptions and debugging. Translated code often updates it only at block boundaries or where something could observe it.
+**Usage:** "The crash log shows a stale guest PC because we only store it at block exits."
+**Related:** fetch-decode-execute loop, basic block, register file (emulated registers), crash handler
+**Plain:** Remembering which step of the old program is being carried out right now.
+**Simple:** A finger under the line you're reading. A fast reader moves it only at each paragraph, so it may lag a little.
+
+### register file (emulated registers)
+**Meaning:** The host data structure that holds the guest processor's registers and flags. Interpreter handlers and translated code read and write it, and its layout strongly affects speed.
+**Usage:** "Every recompiled function gets a pointer to the context with the whole register file."
+**Related:** guest memory (emulated RAM), register allocation (register caching), translator output (generated C code), context switch
+**Plain:** The emulator's copy of the small, fast storage slots inside the imitated processor.
+**Simple:** A set of labeled bowls standing in for the few ingredients a cook keeps within arm's reach.
+
+### guest memory (emulated RAM)
+**Meaning:** A block of host memory that represents the original machine's RAM. Guest addresses are translated into positions in it, with special handling for device registers, mirrors and byte order.
+**Usage:** "Reserve the whole guest memory range up front so a load is just base plus address."
+**Related:** guest pointer (32-bit pointer in 64-bit host), memory map, fastmem, mirrored memory (memory mirroring)
+**Plain:** A part of your computer's memory set aside to play the role of the old machine's memory.
+**Simple:** A dollhouse room built inside a real room, with every piece of furniture at a known spot.
+
+### register allocation (register caching)
+**Meaning:** In a translator, deciding which guest registers to keep in host registers while a block runs, instead of loading and storing them in memory each time. Cached values must be written back before exits or calls.
+**Usage:** "Caching the guest stack pointer in a host register sped up the hot blocks noticeably."
+**Related:** register spilling, register file (emulated registers), code cache, basic block
+**Plain:** Keeping the most used values in the processor's fastest slots so they don't have to be fetched again and again.
+**Simple:** A painter holds the three colors in use on the palette instead of walking to the shelf for each stroke.
+
+### register spilling
+**Meaning:** Writing a value from a host register back to memory because more values are live than there are registers free. Recompilers do it when caching guest registers, and before calls or block exits that need the state in memory.
+**Usage:** "The guest has more registers than x86, so the recompiler spills constantly in that loop."
+**Related:** register allocation (register caching), register file (emulated registers), calling convention, dynamic recompilation
+**Plain:** When the fast slots are full, some values have to be put back into slower storage for a while.
+**Simple:** With a small desk, you return one book to the shelf to make room for the next.
+
+### tail call in translated code
+**Meaning:** A jump from one generated function to another as its last action, reusing the current stack frame. Recompilers need it to model guest jumps and block chains without the host stack growing until it overflows.
+**Usage:** "Without a guaranteed tail call, that guest loop of jumps blows the host stack."
+**Related:** tail call optimization, stack overflow, basic block, translator output (generated C code)
+**Plain:** Handing over to the next piece of code completely, without keeping a way back open.
+**Simple:** In a relay race the runner passes the baton and leaves the track, instead of waiting there for it to return.
+
+### indirect call (function pointer call)
+**Meaning:** A call whose target is only known while running, taken from a register or memory. A static recompiler can't resolve it in advance, so it looks the guest address up in a table of translated functions at run time.
+**Usage:** "That indirect call goes to an address the analyzer never found, so the lookup fails."
+**Related:** function boundary recovery, missed function (unresolved function), jump table, vtable
+**Plain:** The program decides only at the last moment which function to run, based on a stored address.
+**Simple:** An instruction reading "call the number on the fridge note": you don't know who until you look.
+
+### function hook in recompilation
+**Meaning:** Replacing or wrapping a recompiled guest function with handwritten native code, identified by its address or name. Ports use hooks to fix bugs, swap in native graphics or input handling and add features without touching generated files.
+**Usage:** "We hook the aspect ratio function and return the window's real ratio."
+**Related:** mid-asm hook, translator output (generated C code), symbol file for recompilation, high-level emulation
+**Plain:** Swapping one piece of the converted program for a new, hand-written one.
+**Simple:** Replacing one worn gear in an old clock with a newly made part, while the rest keeps turning as before.
+
+### mid-asm hook
+**Meaning:** A hook that runs custom native code at a chosen instruction address inside a recompiled function, with access to the guest registers there. It is used for small changes where replacing the whole function would be too much.
+**Usage:** "A mid-asm hook right after the load lets us change the draw distance."
+**Related:** function hook in recompilation, register file (emulated registers), static recompilation, code patching
+**Plain:** Slipping a little of your own code in between two steps of the old program.
+**Simple:** Adding a sticky note between two lines of a recipe saying "taste here and add salt".
+
+### symbol file for recompilation
+**Meaning:** A configuration listing function names, start addresses, sizes and sometimes data symbols of the original binary. A static recompiler uses it to know what to translate and what to call things; it often comes from a decompilation or analysis tool.
+**Usage:** "Add that function to the symbol file with its size and rerun the recompiler."
+**Related:** function boundary recovery, missed function (unresolved function), linker map (map file), static recompilation
+**Plain:** A list telling the converter where each part of the old program begins and how long it is.
+**Simple:** A seating chart for a hall: without it, nobody knows where one group ends and the next begins.
+
+### missed function (unresolved function)
+**Meaning:** A guest function the analysis didn't find, so no translated version exists. It usually surfaces at run time when an indirect call looks up its address and fails, and is fixed by adding it to the configuration.
+**Usage:** "The menu crashes on an unresolved function, drop the address into the symbol file."
+**Related:** function boundary recovery, indirect call (function pointer call), symbol file for recompilation, static recompilation
+**Plain:** The converter overlooked a part of the program, which is only noticed when the program tries to use it.
+**Simple:** A forgotten page in a translated script: nobody notices until the actor turns to it mid-performance.
+
+### translation granularity
+**Meaning:** The size of the unit a translator converts at once: single instructions, basic blocks, traces or whole functions. Larger units allow more optimization but need better knowledge of control flow and react worse to self-modifying code.
+**Usage:** "We translate whole functions statically, but the JIT works at block granularity."
+**Related:** basic block, dynamic recompilation, static recompilation, self-modifying code
+**Plain:** How big a chunk of the old program gets converted in one go.
+**Simple:** Translating a letter word by word, sentence by sentence or as a whole: bigger pieces read better but need the full context.
+
+### deoptimization (fallback to slow path)
+**Meaning:** Abandoning optimized translated code when an assumption it was built on turns out false, such as a memory access hitting hardware instead of RAM. Execution continues in a safer path, and the block may be retranslated.
+**Usage:** "When fastmem faults on a device register, we patch the site to the slow path."
+**Related:** slow path and fast path, fastmem, dynamic recompilation, code cache
+**Plain:** The shortcut turned out to be wrong for this case, so the program switches back to the careful way.
+**Simple:** A driver on a shortcut finds the road closed, returns to the main road and notes it for next time.
+
+### slow path and fast path
+**Meaning:** Two routes for the same emulated operation: the fast path handles the common case with minimal checks, such as a plain RAM access, while the slow path covers everything else, such as device registers and unusual addresses.
+**Usage:** "Keep the RAM read on the fast path and push the I/O handling into the slow path."
+**Related:** deoptimization (fallback to slow path), fastmem, memory-mapped I/O, branch prediction
+**Plain:** A quick way for ordinary cases and a thorough way for the rare special ones.
+**Simple:** A supermarket express lane for a few items, and a regular checkout for the full cart with produce to weigh.
+
+### cycle counting
+**Meaning:** Keeping a running total of how long the guest instructions would have taken on original hardware, so timers, video lines and audio events happen at the right moments. Recompilers usually add a precomputed cost per block.
+**Usage:** "The audio drifts because our cycle counting ignores memory wait states."
+**Related:** event scheduler, timer emulation, cycle accuracy, synchronization between emulated chips
+**Plain:** The emulator keeps track of how much time would have passed on the old machine.
+**Simple:** A rehearsal with a stopwatch: each line adds its seconds, so the sound effect comes in on cue.
+
+### event scheduler
+**Meaning:** The emulator component that holds upcoming hardware events, such as the next screen refresh, timer expiry or transfer end, ordered by guest time. The processor runs until the nearest one, then it is handled.
+**Usage:** "Push the DMA completion into the event scheduler instead of finishing it instantly."
+**Related:** cycle counting, interrupt emulation (IRQ emulation), timer emulation, priority queue
+**Plain:** The emulator's diary of what has to happen next in the imitated machine, and when.
+**Simple:** A kitchen with several timers: you keep chopping until the one due soonest rings.
+
+### synchronization between emulated chips
+**Meaning:** Keeping the emulated processor, video, sound and other chips consistent in guest time, since one host thread runs them in turns. Syncing often is accurate but slow; syncing rarely is fast but can break timing-sensitive games.
+**Usage:** "The sound driver hangs because the audio chip is only synced once per frame."
+**Related:** cycle counting, event scheduler, cycle accuracy, multi-threaded emulation
+**Plain:** Making sure the imitated machine's parts stay in step with each other, as they did in real hardware.
+**Simple:** One musician playing several parts on a recorder must switch tracks often enough that they stay together.
+
+### multi-threaded emulation
+**Meaning:** Running parts of an emulated machine, such as video, audio or several guest cores, on separate host threads to use modern processors better. It gains speed but needs careful synchronization, or timing bugs and nondeterminism appear.
+**Usage:** "Turn on the threaded GPU option, but disable it if the game starts flickering."
+**Related:** synchronization between emulated chips, race condition, determinism, thread
+**Plain:** The emulator splits its work over several processor cores to run faster, which makes keeping order harder.
+**Simple:** Two people wash and dry dishes at once. It's quicker, as long as nobody grabs a plate that isn't washed yet.
+
+### DMA emulation
+**Meaning:** Imitating direct memory access controllers, which move data between memory and devices without the processor. Emulators must copy the right bytes, model how long it takes and raise the completion interrupt at the correct time.
+**Usage:** "The textures are corrupted because our DMA emulation ignores the source increment setting."
+**Related:** interrupt emulation (IRQ emulation), event scheduler, memory map, direct memory access
+**Plain:** Imitating a helper chip that copies data around so the main processor can do other things.
+**Simple:** A stand-in moving crew: they must carry the right boxes, take believable time and ring the bell when finished.
+
+### interrupt emulation (IRQ emulation)
+**Meaning:** Delivering guest hardware signals, such as vertical blank or timer interrupts, to the emulated processor at the right point and running its handler. Recompiled code must check for pending interrupts at suitable places.
+**Usage:** "The game waits forever on vblank because our IRQ emulation never sets the flag."
+**Related:** event scheduler, timer emulation, vertical blank, DMA emulation
+**Plain:** Imitating the way hardware taps the processor on the shoulder when something has happened.
+**Simple:** A doorbell in a play: it has to ring at the right line, or the actors wait on stage forever.
+
+### timer emulation
+**Meaning:** Reproducing the guest's hardware counters, which count at set rates, overflow and may trigger interrupts. Their values must follow emulated time, not host time, or game speed and audio break.
+**Usage:** "Music plays too fast, check the timer emulation's prescaler handling."
+**Related:** cycle counting, interrupt emulation (IRQ emulation), event scheduler, clock source mapping (timer resolution)
+**Plain:** Imitating the old machine's built-in stopwatches that games use to keep time.
+**Simple:** Building a working copy of a kitchen timer that runs on the play's clock, not the one on the wall.
+
+### coprocessor emulation
+**Meaning:** Imitating helper processors beside the main CPU, such as vector, geometry or system control units, or chips inside cartridges. Some are simple instruction extensions, others run their own programs and must be emulated as separate processors.
+**Usage:** "3D is broken because the geometry coprocessor emulation rounds differently."
+**Related:** instruction set architecture (ISA), synchronization between emulated chips, high-level emulation, low-level emulation
+**Plain:** Imitating the extra helper chips that did math or graphics work in the old machine.
+**Simple:** A stage copy of a restaurant needs a stand-in for the pastry chef too, not only for the head cook.
+
+### TLB emulation
+**Meaning:** Reproducing the guest's translation lookaside buffer, which maps virtual to physical addresses, for games that set up their own mappings. Many emulators skip it for speed and enable it only for titles that need it.
+**Usage:** "This game remaps memory itself, so it needs full TLB emulation."
+**Related:** virtual memory, memory map, fastmem, game-specific patch
+**Plain:** Imitating the part of the old processor that turns the addresses a program uses into real memory locations.
+**Simple:** A hotel that reassigns room numbers at will: the front desk copy must follow the same changing list.
+
+### mirrored memory (memory mirroring)
+**Meaning:** The same physical memory appearing at more than one guest address, because the hardware doesn't decode all address bits. Emulators reproduce it by masking addresses or mapping the same host pages several times.
+**Usage:** "The game writes through a RAM mirror, so mask the address before indexing."
+**Related:** memory map, guest memory (emulated RAM), address decoding, virtual memory
+**Plain:** One piece of memory can be reached through several different addresses, and some games use that.
+**Simple:** A house with a front and a back door: whichever address you use, you end up in the same living room.
+
+### open bus
+**Meaning:** What a read from an unmapped address returns when no device drives the data lines, often leftovers of the last transferred value. Some games depend on it by accident, so accurate emulators reproduce it.
+**Usage:** "The bug only works on hardware because it reads open bus, we were returning zero."
+**Related:** memory map, cycle accuracy, data bus, mirrored memory (memory mirroring)
+**Plain:** Reading from an empty spot in the old machine gives a leftover value instead of nothing.
+**Simple:** Picking up a phone line with nobody on it and hearing an echo of the last thing said.
+
+### memory map
+**Meaning:** The layout stating which guest address ranges belong to RAM, ROM, video memory or hardware registers. An emulator or recompiler consults it on memory accesses to decide whether to read memory or call a device handler.
+**Usage:** "That write lands in the I/O range of the memory map, so it needs a handler."
+**Related:** memory-mapped I/O, guest memory (emulated RAM), mirrored memory (memory mirroring), address space
+**Plain:** A chart of what lives at which address in the old machine.
+**Simple:** A zoo plan: one area holds birds, another fish, and what happens when you visit depends on where you go.
+
+### W^X (write xor execute)
+**Meaning:** A security rule that a memory page may be writable or executable, but not both at once. JIT emulators have to switch permissions between writing and running code, or map the same memory twice, and some platforms forbid it entirely.
+**Usage:** "The recompiler crashes on macOS until we toggle write protection around code emission, because of W^X."
+**Related:** executable memory (RWX memory), JIT restriction on iOS, instruction cache flush, memory protection
+**Plain:** The system lets a piece of memory be changed or be run as a program, never both at the same moment.
+**Simple:** A shop window is either open for rearranging or open to viewers with the glass shut, never both together.
+
+### JIT restriction on iOS
+**Meaning:** Apple's platform rule that ordinary apps can't generate and execute new machine code at run time, with narrow exceptions. Emulators there fall back to interpreters, which are slower, or rely on code translated ahead of time.
+**Usage:** "Because of the JIT restriction on iOS, the core runs in interpreter mode."
+**Related:** W^X (write xor execute), dynamic recompilation, static recompilation, interpreter
+**Plain:** iPhones and iPads normally don't let apps create new program code while running, which slows emulators down.
+**Simple:** A venue bans improvising: performers may only use scripts approved beforehand, even if writing on the spot would be faster.
+
+### executable memory (RWX memory)
+**Meaning:** Memory the processor is allowed to run code from. A JIT emulator allocates it for generated host code; pages that are readable, writable and executable at once (RWX) are convenient but restricted on hardened systems.
+**Usage:** "Don't map the code cache as RWX, switch it to read and execute after writing."
+**Related:** W^X (write xor execute), code cache, instruction cache flush, memory protection
+**Plain:** A part of memory where the computer is allowed to run what is stored there.
+**Simple:** A whiteboard in a workshop where whatever you write gets carried out, so the manager limits who may use it and when.
+
+### instruction cache flush
+**Meaning:** An operation telling the processor that code in memory has changed, so it doesn't run stale cached instructions. It is required on ARM and other architectures after a JIT writes code; x86 mostly handles this itself.
+**Usage:** "Works on x86 but crashes randomly on ARM, we forgot the instruction cache flush."
+**Related:** code cache, self-modifying code, dynamic recompilation, executable memory (RWX memory)
+**Plain:** Telling the processor to forget its saved copy of instructions and read the new ones.
+**Simple:** A waiter who memorized the menu has to be told to reread it after the dishes change.
+
+### overlay handling in recompilation
+**Meaning:** Dealing with code overlays, pieces loaded from storage into the same memory region at different times. A static recompiler translates each separately and tracks which one is loaded to call the right function for an address.
+**Usage:** "Two levels share that address, so overlay handling has to pick by what's loaded."
+**Related:** static recompilation, function boundary recovery, indirect call (function pointer call), self-modifying code
+**Plain:** Old games reused the same memory spot for different code at different times, and the converter must keep track.
+**Simple:** One meeting room hosts different clubs on different days. "Who is in room 3" depends on the day.
+
+### LLVM
+**Meaning:** A compiler framework with its own intermediate representation and code generators for many processors. Some recompilers and emulators lift guest code into LLVM IR and let it optimize and emit host code, trading translation time for faster output.
+**Usage:** "The emulator can compile hot modules with LLVM, which takes a while the first time."
+**Related:** intermediate representation, Clang and clang-cl, binary translation, dynamic recompilation
+**Plain:** A widely used toolkit for turning code into fast instructions for many kinds of processors.
+**Simple:** A central printing works: hand it a manuscript in its standard layout and it produces editions for many markets.
+
+### homebrew
+**Meaning:** Software that hobbyists write for consoles and old machines without the manufacturer's official kit. Emulator and recompiler developers use it as freely shareable test material with known behavior and often with source.
+**Usage:** "Test the new opcode with a homebrew ROM so we can put it in CI."
+**Related:** flashcart (flash cartridge), devkitPro (devkitARM, devkitPPC), test ROM, emulator
+**Plain:** Games and tools that hobbyists make themselves for game consoles.
+**Simple:** Home-baked bread used to test a new toaster: you know what went into it and may share it freely.
+
+### flashcart (flash cartridge)
+**Meaning:** A cartridge with rewritable or removable storage that runs user-supplied programs on original hardware. Emulator and port developers use it to run test programs on the real console and compare the results.
+**Usage:** "Load the timing test onto the flashcart and see what the real console prints."
+**Related:** homebrew, test ROM, cycle accuracy, ROM dumping
+**Plain:** A special cartridge you can put your own programs on and plug into an old console.
+**Simple:** A refillable notebook that fits the old desk exactly, so you can try your own pages on the real thing.
+
+### virtual machine versus emulator
+**Meaning:** A virtual machine usually runs a guest on the same processor architecture, executing most instructions directly with hardware support. An emulator imitates different hardware in software, which costs far more work per instruction.
+**Usage:** "You can't just virtualize the console, its CPU differs, so you need an emulator."
+**Related:** hypervisor-assisted emulation, binary translation, emulation, hypervisor
+**Plain:** One shares your computer's real chip to run a second system, the other imitates a different chip entirely.
+**Simple:** Renting a spare room in the same country needs no translator. Recreating life in a foreign country at home does.
+
+### hypervisor-assisted emulation
+**Meaning:** Running guest code of the same processor architecture directly on the host through virtualization features, while software emulates only the other hardware. It is fast but works only when guest and host instructions are compatible.
+**Usage:** "On x86 hosts the emulator runs the guest CPU through the hypervisor and only emulates the devices."
+**Related:** virtual machine versus emulator, hypervisor, KVM, memory-mapped I/O
+**Plain:** The real processor runs the old program itself, and software only fakes the surrounding parts.
+**Simple:** The original actor plays the role, and only the stage set and props are rebuilt.
+
+### emulator core
+**Meaning:** The part of an emulator that imitates the machine itself: processor, memory, video and sound. It is kept separate from windows, menus and settings, so the same core can be used by different frontends.
+**Usage:** "Fix it in the core, the frontend only passes input and shows the frame."
+**Related:** emulator frontend, libretro, emulator, guest and host
+**Plain:** The engine of an emulator that does the actual imitating, without the menus.
+**Simple:** The mechanism inside a clock, which can be fitted into many different cases.
+
+### emulator frontend
+**Meaning:** The user-facing program around one or more emulator cores, providing the game library, controller setup, settings, save states and display options. Some frontends load many systems' cores through a common interface.
+**Usage:** "Add the shader option to the frontend so every core gets it."
+**Related:** emulator core, libretro, RetroArch, save state
+**Plain:** The menus and screens you use to pick a game and change settings in an emulator.
+**Simple:** The shell of a media player where you choose the disc and volume, while the player inside does the reading.
+
+### speed hack (per-game hack)
+**Meaning:** A setting that skips or shortens accurate emulation, often for a particular game, to gain performance. It can cause glitches, timing errors or crashes, so accuracy-focused emulators avoid it.
+**Usage:** "Disable the speed hack before reporting the bug, it might be causing it."
+**Related:** game-specific patch, cycle accuracy, idle loop skipping, compatibility list
+**Plain:** A shortcut that makes a game run faster by doing the imitation less carefully.
+**Simple:** Skimming a long contract to finish sooner: usually fine, until the skipped paragraph mattered.
+
+### game-specific patch
+**Meaning:** A fix or setting an emulator or compatibility tool applies only when it recognizes a particular title, by ID or checksum. It works around timing, hardware quirks or bugs without affecting other software.
+**Usage:** "The emulator ships a game-specific patch for that black screen, keyed on the disc ID."
+**Related:** speed hack (per-game hack), compatibility list, checksum (CRC32, MD5, SHA-1), cheat code (Action Replay, GameShark)
+**Plain:** A small adjustment that is switched on for one game only.
+**Simple:** A tailor's alteration for one customer's suit, leaving the pattern for everyone else untouched.
+
+### compatibility list
+**Meaning:** A public table, often community maintained, recording how well each program runs under an emulator or compatibility layer, with ratings, known issues and tested versions. Developers use it to spot regressions and set priorities.
+**Usage:** "Check the compatibility list first, that title still shows as stuck in menus."
+**Related:** game-specific patch, regression testing, ProtonDB, emulator
+**Plain:** A list showing which games or programs work, and how well.
+**Simple:** A travel site noting which routes are open, which have delays and which you can't take at all.
+
+### fast-forward and slow motion
+**Meaning:** Emulator features that run guest time faster or slower than real time by changing how quickly frames are produced. The game sees its own clock unchanged, while audio must be resampled, skipped or muted.
+**Usage:** "Map fast-forward to a trigger so you can skip the long unskippable cutscene."
+**Related:** frame pacing, audio resampling, save state, emulator frontend
+**Plain:** Making the whole imitated machine run quicker or slower than normal.
+**Simple:** Playing a video at double or half speed: the story inside doesn't notice, only the viewer does.
+
+### cheat code (Action Replay, GameShark)
+**Meaning:** A short code describing changes to a game's memory or instructions, originally for devices such as Action Replay and GameShark. Emulators apply them at run time, and porters find in them useful addresses of health, money or camera values.
+**Usage:** "That old cheat code tells us exactly where the camera distance is stored."
+**Related:** game-specific patch, guest memory (emulated RAM), memory search, code patching
+**Plain:** A code that changes values inside a running game, for example to give endless lives.
+**Simple:** Sneaking in and rewriting a number on the scoreboard while the match is still going.
+
+### memory card image
+**Meaning:** A file that holds the contents of a console's memory card, used by emulators to store game saves. It may contain one game's saves or many, and can often be converted to and from real cards.
+**Usage:** "Back up the memory card image before you try the new build."
+**Related:** save state, save file conversion, emulator, disc image
+**Plain:** A file on your computer that acts as the old console's save card.
+**Simple:** A photocopy of your diary that you can keep writing in, and later copy back into the real one.
+
+### Switch emulation (Switch emulators)
+**Meaning:** Imitating Nintendo's ARM-based Switch console on other hardware, including its system services and graphics chip. It is legally contested, and Nintendo has taken action against prominent projects, largely over encryption keys and piracy.
+**Usage:** "Check the legal situation before contributing to anything in Switch emulation."
+**Related:** high-level emulation, NSP and XCI, encryption keys, emulation
+**Plain:** Running Switch games on another device by imitating the console, an area with serious legal disputes.
+**Simple:** Building a copy of a locked music player: copying how it works is one question, opening its locks is another.
+
+### Unicorn Engine
+**Meaning:** A library that emulates only the processor, for several architectures, and is derived from QEMU. Developers run single functions or code fragments with hooks on memory and instructions, for testing translators or analyzing binaries.
+**Usage:** "Run the original function in Unicorn and compare registers with our recompiled one."
+**Related:** QEMU user mode, Capstone, differential testing, emulation
+**Plain:** A building block that pretends to be a processor, so programmers can try out pieces of old code.
+**Simple:** A test bench that runs one engine on its own, with no car around it.
+
+### QEMU user mode
+**Meaning:** A QEMU mode that runs a single Linux program built for another processor, translating its instructions and passing its system calls to the host kernel. No whole guest machine or operating system is booted.
+**Usage:** "We run the ARM test binaries on the x86 runner with QEMU user mode."
+**Related:** binary translation, system call (syscall), cross-compilation (cross-compiler), binfmt_misc
+**Plain:** Runs one program made for a different chip directly on your Linux computer.
+**Simple:** An interpreter who follows one visitor around town, instead of rebuilding the visitor's whole home country.
+
+### Rosetta for Linux
+**Meaning:** Apple's x86-64 to ARM translator made available inside ARM Linux virtual machines on Apple silicon Macs, through the virtualization framework. It lets the Linux guest run x86-64 programs and containers, and macOS 27 includes it without a separate Rosetta install.
+**Usage:** "Enable Rosetta in the VM and the x86 container runs much faster than under QEMU."
+**Related:** binary translation, QEMU user mode, universal binary, virtual machine
+**Plain:** A translator from Apple that lets Linux inside a Mac run programs made for Intel-style chips.
+**Simple:** A house interpreter that the landlord lends to tenants, so they can read letters in the old language.
+
+### WOW64 emulation layer (xtajit)
+**Meaning:** The Windows on ARM components that run 32-bit x86 programs through WOW64 with an emulator in xtajit.dll, while x64 programs are emulated without the WOW64 layer. Instructions are translated at run time; the operating system itself runs natively.
+**Usage:** "The profiler shows most time inside xtajit, so that app really is being emulated."
+**Related:** binary translation, Arm64EC, WOW64, Prism
+**Plain:** The part of Windows on ARM computers that lets older programs made for Intel-style chips still run.
+**Simple:** A built-in travel adapter: old plugs work in the new socket, with a little effort lost along the way.
+
+### mGBA
+**Meaning:** An open source Game Boy Advance emulator, also running Game Boy and Game Boy Color games, known for accuracy together with good speed. It offers debugging tools and Lua scripting that porting work can use as a reference.
+**Usage:** "Break on that address in mGBA's debugger and see what the original does."
+**Related:** emulator, cycle accuracy, GDB stub, homebrew
+**Plain:** A free program that plays Game Boy Advance games on modern devices.
+**Simple:** A faithful replica of the handheld, with an inspection hatch for curious builders.
+
+### DuckStation
+**Meaning:** A PlayStation 1 emulator for desktop and mobile systems that focuses on speed, playability and long-term maintainability, with upscaling and fixes for the console's wobbly geometry.
+**Usage:** "Try it in DuckStation with upscaling to see which textures hold up."
+**Related:** PGXP, emulator, dynamic recompilation, CHD (Compressed Hunks of Data)
+**Plain:** A program that plays original PlayStation games on newer devices, often looking sharper.
+**Simple:** An old film shown on a new projector that steadies the shaky picture.
+
+### PPSSPP
+**Meaning:** An open source PlayStation Portable emulator for desktop and mobile platforms. It reimplements the console's system software at a high level, so no firmware dump is needed, and can render games well above the original resolution.
+**Usage:** "PPSSPP runs it at several times native resolution on my phone."
+**Related:** high-level emulation, dynamic recompilation, emulator, texture dumping
+**Plain:** A free program that plays PSP games on computers and phones.
+**Simple:** A small portable theater rebuilt on a big stage: same show, larger and clearer.
+
+### Cemu
+**Meaning:** An emulator for the Wii U that runs on desktop systems, translating its PowerPC code and graphics calls. It began closed source and was later released as open source.
+**Usage:** "Use Cemu as the reference when checking our recompiled Wii U code."
+**Related:** dynamic recompilation, shader cache, PowerPC, emulator
+**Plain:** A program that plays Wii U games on a computer.
+**Simple:** A stand-in console made of software that reads the same game and drives your own screen.
+
+### melonDS
+**Meaning:** An open source Nintendo DS emulator that aims for accuracy and includes emulation of local wireless play, along with options such as upscaled 3D and a JIT recompiler.
+**Usage:** "Test the multiplayer sync in melonDS with two instances."
+**Related:** emulator, JIT compilation, wireless emulation, homebrew
+**Plain:** A free program that plays Nintendo DS games, including some that connect players wirelessly.
+**Simple:** Two toy walkie-talkies rebuilt in software, so they can still talk to each other on one desk.
+
+### xemu
+**Meaning:** An open source emulator of the original Xbox, built on QEMU, that emulates the whole console at a low level. It needs dumps of system files from a real console to boot.
+**Usage:** "Boot it in xemu with your own BIOS dump and check the lighting against the port."
+**Related:** low-level emulation, QEMU, BIOS dump, emulator
+**Plain:** A program that imitates the first Xbox so its games can run on a computer.
+**Simple:** A full-size working replica of the console, which still needs the original's startup key to turn on.
+
+### shadPS4
+**Meaning:** A young open source PlayStation 4 emulator for Windows, Linux and macOS. It runs the game's x86-64 code largely directly and reimplements system libraries and graphics calls, with compatibility varying by title.
+**Usage:** "Check the shadPS4 compatibility list before assuming the game boots."
+**Related:** high-level emulation, compatibility list, Vulkan, compatibility layer
+**Plain:** A newer program that tries to run PlayStation 4 games on a computer. Not every game works yet.
+**Simple:** A newly opened workshop that can already repair some models and is still learning the others.
+
+### ares
+**Meaning:** An open source emulator covering many consoles and home computers, descended from higan and aimed at accuracy and clean code. Developers use it as a dependable reference for hardware behavior.
+**Usage:** "If it passes in ares but fails in ours, the bug is probably in our timing."
+**Related:** cycle accuracy, emulator, bsnes, differential testing
+**Plain:** One free program that imitates many old game machines carefully.
+**Simple:** A museum with working, faithfully restored machines from many makers under one roof.
+
+### Mupen64Plus and Project64
+**Meaning:** Two long-standing Nintendo 64 emulators. Mupen64Plus is a cross-platform open source project with swappable plugins, Project64 is primarily a Windows emulator. Both have served as references for N64 hacking and porting.
+**Usage:** "The old mods were only ever tested on Project64, so they may fail on real hardware."
+**Related:** high-level emulation, ares, ROM hacking, libdragon
+**Plain:** Two well-known programs for playing Nintendo 64 games on a computer.
+**Simple:** Two old, familiar workshops for the same machine, each with its own tools and habits.
+
+### Snes9x and bsnes
+**Meaning:** Two Super Nintendo emulators with different goals: Snes9x favors speed and wide device support, bsnes favors faithful reproduction of the hardware and needs more processing power.
+**Usage:** "It works in Snes9x but not in bsnes, so the hack relies on sloppy timing."
+**Related:** cycle accuracy, ares, emulator core, speed hack (per-game hack)
+**Plain:** Two programs that play Super Nintendo games, one lighter and one more exact.
+**Simple:** A quick sketch artist and a painstaking copyist drawing the same painting.
+
+### Vita3K
+**Meaning:** An experimental open source PlayStation Vita emulator for desktop and Android, reimplementing much of the system software at a high level. Only part of the library runs well.
+**Usage:** "Vita3K gets our homebrew build to the menu, but audio still stutters."
+**Related:** high-level emulation, homebrew, compatibility list, dynamic recompilation
+**Plain:** An early-stage program that runs some PlayStation Vita software on other devices.
+**Simple:** A half-built model of a house where some rooms are already livable and others still lack floors.
+
+### 86Box (PCem)
+**Meaning:** An emulator of complete historical PCs, including particular motherboards, processors, graphics and sound cards, descended from PCem. It runs original operating systems and drivers, at a high performance cost.
+**Usage:** "Set up that exact sound card in 86Box to reproduce the old driver bug."
+**Related:** DOSBox Staging and DOSBox-X, low-level emulation, virtual machine, cycle accuracy
+**Plain:** A program that imitates a whole old PC, part by part.
+**Simple:** Rebuilding a vintage computer from catalog parts, each behaving like the original piece.
+
+### Capstone
+**Meaning:** A disassembly library supporting many processor architectures, with bindings for several languages. Translators, debuggers and analysis scripts use it to decode instructions into mnemonics and operand details.
+**Usage:** "Use Capstone to decode each instruction before the script checks its operands."
+**Related:** disassembler, instruction decoder, Keystone and XED, Unicorn Engine
+**Plain:** A ready-made component that turns raw processor instructions into readable form.
+**Simple:** A multilingual reading pen: point it at code from many chips and it tells you what each line says.
+
+### Keystone and XED
+**Meaning:** Two instruction libraries: Keystone is an assembler for several architectures, turning assembly text into machine code, and XED is Intel's library for encoding and decoding x86 instructions.
+**Usage:** "We assemble the patch with Keystone and double-check the x86 bytes with XED."
+**Related:** Capstone, assembler, disassembler, AsmJit (Xbyak)
+**Plain:** Tools that convert between readable processor commands and the raw numbers a chip runs.
+**Simple:** One clerk writes words out in code, another reads coded messages back for one particular language.
+
+### AsmJit (Xbyak)
+**Meaning:** C++ libraries for emitting machine code at run time. AsmJit targets x86 and AArch64; Xbyak is a header-only assembler for x86, with a sister project for AArch64. Emulator JITs use them to generate host code.
+**Usage:** "The dynarec emits its blocks with Xbyak, one method call per instruction."
+**Related:** dynamic recompilation, code cache, JIT compilation, executable memory (RWX memory)
+**Plain:** Toolkits that let a program write processor instructions while it is already running.
+**Simple:** A label printer that makes the next label on demand, instead of relying on a preprinted sheet.
+
+### Dynarmic
+**Meaning:** A dynamic recompiler library for ARM guest code, used by several emulators. It translates blocks of ARM instructions into host code at run time, leaving memory and system behavior to callbacks supplied by the emulator.
+**Usage:** "The CPU side is handled by Dynarmic, we just implement the memory callbacks."
+**Related:** dynamic recompilation, AsmJit (Xbyak), code cache, emulator core
+**Plain:** A ready-made part that lets an emulator run ARM chip programs quickly on another chip.
+**Simple:** A hired live interpreter for one language: you handle the errands, they handle the talking.

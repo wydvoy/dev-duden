@@ -711,3 +711,262 @@
 **Related:** WebAssembly, assembly, macro s-expression, disassembly
 **Plain:** A readable way to write down WebAssembly programs, which normally are just numbers.
 **Simple:** Sheet music for a tune that otherwise exists only on a recording.
+
+### interpreted language
+**Meaning:** A language usually run by an interpreter that executes source, a syntax tree or bytecode at runtime instead of producing a native program in advance. It describes the implementation more than the language, and many combine interpreting with JIT compilation.
+**Usage:** "It's an interpreted language, so a typo in that rare branch only blows up when we hit it."
+**Related:** interpreter, bytecode, just-in-time compilation, ahead-of-time compilation
+**Plain:** The program is read and carried out by another program while it runs, without first being turned into a standalone app.
+**Simple:** A live interpreter translates a speech sentence by sentence, instead of handing out a translated booklet beforehand.
+
+### operand stack (evaluation stack)
+**Meaning:** In stack-based bytecode, the per-frame stack where instructions take their inputs and push their results. An addition pops two values and pushes the sum, so instructions need no register names.
+**Usage:** "The verifier rejects it because the operand stack is empty when that add runs."
+**Related:** stack machine, bytecode, stack frame, register-based virtual machine
+**Plain:** It is a scratch pile where a virtual machine puts numbers before working on them. It always takes from the top.
+**Simple:** A stack of plates: you put two on top, take both off to use them, and put the result back on the pile.
+
+### CPython
+**Meaning:** The reference implementation of Python, written mainly in C. It compiles source to bytecode and executes that bytecode in its own interpreter, and it provides the C API that native extension modules are built against.
+**Usage:** "That dis output is specific to CPython, the bytecode changes between releases."
+**Related:** bytecode, .pyc file, global interpreter lock, PyPy
+**Plain:** It is the standard program that runs Python code, the one most people get when they install Python.
+**Simple:** Many bakeries can make a famous cake, but one original kitchen sets how it is supposed to taste. CPython plays that role.
+
+### PyPy
+**Meaning:** An alternative Python implementation with a tracing just-in-time compiler, written in a restricted subset of Python. Long-running pure Python code is often much faster than on CPython, while C extensions can be slower or need extra support.
+**Usage:** "The simulation is pure Python, try it on PyPy before rewriting anything in C."
+**Related:** CPython, tracing JIT, RPython, warmup
+**Plain:** It is another program for running Python that learns which parts are used a lot and turns them into fast machine code.
+**Simple:** A new courier follows the map at first, then memorizes the routes driven every day and stops looking.
+
+### global interpreter lock (GIL, free-threaded build)
+**Meaning:** A lock in CPython that lets only one thread execute Python bytecode at a time, which simplifies memory management. Blocking I/O and many extensions release it, and newer CPython offers a free-threaded build without it.
+**Usage:** "Threads won't speed up that pure Python loop because of the GIL, use processes or a free-threaded build."
+**Related:** CPython, reference counting, multiprocessing, thread safety
+**Plain:** In the usual Python, only one thread can run Python instructions at any moment, even on a computer with many processor cores. A special version removes that limit.
+**Simple:** A meeting with one talking stick: many people are present, but only the one holding it may speak.
+
+### .pyc file (__pycache__)
+**Meaning:** A cached file holding the compiled bytecode of a Python module, stored in a __pycache__ folder. CPython reuses it on later imports if it still matches the source, which skips recompiling and speeds up startup but not execution.
+**Usage:** "Delete the __pycache__ folders, something is still importing the old module."
+**Related:** CPython, bytecode, import system, startup time
+**Plain:** Python saves a pre-digested copy of your code so it can start faster next time. It rebuilds the copy when the original changes.
+**Simple:** You rewrite a messy recipe as short kitchen notes once and use the notes until the recipe changes.
+
+### class file (.class, JAR)
+**Meaning:** A class file holds the bytecode and constant pool of one Java class or interface, in a format the JVM loads and verifies. A JAR is a ZIP archive bundling class files, resources and a manifest.
+**Usage:** "The JAR still contains the old class file, do a clean build."
+**Related:** JVM bytecode, class loader, javap, constant pool
+**Plain:** Compiled Java code is saved in class files, one per building block. A JAR packs many of them into a single file for sharing.
+**Simple:** Each class file is a single chapter, and the JAR is the binder that keeps all chapters and the table of contents together.
+
+### javap
+**Meaning:** A command-line tool in the JDK that shows what is inside Java class files, including method signatures and, with the -c option, the bytecode instructions. Developers use it to see what the compiler actually generated.
+**Usage:** "Run javap -c on it and check whether the concatenation still creates a StringBuilder."
+**Related:** class file, JVM bytecode, disassembler, javac
+**Plain:** It opens up a compiled Java file and lists the instructions inside in a readable form.
+**Simple:** Like flipping an appliance over and removing the back panel to see which parts the factory really installed.
+
+### V8
+**Meaning:** Google's open source JavaScript and WebAssembly engine, used in Chrome and Node.js. It parses source, runs it in the Ignition interpreter and compiles hot code with optimizing compilers such as TurboFan.
+**Usage:** "V8 deoptimizes that function every time we add a property, keep the object shape stable."
+**Related:** JavaScript engine, hidden class, deoptimization, just-in-time compilation
+**Plain:** It is the part of the Chrome browser and Node.js that reads JavaScript and makes it run fast.
+**Simple:** A car engine that sits in several car models: the bodies differ, but the same motor turns fuel into movement.
+
+### SpiderMonkey and JavaScriptCore
+**Meaning:** The JavaScript engines of Firefox (SpiderMonkey) and Safari (JavaScriptCore). Both interpret code first and move hot parts through tiers of JIT compilers, so performance quirks and feature arrival can differ from V8.
+**Usage:** "It's fast in Chrome but not elsewhere, so profile it on SpiderMonkey and JavaScriptCore too."
+**Related:** V8, JavaScript engine, tiered compilation, inline caching
+**Plain:** These are the parts of Firefox and Safari that run the JavaScript on web pages.
+**Simple:** Two other car makers build their own motors for the same roads, so they handle hills a little differently.
+
+### JavaScript engine
+**Meaning:** A program that parses JavaScript, compiles it to bytecode or machine code, executes it and manages its memory. The host, such as a browser or server runtime, adds the APIs around it.
+**Usage:** "The timers aren't part of the JavaScript engine, the host provides them."
+**Related:** V8, just-in-time compilation, garbage collector, ECMAScript
+**Plain:** It is the piece of software that actually carries out JavaScript code. The browser around it supplies things like access to the page.
+**Simple:** A musician can play any sheet of music, while the concert hall provides the stage, lights and microphones.
+
+### Lua VM
+**Meaning:** The compact virtual machine that compiles Lua source to register-based bytecode and runs it. It is written in portable C with a small API, which makes it easy to embed as a scripting layer in games and other programs.
+**Usage:** "We expose the spawn function to the Lua VM so designers can tune waves without recompiling."
+**Related:** register-based virtual machine, bytecode, embeddable scripting, LuaJIT
+**Plain:** It is a very small engine that runs Lua scripts inside a bigger program, so people can change behavior without rebuilding everything.
+**Simple:** A music box slot in a toy: swap the little cylinder to change the tune without reopening the whole toy.
+
+### BEAM (Erlang VM)
+**Meaning:** The virtual machine that runs Erlang and Elixir. It schedules huge numbers of lightweight isolated processes, each with its own heap, preempts them fairly and supports loading new code while the system is running.
+**Usage:** "One crashing process won't take BEAM down, the supervisor just restarts it."
+**Related:** actor model, green threads, hot code loading, supervision tree
+**Plain:** It is the engine behind the Erlang and Elixir languages, built to run very many small independent tasks side by side and keep going when one fails.
+**Simple:** A large call center where each call has its own agent, and one dropped call doesn't disturb the others.
+
+### ART and DEX (Android Runtime)
+**Meaning:** ART is Android's runtime, which executes apps shipped as DEX bytecode using interpretation, JIT compilation and ahead-of-time compilation guided by usage profiles. DEX is the compact format that Java and Kotlin code is converted into.
+**Usage:** "Ship a baseline profile so ART compiles the startup path ahead of time."
+**Related:** bytecode, JIT compilation, ahead-of-time compilation, profile-guided optimization
+**Plain:** DEX is the form app code takes inside an Android app, and ART is the part of Android that runs it.
+**Simple:** The app arrives as a compact instruction booklet, and the phone memorizes the pages you use most.
+
+### OpenJDK
+**Meaning:** The open source reference implementation of the Java platform, including the javac compiler, the HotSpot virtual machine and the class libraries. Many vendors build their Java distributions from it.
+**Usage:** "Both images are OpenJDK builds, only the vendor and update level differ."
+**Related:** HotSpot, javac, Java virtual machine, GraalVM
+**Plain:** It is the freely available source code of Java, which many companies package into the Java you download.
+**Simple:** One shared bread recipe that many bakeries follow and sell under their own labels.
+
+### .NET Native AOT (ReadyToRun)
+**Meaning:** Two ways to compile .NET code before it runs. Native AOT produces a self-contained native program with no JIT, with limits on dynamic features, while ReadyToRun adds precompiled code to assemblies that still keep IL and can use the JIT.
+**Usage:** "Cold starts are too slow, try ReadyToRun first since Native AOT breaks our reflection-heavy serializer."
+**Related:** ahead-of-time compilation, common intermediate language, trimming, startup time
+**Plain:** Both do part or all of the translation into machine code ahead of time, so a .NET program starts faster.
+**Simple:** One meal is fully cooked in advance. The other is pre-chopped, with the raw ingredients still there if the cook wants them.
+
+### common intermediate language (CIL, MSIL)
+**Meaning:** The stack-based bytecode that C#, F# and other .NET languages compile to. It is stored with type metadata in assemblies and turned into machine code by the JIT or an ahead-of-time compiler.
+**Usage:** "Look at the CIL and you'll see the compiler inserted a box instruction there."
+**Related:** .NET runtime, bytecode, just-in-time compilation, assembly
+**Plain:** It is a halfway language that .NET programs are translated into before they become instructions for a specific processor.
+**Simple:** Books from several languages are first rendered into one shared language, and each country translates from that one.
+
+### GraalVM
+**Meaning:** A JDK distribution built around the Graal compiler, which can act as the JVM's JIT or compile Java ahead of time into a native executable. Its Truffle framework supports running other languages.
+**Usage:** "Build the CLI with GraalVM native image and it starts instantly."
+**Related:** OpenJDK, native image, just-in-time compilation, partial evaluation
+**Plain:** It is a version of the Java toolkit with a different translator that can also make standalone programs and run some other languages.
+**Simple:** A multi-tool that cuts like a normal knife but also folds out into other attachments.
+
+### JIT compiler thread (background compilation)
+**Meaning:** A separate runtime thread that compiles hot code while the application keeps running the interpreted or lower-tier version. When compilation finishes, later calls or loop entries switch to the new code.
+**Usage:** "The latency spike isn't the compile itself, background compilation happens on its own thread."
+**Related:** just-in-time compilation, tiered compilation, on-stack replacement, warmup
+**Plain:** The translating into fast code happens on the side, so the program doesn't have to stop and wait for it.
+**Simple:** A road crew builds a bypass next to the old road while cars keep driving, then opens it when ready.
+
+### hot method (hot spot)
+**Meaning:** A method or loop that a runtime has seen executed often enough, measured by counters or sampling, to be worth compiling with more optimization. Most execution time usually sits in a small share of the code.
+**Usage:** "That parser is the hot method, everything else barely shows up in the profile."
+**Related:** tiered compilation, profiling, invocation counter, just-in-time compilation
+**Plain:** It is a piece of the program that runs again and again. The runtime notices and spends extra effort making it fast.
+**Simple:** You don't bother optimizing your yearly trip to the tax office, but you do find the quickest way to work.
+
+### object header (mark word)
+**Meaning:** Hidden data a runtime stores in front of an object's fields, typically a pointer to its type plus bits for garbage collection, locking and identity hash. In HotSpot the latter part is called the mark word.
+**Usage:** "A million tiny objects means the object headers alone eat a big chunk of the heap."
+**Related:** memory layout, garbage collector, monitor lock, boxing and unboxing
+**Plain:** Every object carries a small label the system uses for its own bookkeeping, on top of the data you put in it.
+**Simple:** A parcel has a shipping label in addition to its contents, and small parcels spend a lot of their size on labels.
+
+### boxing and unboxing
+**Meaning:** Boxing wraps a primitive or value type in a heap object so it can be used where an object or reference is expected, and unboxing extracts it. Compilers often insert both implicitly and try to optimize them away.
+**Usage:** "The loop allocates constantly because the list boxes every int."
+**Related:** value type, escape analysis, type erasure, autoboxing
+**Plain:** A plain number gets packed into a wrapper so it can go where only wrapped things fit, then gets unpacked again. The packing costs time and memory.
+**Simple:** Putting a single coin in an envelope because the mailbox only takes envelopes, then tearing it open to spend the coin.
+
+### tagged pointer (Smi, NaN boxing)
+**Meaning:** A trick where unused bits of a machine word record what it holds, so small values need no heap allocation. V8 calls its inline small integers Smis, and NaN boxing hides pointers or integers inside unused floating-point NaN patterns.
+**Usage:** "Small integers are Smis, so that counter never touches the heap."
+**Related:** boxing and unboxing, value representation, pointer alignment, dynamic typing
+**Plain:** The runtime uses a few spare bits to mark whether a slot holds a small number itself or the location of something bigger.
+**Simple:** A colored corner on a card says whether it shows the answer itself or only the shelf where the answer is kept.
+
+### string interning
+**Meaning:** Keeping a single copy of each distinct string value and handing out references to it. It saves memory and lets equality checks compare addresses, and compilers and runtimes commonly apply it to identifiers and literals.
+**Usage:** "Intern the identifiers in the lexer, then name comparison is just a pointer check."
+**Related:** symbol table, string literal, hash table, constant pool
+**Plain:** Identical pieces of text are stored only once and shared. Checking whether two are equal then becomes very quick.
+**Simple:** A class register gives each name one number, so you compare numbers instead of spelling out names every time.
+
+### class loader
+**Meaning:** The JVM component that finds the binary form of a class, reads it and defines it at runtime when first needed. Loaders delegate to one another, and the same class name loaded by two loaders gives two distinct types.
+**Usage:** "That cast fails on the same class name because two class loaders each loaded their own copy."
+**Related:** class file, Java virtual machine, linking, ClassNotFoundException
+**Plain:** It fetches pieces of a Java program as they are needed, instead of loading everything at the start.
+**Simple:** A librarian who brings a book from storage only when someone asks for it.
+
+### eval and dynamic code loading
+**Meaning:** Compiling and running new code inside an already running program, from a string with eval or from a module loaded later. It limits what the compiler can assume, and running untrusted input this way is a serious security risk.
+**Usage:** "Get rid of the eval, it stops the engine from optimizing this scope and it's an injection risk."
+**Related:** just-in-time compilation, dynamic import, code injection, Content Security Policy
+**Plain:** The program creates or fetches new instructions while it is running and carries them out. That is flexible but dangerous if outsiders can supply the text.
+**Simple:** An assistant who does whatever is written on any note slipped to them is handy until a stranger writes the note.
+
+### W^X memory (write xor execute)
+**Meaning:** A protection policy where a memory page is never writable and executable at the same time. JIT compilers comply by writing code while the page is writable, then switching it to executable, or by using two mappings.
+**Usage:** "The JIT crashes on that platform because W^X is enforced and we never flip the page back."
+**Related:** memory protection, just-in-time compilation, data execution prevention, instruction cache flush
+**Plain:** A piece of memory can be changed or run as a program, but not both at once. That makes it harder to slip in and run malicious instructions.
+**Simple:** A whiteboard is either being written on or being followed by the team, never edited while they act on it.
+
+### JIT spraying
+**Meaning:** An exploitation technique that gets attacker-chosen constants compiled into executable JIT memory, hoping they can later be run as instructions. Engines defend with constant blinding, randomized code placement and strict memory permissions.
+**Usage:** "Constant blinding is there to stop JIT spraying, don't remove it for a few percent of speed."
+**Related:** constant blinding, W^X memory, just-in-time compilation, address space layout randomization
+**Plain:** An attack that tries to hide harmful instructions inside harmless-looking numbers that the program itself turns into machine code. Runtimes scramble or protect those numbers to stop it.
+**Simple:** Someone orders a cake with odd lettering that reads as a secret command when viewed sideways, so the baker changes how orders are written.
+
+### microbenchmark harness (JMH)
+**Meaning:** A framework for timing very small pieces of code reliably. It handles warmup, repeats runs in fresh processes and offers ways to keep the compiler from deleting the measured work. JMH is the usual choice for the JVM.
+**Usage:** "Your stopwatch loop got optimized away, rewrite it with JMH and consume the result."
+**Related:** warmup, dead code elimination, just-in-time compilation, benchmarking
+**Plain:** It is a testing setup that measures how fast a tiny bit of code is without being fooled by the system's own shortcuts.
+**Simple:** Timing a sprinter fairly: let them warm up, run several heats and make sure they actually cover the whole distance.
+
+### Wasm module and instance
+**Meaning:** A WebAssembly module is the compiled, stateless code with its declared imports and exports. An instance is a running copy created from it with its own globals and with memory and tables that are defined or imported.
+**Usage:** "Compile the module once and create a fresh instance per request."
+**Related:** WebAssembly, linear memory, imports and exports, runtime
+**Plain:** The module is the packaged program, and an instance is one live run of it with its own working data.
+**Simple:** A printed board game is the module. Each match set up on a table, with its own pieces and scores, is an instance.
+
+### Wasmer and WAMR
+**Meaning:** Runtimes that run WebAssembly outside the browser. Wasmer targets servers and embedding in many languages, while WAMR, the WebAssembly Micro Runtime, is a small runtime suited to embedded and constrained devices.
+**Usage:** "The gateway has little memory, so WAMR with ahead-of-time compiled modules fits better than Wasmer."
+**Related:** WebAssembly, WASI, Wasmtime, ahead-of-time compilation
+**Plain:** These programs let WebAssembly code run on servers or small devices without a web browser.
+**Simple:** Two media players for the same file format, one made for a big living room and one small enough for a wristwatch.
+
+### wasm32 and wasm64 targets
+**Meaning:** Compiler targets for WebAssembly with 32-bit or 64-bit memory addresses. wasm32 is the common choice and limits a linear memory to 4 GiB, while wasm64 uses the memory64 feature for larger memories and needs runtime support.
+**Usage:** "We hit the wasm32 memory ceiling, check whether our target runtimes handle wasm64."
+**Related:** WebAssembly, linear memory, target triple, pointer size
+**Plain:** These settings decide how large the addresses in a WebAssembly program are, which sets how much memory it can reach.
+**Simple:** House numbers with more digits let a town have far more addresses, but the mail carriers must be able to read them.
+
+### wasm-pack
+**Meaning:** A command-line tool that builds a Rust crate to WebAssembly and packages it with JavaScript bindings and a package.json, so web projects can consume it like an npm package.
+**Usage:** "Run wasm-pack build and import the output folder into the frontend."
+**Related:** wasm-bindgen, WebAssembly, npm package, language binding
+**Plain:** It bundles code written in Rust into something a JavaScript website can use directly.
+**Simple:** A gift-wrapping service that takes a handmade item and adds the box, label and instructions the shop requires.
+
+### eBPF verifier and JIT
+**Meaning:** The two kernel stages an eBPF program passes before running. The verifier checks statically that it can't access invalid memory or loop without bound, and the JIT compiles the accepted bytecode to native instructions.
+**Usage:** "The verifier rejects it because the pointer isn't bounds checked on that path."
+**Related:** eBPF, static analysis, just-in-time compilation, kernel
+**Plain:** Before the operating system runs your small add-on program inside itself, it checks that the program is safe and then turns it into fast machine code.
+**Simple:** A guest cook must pass a kitchen safety check before touching the stove, and only then gets to work at full speed.
+
+### event loop (runtime event loop)
+**Meaning:** The part of a language runtime that repeatedly takes ready work, such as timers, I/O results or resumed coroutines, and runs it one callback at a time. A long-running callback delays everything queued behind it.
+**Usage:** "That synchronous parse blocks the event loop, so no other request gets handled meanwhile."
+**Related:** coroutine, callback queue, asynchronous I/O, green threads
+**Plain:** It is a never-ending round where the program picks up the next finished or waiting task and handles it. One slow task holds up the rest.
+**Simple:** One waiter serves all tables in turn. If one guest keeps them chatting, everyone else waits.
+
+### runtime startup snapshot (V8 snapshot, CDS)
+**Meaning:** A saved image of already prepared runtime state that is loaded at launch instead of being rebuilt. V8 snapshots capture an initialized heap, and Java class data sharing (CDS) stores preprocessed class metadata.
+**Usage:** "Bake a custom V8 snapshot and the tool skips running all that setup code on every launch."
+**Related:** startup time, class data sharing, ahead-of-time compilation, heap
+**Plain:** The system saves its ready-to-go state once and reloads it, so programs start sooner.
+**Simple:** Resuming a saved game is quicker than playing through the opening chapters again.
+
+### isolate (V8 isolate)
+**Meaning:** An independent instance of the V8 engine with its own heap and garbage collector. Objects can't be shared directly between isolates, and only one thread can use an isolate at a time, which gives cheap separation within one process.
+**Usage:** "Each tenant gets its own isolate, so one script can't see another's objects."
+**Related:** V8, heap, sandbox, web worker
+**Plain:** It is a sealed-off copy of the JavaScript engine's world. Code in one can't reach into another.
+**Simple:** Separate lockers in one changing room: the room is shared, but nobody can grab things from another locker.

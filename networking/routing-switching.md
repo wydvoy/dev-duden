@@ -942,3 +942,374 @@
 **Related:** BMC, Management Plane Protection, Bastion host, SSH
 **Plain:** A separate emergency entrance for administrators that works even when the normal network has failed.
 **Simple:** The fire service key for the lift, which works when the normal buttons do not.
+
+### routing protocol
+**Meaning:** Rules by which routers tell each other which networks they can reach and pick the best paths, such as OSPF and IS-IS inside an organization and BGP between autonomous systems. They adapt when links fail.
+**Usage:** "With a routing protocol running, the traffic moves to the other link by itself."
+**Related:** OSPF, BGP, IS-IS, routing table
+**Plain:** The language routers use to share directions with each other, so paths update on their own.
+**Simple:** Neighboring post offices telling each other which towns they can deliver to and which road is closed.
+
+### dynamic routing vs static routing
+**Meaning:** Static routes are typed in by hand and stay until changed. Dynamic routing learns paths from neighbors and reacts to failures. Static suits small, simple networks, dynamic pays off once there are many paths.
+**Usage:** "For one branch with one uplink a static route is enough, skip OSPF."
+**Related:** static route, routing protocol, default route, convergence
+**Plain:** Either a person writes the directions into the router, or routers work them out together and adjust by themselves.
+**Simple:** A printed paper map compared with a navigation app that reroutes around a closed road.
+
+### route (network route)
+**Meaning:** An entry in a routing table saying that packets for a destination prefix go to a given next hop or out of a given interface, often with a metric for preference.
+**Usage:** "Add a route to 10.20.0.0/16 via the VPN gateway."
+**Related:** routing table, next hop, prefix, metric
+**Plain:** One line of directions: to reach these addresses, hand the data to this neighbor.
+**Simple:** A sign saying "all northern towns: take the left road".
+
+### RIB and FIB
+**Meaning:** The routing information base holds the routes a router has learned from its sources. The forwarding information base holds only the chosen best ones, arranged for fast lookup, often in hardware.
+**Usage:** "The prefix is in the RIB but not in the FIB, so the table is probably full."
+**Related:** routing table, administrative distance, data plane, control plane
+**Plain:** A router keeps a big list of every known way and a short, quick list of the ways it actually uses.
+**Simple:** All the recipes in your drawer, compared with the few pinned to the fridge that you actually cook.
+
+### convergence (network convergence)
+**Meaning:** The process and time it takes for all routers to reach a consistent view of the network after a change. Until then some traffic can loop or be dropped, and timers and failure detection decide how long that lasts.
+**Usage:** "Convergence took forty seconds, tune the timers or turn on BFD."
+**Related:** routing protocol, BFD, routing loop, failover
+**Plain:** The short period after something changes while all the routers update their directions and agree again.
+**Simple:** After a road closes, it takes a while until every taxi driver knows the new way.
+
+### Dijkstra's algorithm (SPF calculation)
+**Meaning:** A shortest path algorithm that link-state protocols such as OSPF and IS-IS run on their map of the network, adding up link costs to find the cheapest path from this router to every destination.
+**Usage:** "A flapping link keeps triggering SPF, and the CPU on those routers shows it."
+**Related:** OSPF, IS-IS, link-state routing, OSPF cost
+**Plain:** A step-by-step method each router uses to work out the cheapest way to everywhere else.
+**Simple:** Starting at home, you keep settling the nearest unvisited place until you know the best way to each.
+
+### LSA and LSDB
+**Meaning:** OSPF routers describe their links in link-state advertisements and flood them within an area. Each router stores them in its link-state database, which should be identical across the area and feeds the path calculation.
+**Usage:** "Compare the LSDB on both routers, one seems to be missing that LSA."
+**Related:** OSPF, flooding, OSPF area, SPF calculation
+**Plain:** Each router announces what it is connected to, and all of them collect these notes into the same network map.
+**Simple:** Every member of a hiking club reports the trails near home, and everyone assembles the same full map.
+
+### OSPF neighbor and adjacency
+**Meaning:** Routers become OSPF neighbors when their hello messages match on settings such as area, timers and authentication. An adjacency is the closer relationship, reaching the Full state, in which they synchronize their databases.
+**Usage:** "The neighbor is stuck in ExStart, check for an MTU mismatch."
+**Related:** OSPF hello, LSDB, designated router, MTU mismatch
+**Plain:** Routers first notice each other, then, with the ones they need to, swap their full knowledge of the network.
+**Simple:** You greet everyone on your street, but only swap house keys with a few.
+
+### DR and BDR (designated router)
+**Meaning:** On a shared network such as Ethernet, OSPF elects a designated router and a backup. The other routers form full adjacencies only with these two, which keeps the number of adjacencies and update messages small.
+**Usage:** "Set the priority so the core switch becomes DR, not that little branch router."
+**Related:** OSPF adjacency, OSPF priority, broadcast network, LSA
+**Plain:** One router is picked to collect and pass on updates for the group, with a stand-in ready.
+**Simple:** Instead of everyone calling everyone, the class tells one representative, and a deputy listens in.
+
+### OSPF cost
+**Meaning:** A number on each interface that OSPF adds up along a path, preferring the lowest total. By default it is derived from bandwidth, so raise the reference bandwidth on fast networks or different links look equal.
+**Usage:** "Raise the OSPF cost on the backup link so it's only used when the main one fails."
+**Related:** metric, reference bandwidth, SPF calculation, equal-cost multipath
+**Plain:** A price tag on each link. Routers choose the path with the cheapest total, which is usually the faster one.
+**Simple:** Picking the route with the lowest total toll, even if it passes more booths.
+
+### BGP neighbor (BGP session, peer)
+**Meaning:** Another router configured by hand to exchange routes with BGP over a TCP connection on port 179. It is external if it belongs to another autonomous system and internal if it shares yours.
+**Usage:** "The BGP neighbor to our provider dropped, so we're down to one upstream."
+**Related:** BGP, autonomous system, eBGP, iBGP
+**Plain:** A specific other router yours is set up to trade internet directions with.
+**Simple:** A named trading partner you agreed to exchange lists with, not just anyone passing by.
+
+### BGP session states (Idle, Active, Established)
+**Meaning:** BGP moves through Idle, Connect, Active, OpenSent, OpenConfirm and Established. Only Established exchanges routes. Active means the router is still trying to bring up the session, often held back by addressing, firewall or configuration errors.
+**Usage:** "It's flipping between Active and Idle, check that port 179 isn't filtered."
+**Related:** BGP neighbor, TCP port 179, ASN mismatch, show commands
+**Plain:** Labels showing how far two routers got in setting up their link. Despite its name, "Active" means not working yet.
+**Simple:** The stages of a phone call: idle, dialing, ringing, and finally talking.
+
+### full mesh iBGP
+**Meaning:** Because a router does not pass routes learned from one internal BGP peer to another, every BGP router in an autonomous system must peer with every other. Route reflectors or confederations avoid the fast growing number of sessions.
+**Usage:** "Full mesh is fine with four routers, beyond that we add a route reflector."
+**Related:** iBGP, route reflector, BGP confederation, autonomous system
+**Plain:** Inside one organization, each of these routers has to talk directly with all the others, which gets unwieldy.
+**Simple:** A rule that news may not be passed on secondhand, so everyone must tell everyone personally.
+
+### AS path prepending
+**Meaning:** Adding your own autonomous system number to a BGP announcement several times so the path looks longer and others tend to prefer another way in. It only influences inbound traffic, and other networks' policies can override it.
+**Usage:** "Prepend twice on the backup provider so most traffic comes in over the main one."
+**Related:** AS path, BGP, multihoming, local preference
+**Plain:** A trick that makes one route to you look longer, so others are more likely to use the other one.
+**Simple:** Listing the same stop several times on a bus route so the line looks longer than it is.
+
+### route flapping
+**Meaning:** A route being withdrawn and announced again repeatedly, usually because of an unstable link or session. Each change makes routers recalculate and spread updates, and route dampening can suppress a route that flaps too often.
+**Usage:** "That prefix has been flapping all morning, find the unstable link behind it."
+**Related:** link flapping, route dampening, convergence, BGP
+**Plain:** A direction that keeps appearing and disappearing, making routers redo their work again and again.
+**Simple:** A road sign that keeps being put up and taken down, so drivers never know which way to go.
+
+### route filtering
+**Meaning:** Rules that decide which routes a router accepts from a neighbor or announces to it, based on prefixes, AS path or communities. It keeps mistakes and false announcements from spreading.
+**Usage:** "Without outbound route filtering we could leak one provider's routes to the other."
+**Related:** prefix list, route map, route leak, RPKI
+**Plain:** A checklist for directions, so only the expected ones are taken in or passed on.
+**Simple:** A newspaper editor who prints only reports that pass the check.
+
+### BGP route leak prevention (MANRS)
+**Meaning:** Practices that stop a network from passing routes where they should not go, such as strict prefix filters and current contact data. MANRS is an initiative promoting shared routing security norms, which also cover validation such as RPKI and blocking spoofed source addresses.
+**Usage:** "Before we add the second transit, let's get our filters in line with MANRS."
+**Related:** route leak, RPKI, prefix list, route filtering
+**Plain:** Good habits that network operators agree on so wrong directions don't spread across the internet.
+**Simple:** Neighbors agreeing to check a notice before passing it on to the next street.
+
+### full table vs partial table
+**Meaning:** A router can receive the complete internet routing table from a provider, around a million IPv4 routes, or only a default route plus some prefixes. A full table allows finer path choice but needs much more memory.
+**Usage:** "That router can't hold a full table, take a default route and the provider's own prefixes."
+**Related:** BGP, default route, FIB, multihoming
+**Plain:** Either the router learns directions to every network on the internet, or just a few plus "send the rest this way".
+**Simple:** Carrying an atlas of the whole world, compared with a local map and a sign to the airport.
+
+### tier 1, 2 and 3 provider
+**Meaning:** An informal ranking. Tier 1 networks reach the whole internet through peering without buying transit, tier 2 networks peer but also buy transit, and tier 3 providers mainly buy transit and serve end customers.
+**Usage:** "Our local ISP is basically tier 3, it buys transit from two bigger carriers."
+**Related:** IP transit, peering, ISP, backbone
+**Plain:** A rough ladder of internet companies: the biggest pay nobody for access, the smallest buy it from others.
+**Simple:** Producers, wholesalers and corner shops, each buying from the level above.
+
+### hot-potato and cold-potato routing
+**Meaning:** Hot-potato routing hands traffic to the other network at the nearest exit, saving your own capacity. Cold-potato routing carries it on your network as close to the destination as possible, giving more control over quality.
+**Usage:** "They do hot-potato routing, so our replies take a different path than the requests."
+**Related:** BGP, asymmetric routing, peering, MED
+**Plain:** Either a network gets rid of data as quickly as possible, or holds on to it until near the goal.
+**Simple:** Handing a parcel to the other courier at the first depot, or driving it almost to the door yourself.
+
+### blackhole route (null route)
+**Meaning:** A route that sends matching packets to a null interface, where they are silently discarded. It is used to drop attack traffic, sometimes by asking the upstream provider, and to prevent loops for unused ranges.
+**Usage:** "Null route that target address upstream before the flood takes the whole link down."
+**Related:** DDoS, remotely triggered blackholing, routing loop, static route
+**Plain:** A direction that leads nowhere on purpose: data for those addresses is thrown away.
+**Simple:** Marking an address so the mail room drops its letters straight into the shredder.
+
+### floating static route
+**Meaning:** A static route given a worse administrative distance than the preferred one, so it stays out of the routing table until the preferred route disappears.
+**Usage:** "Add a floating static route over the LTE interface with a higher distance."
+**Related:** administrative distance, static route, failover, route tracking
+**Plain:** A spare direction that waits in the background and is only used when the usual one is gone.
+**Simple:** A spare key under the mat that you only reach for when yours is missing.
+
+### route tracking (IP SLA)
+**Meaning:** Tying a static route to an active test, such as pinging a target through the link. If the test fails the router removes the route, even though the interface still looks up. Cisco devices do this with IP SLA and object tracking.
+**Usage:** "The port stays up when the provider fails, so we need route tracking."
+**Related:** IP SLA, floating static route, failover, health check
+**Plain:** The router keeps testing whether a path really works and stops using it when the test fails.
+**Simple:** Calling ahead to check a shop is open, instead of assuming it is because the road is clear.
+
+### usable hosts (subnet size)
+**Meaning:** The addresses a subnet can assign to devices. In an ordinary IPv4 subnet it is the block size minus two, for the network and broadcast addresses, so a /24 has 254. Cloud platforms often reserve a few more.
+**Usage:** "A /28 gives you 14 usable hosts, and the gateway takes one of them."
+**Related:** broadcast address, network address, CIDR notation, subnet calculator
+**Plain:** How many devices actually fit in a network range, after the special addresses are set aside.
+**Simple:** A 16-seat table where two seats are reserved, leaving 14 for guests.
+
+### /31 and /32 networks
+**Meaning:** A /32 names exactly one address, used for loopbacks, single-host routes and firewall rules. A /31 holds two addresses for a point-to-point link, with no network or broadcast address wasted.
+**Usage:** "Use a /31 on the router link and a /32 for the loopback."
+**Related:** point-to-point link, loopback interface, host route, CIDR notation
+**Plain:** Tiny address ranges: one for a single device, and one with just two for a direct cable between two routers.
+**Simple:** A single-seat booth and a table for exactly two.
+
+### wildcard mask
+**Meaning:** A mask used in Cisco access lists and OSPF statements where 0 bits must match and 1 bits are ignored, usually the inverse of the subnet mask. For a /24 it is 0.0.0.255.
+**Usage:** "You typed a subnet mask in the ACL, it wants the wildcard mask."
+**Related:** subnet mask, access control list, OSPF, CIDR notation
+**Plain:** A pattern telling a router which parts of an address it must compare and which it can skip.
+**Simple:** A form with some boxes you must fill exactly and others marked "anything goes".
+
+### classful addressing (class A, B, C)
+**Meaning:** The early IPv4 scheme where an address's first bits fixed its network size: class A with /8, B with /16 and C with /24. CIDR replaced it with any prefix length, though the names still slip into speech.
+**Usage:** "People say class C, but what they mean is a /24."
+**Related:** CIDR notation, IPv4 address, subnetting, prefix length
+**Plain:** An old system with only a few fixed network sizes, which wasted many addresses.
+**Simple:** Shirts sold only in huge, large and small, until made-to-measure arrived.
+
+### reserved address ranges
+**Meaning:** IP blocks set aside for special purposes, such as private networks, loopback, link-local, multicast and documentation (for example 192.0.2.0/24). Many of them must not appear as public destinations.
+**Usage:** "Use a documentation range in the README, not some random real address."
+**Related:** private IP range, loopback, multicast, link-local address
+**Plain:** Certain address numbers are kept for special jobs and are not given to ordinary internet users.
+**Simple:** Like phone numbers set aside for emergencies or for use in films.
+
+### IPv6 address shortening (::)
+**Meaning:** IPv6 addresses may drop leading zeros in each group, and one run of consecutive all-zero groups can be replaced by ::. It may appear only once, or the address would be ambiguous.
+**Usage:** "2001:db8::1 is the same address as the long form with all the zeros."
+**Related:** IPv6, hexadecimal, loopback, address notation
+**Plain:** Long internet addresses can be written shorter by leaving out zeros in a set way.
+**Simple:** Writing "1 million" instead of all the zeros, but only one skip is allowed per address.
+
+### global unicast address (GUA)
+**Meaning:** A publicly routable IPv6 address for a single interface, currently handed out from the 2000::/3 range. Being routable does not mean it is open, since a firewall still decides what may reach it.
+**Usage:** "The phone has a global unicast address, so check the IPv6 firewall rules too."
+**Related:** link-local address, unique local address, IPv6 prefix, firewall
+**Plain:** A newer-style internet address that is unique worldwide, so traffic can be directed straight to the device.
+**Simple:** A full street address with country, not just "the second room upstairs".
+
+### EUI-64 (interface identifier)
+**Meaning:** A way of making the 64-bit host part of an IPv6 address from a 48-bit MAC address, by inserting FF:FE in the middle and flipping one bit. Because it can track a device, systems often use random or stable opaque identifiers instead.
+**Usage:** "Spot the ff:fe in the middle, that address was built with EUI-64."
+**Related:** MAC address, SLAAC, privacy extensions, IPv6
+**Plain:** A recipe that builds part of a device's address from its hardware number, which is less private.
+**Simple:** Making your username from your passport number: unique, but easy to follow around.
+
+### IPv6 transition (dual stack, tunnels, translation)
+**Meaning:** Methods for running IPv4 and IPv6 side by side. Dual stack runs both, tunnels carry one inside the other and translation such as NAT64 lets IPv6-only clients reach IPv4 services.
+**Usage:** "We'll go dual stack first, and test that nothing in the app hardcodes IPv4."
+**Related:** dual stack, NAT64, tunneling, DNS64
+**Plain:** Ways to move to the newer internet addresses while still reaching everything that uses the old ones.
+**Simple:** During a currency change you accept both, or exchange one for the other at the counter.
+
+### native VLAN
+**Meaning:** On an 802.1Q trunk, the VLAN whose frames are sent without a tag. Both ends must agree, otherwise untagged traffic lands in the wrong network. Using an otherwise unused VLAN for it is a common hardening step.
+**Usage:** "The native VLAN differs on the two ends, that's why management traffic leaks across."
+**Related:** trunk port, 802.1Q, VLAN tag, VLAN mismatch
+**Plain:** The one virtual network on a shared link whose data travels without a label.
+**Simple:** In a pile of color-tagged laundry, untagged items go into one agreed basket.
+
+### VLAN tag (VLAN ID)
+**Meaning:** A field added to an Ethernet frame by 802.1Q that carries a 12-bit VLAN number from 1 to 4094, so one link can keep several networks apart.
+**Usage:** "The frames arrive untagged, the server expects VLAN ID 30."
+**Related:** 802.1Q, trunk port, access port, native VLAN
+**Plain:** A small number stuck on each piece of data saying which virtual network it belongs to.
+**Simple:** Colored wristbands that show which group each person on a shared bus belongs to.
+
+### voice VLAN
+**Meaning:** A separate VLAN for desk phones, often on the same switch port as the PC plugged in behind the phone. The phone tags its traffic, which makes it easy to prioritize and keep apart.
+**Usage:** "The phone boots but won't register, the port is missing the voice VLAN."
+**Related:** VoIP, quality of service, LLDP, access port
+**Plain:** Office phones get their own virtual network, so calls can be given priority.
+**Simple:** One corridor with a separate marked lane just for urgent messengers.
+
+### VLAN mismatch
+**Meaning:** A configuration error where the two ends of a link, or a port and its device, expect different VLANs, tagged or untagged. Hosts then cannot reach their gateway or end up in the wrong network although the link is up.
+**Usage:** "Link is up but no DHCP, smells like a VLAN mismatch."
+**Related:** trunk port, native VLAN, access port, DHCP
+**Plain:** Two connected sockets disagree about which virtual network the traffic belongs to, so nothing arrives properly.
+**Simple:** Two people plugged into the same intercom but switched to different channels.
+
+### spanning tree root bridge
+**Meaning:** The switch that Spanning Tree elects, by lowest bridge ID, as the reference point for all paths. Others keep their best path toward it, so set its priority deliberately on a core switch.
+**Usage:** "Some old access switch became root bridge, no wonder traffic takes the long way."
+**Related:** Spanning Tree Protocol, bridge priority, blocked port, core switch
+**Plain:** One switch is chosen as the center, and the others arrange their paths around it to avoid circles.
+**Simple:** A family tree needs one ancestor at the top, from which every line is traced.
+
+### blocked port (STP port states)
+**Meaning:** A switch port that Spanning Tree keeps from forwarding data so no loop forms, while it still listens to protocol messages. It can take over if the active path fails. RSTP calls this state discarding.
+**Usage:** "The port is blocking on purpose, it's the redundant link."
+**Related:** Spanning Tree Protocol, RSTP, root port, switching loop
+**Plain:** A connection held in reserve on purpose, so data cannot run in circles.
+**Simple:** A gate kept closed on a ring road, opened only if the other way is blocked.
+
+### switching loop (broadcast storm)
+**Meaning:** Two or more paths between switches without loop protection let broadcast frames circle and multiply endlessly, since Ethernet frames have no hop limit. Links saturate, address tables thrash and the segment stops working.
+**Usage:** "Someone patched two wall sockets together and we got a broadcast storm."
+**Related:** Spanning Tree Protocol, broadcast, MAC address table, storm control
+**Plain:** Messages go round and round between network boxes, multiplying until nothing else gets through.
+**Simple:** A microphone too close to its speaker: the sound feeds itself until there is only screeching.
+
+### MLAG (multi-chassis link aggregation)
+**Meaning:** Two physical switches cooperate so that a server or switch can bundle links to both as if they were one device. All links carry traffic and one switch can fail. Vendors implement it under various names.
+**Usage:** "Put the server's two ports in an MLAG, then we can reboot either switch."
+**Related:** link aggregation, LACP, redundancy, switch stack
+**Plain:** Two switches pretend to be one, so a device can use connections to both at once.
+**Simple:** Two tellers sharing one line and one account book: either can go on break.
+
+### TRILL and SPB
+**Meaning:** Layer 2 technologies that use link-state routing to find paths between switches, so redundant links can carry traffic where Spanning Tree would block them. TRILL comes from the IETF, SPB is IEEE 802.1aq.
+**Usage:** "TRILL and SPB show up in exam questions, most new designs we see use VXLAN instead."
+**Related:** Spanning Tree Protocol, IS-IS, VXLAN, equal-cost multipath
+**Plain:** Smarter ways for switches to find paths, which use the spare cables instead of leaving them idle.
+**Simple:** Opening every road with good signs, rather than closing some to stop people driving in circles.
+
+### multicast group (224.0.0.0/4)
+**Meaning:** An IP address from the multicast range that receivers join to get a copy of traffic sent to it. The network duplicates packets only where paths split, which suits discovery, routing protocols and video distribution.
+**Usage:** "The receivers aren't getting the stream, did they actually join the group?"
+**Related:** IGMP, IGMP snooping, PIM, broadcast
+**Plain:** A shared address that interested devices subscribe to, so one sent message reaches all of them.
+**Simple:** A radio station: it sends once, and only those tuned in receive it.
+
+### IGMP snooping
+**Meaning:** A switch feature that watches IGMP membership messages and forwards multicast only to ports with interested receivers instead of flooding every port. It usually relies on a querier to keep memberships fresh.
+**Usage:** "The stream stops after a few minutes, check there's an IGMP querier for the snooping."
+**Related:** multicast group, IGMP, IGMP querier, flooding
+**Plain:** The switch listens for who asked for a broadcast-like stream and sends it only to them.
+**Simple:** A paper carrier who notes which houses subscribed instead of leaving a copy at every door.
+
+### directed broadcast
+**Meaning:** A packet sent to the broadcast address of a remote subnet, meant to reach all its hosts. Routers block it by default because it has been abused to amplify attacks, though Wake-on-LAN setups sometimes need it.
+**Usage:** "Wake-on-LAN from the other subnet fails because directed broadcast is off."
+**Related:** broadcast address, Wake-on-LAN, smurf attack, IP helper
+**Plain:** A message to everyone on another network, which is usually refused for safety.
+**Simple:** A stranger asking to use the loudspeaker in someone else's building: normally the answer is no.
+
+### proxy ARP
+**Meaning:** A router answering ARP requests with its own hardware address on behalf of a host elsewhere, so the sender believes the target is local. It can hide wrong subnet masks and complicate troubleshooting.
+**Usage:** "It only worked thanks to proxy ARP, the host's mask was wrong all along."
+**Related:** ARP, default gateway, subnet mask, ARP table
+**Plain:** The router answers for another device, saying "give it to me and I'll pass it on".
+**Simple:** A receptionist accepting parcels for someone who works in another building.
+
+### ARP cache (ARP table)
+**Meaning:** The list a host or router keeps of recently learned IPv4 to MAC address pairs, so it need not ask before every packet. Entries expire, and a stale or false one misdirects traffic.
+**Usage:** "We swapped the server's network card, clear the ARP cache on the router."
+**Related:** ARP, MAC address, gratuitous ARP, ARP spoofing
+**Plain:** A short memory of which hardware belongs to which local network address.
+**Simple:** Remembering which desk a colleague sits at, until they move and you walk to the wrong one.
+
+### DORA (Discover, Offer, Request, Acknowledge)
+**Meaning:** The four DHCP messages by which an IPv4 device gets its address. The client broadcasts a Discover, a server sends an Offer, the client sends a Request for that offer, and the server confirms it with an Acknowledge.
+**Usage:** "The capture shows Discover after Discover and no Offer, so the server never hears us or never answers."
+**Related:** DHCP, DHCP relay, DHCP scope (address pool), broadcast
+**Plain:** DORA is the short conversation a device has with the network to receive its address when it connects. DHCP is the system that hands out these addresses.
+**Simple:** Asking for a cloakroom number: you call out, the attendant offers one, you say you take it, and the attendant writes it down.
+
+### DHCP scope (address pool)
+**Meaning:** The range of IP addresses a DHCP server may hand out in one subnet, together with settings such as lease time, gateway and DNS servers. When every address is leased, new devices get none.
+**Usage:** "The guest scope is full, shorten the lease time or make the range bigger."
+**Related:** DHCP, DHCP lease, subnet, DHCP reservation
+**Plain:** It is the stock of network addresses that can be given to devices. If the stock runs out, the next device cannot get online.
+**Simple:** A hotel has rooms 100 to 150 to give away. When all are taken, the next guest is turned away.
+
+### DHCP options (option 82, option 43)
+**Meaning:** Extra numbered fields in DHCP messages that carry settings besides the address. Option 43 holds vendor-specific data, often telling access points where their controller is. Option 82 is added by a relay or switch to say which port or circuit a request came from.
+**Usage:** "Set option 43 on that scope, otherwise the new access points can't find the controller."
+**Related:** DHCP, DHCP relay, DHCP snooping, wireless LAN controller
+**Plain:** Along with its address, a device can receive more instructions, and network equipment can add notes about where a request came from.
+**Simple:** A welcome packet at a new job: besides your desk number, it says where to report and who to contact.
+
+### PXE boot (network boot)
+**Meaning:** A way for a computer to start from the network instead of its own disk. The network card asks DHCP for an address and the location of a boot file, downloads it, usually by TFTP, and runs it.
+**Usage:** "Set the new machines to PXE boot and the installer comes straight from the server."
+**Related:** DHCP, TFTP, boot server, Wake-on-LAN
+**Plain:** A computer can switch on and load its operating system from another machine over the cable. PXE stands for Preboot Execution Environment.
+**Simple:** Instead of reading from its own recipe book, a new cook phones head office and gets the instructions for the day.
+
+### NTP stratum
+**Meaning:** A number showing how many steps an NTP time server is from a reference clock. A device such as a GPS receiver is stratum 0, the server attached to it is stratum 1, and each further hop adds one. Stratum 16 means not synchronized.
+**Usage:** "That box reports stratum 16, so it has lost its time source and nobody should sync from it."
+**Related:** NTP, clock drift, reference clock, PTP
+**Plain:** It tells how directly a time server gets its time from a very exact clock. NTP is the Network Time Protocol that keeps computer clocks in step.
+**Simple:** News passed along: one person saw it happen, the next heard it from them, and each retelling is one step further from the source.
+
+### intent-based networking
+**Meaning:** A way of running networks where an operator states the wanted result, such as "finance cannot reach guest devices", and software turns it into device configuration. The system then keeps checking that the live network still matches the stated intent.
+**Usage:** "We declare the segmentation policy once and the controller flags any switch that drifts from it."
+**Related:** network automation, SDN, configuration drift, network controller
+**Plain:** You tell the network what you want to happen, and software works out the settings for each device.
+**Simple:** You set a thermostat to 21 degrees instead of turning the heater on and off yourself.
+
+### VRF leaking
+**Meaning:** Deliberately copying selected routes between VRFs, which are separate routing tables on one router. It lets otherwise isolated networks reach a shared service such as DNS or the internet. Filters decide which routes cross.
+**Usage:** "Leak only the DNS server prefix into the tenant VRF, not the whole management table."
+**Related:** VRF, route target, route filtering, network segmentation
+**Plain:** Networks that are normally kept apart are allowed to see a few chosen destinations of each other. VRF means virtual routing and forwarding.
+**Simple:** Two offices keep separate phone directories but both copy in the number of the shared reception desk.

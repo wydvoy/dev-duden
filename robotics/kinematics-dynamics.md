@@ -705,3 +705,367 @@
 **Related:** drone, flight controller, attitude control, Actuator Saturation
 **Plain:** Working out how fast each propeller must spin so the drone tilts, turns or climbs as wanted.
 **Simple:** Rowers told individually how hard to pull so the boat turns.
+
+### rigid body
+**Meaning:** An idealized object whose points keep fixed distances from each other, used to model robot links and objects. Its state is a pose and a velocity, and its mass properties determine how forces move it. Real flexing is ignored or modeled separately.
+**Usage:** "We treat each link as a rigid body, which is why the sim doesn't show that sag."
+**Related:** Link, pose (6-DoF pose, position and orientation), flexible joint, moment of inertia
+**Plain:** Something that is assumed never to bend or squash, which makes its motion much easier to calculate.
+**Simple:** A brick you throw turns and flies, but every corner stays the same distance from the others.
+
+### translation (linear offset)
+**Meaning:** Moving a point or frame along a direction without changing its orientation, written as a three-component vector. A pose between two robot frames consists of a translation and a rotation, and the order in which they apply matters.
+**Usage:** "The camera mount is rotated correctly, but the translation is off by the bracket thickness."
+**Related:** rotation, Transformation Matrix, Cartesian Space
+**Plain:** Sliding something from one place to another without turning it.
+**Simple:** Pushing a book straight across the table while its cover keeps facing the same way.
+
+### rotation
+**Meaning:** A change of orientation about an axis, stored for robot poses as a rotation matrix, quaternion or Euler angles. Rotations in three dimensions do not commute, so applying them in a different order gives a different result.
+**Usage:** "Check whether that rotation is applied before or after the offset."
+**Related:** Rotation Matrix, Quaternion, Euler Angles, Axis-Angle
+**Plain:** Turning something so it faces another way.
+**Simple:** Tip a die forward then turn it right, or turn it right then tip it: a different face ends up on top.
+
+### gimbal lock
+**Meaning:** A loss of one rotational degree of freedom in an Euler angle description or a three-axis gimbal when two axes line up. On robots and drones it makes angle readings jump near straight up or down, so quaternions are used internally.
+**Usage:** "The roll goes wild at 90 degrees pitch, classic gimbal lock from using Euler angles in the filter."
+**Related:** Euler Angles, Quaternion, Singularity, gimbal (camera gimbal)
+**Plain:** At certain orientations, two of the three turning directions become the same, and the math gets confused.
+**Simple:** Standing at the North Pole, every direction you face is south, so compass headings stop being useful.
+
+### right-hand rule
+**Meaning:** The convention for right-handed coordinate frames and rotation direction: with the right thumb along x and index finger along y, the middle finger gives z. Pointing the thumb along an axis, curled fingers show positive rotation.
+**Usage:** "Use the right-hand rule, positive yaw on our robot is a left turn."
+**Related:** coordinate convention (ENU, NED), Base Frame, rotation
+**Plain:** A trick with your right hand to remember which way the axes point and which turning direction counts as positive.
+**Simple:** Give a thumbs-up with your right hand: your fingers curl the way a positive turn goes around the thumb.
+
+### coordinate convention (ENU, NED)
+**Meaning:** The agreed directions of the axes. ENU points x east, y north and z up, common in ground robotics and ROS. NED points x north, y east and z down, common in aviation and autopilots. Mixing them flips signs and swaps axes.
+**Usage:** "The drone climbs when told to descend, someone forgot the ENU to NED conversion."
+**Related:** world frame, REP 105 frames (map, odom, base_link), MAVLink, right-hand rule
+**Plain:** The rule for which way x, y and z point. Two systems using different rules misread each other's numbers.
+**Simple:** One friend counts floors from the ground as zero, another as one. Agree first, or you meet on different floors.
+
+### world frame
+**Meaning:** A fixed coordinate frame of the environment or cell against which robots, objects and goals are expressed. It does not move with the robot. Mobile systems often call it the map frame.
+**Usage:** "Store the station position in the world frame, not relative to wherever the robot happened to stand."
+**Related:** body frame, Base Frame, Coordinate Frame, Localization
+**Plain:** A fixed starting point and set of directions used to describe where everything is.
+**Simple:** A town map has its own corner and north arrow that stay put no matter where you walk.
+
+### body frame
+**Meaning:** A coordinate frame rigidly attached to the robot, typically at its center or base, that moves and turns with it. Sensor mounts and velocity commands are usually expressed in it. In ROS it is commonly x forward, y left, z up.
+**Usage:** "Velocity commands are in the body frame, so positive x is always straight ahead for the robot."
+**Related:** world frame, Base Link, tf2, Odometry
+**Plain:** Directions as the robot itself sees them: its own forward, left and up.
+**Simple:** Your left hand stays on your left whichever way you turn, even though the room's walls do not move.
+
+### camera optical frame
+**Meaning:** The coordinate frame used for image geometry, placed at the camera's optical center with z pointing forward into the scene, x to the right and y down. It differs from the robot body convention, so a fixed rotation links the two.
+**Usage:** "The detections appear on the ceiling because we published them in the link frame instead of the camera optical frame."
+**Related:** Pinhole Camera Model, body frame, Extrinsic Calibration, tf2
+**Plain:** The camera's own way of naming directions: forward is depth, sideways is across the picture and down is down the picture.
+**Simple:** On a printed page you measure rightward and downward from the start, not upward as on a graph.
+
+### frame transformation chain
+**Meaning:** Composing transforms link by link to express something from one frame in another, such as base to flange to camera to detected object. Each is multiplied in the correct order, and an error anywhere in the chain shifts the final result.
+**Usage:** "The grasp misses by a centimeter, check every step in the frame transformation chain."
+**Related:** TF Tree, Transformation Matrix, Forward Kinematics, Hand-Eye Calibration
+**Plain:** Working out where something is by adding up the relative positions step by step.
+**Simple:** The key is in the box, on the shelf, in the room, in the house: follow each step to find it.
+
+### angular velocity
+**Meaning:** The rate and axis of rotation of a body or joint, given as a vector in radians per second. Gyroscopes measure it in the body frame, and velocity commands to mobile robots use it to set turning speed.
+**Usage:** "The angular velocity command is in radians per second, not degrees, which explains the spinning."
+**Related:** Gyroscope, Twist, Velocity Kinematics, body frame
+**Plain:** How fast something is turning and around which line.
+**Simple:** A spinning figure skater turns around an upright line, faster when the arms are pulled in.
+
+### twist vs wrench
+**Meaning:** Two six-component quantities used together. A twist combines linear and angular velocity and describes motion. A wrench combines force and torque and describes loading. Their dot product gives power, and the Jacobian relates both to joint space.
+**Usage:** "Mind the twist vs wrench mix-up: the controller outputs a velocity, but the sensor reports forces."
+**Related:** wrench (force-torque vector), Twist, Jacobian, Screw Theory
+**Plain:** A twist says how something is moving and turning. A wrench says how hard it is being pushed and twisted.
+**Simple:** Opening a jar: how fast the lid turns is one thing, how hard you have to grip and wrench it is another.
+
+### degrees of freedom vs actuated joints
+**Meaning:** Degrees of freedom count the independent ways a system can move, while actuated joints count the ones driven by motors. A legged robot's floating base adds six unactuated freedoms, and coupled fingers may have more joints than motors.
+**Usage:** "In the degrees of freedom vs actuated joints table, the hand has eleven joints but only six motors."
+**Related:** Degrees of Freedom (DOF), underactuated robot, floating base, joint coupling (mimic joint)
+**Plain:** The number of ways something can move is not always the number of motors it has.
+**Simple:** A pull toy's wheels, neck and tail can all move, although you only pull one string.
+
+### underactuated robot
+**Meaning:** A robot with fewer independent actuators than degrees of freedom, so it cannot produce every acceleration directly. Legged robots in flight, quadrotors and pendulum systems control the missing directions indirectly through coupling and timing.
+**Usage:** "A quadrotor is underactuated, to move sideways it has to tilt first."
+**Related:** overactuated robot, Nonholonomic Constraint, inverted pendulum (cart-pole, self-balancing robot), floating base
+**Plain:** A robot with fewer motors than ways of moving, so some movements happen only indirectly.
+**Simple:** On a swing you have no motor at the top, yet you get higher by shifting your legs at the right time.
+
+### overactuated robot
+**Meaning:** A robot with more actuators than needed for its controlled degrees of freedom, so many actuator combinations produce the same motion. The extra freedom is used to share load, respect limits or survive a failed actuator.
+**Usage:** "The underwater vehicle is overactuated, so one dead thruster just gets redistributed."
+**Related:** underactuated robot, motor mixing (control allocation), Redundancy, Null Space
+**Plain:** A robot with spare motors, which gives it several ways to do the same movement.
+**Simple:** Four people can carry a table that two could manage, and they can share the weight as they like.
+
+### six-axis robot (articulated arm)
+**Meaning:** The common industrial arm with six rotating joints in series: three mainly place the wrist and three orient the tool. That is the minimum needed to reach a general position and orientation within its workspace.
+**Usage:** "You need a six-axis robot here, a SCARA can't tilt the part into the fixture."
+**Related:** spherical wrist, SCARA, seven-axis robot (redundant arm), robot arm (robotic manipulator, industrial robot)
+**Plain:** A jointed robot arm with six turning points, enough to put a tool almost anywhere nearby at any angle.
+**Simple:** Your arm bends and twists at shoulder, elbow and wrist so you can hold a cup at any tilt.
+
+### seven-axis robot (redundant arm)
+**Meaning:** An arm with one joint more than needed for a tool pose, so it can hold the tool still while moving the elbow. That helps avoid obstacles, singularities and joint limits, at the cost of harder inverse kinematics.
+**Usage:** "The seven-axis robot can swing its elbow around the post and keep the welding angle."
+**Related:** Null Space, Redundancy, elbow up and elbow down (arm configuration), six-axis robot (articulated arm)
+**Plain:** A robot arm with an extra joint, which lets it reach the same spot in many different ways.
+**Simple:** Rest your hand flat on a table and raise or lower your elbow. The hand stays put.
+
+### elbow up and elbow down (arm configuration)
+**Meaning:** Two different joint solutions that put the tool at the same pose, with the elbow above or below the line from shoulder to wrist. Shoulder and wrist offer similar choices, and switching mid-task can sweep the arm through obstacles.
+**Usage:** "The planner picked elbow down and the forearm would hit the table, force elbow up."
+**Related:** Inverse Kinematics, Configuration Space (C-space), wrist flip, analytic IK (closed-form IK)
+**Plain:** The arm can often reach the same point with its elbow bent one way or the other.
+**Simple:** Touch your nose with your elbow held low, then held high. The fingertip ends in the same place.
+
+### wrist flip
+**Meaning:** A sudden large rotation of the wrist joints, usually near a wrist singularity where two wrist axes line up, so that a tiny tool motion needs a large joint change. It can tangle cables and stall the path.
+**Usage:** "There's a wrist flip halfway along the seam, rotate the torch a few degrees to stay away from it."
+**Related:** Singularity, spherical wrist, joint wrap-around, singularity error on the pendant
+**Plain:** The end of the arm suddenly spins around even though the tool barely moves.
+**Simple:** Tracing a line overhead, there comes a point where you must quickly swivel your whole hand to continue.
+
+### analytic IK (closed-form IK)
+**Meaning:** Inverse kinematics solved with explicit formulas that return joint angles directly, including all the alternative solutions. It is fast and predictable but exists only for suitable geometries, such as many six-axis arms with a spherical wrist.
+**Usage:** "Use the analytic IK for this arm, it gives all eight solutions in microseconds."
+**Related:** numerical IK, inverse kinematics solver (IKFast, TRAC-IK), spherical wrist, Inverse Kinematics
+**Plain:** IK means inverse kinematics: finding the joint angles for a wanted tool position. This version computes them straight from a formula.
+**Simple:** For a rectangle of known area and width, one division gives the height. No trial and error needed.
+
+### numerical IK
+**Meaning:** Inverse kinematics solved by starting from a guess and repeatedly adjusting joint angles, usually with the Jacobian, until the tool is close enough. It works for almost any geometry but can fail, stall near singularities or return different solutions from different starts.
+**Usage:** "Seed the numerical IK with the current joint angles so it doesn't jump to another configuration."
+**Related:** analytic IK (closed-form IK), Jacobian Pseudoinverse, damped least squares (Levenberg-Marquardt IK), Joint Limit
+**Plain:** Finding the joint angles by trying, checking how far off the tool is and correcting, over and over.
+**Simple:** Tuning a guitar string by ear: pluck, turn the peg a little, pluck again until it matches.
+
+### joint wrap-around
+**Meaning:** The jump in an angle value from plus 180 to minus 180 degrees, or between 0 and 360, although the joint barely moved. Unhandled, it makes errors huge and sends a joint the long way round.
+**Usage:** "The steering module spins a full turn at the boundary, handle the wrap-around in the error calculation."
+**Related:** Joint Angle, Error Signal, swerve drive (steerable wheel modules), Joint Limit
+**Plain:** The angle counter jumps from one end of its range to the other, which can fool the software.
+**Simple:** A clock goes from 12:59 to 1:00. Only a minute passed, although the hour number dropped from 12 to 1.
+
+### joint coupling (mimic joint)
+**Meaning:** A joint whose position is fixed by another through gears, linkages or tendons, such as the two fingers of a parallel gripper. In URDF a mimic tag gives it a multiplier and offset relative to the driving joint.
+**Usage:** "The right finger doesn't move in rviz, add the mimic joint tag."
+**Related:** URDF (Unified Robot Description Format), linkage (four-bar linkage), degrees of freedom vs actuated joints, Tendon Drive
+**Plain:** Two joints tied together so that when one moves, the other moves with it.
+**Simple:** The two blades of scissors open together. You cannot move one handle's angle without changing the gap.
+
+### rigid body dynamics library (Pinocchio, KDL)
+**Meaning:** Software that loads a robot model and efficiently computes kinematics, Jacobians and, in many cases, inverse and forward dynamics for use inside controllers and planners. Pinocchio and KDL are open-source examples.
+**Usage:** "Let the rigid body dynamics library compute the gravity torques from the URDF."
+**Related:** Recursive Newton-Euler algorithm (RNEA), articulated body algorithm (ABA), URDF (Unified Robot Description Format), Inverse Dynamics
+**Plain:** A ready-made code package that does the math of how a jointed robot moves and what forces that takes.
+**Simple:** A calculator for robot motion: describe the arm once, then ask it questions many times a second.
+
+### moment of inertia
+**Meaning:** A body's resistance to changes in rotation about an axis, larger when mass sits farther from that axis. For robot joints it changes with arm pose and payload, affecting the torque needed and the controller tuning.
+**Usage:** "Stretched out, the shoulder's moment of inertia is several times higher, so the same gains feel sluggish."
+**Related:** Inertia Matrix, inertia ratio (load-to-motor inertia), center of mass (CoM), Joint Torque
+**Plain:** How hard it is to start or stop something spinning, which depends on how far its weight is from the center of the turn.
+**Simple:** A long pole with weights at the ends is much harder to twirl than the same weights held at the middle.
+
+### centrifugal force
+**Meaning:** In a rotating joint frame, the apparent outward force on the links and payload that grows with the square of rotation speed. Dynamics models include it together with Coriolis terms, and it matters for fast arm motion and how firmly a gripper must hold.
+**Usage:** "At that swing speed the centrifugal force pulls the part out of the vacuum cup."
+**Related:** Coriolis Forces, Inverse Dynamics, payload rating (robot payload, payload identification), angular velocity
+**Plain:** The effect that seems to fling things outward when they swing around quickly.
+**Simple:** Swing a bucket on a rope faster and you must hold on much harder.
+
+### contact dynamics
+**Meaning:** The modeling of forces that arise when a robot touches the ground or objects, including impact, friction and non-penetration. It is hard to simulate because forces change abruptly, and simulator settings strongly affect whether learned behavior transfers to hardware.
+**Usage:** "The policy exploits soft contacts in the sim, tune the contact dynamics before training more."
+**Related:** friction cone, ground reaction force, Reality Gap, peg-in-hole (contact-rich manipulation)
+**Plain:** The physics of touching: bumping, pressing, sliding and gripping.
+**Simple:** A ball on a floor can bounce, roll or skid depending on the surface, and each needs different math.
+
+### friction cone
+**Meaning:** The set of contact force directions a surface can support without slipping, a cone around the surface normal that widens as the friction coefficient rises. Grasp planners and legged controllers keep their forces inside it.
+**Usage:** "The foot force is outside the friction cone on ice, lean less and take shorter steps."
+**Related:** Coulomb Friction, force closure (form closure), slip, ground reaction force
+**Plain:** The range of angles at which you can push on a surface before your foot or finger starts sliding.
+**Simple:** A ladder leaning steeply stays put. Lay it out too flat and its feet slide away.
+
+### slip
+**Meaning:** Relative motion where a wheel, foot or gripper should hold still against a surface, happening when tangential force exceeds friction. It corrupts wheel odometry and can make a legged robot fall or a grasp drop.
+**Usage:** "Position drifted a meter on the wet floor, that's wheel slip the odometry never saw."
+**Related:** friction cone, Wheel Odometry, Tactile Sensor, Drift
+**Plain:** Something slides when it was supposed to grip, so the robot moves differently than it thinks.
+**Simple:** On an icy sidewalk your legs make walking motions but you barely move forward.
+
+### ground reaction force
+**Meaning:** The force the ground applies back to a robot's feet or wheels, equal and opposite to what the robot pushes with. Legged controllers plan these forces to support the body and accelerate it, and measure them with foot or joint sensors.
+**Usage:** "The controller asks for more ground reaction force on the rear legs before the jump."
+**Related:** center of pressure (CoP), friction cone, contact dynamics, Force-Torque Sensor
+**Plain:** The push the floor gives back when you press on it. It is what holds a robot up and lets it move.
+**Simple:** Push off a pool wall with your feet and the wall sends you gliding away.
+
+### support polygon
+**Meaning:** The area on the ground enclosed by a robot's contact points, the convex hull of its feet or wheels. A standing robot stays upright without moving if its center of mass projects inside it, on flat ground.
+**Usage:** "Lifting the front leg shrinks the support polygon to a triangle, shift the body back first."
+**Related:** center of mass (CoM), static vs dynamic stability, zero moment point (ZMP), stance and swing phase
+**Plain:** The patch of floor outlined by the robot's feet. Its weight needs to stay above that patch.
+**Simple:** Standing with feet apart you are steady. Lean your body past your toes and you have to take a step.
+
+### stance and swing phase
+**Meaning:** The two parts of a leg's walking cycle. In stance the foot is on the ground carrying load and pushing the body, and in swing it travels through the air to the next foothold. A gait defines their timing across legs.
+**Usage:** "The knee hits the step during swing phase, raise the foot clearance."
+**Related:** gait (locomotion gait), footstep planning, ground reaction force
+**Plain:** Each leg alternates between standing on the ground and moving forward through the air.
+**Simple:** Climbing a ladder, one hand grips and holds your weight while the other reaches for the next rung.
+
+### center of pressure (CoP)
+**Meaning:** The single point on the sole or ground where the combined contact pressure can be considered to act. It always lies within the contact area, and its closeness to the edge shows how near a foot is to tipping.
+**Usage:** "The center of pressure is riding the toe edge, the robot is about to pitch forward."
+**Related:** zero moment point (ZMP), support polygon, ground reaction force, Load Cell
+**Plain:** The spot under the foot where the weight effectively presses down.
+**Simple:** Rock from heels to toes while standing and you feel where your weight presses move along your soles.
+
+### static vs dynamic stability
+**Meaning:** A statically stable robot stays upright even if frozen at any moment, because its center of mass stays over the support polygon. A dynamically stable one stays up only through continued motion or control, which allows faster, more agile movement.
+**Usage:** "The static vs dynamic stability trade-off decides this: the crawl gait is safe, the trot is faster."
+**Related:** support polygon, balance control, gait (locomotion gait), legged robot (quadruped, biped)
+**Plain:** Some robots can freeze mid-step and stay standing. Others stay up only while they keep moving.
+**Simple:** A parked tricycle stands by itself, while a bicycle needs to keep rolling or a foot on the ground.
+
+### stiffness (structural stiffness)
+**Meaning:** How strongly a robot's links, joints and mounting resist being bent or twisted by forces. A stiffer structure deflects less and vibrates at higher frequencies, which improves accuracy and allows higher control gains, usually at the cost of weight.
+**Usage:** "Milling with this arm chatters, it just doesn't have the stiffness of a machine tool."
+**Related:** deflection, resonance, flexible joint, repeatability vs accuracy (robot)
+**Plain:** How little the robot gives way when something pushes on it.
+**Simple:** A steel ruler and a plastic one stick out from a table. Hang a weight on each and see which sags more.
+
+### deflection
+**Meaning:** The small bending of links, gears, bearings or the mounting under gravity, payload or process forces. Joint encoders often cannot see it, so the tool sits slightly off from where the controller believes it is.
+**Usage:** "At full reach with the heavy gripper we measure two millimeters of deflection at the tip."
+**Related:** stiffness (structural stiffness), Kinematic Calibration, gravity compensation, flexible joint
+**Plain:** The slight sag or give of a robot arm under load.
+**Simple:** A fishing rod dips when a fish pulls, even though your hand has not moved at all.
+
+### flexible joint
+**Meaning:** A joint model or design in which the motor and the link are connected through elasticity, as in harmonic drives, belts or deliberate springs. The two sides can be at slightly different angles, which causes vibration unless the controller accounts for it.
+**Usage:** "Model it as a flexible joint, the link keeps wobbling after the motor has stopped."
+**Related:** Series Elastic Actuator (SEA), Harmonic Drive, resonance, deflection
+**Plain:** A joint with some springiness between the motor and the part it moves.
+**Simple:** Pull a wagon with a rubber cord and it lags, catches up and bounces instead of following exactly.
+
+### wheelbase and track width
+**Meaning:** Wheelbase is the distance between front and rear axles, track width the distance between left and right wheels. They enter steering and odometry calculations and affect turning radius and tipping resistance.
+**Usage:** "Rotation in odometry is off by a few percent, measure the wheelbase and track width again."
+**Related:** Ackermann Steering, Differential Drive Kinematics, turning radius, Wheel Odometry
+**Plain:** How far apart the wheels are, front to back and side to side.
+**Simple:** A long wagon takes wider corners than a short one, and a wide one is harder to tip over.
+
+### turning radius
+**Meaning:** The radius of the tightest circle a vehicle can drive, set for car-like robots by wheelbase and maximum steering angle. Planners must respect it, while differential and omnidirectional robots can turn on the spot.
+**Usage:** "The global path has a sharp corner below our turning radius, use a car-like planner."
+**Related:** Reeds-Shepp and Dubins curves, Nonholonomic Constraint, Hybrid A*, wheelbase and track width
+**Plain:** The smallest circle a vehicle can make when steering as far as possible.
+**Simple:** A long bus needs a big curve to turn around, while a person can just spin on the spot.
+
+### bicycle model
+**Meaning:** A simplified kinematic or dynamic model of a four-wheeled vehicle that merges the two front wheels into one and the two rear wheels into one. It is widely used for path tracking and prediction at moderate speeds.
+**Usage:** "The MPC uses a bicycle model, which is fine until the tires start to slide."
+**Related:** Ackermann Steering, Stanley controller, pure pursuit, slip
+**Plain:** A car pictured as a two-wheeler to make the steering math simpler.
+**Simple:** For working out where a car will go, one front and one rear wheel tell most of the story.
+
+### instantaneous center of rotation (ICR)
+**Meaning:** The point about which a vehicle moving in a plane is turning at a given instant, where the lines along all wheel axles should meet to roll without slipping. For straight motion it lies infinitely far away.
+**Usage:** "The swerve modules fight each other unless all wheel axes pass through the same ICR."
+**Related:** swerve drive (steerable wheel modules), Ackermann Steering, skid steering (tracked robot), turning radius
+**Plain:** The spot the vehicle is circling around at this exact moment.
+**Simple:** Opening a door, every part of it moves in circles around the hinge line.
+
+### wheel radius calibration
+**Meaning:** Determining the effective rolling radius of each wheel, which differs from the nominal size through load, tire pressure and wear, by driving a measured distance and correcting the odometry factor. Unequal radii make the robot's estimate curve.
+**Usage:** "After the new tires we redid wheel radius calibration, distances were 3 percent short."
+**Related:** Wheel Odometry, Kinematic Calibration, Dead Reckoning, wheelbase and track width
+**Plain:** Measuring how big the wheels really are while rolling, so the robot counts distance correctly.
+**Simple:** Counting your steps to measure a room works only if you know how long your steps really are.
+
+### rocker-bogie suspension
+**Meaning:** A passive six-wheel linkage, known from planetary rovers, that uses pivoting arms without springs to keep all wheels on uneven ground and share the load. It lets a slow vehicle climb obstacles larger than a wheel.
+**Usage:** "With rocker-bogie suspension the rover crawls over that rock with all six wheels still touching."
+**Related:** mobile robot (AMR, AGV), linkage (four-bar linkage), skid steering (tracked robot)
+**Plain:** A clever arrangement of hinged arms that lets a six-wheeled robot climb over bumps while staying steady.
+**Simple:** Walking with bent knees over rocks, each leg adjusts its height so your body stays fairly level.
+
+### hexapod (six-legged robot)
+**Meaning:** A walking robot with six legs that can keep at least three feet down while moving, for instance in a tripod gait, which gives static stability on rough ground. The many joints add weight and power use. In motion platforms, hexapod can also mean a Stewart platform.
+**Usage:** "The hexapod can lose a leg and still walk with a slower gait."
+**Related:** legged robot (quadruped, biped), gait (locomotion gait), static vs dynamic stability, Stewart Platform
+**Plain:** An insect-like robot with six legs that stays steady because some feet are always firmly on the ground.
+**Simple:** A stool with three legs stands firmly, and six legs let it move one set while the other holds.
+
+### wheeled-legged robot
+**Meaning:** A robot with wheels at the ends of jointed legs, rolling efficiently on flat ground and stepping or lifting over stairs and obstacles. It needs controllers that coordinate driving, balance and leg motion together.
+**Usage:** "The wheeled-legged robot rolls down the corridor and only steps when it reaches the stairs."
+**Related:** legged robot (quadruped, biped), balance control, whole-body control (operational space control), mobile robot (AMR, AGV)
+**Plain:** A robot that has both legs and wheels, so it can roll fast or step over things.
+**Simple:** A person on roller skates glides on smooth paths and lifts a foot to get over a curb.
+
+### linkage (four-bar linkage)
+**Meaning:** Rigid bars connected by joints that turn one motion into another, used in grippers, legs and parallel arms. A four-bar linkage has four links and four pivots, and driving one bar determines how all the others move.
+**Usage:** "A four-bar linkage keeps the gripper jaws parallel with just one motor."
+**Related:** Closed-Loop Kinematics, Gruebler's formula (Kutzbach criterion), Parallel Manipulator, joint coupling (mimic joint)
+**Plain:** A set of connected rods that passes movement from one place to another in a fixed pattern.
+**Simple:** A folding umbrella: push one sliding part and the rods open the whole canopy.
+
+### Gruebler's formula (Kutzbach criterion)
+**Meaning:** A formula that estimates a mechanism's degrees of freedom from the number of links, the number of joints and the freedom each joint allows. Special geometries, such as parallel axes, can make the real mobility differ from the count.
+**Usage:** "Gruebler's formula says zero mobility, but the parallel links still move, so it's overconstrained."
+**Related:** Mobility, Degrees of Freedom (DOF), linkage (four-bar linkage), Parallel Manipulator
+**Plain:** A counting rule that tells how many independent ways a machine made of parts and joints can move.
+**Simple:** Every loose piece could move freely, and each hinge takes some of that freedom away. Count what is left.
+
+### motion capture (mocap)
+**Meaning:** A system of external cameras that tracks markers or features to measure position and orientation, used in labs as ground truth, for drone flight tests and to record human motions that robots learn to imitate.
+**Usage:** "Fly it under mocap first, then we can tell how bad the onboard estimate really is."
+**Related:** pose (6-DoF pose, position and orientation), absolute trajectory error and relative pose error (ATE, RPE), Extrinsic Calibration
+**Plain:** Cameras around a room follow small markers to record exactly where something is and how it moves.
+**Simple:** Several friends watch a ball from different corners and together pin down exactly where it is.
+
+### joint limit avoidance
+**Meaning:** Keeping joints away from their end stops while doing a task, often by using redundant freedom in the null space or adding a cost that grows near the limits. Reaching a limit mid-path can force a stop or a reconfiguration.
+**Usage:** "Add joint limit avoidance as a secondary task, the elbow drifts into its stop during long sweeps."
+**Related:** Joint Limit, Null Space, seven-axis robot (redundant arm), soft limits
+**Plain:** Arranging the arm so its joints don't get bent to their very end while working.
+**Simple:** While painting a wall you shift your feet so your arm never has to stretch to its limit.
+
+### flange (tool flange)
+**Meaning:** The standardized mounting plate at the end of a robot arm's last axis, where grippers, sensors and tools are bolted on. Forward kinematics usually ends at it, and the tool frame is defined relative to it.
+**Usage:** "Put the force sensor between the flange and the gripper."
+**Related:** end-of-arm tooling (EOAT, end effector tool), TCP (Tool Center Point), tool changer (automatic tool changer, quick changer), End Effector
+**Plain:** The flat plate at the tip of a robot arm where you attach its hand or tool.
+**Simple:** The mount on a camera tripod head: any camera with the matching plate screws onto it.
+
+### user frame (work object)
+**Meaning:** A coordinate frame defined on a table, fixture or pallet, relative to which robot points are programmed. If the equipment moves, redefining the frame shifts all its points together. Vendors use names such as user frame, base or work object.
+**Usage:** "Reteach the three points of the user frame and the whole pallet pattern follows."
+**Related:** world frame, fixture (jig), touch-up (point teaching), robot program
+**Plain:** A starting point and directions attached to the workbench, so positions are measured from the bench instead of the robot.
+**Simple:** Directions given from your front door still work after the map is redrawn, as long as you find the door.
+
+### load diagram
+**Meaning:** A manufacturer's chart showing the payload a robot may carry depending on how far the load's center of gravity sits from the flange. A part well within the rated mass can still exceed wrist limits if it hangs far out.
+**Usage:** "The part is light enough, but the load diagram says no at that offset."
+**Related:** payload rating (robot payload, payload identification), center of mass (CoM), moment of inertia, flange (tool flange)
+**Plain:** A chart that shows how much weight the arm can handle at different distances from its wrist.
+**Simple:** You can hold a full pan near its body easily, but not at the end of a long broomstick.

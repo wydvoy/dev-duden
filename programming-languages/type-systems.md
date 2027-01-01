@@ -620,3 +620,178 @@
 **Related:** side effect, pure function, monad, continuation
 **Plain:** A way for a language to show what a piece of code may do besides calculate, such as reading files.
 **Simple:** A food label that must list every allergen, even traces.
+
+### type system
+**Meaning:** The rules a language uses to assign types to values and expressions and to decide which operations are allowed. It can be static or dynamic and shapes which errors are caught and when.
+**Usage:** "Lean on the type system so a user ID can't be passed where an order ID goes."
+**Related:** static typing, dynamic typing, type inference, type safety
+**Plain:** The language's rules about kinds of values, such as numbers and text, and what may be done with each.
+**Simple:** Different shaped plugs stop you from connecting things that don't belong together.
+
+### type checking (type checker)
+**Meaning:** Verifying that values are used consistently with their types, either before the program runs (static) or while it runs (dynamic). A static checker can be part of the compiler or a separate tool.
+**Usage:** "The type checker caught that we return None on one path."
+**Related:** type system, compiler, type inference, type error
+**Plain:** An automatic check that each kind of value is only used in ways that make sense for it.
+**Simple:** A guard at a recycling station checks that glass doesn't end up in the paper bin.
+
+### interface
+**Meaning:** A named set of method signatures, and in some languages properties, that a type promises to provide, without fixing how. Code can depend on the interface and accept any implementation.
+**Usage:** "Have the function accept a Repository interface so the test can pass a fake."
+**Related:** implementation, abstract class, Rust trait, duck typing
+**Plain:** A list of things something must be able to do, without saying how it does them.
+**Simple:** Any charger with the right plug works with your phone, whoever made it and however it works inside.
+
+### opaque type
+**Meaning:** A type whose name is visible but whose internal representation is hidden, so users can only work with it through provided functions. This lets the author change the inside without breaking callers.
+**Usage:** "Expose the handle as an opaque type so nobody depends on its fields."
+**Related:** encapsulation, abstract data type, newtype, information hiding
+**Plain:** You can hold and pass around the thing, but you can't look inside it.
+**Simple:** A sealed envelope you can carry and hand over, while only the office that made it opens it.
+
+### reference type vs value type
+**Meaning:** A variable of a value type holds the data itself, so assigning it copies the data. A variable of a reference type holds a reference to an object, so several variables can see the same changes.
+**Usage:** "It's a struct, so you changed a copy, not the original."
+**Related:** struct, class, pass by value, aliasing
+**Plain:** Some variables contain the thing itself, others only say where the thing is.
+**Simple:** Giving a friend a photocopy of a list, versus giving them a link to the shared list you both see.
+
+### implicit conversion (coercion rules)
+**Meaning:** A language changing a value's type automatically, such as turning a number into a string during concatenation. The rules are handy but can cause surprising results, as JavaScript's loose equality shows.
+**Usage:** "That '5' + 1 gives '51' because of implicit conversion."
+**Related:** type coercion, explicit cast, weak typing, strict equality
+**Plain:** The computer quietly changes one kind of value into another to make an operation work.
+**Simple:** A helper who, asked to add "two apples" and "3", decides on their own whether you meant a sum or a label.
+
+### upcasting and downcasting
+**Meaning:** Upcasting treats an object as its parent type or interface and is always safe. Downcasting treats it as a more specific type, which can fail at run time if the object isn't actually that type.
+**Usage:** "Check the type before the downcast, not every Shape is a Circle."
+**Related:** inheritance, polymorphism, type check, type cast
+**Plain:** Calling a dog "an animal" is always right. Assuming any animal is a dog can be wrong.
+**Simple:** Any violin can go on a shelf for instruments, but taking an instrument from it and playing it as a violin may fail.
+
+### type inference failure (type annotations needed)
+**Meaning:** The compiler can't work out a unique type from the surrounding code, for example for an empty collection or a generic parse call, and asks you to write the type yourself.
+**Usage:** "Rust says type annotations needed on that parse call, tell it you want a u32."
+**Related:** type inference, type annotation, generics, turbofish
+**Plain:** The computer can't guess what kind of value you mean, so you have to say it.
+**Simple:** Someone is told to "bring a container" with nothing else to go on and asks: box, bottle or bag?
+
+### unit of measure type
+**Meaning:** A type that attaches a physical or business unit to a number, so meters can't be added to seconds by mistake. F# has built-in units of measure; other languages use wrapper types or libraries.
+**Usage:** "Wrap the values in unit types so feet can't be passed where meters are expected."
+**Related:** newtype, type safety, primitive obsession, dimensional analysis
+**Plain:** Numbers carry a label saying what they measure, and mixing incompatible labels is rejected.
+**Simple:** A recipe that refuses to add "200 grams" to "20 minutes".
+
+### numeric tower (numeric promotion)
+**Meaning:** The hierarchy of number types and rules for mixing them, such as converting an integer to a float before adding. The term comes from Scheme; languages differ in which promotions happen automatically.
+**Usage:** "The int gets promoted to float here, so large IDs lose precision."
+**Related:** implicit conversion, integer, floating point, type coercion
+**Plain:** The rules for what happens when different kinds of numbers meet in one calculation.
+**Simple:** Adding whole cups and half cups: you express everything in halves before adding.
+
+### schema validation (runtime type checking)
+**Meaning:** Checking at run time that outside data, such as JSON from an API, has the expected fields and types. Static types alone can't guarantee this, so libraries such as Zod or Pydantic validate and often derive the types.
+**Usage:** "Validate the webhook payload against a schema before touching it."
+**Related:** JSON Schema, parse don't validate, type annotation, input validation
+**Plain:** Checking that incoming information really has the shape you expect before using it.
+**Simple:** A doorman checks the names and tickets of arrivals instead of trusting that the guest list was right.
+
+### parse, don't validate
+**Meaning:** A design rule: at the boundary, turn raw input into a type that can only hold valid data, instead of checking it and passing the raw value on. Later code then needn't check again. The phrase comes from an essay by Alexis King.
+**Usage:** "Parse the string into an Email type once, then the rest of the code can trust it."
+**Related:** making illegal states unrepresentable, smart constructor, schema validation, newtype
+**Plain:** Check incoming data once and repackage it in a form that proves it was checked.
+**Simple:** At the airport your passport check ends with a boarding pass. Later gates trust the pass instead of repeating everything.
+
+### making illegal states unrepresentable
+**Meaning:** Designing types so that invalid combinations of data can't be constructed at all, for example using separate variants for logged in and logged out instead of several optional fields.
+**Usage:** "Use an enum instead of three booleans and make the illegal states unrepresentable."
+**Related:** algebraic data type, sum type, parse don't validate, invariant
+**Plain:** Shape the data so that nonsense situations can't even be written down.
+**Simple:** A form with one choice between "single" and "married" can't be filled in as both.
+
+### stringly typed
+**Meaning:** A joking term for code that passes information around as strings where a more specific type, such as an enum or a structured object, belongs. Typos and wrong values then surface only at run time.
+**Usage:** "This status field is stringly typed, 'actve' passed every check."
+**Related:** primitive obsession, Python Enum, type safety, magic string
+**Plain:** Using free text for things that should be a fixed set of choices or proper data.
+**Simple:** Writing your shoe size as free text on a form, and someone enters "big-ish".
+
+### primitive obsession
+**Meaning:** A code smell where plain strings, numbers and booleans stand in for concepts such as money, email address or user ID. Small dedicated types carry the meaning and rules and prevent mix-ups.
+**Usage:** "Both IDs are plain ints, that's primitive obsession waiting to bite us."
+**Related:** code smell, newtype, value object, stringly typed
+**Plain:** Using bare numbers and text everywhere instead of giving important things their own kind.
+**Simple:** Labeling every jar just "powder" and hoping nobody confuses salt with sugar.
+
+### bidirectional type checking
+**Meaning:** A typing technique with two modes: inferring a type from an expression, and checking an expression against an expected type from its context. It lets annotations and context guide inference, for example for lambda parameters.
+**Usage:** "The lambda parameter needs no annotation because bidirectional type checking gets it from the function signature."
+**Related:** type inference, type annotation, unification, generics
+**Plain:** The computer works out types both from the pieces upward and from what the surroundings expect.
+**Simple:** You can guess a puzzle piece from its picture, or from the shape of the hole it must fill.
+
+### unification
+**Meaning:** The step in type inference that solves equations between types by finding substitutions for unknown type variables, such as matching List<a> with List<Int> to get a = Int. It fails when no substitution works.
+**Usage:** "The error says it can't unify String with Int, so one branch returns the wrong thing."
+**Related:** type inference, Hindley-Milner, type variable, occurs check
+**Plain:** Filling in unknown type blanks so that two descriptions match exactly.
+**Simple:** In "x plus 3 equals 5" you find x so both sides agree. Here the unknowns are types instead of numbers.
+
+### value restriction
+**Meaning:** A rule in ML-family languages such as OCaml and SML that lets a binding become fully generic only if its definition is a syntactic value, not the result of a computation. It keeps polymorphism safe alongside mutable references.
+**Usage:** "OCaml shows a weak type variable here because of the value restriction."
+**Related:** let polymorphism, type inference, weak type variable, mutable reference
+**Plain:** A safety rule that limits when the language lets one defined thing work with every type.
+**Simple:** A blank label may say "fits anything" on a design drawing, but an actual box once made gets one fixed content.
+
+### generalized algebraic data type (GADT)
+**Meaning:** An algebraic data type whose constructors can each declare a more specific result type, such as an expression type where a literal yields Expr Int. Pattern matching then teaches the compiler which type applies in each branch.
+**Usage:** "With a GADT the evaluator can't even build 'add a boolean to a number'."
+**Related:** algebraic data type, pattern matching, type safety, existential type
+**Plain:** A data type where each variant also records exactly what kind of result it produces, so the computer can check more.
+**Simple:** Vending machine buttons each say what comes out, so you know a drink button can't give you a sandwich.
+
+### type-level programming
+**Meaning:** Expressing logic in types so the compiler computes it during type checking, for example with conditional types in TypeScript or templates in C++. It catches more errors early but can make code and error messages hard to read.
+**Usage:** "That type-level programming is clever, but nobody can read the error messages."
+**Related:** generics, conditional type, template metaprogramming, dependent type
+**Plain:** Writing rules in the descriptions of data, so the computer checks them before the program runs.
+**Simple:** A form designed so that ticking "under 18" automatically requires a parent's signature line.
+
+### Curry-Howard correspondence
+**Meaning:** The correspondence between type systems and logic: a type can be read as a proposition and a program of that type as a proof of it. Proof assistants such as Coq, now Rocq, and Lean build on this idea.
+**Usage:** "By Curry-Howard, writing a function with that type is the same as proving the statement."
+**Related:** proof assistant, dependent type, lambda calculus, type theory
+**Plain:** There is a deep match between writing programs and writing mathematical proofs.
+**Simple:** "If you give me flour, I can make bread" is a claim. An actual working recipe proves it.
+
+### Liskov substitution principle (LSP)
+**Meaning:** The rule that code using a type must keep working when given any of its subtypes. A subclass shouldn't demand more, promise less or break the parent's invariants. It is the L in SOLID.
+**Usage:** "A read-only list that throws on add breaks Liskov substitution."
+**Related:** inheritance, subtyping, SOLID, design by contract
+**Plain:** A more specific version of something must be usable wherever the general one was expected.
+**Simple:** A rental "car" that can't reverse would break the promise, even though it looks like a car.
+
+### session type
+**Meaning:** A type that describes the order and kinds of messages exchanged over a communication channel, such as send a request, then receive a reply. The checker can reject code that sends out of turn.
+**Usage:** "A session type would stop us from sending data before the handshake finishes."
+**Related:** protocol, state machine, typestate, channel
+**Plain:** A description of a conversation's steps that the computer can check your code against.
+**Simple:** A scripted phone call: greet, ask, answer, goodbye. Saying goodbye before asking is flagged as wrong.
+
+### self type (fluent return type)
+**Meaning:** A type that stands for the actual class of the current object, so a method inherited from a parent returns the subclass type. This keeps method chaining typed correctly, as with Self in Python or this in TypeScript.
+**Usage:** "Return Self from the setter so the subclass keeps its own methods after chaining."
+**Related:** method chaining, fluent interface, generics, inheritance
+**Plain:** A method can promise to give back "the same kind of thing you are", even for more specialized versions.
+**Simple:** A photocopier rule saying "you get back what you put in": a color page returns a color page, not just "a page".
+
+### declaration-site vs use-site variance
+**Meaning:** Two ways to state whether a generic type may be substituted along subtype lines. Declaration-site marks it on the type definition, as with out and in in Kotlin or C#. Use-site marks it where used, as with Java wildcards.
+**Usage:** "Java uses use-site variance, so you write ? extends Number at each parameter."
+**Related:** covariance, contravariance, generics, wildcard type
+**Plain:** The rule for when a box of specific things counts as a box of general things can be set once on the box design or each time it is used.
+**Simple:** A sign on the parking garage entrance that holds for everyone, versus each driver asking permission on each visit.

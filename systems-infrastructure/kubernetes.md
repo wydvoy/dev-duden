@@ -1007,3 +1007,640 @@
 **Related:** container orchestration, Kubernetes cluster, Docker Swarm, OpenTofu
 **Plain:** A program that distributes tasks across many computers, with fewer parts than the best-known alternative.
 **Simple:** A small-town dispatcher with one radio, not an international control tower.
+
+### K8s (Kubernetes)
+**Meaning:** An open-source system that runs containers across a cluster of machines. You declare the desired state, and its controllers schedule pods, restart failed ones, connect them and roll out changes. K8s abbreviates the eight letters between K and s.
+**Usage:** "It's on K8s, so just change the manifest and the cluster does the rest."
+**Related:** pod, cluster, kubectl apply, control plane
+**Plain:** A system that manages many containers on many computers and keeps them running the way you described.
+**Simple:** A stage manager who keeps the agreed number of performers on stage and sends in a replacement when one leaves.
+
+### kubectl apply
+**Meaning:** The command that sends manifests to the cluster to create or update objects so they match the files. The change is declarative, and controllers then work toward the new state after the command returns.
+**Usage:** "kubectl apply succeeded, but check the rollout, that only means the API accepted it."
+**Related:** manifest, kubectl diff, server-side apply, kubectl rollout restart
+**Plain:** You hand the cluster your written description, and it starts making reality match it.
+**Simple:** Submitting a building plan: the stamp says it was accepted, not that the house is finished.
+
+### kubectl get and describe
+**Meaning:** get lists objects with their status, and describe shows one object's details in readable form, including related events. Events expire after a while, so look early.
+**Usage:** "Get pods shows Pending, describe it and read the events at the bottom."
+**Related:** kubectl logs, Events, kubectl explain
+**Plain:** One command gives the overview list, the other the full report on a single item.
+**Simple:** The departures board shows every flight, and the help desk tells you why yours is delayed.
+
+### kubectl logs
+**Meaning:** The command that prints a container's standard output and error from a pod. Use -c for a specific container, -f to follow and --previous to see the run before the last restart.
+**Usage:** "It's restarting, so use kubectl logs --previous or you only see the fresh start."
+**Related:** kubectl get and describe, CrashLoopBackOff, log aggregation
+**Plain:** It shows what a program running in the cluster has written out, including just before it crashed.
+**Simple:** Reading the last diary entries before the writer suddenly stopped.
+
+### kubectl exec
+**Meaning:** The command that runs a program inside an already running container, often an interactive shell for inspection. Changes made this way are lost when the pod is replaced.
+**Usage:** "Exec into the pod and check whether the config file is actually mounted."
+**Related:** kubectl debug, distroless image, kubectl logs
+**Plain:** It lets you step inside a running container and look around or run a command.
+**Simple:** Walking into the workshop to check something yourself instead of asking through the window.
+
+### kubectl rollout restart
+**Meaning:** A command that restarts the pods of a Deployment, StatefulSet or DaemonSet by changing an annotation in the pod template, so they are replaced following the update strategy with the same image reference.
+**Usage:** "The Secret changed, do a rollout restart so the pods pick it up."
+**Related:** rolling update, ConfigMap, kubectl scale, readiness probe
+**Plain:** It replaces the running copies a few at a time, so the service can stay up while everything starts fresh.
+**Simple:** Changing shifts one worker at a time so the counter is never empty.
+
+### kubectl scale
+**Meaning:** A command that sets the replica count of a Deployment, StatefulSet or similar workload by hand. An autoscaler or a GitOps tool may later overwrite the number.
+**Usage:** "Scale it to zero while we run the migration."
+**Related:** replica, Horizontal Pod Autoscaler, Deployment
+**Plain:** It tells the cluster how many copies of an application should run.
+**Simple:** Deciding how many checkout lanes to open today.
+
+### kubectl delete --force (grace-period=0)
+**Meaning:** Removes a pod object from the API immediately without waiting for the node to confirm the containers stopped. The process may keep running, which is risky for stateful workloads that expect only one copy.
+**Usage:** "Don't force delete that database pod until you're sure the node is really dead."
+**Related:** Terminating (stuck namespace or pod), StatefulSet, NodeNotReady, graceful shutdown
+**Plain:** It erases the record of a running program right away, even though the program itself might still be going.
+**Simple:** Crossing a guest off the hotel register without checking whether they have actually left the room.
+
+### kubectl explain
+**Meaning:** A command that shows the documentation of a resource type and its fields from the cluster's API schema, for example kubectl explain pod.spec.containers. It matches the version you are connected to.
+**Usage:** "Not sure where that field goes, kubectl explain will tell you."
+**Related:** manifest, kubectl get and describe, CustomResourceDefinition
+**Plain:** A built-in manual that explains each setting you can write for an item in the cluster.
+**Simple:** Tapping a field on a tax form to see what is meant to go in it.
+
+### kubectl diff
+**Meaning:** A command that compares local manifests with the live objects and shows what an apply would change, computed through a server-side dry run.
+**Usage:** "Run kubectl diff first, someone may have edited that deployment by hand."
+**Related:** kubectl apply, dry run, drift
+**Plain:** It shows the differences between your files and what is running now, before you change anything.
+**Simple:** Comparing your new shopping list with what is already in the cupboard.
+
+### kubectl debug
+**Meaning:** A command that adds a temporary ephemeral container to a running pod, makes a modified copy of a pod, or starts a pod on a node for host troubleshooting. It helps when the image has no shell.
+**Usage:** "The image is distroless, attach a debug container with kubectl debug."
+**Related:** kubectl exec, ephemeral container, distroless image
+**Plain:** It brings a temporary toolbox next to a running program that has no tools of its own.
+**Simple:** A mechanic rolls their own toolbox up to a car that carries none.
+
+### kubectl top
+**Meaning:** A command showing current CPU and memory use of pods or nodes. It needs the metrics API, usually provided by Metrics Server, and shows no history.
+**Usage:** "kubectl top says that pod sits near its memory limit."
+**Related:** Metrics Server, resource limits, Horizontal Pod Autoscaler
+**Plain:** A live reading of how much processing power and memory each part is using right now.
+**Simple:** The speedometer in a car: it shows the present speed, not how fast you went yesterday.
+
+### kubectl patch and edit
+**Meaning:** Two ways to change a live object directly: patch applies a partial change given on the command line, and edit opens the object in an editor. Such changes drift from the manifests in Git.
+**Usage:** "I patched it to stop the bleeding, now put the same change in the repo."
+**Related:** kubectl apply, drift, GitOps repository structure
+**Plain:** Quick hands-on changes to something that is running, which your saved files don't know about.
+**Simple:** Penciling a change on the posted timetable without updating the master copy in the office.
+
+### kubectl auth can-i
+**Meaning:** A command that asks the API server whether you, or an impersonated user or service account, may perform an action such as deleting pods in a namespace. It is a quick way to test RBAC rules.
+**Usage:** "Check with kubectl auth can-i using --as the service account before you blame the app."
+**Related:** RBAC, service account, RoleBinding
+**Plain:** It asks the cluster "am I allowed to do this?" and gets a yes or no without doing it.
+**Simple:** Holding your badge to a door reader that just blinks green or red without opening.
+
+### kubectl plugin (krew)
+**Meaning:** An executable named kubectl- followed by a name, found on your PATH, which kubectl runs as a subcommand. Krew is the plugin manager for discovering, installing and updating them.
+**Usage:** "Install it with krew and it shows up as a normal kubectl command."
+**Related:** kubectx and kubens, kubectl debug, CustomResourceDefinition
+**Plain:** An add-on that gives the cluster's command tool extra commands, installed through its own little app store.
+**Simple:** Extra attachments for a vacuum cleaner, picked from a catalog and clicked on.
+
+### kubectx and kubens
+**Meaning:** Small tools for switching the active kubeconfig context (kubectx) and the default namespace (kubens) with one short command, reducing long flags and typing.
+**Usage:** "Check kubectx before you delete anything, you might still be on prod."
+**Related:** kubeconfig, context, namespace, kubectl plugin (krew)
+**Plain:** Shortcuts for choosing which cluster, and which section of it, your commands will act on.
+**Simple:** Switching between saved radio stations with one button, as long as you check which one is playing.
+
+### context deadline exceeded
+**Meaning:** An error from Go-based tools meaning an operation did not finish before its time limit. In clusters it often points to an unreachable API server, webhook, registry or etcd that is too slow.
+**Usage:** "The apply fails with context deadline exceeded, the admission webhook isn't answering."
+**Related:** connection timed out, admission webhook, etcd, 504 Gateway Timeout
+**Plain:** The program gave itself a time limit for an answer, and the limit ran out.
+**Simple:** You set a timer for the delivery, it rings, and you stop waiting at the door.
+
+### connection to the server was refused (localhost:8080)
+**Meaning:** A kubectl message that often means no usable kubeconfig was found, so it fell back to localhost:8080, where nothing is listening. Check the KUBECONFIG variable, the current context and that the API server is up.
+**Usage:** "It's trying localhost:8080, your kubeconfig isn't set in this shell."
+**Related:** kubeconfig, connection refused, kubectx and kubens
+**Plain:** The command tool doesn't know which cluster to talk to, so it knocks on its own computer and finds nothing.
+**Simple:** With no address saved, the navigation sends you to your own driveway.
+
+### CreateContainerConfigError
+**Meaning:** A pod status meaning the kubelet could not build the container's configuration, most often because a referenced ConfigMap, Secret or key in them does not exist.
+**Usage:** "CreateContainerConfigError, and describe says the secret isn't in this namespace."
+**Related:** ConfigMap, Secret, kubectl get and describe, CreateContainerError and RunContainerError
+**Plain:** The application can't start because some settings or passwords it expects are missing.
+**Simple:** A worker can't begin the shift because the instruction sheet they were promised isn't there.
+
+### CreateContainerError and RunContainerError
+**Meaning:** Pod statuses showing the container runtime failed to create or start the container, for instance because of a missing command, a bad mount or a name conflict. The pod's events give the runtime's message.
+**Usage:** "RunContainerError says the entrypoint file isn't found in the image."
+**Related:** CreateContainerConfigError, CrashLoopBackOff, container runtime, entrypoint
+**Plain:** The software that launches containers hit a problem before your program could run.
+**Simple:** The car won't even start, which is different from it breaking down on the road.
+
+### ContainerCreating (stuck pod start)
+**Meaning:** A status shown while a scheduled pod waits for its image, volumes and network to be set up. Staying there usually means a slow pull, an unattached volume, a missing Secret or a network plugin problem.
+**Usage:** "It's been in ContainerCreating for ten minutes, check the events for a volume mount error."
+**Related:** kubectl get and describe, CNI, PersistentVolumeClaim, image pull
+**Plain:** The application is still being prepared and hasn't started. If that takes long, something it needs is not arriving.
+**Simple:** A meal stuck at "being prepared" because one ingredient hasn't been delivered.
+
+### Terminating (stuck namespace or pod)
+**Meaning:** The state of an object marked for deletion that has not gone away, commonly because a finalizer is waiting for cleanup, a node is unreachable or a namespace's resources cannot be removed. Fix the cause before removing finalizers.
+**Usage:** "The namespace is stuck in Terminating, some custom resource still has a finalizer and its controller is gone."
+**Related:** finalizer, kubectl delete --force (grace-period=0), NodeNotReady, CustomResourceDefinition
+**Plain:** You asked for something to be deleted, but it is waiting for a final step that isn't happening.
+**Simple:** You moved out, but the lease can't be closed because one key was never handed back.
+
+### NodeNotReady
+**Meaning:** A condition where a node's kubelet stops reporting healthy, for example from a crash, resource exhaustion or lost network. After a tolerance period its pods are evicted and recreated elsewhere if a controller manages them.
+**Usage:** "One worker is NodeNotReady, check whether the kubelet is still running on it."
+**Related:** kubelet, pod eviction, taints and tolerations, kubectl get and describe
+**Plain:** One of the computers in the cluster has gone quiet or unwell, so its work is eventually moved to others.
+**Simple:** A colleague stops answering calls. After waiting a while, the team hands their tasks to others.
+
+### FailedScheduling
+**Meaning:** A Kubernetes warning event saying the scheduler found no node where a pending pod can run. The message counts the nodes and groups the reasons, such as too little free CPU or memory, taints the pod doesn't tolerate, or unmatched affinity rules.
+**Usage:** "Describe the pod and read the FailedScheduling event, it says exactly why each node got rejected."
+**Related:** Pending, taint and toleration, resource requests, nodeSelector
+**Plain:** A notice that the system couldn't find any machine to run a program on, together with the reasons why each one was ruled out.
+**Simple:** A group asks for a table for twelve, and the host explains: four tables are too small and two are reserved.
+
+### Multi-Attach error
+**Meaning:** A pod event saying a volume can't be attached because it is still attached to another node. It is typical for single-node disks when a node fails or a Deployment rollout starts the new pod elsewhere before the old one has released the disk.
+**Usage:** "The new pod is stuck on a Multi-Attach error, the old node never detached the disk."
+**Related:** access mode (ReadWriteOnce, ReadWriteMany), PersistentVolumeClaim, StatefulSet, Recreate strategy
+**Plain:** A storage disk can only be plugged into one machine at a time. The new copy of a program has to wait until the old machine lets go of it.
+**Simple:** A USB stick that is still in a colleague's laptop can't be plugged into yours until they pull it out.
+
+### MinimumReplicasUnavailable
+**Meaning:** The reason shown on a Deployment's Available condition when fewer pods are ready than the rollout strategy requires. The Deployment itself is only reporting the symptom, so the cause has to be found in the pods, their events and their probes.
+**Usage:** "The Deployment says MinimumReplicasUnavailable, check why the new pods never turn ready."
+**Related:** Deployment, readiness probe, maxSurge and maxUnavailable, CrashLoopBackOff
+**Plain:** A status message saying that too few copies of an application are up and working for it to count as available.
+**Simple:** A shop needs at least three cashiers to count as open. Only one has shown up, and the sign doesn't say why the others are missing.
+
+### node pressure (DiskPressure, MemoryPressure)
+**Meaning:** Node conditions that the kubelet sets when disk space, inodes, memory or process IDs run low. The node stops accepting some or all new pods, and the kubelet may evict running pods to get resources back.
+**Usage:** "Half the pods got evicted because the node went into DiskPressure from old container images."
+**Related:** kubelet eviction threshold, Evicted, taint and toleration, node allocatable (kube-reserved)
+**Plain:** A machine in the group is running out of memory or storage. It stops taking new work and may throw some programs out to stay alive.
+**Simple:** An overloaded elevator refuses to move. It lets nobody else in, and some people have to step out.
+
+### pod phase (Pending, Running, Succeeded, Failed)
+**Meaning:** A single high-level value for where a pod is in its life: Pending, Running, Succeeded, Failed or Unknown. Running only means the pod is on a node with at least one container running or starting, not that the application is healthy.
+**Usage:** "The phase says Running, but that doesn't mean it serves traffic, look at the ready column."
+**Related:** pod conditions (Ready, ContainersReady), Pending, restartPolicy, CrashLoopBackOff
+**Plain:** A rough label for how far a running unit of software has got: waiting, working, finished well or finished badly.
+**Simple:** A parcel tracker that only says "waiting", "on the way", "delivered" or "failed". It doesn't tell you whether the contents are broken.
+
+### pod conditions (Ready, ContainersReady)
+**Meaning:** A list of true or false checks on a pod, such as PodScheduled, Initialized, ContainersReady and Ready, each with a reason and a timestamp. Services send traffic to a pod only when it counts as Ready.
+**Usage:** "ContainersReady is true but Ready is false, so some readiness gate is still holding it back."
+**Related:** pod phase (Pending, Running, Succeeded, Failed), readiness probe, readiness gate, EndpointSlice
+**Plain:** A checklist the system keeps for each running unit, showing which startup steps are done and whether it may receive visitors yet.
+**Simple:** A preflight checklist: fueled, boarded, doors closed. The plane leaves only when the last box is ticked, and the list shows which one is open.
+
+### restartPolicy
+**Meaning:** A pod setting that decides whether the kubelet restarts containers after they exit: Always, OnFailure or Never. Deployments require Always, while Jobs use OnFailure or Never so that finished work is not run again.
+**Usage:** "Set restartPolicy to Never on the migration Job, so the failed pod stays around for debugging."
+**Related:** CrashLoopBackOff, Job, backoffLimit, pod phase (Pending, Running, Succeeded, Failed)
+**Plain:** The rule for what happens when a program stops: start it again every time, only after a crash, or never.
+**Simple:** A kettle that switches off when done should stay off. A fridge that stops should start again right away.
+
+### pod IP
+**Meaning:** The cluster-internal address each pod receives from the network plugin, shared by all its containers. A replacement pod usually gets a different one, so clients should address a Service instead of storing pod IPs.
+**Usage:** "Don't hardcode the pod IP in the config, it changes with the next rollout."
+**Related:** Service, CNI plugin, EndpointSlice, Kubernetes DNS name (svc.cluster.local)
+**Plain:** Every running unit gets its own network address. When it is replaced, the new one usually has a different address.
+**Simple:** A hotel guest's room number. It works today, but after they check out, calling that room reaches someone else.
+
+### Kubernetes DNS name (svc.cluster.local)
+**Meaning:** The stable name the cluster DNS gives a Service, in the form service.namespace.svc.cluster.local with the default cluster domain. Pods in the same namespace can use just the service name, and the name keeps working while the pods behind it change.
+**Usage:** "Point the app at postgres.data.svc.cluster.local, it lives in another namespace."
+**Related:** Service, CoreDNS, namespace, ndots (resolv.conf search domains)
+**Plain:** A fixed name that programs inside the cluster use to find each other, even though the machines behind it keep changing. DNS is the system that turns names into addresses.
+**Simple:** Calling "reception" on an office phone. Whoever sits there today picks up, and you never need their personal number.
+
+### ndots (resolv.conf search domains)
+**Meaning:** A resolver option that decides when a name is first tried with each search domain appended. Pods usually get ndots:5, so looking up an external hostname can cause several failing queries before the real one, adding latency and load on the cluster DNS.
+**Usage:** "CoreDNS is flooded with NXDOMAIN answers, lower ndots for that pod or add a trailing dot."
+**Related:** CoreDNS, /etc/resolv.conf, Kubernetes DNS name (svc.cluster.local), FQDN
+**Plain:** A setting that makes a computer guess several longer versions of a web address before trying the one you typed, which wastes time.
+**Simple:** A courier who first tries every address on your own street, then in your town, and only then reads the full address on the label.
+
+### externalTrafficPolicy
+**Meaning:** A Service setting for traffic from outside the cluster. Cluster spreads it over all pods, possibly through a second node, which often hides the client address. Local delivers only to pods on the receiving node and keeps the source IP.
+**Usage:** "The access log only shows node addresses, switch externalTrafficPolicy to Local."
+**Related:** Service, LoadBalancer Service, NodePort, source NAT
+**Plain:** A choice between passing visitors on to any machine, or only to programs on the machine they arrived at. The second way lets you see who they really are.
+**Simple:** Forwarded mail gets shared among more clerks but shows the forwarder's address. Mail handled where it arrives keeps the original sender.
+
+### session affinity (ClientIP)
+**Meaning:** A Service option that sends connections from the same client IP to the same pod for a configurable time. It helps applications that keep state in memory, but clients behind one shared address all land on one pod, and restarts still lose the state.
+**Usage:** "We turned on ClientIP session affinity as a stopgap until sessions are stored in Redis."
+**Related:** Service, sticky session, load balancing, stateless service
+**Plain:** A setting that keeps sending the same visitor to the same copy of an application, so it remembers them.
+**Simple:** A regular customer always gets the same barber, who remembers how they like their hair.
+
+### targetPort and containerPort
+**Meaning:** targetPort is the port on the pod that a Service forwards traffic to. containerPort in the pod spec mainly documents what the container listens on and can give the port a name. Traffic works only if targetPort matches where the process really listens.
+**Usage:** "Connection refused because targetPort is 80 but the app listens on 8080."
+**Related:** Service, named port, Endpoints, port forwarding
+**Plain:** One number says where visitors are forwarded, the other is a label on the program saying where it expects them. The forwarding number has to be right.
+**Simple:** A nameplate saying "office 12" is only a label. If the receptionist sends visitors to office 10, they find an empty room.
+
+### IngressClass
+**Meaning:** A cluster object naming an Ingress controller and optional parameters for it. Each Ingress picks one through ingressClassName, which matters when several controllers run side by side, and one class can be marked as the default.
+**Usage:** "Your Ingress gets no address because it has no IngressClass and we don't set a default."
+**Related:** Ingress, Ingress controller, GatewayClass and Gateway, annotation (Kubernetes annotation)
+**Plain:** A label that says which piece of software should handle a rule for incoming web traffic.
+**Simple:** Marking a parcel with the delivery company's name. Without it, and with no usual carrier set, nobody picks it up.
+
+### TLS secret (kubernetes.io/tls)
+**Meaning:** A Secret type holding a certificate chain and its private key under the keys tls.crt and tls.key. Ingresses and Gateways reference it to serve HTTPS, and tools such as cert-manager create and renew it automatically.
+**Usage:** "The Ingress serves the default certificate, the TLS secret is in the wrong namespace."
+**Related:** cert-manager, Ingress, certificate chain, Secret
+**Plain:** A protected entry in the cluster that stores what a website needs for encrypted connections (HTTPS): its ID card and the matching secret key.
+**Simple:** A shop keeps its business license and the safe key together in one envelope, which the person at the front door uses when opening up.
+
+### GatewayClass and Gateway
+**Meaning:** Gateway API objects for the entry point of a cluster. A GatewayClass names the controller that implements gateways, and a Gateway requests one with its listeners, ports and certificates. Route objects such as HTTPRoute then attach to the Gateway.
+**Usage:** "The platform team owns the Gateway, we only ship HTTPRoutes that attach to it."
+**Related:** Gateway API, HTTPRoute, IngressClass, Ingress
+**Plain:** One object says what kind of front door software is used, the other describes an actual front door and which kinds of visitors it accepts.
+**Simple:** A catalog entry for a door model, then one installed door of that model. Each team adds its own signpost pointing visitors onward from it.
+
+### service mesh
+**Meaning:** An infrastructure layer of proxies that carries traffic between services in a cluster and is configured centrally. It adds mutual TLS, retries, timeouts, traffic splitting and request metrics without changing application code, at the cost of extra latency, resources and complexity.
+**Usage:** "We added a service mesh mainly for mTLS and per-service error rates."
+**Related:** sidecar injection, ambient mode (sidecarless mesh), mTLS in the cluster (mutual TLS between services), Envoy
+**Plain:** A layer of go-betweens that handles how parts of an application talk to each other, including encryption and retrying, so the programs don't have to.
+**Simple:** Every department gets an assistant who sends, locks, logs and resends its mail. Staff just write the letters.
+
+### mTLS in the cluster (mutual TLS between services)
+**Meaning:** Encryption between workloads where both sides present certificates, so each connection has a verified caller identity. A mesh usually issues and rotates these certificates itself, and access rules can then name service identities instead of IP addresses.
+**Usage:** "Switch the namespace to strict mTLS once every client has a sidecar, or the old ones get rejected."
+**Related:** service mesh, service account, certificate rotation, SPIFFE
+**Plain:** Two programs show each other proof of who they are before talking, and the conversation is encrypted. TLS is the encryption used for secure websites.
+**Simple:** Two couriers check each other's badges before handing over a locked case, not just the receiver checking the sender.
+
+### sidecar injection
+**Meaning:** Automatically adding a proxy container to pods as they are created, usually through a mutating admission webhook that a service mesh installs. It is switched on by namespace or pod labels, and existing pods get the sidecar only after being recreated.
+**Usage:** "You labeled the namespace for sidecar injection but didn't restart the Deployment, so there's no proxy yet."
+**Related:** sidecar container, mutating admission webhook, service mesh, Envoy
+**Plain:** The system slips a small helper program in next to your application when it starts. You don't have to write it into your setup yourself.
+**Simple:** A hotel adds a welcome card to every room while preparing it. Rooms prepared before the rule started don't have one.
+
+### ambient mode (sidecarless mesh)
+**Meaning:** A service mesh design, known by this name in Istio, that uses a shared proxy on each node for encryption and identity instead of a sidecar in every pod. Request-level features need an additional waypoint proxy. This saves resources and avoids restarting applications to enroll them.
+**Usage:** "With ambient mode the pods join the mesh without a restart, we only deploy waypoints where we need HTTP routing."
+**Related:** service mesh, sidecar injection, ztunnel, waypoint proxy
+**Plain:** Instead of giving every program its own go-between, each machine has one that all programs on it share.
+**Simple:** An apartment building with one shared doorman in place of a private doorman for every flat.
+
+### default deny policy
+**Meaning:** A NetworkPolicy that selects all pods in a namespace and allows no traffic in one or both directions, so every needed connection must be permitted by a further policy. It needs a network plugin that enforces policies, and blocking egress also blocks DNS.
+**Usage:** "After the default deny policy went in, nothing resolved until we allowed egress to CoreDNS."
+**Related:** NetworkPolicy, CNI plugin, egress, least privilege
+**Plain:** A starting rule that blocks all network conversations, after which you allow only the ones you really need, one by one.
+**Simple:** A building where every door is locked by default and each person gets keys only to the rooms they work in.
+
+### RoleBinding and ClusterRoleBinding
+**Meaning:** RBAC objects that grant the permissions of a role to users, groups or service accounts. A RoleBinding applies within one namespace, even when it references a ClusterRole, while a ClusterRoleBinding applies across the whole cluster.
+**Usage:** "Use a RoleBinding to the view ClusterRole, they only need to read their own namespace."
+**Related:** RBAC, ClusterRole, service account, cluster-admin
+**Plain:** The record that hands a set of permissions to a person or program, either for one section of the system or for all of it.
+**Simple:** A job description lists the tasks. The binding is the signed form saying who holds that job, in one branch or in the whole company.
+
+### cluster-admin
+**Meaning:** The built-in ClusterRole that allows every action on every resource. Bound cluster-wide it gives full control, including reading all Secrets, so it should be limited to few people and break-glass use, and bindings to it should be reviewed.
+**Usage:** "That Helm chart wants cluster-admin for its service account, find out why before installing it."
+**Related:** RBAC, RoleBinding and ClusterRoleBinding, least privilege, break-glass account
+**Plain:** The role that may do absolutely everything in the cluster. Only very few people or programs should have it.
+**Simple:** The master key that opens every door in the building, including the safe room. You don't hand one to each new intern.
+
+### projected service account token
+**Meaning:** A short-lived, signed token the kubelet mounts into a pod so it can authenticate, bound to that pod and to an intended audience. The kubelet renews it before it expires, so applications must reread the file instead of caching it forever.
+**Usage:** "The client read the token once at startup, that's why it gets 401s after a while."
+**Related:** service account, projected volume, OIDC, RBAC
+**Plain:** A temporary digital pass that a running program uses to prove who it is. It is replaced regularly, so a stolen copy soon stops working.
+**Simple:** A visitor badge that is swapped for a fresh one during the day. Yesterday's badge no longer opens the gate.
+
+### IRSA and Pod Identity (pod cloud permissions)
+**Meaning:** Two AWS ways for EKS to give the pods of a service account their own IAM role, using temporary credentials instead of stored access keys. IRSA relies on the cluster's OIDC provider, Pod Identity on an agent and an EKS association. Other clouds offer similar workload identity features.
+**Usage:** "Drop the access key from the Secret and use Pod Identity, the pod only needs to read that one bucket."
+**Related:** service account, IAM role, workload identity, projected service account token
+**Plain:** A way to let one application use certain cloud services without saving a password inside it. IAM (identity and access management) is the cloud's permission system.
+**Simple:** Instead of giving a cleaner a copy of your key, the front desk issues a pass that opens one room for a few hours.
+
+### securityContext
+**Meaning:** Pod and container settings that limit what processes may do, such as the user and group to run as, Linux capabilities, privilege escalation, a read-only root filesystem and the seccomp profile. Container settings override pod settings where both exist.
+**Usage:** "Add runAsNonRoot and drop all capabilities in the securityContext, the policy check is failing."
+**Related:** Pod Security Standards, Linux capabilities, seccomp, privileged container
+**Plain:** A block of safety settings saying which rights a program gets while it runs, for example that it must not act as the all-powerful administrator.
+**Simple:** A contractor's work permit: which areas they may enter, which tools they may use, and no master key.
+
+### encryption at rest for Secrets
+**Meaning:** Having the API server encrypt Secret data before writing it to etcd, configured with an encryption provider, ideally backed by an external key management service. It protects stolen disks and backups, but not against anyone allowed to read Secrets through the API.
+**Usage:** "Turn on encryption at rest for Secrets, then rewrite the existing ones so they get encrypted too."
+**Related:** etcd, base64-encoded Secret, KMS, RBAC
+**Plain:** Passwords stored by the cluster are scrambled on disk, so someone who copies the disk can't read them.
+**Simple:** A locked filing cabinet protects the papers if someone carries it off, but not from a person who has the key.
+
+### base64-encoded Secret
+**Meaning:** The way Secret values appear under data in a manifest: base64 is only an encoding that anyone can reverse without a key. Such manifests must not be committed to a repository as if they were protected.
+**Usage:** "That's not encrypted, it's a base64-encoded Secret, so rotate the password you pushed."
+**Related:** Secret, encryption at rest for Secrets, Sealed Secrets, External Secrets Operator
+**Plain:** The password looks like gibberish, but anyone can turn it back into the original. It is a different spelling, not a lock.
+**Simple:** Writing your PIN in Morse code. It looks unreadable for a moment, but the code table is public.
+
+### annotation (Kubernetes annotation)
+**Meaning:** A key-value pair in an object's metadata that holds information for tools and controllers, such as load balancer options or a checksum. Unlike labels, annotations can't be used to select objects, and their values can be much longer.
+**Usage:** "The proxy's upload limit is set with an annotation on the Ingress."
+**Related:** label, selector, Ingress controller, custom resource
+**Plain:** A note attached to an item in the cluster that other software reads to decide how to treat it. It isn't used for searching or grouping.
+**Simple:** A sticky note on a parcel saying "handle with care". Handlers read it, but parcels are sorted by the address label.
+
+### nodeSelector
+**Meaning:** The simplest scheduling rule in a pod spec: a set of node labels that must all be present on a node for the pod to be placed there. If no node matches, the pod stays Pending.
+**Usage:** "Add a nodeSelector for the arm64 label so that build only lands on the ARM nodes."
+**Related:** label, node affinity, taint and toleration, FailedScheduling
+**Plain:** A requirement saying a program may only run on machines that carry certain tags.
+**Simple:** A job ad asking for a forklift license. Only applicants who have that card are considered.
+
+### bin packing
+**Meaning:** Placing pods so that nodes are filled tightly by their resource requests, leaving fewer half-empty machines to pay for. It can be favored in scheduler scoring or by node consolidation, but very tight packing leaves little room for spikes and failures.
+**Usage:** "With better bin packing the autoscaler can remove three nodes."
+**Related:** resource requests, cluster autoscaler, Karpenter, overprovisioning (pause pods, headroom)
+**Plain:** Fitting programs onto as few machines as sensibly possible, so you don't pay for space that sits empty.
+**Simple:** Loading a moving van so the boxes fit snugly and you need one trip less.
+
+### overprovisioning (pause pods, headroom)
+**Meaning:** Keeping spare capacity ready by running placeholder pods with very low priority that only reserve resources. Real pods preempt them at once, and the evicted placeholders become Pending, which makes the node autoscaler add a node in the background.
+**Usage:** "Add some pause pods for headroom, waiting for a new node takes too long during a traffic spike."
+**Related:** PriorityClass, preemption, cluster autoscaler, bin packing
+**Plain:** Holding some room free in advance with dummy programs that step aside when real work arrives, so nobody waits for a new machine.
+**Simple:** A friend holds your place in line and steps out the moment you arrive.
+
+### maxSurge and maxUnavailable
+**Meaning:** Rolling update settings of a Deployment. maxSurge limits how many pods may exist above the desired count during a rollout, maxUnavailable how many may be missing from it. Both take a number or a percentage and can't both be zero.
+**Usage:** "Set maxUnavailable to zero and maxSurge to one so capacity never drops during the rollout."
+**Related:** rolling update, Deployment, readiness probe, PodDisruptionBudget
+**Plain:** Two limits for updating an application piece by piece: how many extra copies may run, and how many may be missing at a time.
+**Simple:** Shift change at a counter: may one extra person come in early, and may any desk stay empty while people swap?
+
+### minReadySeconds and progressDeadlineSeconds
+**Meaning:** minReadySeconds is how long a new pod must stay ready before it counts as available. progressDeadlineSeconds is how long a rollout may go without progress before the Deployment is marked as failed. Kubernetes does not roll back automatically.
+**Usage:** "Add some minReadySeconds, the pods crash shortly after passing the readiness check."
+**Related:** Deployment, rolling update, readiness probe, MinimumReplicasUnavailable
+**Plain:** One timer makes sure a new copy stays healthy for a while before it is trusted. The other decides when an update is stuck and should be reported as failed.
+**Simple:** A new hire counts after a trial period, and if hiring shows no progress for weeks, someone raises a flag.
+
+### HPA behavior (stabilization window)
+**Meaning:** Settings in the HorizontalPodAutoscaler that control how fast it scales up or down. A stabilization window makes it consider recent recommendations before acting, and policies cap the change per time period, which prevents replica counts from flapping.
+**Usage:** "Lengthen the scale-down stabilization window, the replicas go up and down every few minutes."
+**Related:** HorizontalPodAutoscaler, flapping, target utilization, scale to zero
+**Plain:** Rules that stop automatic scaling from overreacting, by waiting a bit before removing copies and limiting how many change at once. HPA means horizontal pod autoscaler.
+**Simple:** A store doesn't send cashiers home the second a queue clears. It waits to see that the quiet lasts.
+
+### custom and external metrics (metrics adapter)
+**Meaning:** Values other than CPU and memory that an autoscaler can act on. Custom metrics describe objects in the cluster, such as requests per pod, and external metrics come from outside, such as a cloud queue. A metrics adapter serves them through the Kubernetes API.
+**Usage:** "Scale the workers on queue length through an external metric, CPU stays low while the backlog grows."
+**Related:** HorizontalPodAutoscaler, KEDA, metrics-server, Prometheus
+**Plain:** Letting the system add or remove copies based on what really matters, such as how many tasks are waiting, not only how busy the processor is.
+**Simple:** A bakery calls in more staff based on the length of the queue, not on how warm the ovens are.
+
+### concurrencyPolicy
+**Meaning:** A CronJob setting for what happens when a new run is due while the previous Job is still active: Allow starts it anyway, Forbid skips the new run, and Replace cancels the old Job and starts a new one.
+**Usage:** "Set concurrencyPolicy to Forbid, two backup runs at once would corrupt the dump."
+**Related:** CronJob, Job, startingDeadlineSeconds, idempotency
+**Plain:** The rule for a scheduled task that is still running when it is time to start again: run both, skip the new one, or drop the old one.
+**Simple:** The washing machine is still running when laundry time comes: use a second one, wait for next week, or stop it and start over.
+
+### backoffLimit
+**Meaning:** A Job setting for how many failures are retried before the whole Job is marked failed. Retries are spaced with growing delays, and restarts of containers inside a pod count toward the limit too.
+**Usage:** "The Job gave up after hitting the backoffLimit, check the logs of the failed pods."
+**Related:** Job, restartPolicy, exponential backoff, activeDeadlineSeconds
+**Plain:** How many times the system tries a failing task again before it stops and reports that it didn't work.
+**Simple:** You redial a busy number, waiting a bit longer each time, and after a set number of tries you give up.
+
+### ttlSecondsAfterFinished
+**Meaning:** A Job field that deletes the Job and its pods automatically a set number of seconds after it completes or fails. It keeps finished objects from piling up, so logs that are needed later must be shipped elsewhere first.
+**Usage:** "Add ttlSecondsAfterFinished, there are thousands of completed Jobs in that namespace."
+**Related:** Job, CronJob, garbage collection, log aggregation
+**Plain:** A timer that cleans away finished tasks by itself after a while. TTL means time to live.
+**Simple:** A cloakroom that throws out used tickets a day after the coats are collected, so the drawer never fills up.
+
+### indexed Job (completion index)
+**Meaning:** A Job with completionMode Indexed, where each of the required completions gets its own number from zero upward. A pod reads it from an environment variable or annotation and uses it to pick its share of the work, without an external queue.
+**Usage:** "Run it as an indexed Job and let pod number three process the third slice of the files."
+**Related:** Job, parallelism, backoffLimit, sharding
+**Plain:** Many copies of the same task run side by side, and each is given a number that tells it which part of the work is its own.
+**Simple:** Volunteers stuffing envelopes each get a number, and number four takes the fourth stack.
+
+### volumeClaimTemplates
+**Meaning:** A StatefulSet field from which a separate PersistentVolumeClaim is created for every pod. Each pod keeps its own claim across restarts and rescheduling, and by default the claims stay when the StatefulSet is scaled down or deleted.
+**Usage:** "The old data came back after reinstalling because the volumeClaimTemplates claims were never deleted."
+**Related:** StatefulSet, PersistentVolumeClaim, StorageClass, reclaim policy
+**Plain:** A pattern that gives every numbered copy of a database-like program its own storage, which it gets back after a restart.
+**Simple:** Each new gym member gets a personal locker made from the same design, and it stays theirs between visits.
+
+### access mode (ReadWriteOnce, ReadWriteMany)
+**Meaning:** A volume property saying how it may be mounted: ReadWriteOnce by one node, ReadOnlyMany read-only by many, ReadWriteMany read-write by many, and ReadWriteOncePod by a single pod. The storage backend determines which modes are possible.
+**Usage:** "You can't scale that Deployment across nodes, the block volume only supports ReadWriteOnce."
+**Related:** PersistentVolume, PersistentVolumeClaim, Multi-Attach error, NFS
+**Plain:** The rule for how many machines can use the same storage at once, and whether they may change it or only read it.
+**Simple:** A paper notebook can be written in at one desk at a time. A wall whiteboard can be used by the whole room.
+
+### WaitForFirstConsumer (volume binding mode)
+**Meaning:** A StorageClass binding mode that delays creating and binding a volume until a pod using the claim is scheduled. The disk is then created in a zone that the pod's node can reach, which avoids unschedulable pods with zonal storage.
+**Usage:** "The PVC stays Pending on purpose, with WaitForFirstConsumer nothing happens until a pod uses it."
+**Related:** StorageClass, PersistentVolumeClaim, availability zone, FailedScheduling
+**Plain:** The system waits to create a disk until it knows where the program will run, so the two don't end up in different locations.
+**Simple:** You don't book a parking space until you know which building your meeting is in.
+
+### subPath mount
+**Meaning:** Mounting a single file or subfolder of a volume into a container path, often to place one config file without hiding the rest of that directory. Files mounted this way from a ConfigMap or Secret don't receive later updates.
+**Usage:** "The config change never arrives because it's a subPath mount, restart the pod."
+**Related:** ConfigMap, volume mount, projected volume, config reload (Reloader, checksum annotation)
+**Plain:** Plugging just one file from a storage folder into a program, instead of the whole folder. Later changes to that file don't show up.
+**Simple:** A photocopy of one page pinned into your own binder. When the original is revised, your copy stays old.
+
+### projected volume
+**Meaning:** A volume that combines several sources, such as Secrets, ConfigMaps, downward API fields and service account tokens, into one directory. Keys can be mapped to chosen file names and permissions.
+**Usage:** "Use a projected volume so the CA certificate and the token show up in the same folder."
+**Related:** ConfigMap, Secret, downward API, projected service account token
+**Plain:** One folder inside the program that is filled with items from different places: settings, passwords and access passes.
+**Simple:** A welcome folder for a new employee with the badge, the Wi-Fi password and the floor plan, all collected from different departments.
+
+### immutable ConfigMap
+**Meaning:** A ConfigMap marked immutable: true, whose data can't be changed afterwards, only by deleting and recreating it or by using a new name. This prevents accidental edits and lets kubelets stop watching it, which lowers API server load. Secrets support the same flag.
+**Usage:** "Give each release its own immutable ConfigMap with a hash in the name, then rollback is trivial."
+**Related:** ConfigMap, Kustomize overlay and base, rolling update, watch (Kubernetes watch API)
+**Plain:** A settings file that is locked once written. To change a setting, you publish a new version next to it.
+**Simple:** A printed, numbered edition of a rulebook. Nobody scribbles in it, a new edition comes out instead.
+
+### envFrom
+**Meaning:** A container field that turns every key of a ConfigMap or Secret into an environment variable, optionally with a prefix. The values are read when the container starts, so later changes need a restart.
+**Usage:** "Instead of listing twenty variables, pull them all in with envFrom."
+**Related:** environment variable, ConfigMap, Secret, config reload (Reloader, checksum annotation)
+**Plain:** A shortcut that hands a program a whole list of settings at once when it starts.
+**Simple:** Handing a new waiter the entire specials sheet before the shift, rather than reading out each dish one by one.
+
+### config reload (Reloader, checksum annotation)
+**Meaning:** Making running pods pick up changed configuration, since editing a ConfigMap or Secret does not restart them. Common ways are a checksum of the config in a pod template annotation, which triggers a rollout, or a controller such as Reloader that watches for changes.
+**Usage:** "Add a checksum annotation to the pod template so a config change rolls the Deployment."
+**Related:** ConfigMap, annotation (Kubernetes annotation), envFrom, rolling update
+**Plain:** Restarting an application automatically when its settings change, because otherwise it keeps using the old ones.
+**Simple:** A new price list in the drawer changes nothing until the staff are told to take a fresh copy.
+
+### Helm release
+**Meaning:** One installation of a Helm chart in a cluster, with its own name, namespace, values and numbered revision history. The same chart can be installed as several releases, and a release can be rolled back to an earlier revision.
+**Usage:** "Check the Helm release history, someone upgraded it with different values yesterday."
+**Related:** Helm chart, values.yaml, helm rollback, helm upgrade --install
+**Plain:** One installed copy of a software package in the cluster, with a record of every change made to it.
+**Simple:** The same furniture kit built twice gives two separate shelves, and each has its own repair log.
+
+### helm upgrade --install
+**Meaning:** A Helm command that upgrades a release if it exists and installs it if it doesn't. It lets a deployment pipeline use one repeatable step for the first and every later rollout.
+**Usage:** "The pipeline just runs helm upgrade --install with the values file for that environment."
+**Related:** Helm release, helm template, CI/CD pipeline, idempotency
+**Plain:** A single instruction that means "set this up, or update it if it's already there".
+**Simple:** "Put milk in the fridge, replacing any old carton": you don't need to check first whether there is one.
+
+### helm template
+**Meaning:** A Helm command that renders a chart with the given values into plain Kubernetes manifests locally, without installing anything. It is used to review or validate output, and lookups of live cluster objects return nothing.
+**Usage:** "Run helm template and diff the output before you change the chart."
+**Related:** Helm chart, values.yaml, Kustomize overlay and base, GitOps
+**Plain:** A preview that shows the exact configuration files a package would create, without changing anything.
+**Simple:** A mail merge preview: you see every finished letter before any of them is sent.
+
+### umbrella chart (subchart)
+**Meaning:** A Helm chart whose main job is to bundle other charts as dependencies, so a whole stack is installed as one release. Values for a subchart go under a key with its name, and shared values can be placed under global.
+**Usage:** "Our umbrella chart installs the API, the worker and Redis with one command."
+**Related:** Helm chart, Helm release, chart dependency, GitOps
+**Plain:** A package that contains other packages, so that everything an application needs can be installed together.
+**Simple:** A starter kit box that holds the console, the controller and a game, each also sold on its own.
+
+### Kustomize overlay and base
+**Meaning:** Kustomize's way of reusing manifests: a base holds the shared YAML, and each overlay references it and adds patches, names or replica counts for one environment. No templating language is involved, and kubectl can apply it with -k.
+**Usage:** "Put the higher replica count in the production overlay and leave the base alone."
+**Related:** manifest, patch, Helm chart, GitOps
+**Plain:** One shared set of configuration files, plus small change notes for testing, production and so on.
+**Simple:** A basic recipe card, with a sticky note for the party version that says "double the amount, add candles".
+
+### three-way merge (last-applied-configuration)
+**Meaning:** How client-side kubectl apply updates an object: it compares the new file, the live object and the previously applied version stored in the last-applied-configuration annotation. This removes fields you deleted from the file while keeping fields set by others. Server-side apply tracks field ownership instead.
+**Usage:** "The replica count survived the apply because the three-way merge saw we never set it."
+**Related:** kubectl apply, server-side apply, configuration drift, annotation (Kubernetes annotation)
+**Plain:** To work out what to change, the tool compares what you want now, what you asked for last time and what actually exists.
+**Simple:** Updating a shared list: you remove what you yourself took off, but leave items that others added since.
+
+### watch (Kubernetes watch API)
+**Meaning:** A long-running API request that streams changes to objects, starting from a known resource version. Controllers and operators list once and then watch, so they react to events without polling, and they must relist when the version is too old.
+**Usage:** "The operator opens a watch on the custom resources and reconciles whenever one changes."
+**Related:** reconciliation loop, informer, resourceVersion, operator
+**Plain:** Instead of asking again and again whether something changed, a program keeps a line open and is told the moment it does.
+**Simple:** Subscribing to parcel notifications instead of walking to the mailbox every ten minutes.
+
+### status subresource (spec and status)
+**Meaning:** Kubernetes objects separate spec, the desired state written by users, from status, the observed state reported by controllers. With the status subresource, status is updated through its own endpoint, which allows separate permissions and keeps those writes from changing the spec.
+**Usage:** "Your operator writes progress into status, never into spec."
+**Related:** reconciliation loop, custom resource definition, desired state, observedGeneration
+**Plain:** Each item has two parts: what you asked for and what the system says is really happening.
+**Simple:** A thermostat shows the temperature you set and, separately, the temperature in the room.
+
+### API group and deprecated API version
+**Meaning:** Kubernetes resources are organized into API groups with versions, such as apps/v1. Older alpha and beta versions get deprecated and later removed, so manifests and charts that still use them fail to apply after an upgrade.
+**Usage:** "Scan the charts for deprecated API versions before we upgrade, or the deploy will break."
+**Related:** cluster upgrade, manifest, custom resource definition, kubectl convert
+**Plain:** The cluster's interfaces have version numbers. Old versions are eventually switched off, and files that still use them stop working.
+**Simple:** An office stops accepting the old version of a form after a notice period. Filling it in correctly no longer helps.
+
+### cluster upgrade
+**Meaning:** Moving a cluster to a newer Kubernetes version: first the control plane, then the nodes, which are drained or replaced in turn. Skipping minor versions is generally not supported for the control plane, and removed APIs and add-on compatibility must be checked beforehand.
+**Usage:** "The cluster upgrade is stuck draining a node because of a PodDisruptionBudget."
+**Related:** control plane, drain, version skew policy, API group and deprecated API version
+**Plain:** Updating the system that runs your applications to a newer version, one part at a time, so they keep running.
+**Simple:** Repaving a road one lane at a time so traffic can still get through.
+
+### etcd backup (etcdctl snapshot)
+**Meaning:** A snapshot of etcd, which stores all cluster objects, taken with etcdctl snapshot save and restored with etcdutl or a managed tool. It does not contain application data in volumes, and it holds Secrets, so it must be protected and test-restored.
+**Usage:** "Take an etcd snapshot before the upgrade and copy it off the control plane node."
+**Related:** etcd, control plane, disaster recovery, Velero
+**Plain:** A saved copy of the cluster's memory of what should be running, used to rebuild it after a disaster. It doesn't include your application's files.
+**Simple:** A copy of a building's floor plan and tenant list. It helps you rebuild the layout, not the furniture inside.
+
+### kubelet eviction threshold
+**Meaning:** A limit configured on the kubelet for available memory, disk space, inodes or process IDs. Crossing a hard threshold evicts pods immediately, while a soft one allows a grace period first. Which pods go depends on their usage compared with requests and on priority.
+**Usage:** "Raise the memory eviction threshold so the kubelet acts before the kernel's OOM killer does."
+**Related:** node pressure (DiskPressure, MemoryPressure), Evicted, QoS class, node allocatable (kube-reserved)
+**Plain:** A warning line for free memory or disk space on a machine. Below it, some programs are removed to protect the rest.
+**Simple:** A boat's load line: once the water reaches the mark, cargo has to go.
+
+### node allocatable (kube-reserved)
+**Meaning:** The part of a node's resources that pods may use: total capacity minus reservations for Kubernetes daemons and the operating system and minus the eviction threshold. The scheduler counts requests against this figure, not against the raw machine size.
+**Usage:** "The node has 16 GB, but allocatable is less, so your four pods of 4 GB don't fit."
+**Related:** resource requests, kubelet eviction threshold, system-reserved, FailedScheduling
+**Plain:** Not all of a machine's power is available to your programs, because some is set aside to run the machine itself.
+**Simple:** A salary minus taxes and rent: only what's left can be spent on everything else.
+
+### node problem detector
+**Meaning:** A Kubernetes add-on running on each node that reads kernel logs and runs checks, then reports problems such as deadlocks, filesystem corruption or runtime failures as node conditions and events. Other tooling can then cordon or replace the node.
+**Usage:** "Node problem detector flagged a read-only filesystem, so the node got replaced automatically."
+**Related:** node conditions, DaemonSet, cordon, kernel oops and soft lockup
+**Plain:** A watcher on every machine that notices hardware or system trouble and tells the cluster about it.
+**Simple:** A smoke detector in each room. It doesn't put out the fire, it makes sure someone hears about it.
+
+### Stern
+**Meaning:** A command line tool that streams logs from many pods and containers at once, selected by name pattern or label, with colored prefixes. It picks up new pods automatically, which helps during rollouts.
+**Usage:** "Run stern on the api pods so we see errors from all replicas in one window."
+**Related:** kubectl logs, log aggregation, label selector, less and tail -f
+**Plain:** A tool that shows the running diaries of many program copies together on one screen, color coded.
+**Simple:** A security desk monitor showing all hallway cameras at once instead of switching between them.
+
+### Lens (Kubernetes IDE)
+**Meaning:** A desktop application for browsing and managing Kubernetes clusters through a graphical view of workloads, logs, events, metrics and terminals. It uses your kubeconfig, so it can do only what your account is allowed to do.
+**Usage:** "Open the pod in Lens and check its events, that's quicker than five kubectl commands."
+**Related:** kubectl, kubeconfig, K9s, Kubernetes Dashboard
+**Plain:** A program with windows and buttons for looking after a cluster, instead of typing commands.
+**Simple:** A file explorer shows your folders as icons. This does the same for the things running in a cluster.
+
+### Popeye and kube-score (manifest checkers)
+**Meaning:** Tools that report risky or sloppy Kubernetes configuration, such as missing resource limits and probes. kube-score analyzes manifest files before deployment, while Popeye scans a live cluster and also points out unused or broken resources.
+**Usage:** "Add kube-score to the pipeline so manifests without probes don't get merged."
+**Related:** linting, admission controller, readiness probe, resource limits
+**Plain:** Automatic reviewers that read your configuration and point out likely mistakes before they cause trouble.
+**Simple:** A spell checker for setup files: it underlines the weak spots, and you decide whether to fix them.
+
+### CIS benchmark (kube-bench)
+**Meaning:** Published hardening recommendations from the Center for Internet Security for systems including Kubernetes. kube-bench checks a cluster's nodes and component settings against them and reports passes and failures. On managed services, some control plane checks can't be run by the customer.
+**Usage:** "kube-bench flags anonymous kubelet access, fix that before the audit."
+**Related:** server hardening, Pod Security Standards, RBAC, compliance audit
+**Plain:** An agreed checklist of safe settings, plus a tool that goes through your system and marks each item.
+**Simple:** A home safety checklist: locks, smoke alarms, wiring. Someone walks through and ticks what passes.
+
+### CKA and CKAD (Kubernetes certifications)
+**Meaning:** Performance-based exams where candidates solve tasks in live clusters. CKA (Certified Kubernetes Administrator) covers installing, operating and troubleshooting clusters. CKAD (Certified Kubernetes Application Developer) covers designing and deploying applications on them.
+**Usage:** "I'm practicing kubectl speed for the CKA, the exam is all hands-on."
+**Related:** CNCF, kubectl, CKS, cluster upgrade
+**Plain:** Two official tests that show someone can work with Kubernetes, one aimed at running clusters and one at building apps for them.
+**Simple:** Like a practical driving test: you aren't ticking boxes about cars, you have to drive one.
+
+### self-managed Kubernetes (running your own control plane)
+**Meaning:** Operating the whole cluster yourself, including the API server, etcd, certificates, upgrades and high availability, for example set up with kubeadm. It gives full control and works on your own hardware, but the operational work that a managed service covers is yours.
+**Usage:** "With self-managed Kubernetes we're the ones paged when etcd fills up."
+**Related:** managed Kubernetes, kubeadm, control plane, etcd backup (etcdctl snapshot)
+**Plain:** Running and repairing the whole cluster system yourself instead of paying a provider to look after its central part.
+**Simple:** Owning a house instead of renting: you may change anything, and you fix the roof yourself.

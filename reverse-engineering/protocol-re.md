@@ -589,3 +589,248 @@ Recovering undocumented wire formats, state machines and cryptography from captu
 **Related:** dissector, Wireshark, message format, dissector development
 **Plain:** A short script that teaches a network analysis tool to understand a new language.
 **Simple:** Subtitles you add line by line as you learn the foreign film's language.
+
+### network protocol (communication protocol)
+**Meaning:** The agreed rules for messages between programs or devices: framing, field meanings, order and error handling. In reversing, these rules are often undocumented and have to be recovered from captures and from the code that builds and parses messages.
+**Usage:** "Before writing a client, we need the protocol: how a message starts and how long it is."
+**Related:** packet, field (protocol field), protocol specification writing
+**Plain:** The rules two programs follow so that they understand each other over a connection.
+**Simple:** Listening to a foreign phone call until you work out how they greet, take turns and say goodbye.
+
+### packet
+**Meaning:** A unit of data sent over a network, with headers added by the network layers and a payload from the application. When analyzing a capture, remember that one application message may span several packets, or several may share one.
+**Usage:** "Don't parse packet by packet, reassemble the stream and then split on the length field."
+**Related:** tcpdump, field (protocol field), network protocol (communication protocol)
+**Plain:** A small parcel of data traveling across a network.
+**Simple:** A long letter cut across several envelopes: put the pieces in order before you try to read the sentences.
+
+### tcpdump
+**Meaning:** A command-line tool that captures network packets, filtered by host, port or protocol, and can save them to a pcap file. Reversers use it on servers, test machines and devices to record traffic for later study in a graphical analyzer. Capturing needs permission.
+**Usage:** "Run tcpdump on the gateway, save a pcap of the device booting and send it over."
+**Related:** packet, request and response matching, TLS interception
+**Plain:** A text-based program that records the data going in and out of a computer's network connection.
+**Simple:** A tape recorder on the line: it captures everything said, and you replay it later to make sense of it.
+
+### TLS interception
+**Meaning:** Decrypting your own test traffic by routing it through a proxy whose certificate the test device trusts. It shows the requests an app really sends. Certificate pinning blocks it, and doing this to other people's traffic without permission is illegal.
+**Usage:** "Install the proxy certificate on the test phone, then we can read the HTTPS calls."
+**Related:** API endpoint discovery, REST and JSON traffic, session key
+**Plain:** Putting a trusted helper in the middle of your own encrypted connection so you can read what your device sends. TLS is the encryption used by secure websites.
+**Simple:** You ask an app to hand its sealed letters to your own assistant, who opens, copies and reseals them.
+
+### client and server roles
+**Meaning:** Which side of a connection starts the talking and which side answers. Working this out is an early step in protocol analysis: it decides which binary to read, what a compatible replacement must do and who sends first.
+**Usage:** "The device connects out to the server, so we have to emulate the listening side."
+**Related:** request and response matching, server emulation, open client implementation (compatible client)
+**Plain:** One side asks and the other serves. Knowing which is which tells you what you need to imitate.
+**Simple:** At a ticket window, the customer walks up and asks while the clerk waits and answers.
+
+### request and response matching
+**Meaning:** Pairing each request in a capture with its reply, using order, timing or identifiers such as sequence numbers. Once paired, changing one action and comparing the messages shows which fields carry it.
+**Usage:** "Replies come out of order, so match them on the ID in the third field."
+**Related:** field (protocol field), packet, client and server roles
+**Plain:** Working out which answer belongs to which question in recorded traffic.
+**Simple:** Sorting a pile of order slips and receipts by their ticket numbers to see which belong together.
+
+### field (protocol field)
+**Meaning:** One meaningful part of a message, such as a type, length, ID or payload, with a position, size and byte order. Reversers find fields by comparing many messages: what stays constant, what counts up and what changes with user input.
+**Usage:** "Those two bytes match the remaining size, so that's the length field."
+**Related:** timestamp field, network protocol (communication protocol), XOR checksum
+**Plain:** One labeled slot inside a message.
+**Simple:** On many filled-in forms, the box that always shows a date and the box that holds a name soon become obvious.
+
+### timestamp field
+**Meaning:** A value in a message or file recording a time, such as seconds or milliseconds since a fixed start. It is recognizable because it grows steadily between captures and decodes to a plausible date, which makes it an easy anchor when mapping unknown formats.
+**Usage:** "These four bytes decode to today's date in Unix time, mark them as the timestamp."
+**Related:** field (protocol field), session key, constant lookup (magic constants)
+**Plain:** A number that says when something happened, often as a count of seconds from a starting date.
+**Simple:** A value that ticks up like a clock between two recordings is probably a clock.
+
+### session key
+**Meaning:** A temporary encryption key used for one connection or session, typically derived during a handshake. To decrypt captured traffic in your own analysis, you find where the program creates or uses it and log it, for instance by hooking the crypto function.
+**Usage:** "Hook the key derivation and write the session key out, then decrypt the capture."
+**Related:** hard-coded key (embedded key), TLS interception, AES
+**Plain:** A one-time secret that scrambles a single conversation between two programs.
+**Simple:** A new padlock combination agreed for each meeting, so knowing yesterday's doesn't open today's box.
+
+### hard-coded key (embedded key)
+**Meaning:** A secret key stored inside the program or firmware. Static analysis can find it near crypto calls, sometimes after undoing simple obfuscation. Anyone with the binary can extract it, so designs should use per-user or per-device secrets kept in protected storage.
+**Usage:** "The AES key sits right in the data section, every installation shares it."
+**Related:** AES, constant lookup (magic constants), session key
+**Plain:** A password built into a program, which anyone determined enough can dig out.
+**Simple:** A spare key glued under every doormat of the same model: find one and you can open them all.
+
+### encryption versus encoding
+**Meaning:** Encoding, such as Base64 or hex, only rewrites data in another form and needs no secret to undo. Encryption needs a key. Reversers check for encoding and compression first, since data that looks scrambled is often not encrypted at all.
+**Usage:** "That isn't encrypted, it's just Base64 of a JSON object."
+**Related:** Base64 identification, compression identification, custom encryption
+**Plain:** Encoding is a different way of writing the same thing. Encryption locks it so only a key holder can read it.
+**Simple:** Morse code can be read by anyone with the chart. A locked diary needs its key.
+
+### AES
+**Meaning:** The Advanced Encryption Standard, a widely used block cipher with 16-byte blocks. In binaries it is recognized by its substitution tables and round constants, or by dedicated processor instructions. Finding the mode, key and initialization vector is what actually unlocks the data.
+**Usage:** "There's the S-box, so it's AES, now find where the key comes from."
+**Related:** constant lookup (magic constants), hard-coded key (embedded key), ChaCha20 (Salsa20)
+**Plain:** A very common, strong method for scrambling data with a secret key.
+**Simple:** A well-known safe model: experts recognize it at a glance, but still need the combination to open it.
+
+### ChaCha20 (Salsa20)
+**Meaning:** A stream cipher, closely related to Salsa20, built from additions, rotations and XOR. In analysis it is often spotted by the text constant "expand 32-byte k" in its setup. With the key and nonce recovered, captured data can be decrypted.
+**Usage:** "Found the expand 32-byte k string, this is ChaCha or Salsa."
+**Related:** AES, constant lookup (magic constants), session key
+**Plain:** A fast method for scrambling data, which leaves a recognizable phrase inside programs that use it.
+**Simple:** A lock maker who stamps the same motto on every lock: you know the type before you know the key.
+
+### XOR checksum
+**Meaning:** A one-byte or short check value made by XORing all bytes of a message together. It is common in serial and device protocols. To test the guess, XOR a captured message and see whether the result matches the last byte, possibly after skipping a header.
+**Usage:** "Last byte equals the XOR of everything after the start marker."
+**Related:** CRC parameters (reveng), field (protocol field), serial protocol sniffing
+**Plain:** A tiny extra number used to notice if a message got garbled. XOR is a simple way of combining bits.
+**Simple:** Flip a switch for every 1 you read. The final switch positions are the check, and one changed bit shows up.
+
+### CRC parameters (reveng)
+**Meaning:** A CRC is defined by its width, polynomial, initial value, bit reflection and final XOR. When a protocol's check value is unknown, tools such as CRC RevEng search for parameters that fit several captured message and checksum pairs. Differing message lengths help.
+**Usage:** "Give reveng four captured frames of different lengths and it should find the polynomial."
+**Related:** XOR checksum, field (protocol field), hash algorithm identification
+**Plain:** The settings of a particular error check. CRC stands for cyclic redundancy check, and all settings must be right to reproduce it.
+**Simple:** Guessing the exact recipe of a dish from several servings: ingredients, amounts and order must all match.
+
+### API endpoint discovery
+**Meaning:** Finding the web addresses and methods an application calls, from captured traffic, strings in the binary or decompiled request code. Code can reveal endpoints that normal use never triggers. Probing them on someone else's servers needs authorization.
+**Usage:** "Grep the decompiled app for the base URL and list every path built on it."
+**Related:** REST and JSON traffic, TLS interception, attack surface mapping
+**Plain:** Listing the internet addresses an app contacts to get its work done.
+**Simple:** Reading the speed-dial list in a phone shows who it can call, including numbers you never saw it ring.
+
+### REST and JSON traffic
+**Meaning:** Web messages using ordinary HTTP methods and readable JSON bodies. Once decrypted, it is the easiest kind of protocol to recover: paths name resources and fields name themselves. The work is mostly in authentication, tokens and request signatures.
+**Usage:** "The JSON is self-explanatory, the only puzzle is the signature header."
+**Related:** API endpoint discovery, TLS interception, GraphQL traffic analysis
+**Plain:** App messages sent over the web as readable text with labeled values. JSON is a common way to write such data.
+**Simple:** Postcards with clearly labeled lines: easy to read, though some carry a special stamp you must work out.
+
+### GraphQL traffic analysis
+**Meaning:** Studying apps that send named queries and mutations to a single web address. The operation names, variables and field selections in the traffic or binary reveal the data model. Some apps send only a query hash, so the full text must come from the app.
+**Usage:** "Everything goes to one URL, so group the capture by operation name."
+**Related:** REST and JSON traffic, API endpoint discovery, TLS interception
+**Plain:** Reading app messages that all go to one address, where each message spells out which data it wants.
+**Simple:** One counter for every request: you learn what's on offer by reading the order forms, not by counting doors.
+
+### gRPC reversing
+**Meaning:** Recovering the services and messages of a program using gRPC, which runs over HTTP/2, usually with Protocol Buffers. The binary often embeds descriptors with names and field types, which can be extracted into .proto files and used to decode captures.
+**Usage:** "Dump the embedded descriptors and you get the .proto definitions almost for free."
+**Related:** TLS interception, field (protocol field), protocol specification writing
+**Plain:** Working out the message formats of a common system programs use to call each other over a network.
+**Simple:** The messages are forms with numbered boxes, and the program often carries the blank form with box names inside it.
+
+### WebSocket traffic
+**Meaning:** A long-lived, two-way connection that starts as an HTTP request and then carries many small messages. Analysts capture it through a proxy that shows individual messages, then match them to user actions, since there are no separate URLs to guide the way.
+**Usage:** "Do one thing in the app at a time and watch which WebSocket frame goes out."
+**Related:** request and response matching, REST and JSON traffic, TLS interception
+**Plain:** A connection that stays open so a website or app and its server can keep chatting.
+**Simple:** An open phone line: you learn what words mean by pressing one button and hearing what gets said.
+
+### MQTT traffic
+**Meaning:** A lightweight publish and subscribe protocol common in smart devices, where messages go to named topics through a broker. Analyzing it shows topic structure and command payloads, which can be enough to control your own device locally.
+**Usage:** "The plug listens on a topic with its serial number, publish there and it switches."
+**Related:** network protocol (communication protocol), tcpdump, server emulation
+**Plain:** A simple messaging style where devices post to named channels and others listen in.
+**Simple:** A notice board with labeled columns: the lamp reads only its own column and obeys what's pinned there.
+
+### custom TCP protocol
+**Meaning:** A self-made message format over TCP. TCP delivers a byte stream without message boundaries, so the analyst must find the framing, such as a length prefix or delimiter, then the message types and fields, and any compression or encryption.
+**Usage:** "Find the framing first, until then every packet boundary will mislead you."
+**Related:** field (protocol field), packet, UDP game protocol
+**Plain:** A private language a program invented for its network messages. TCP keeps the data in order but does not mark where messages end.
+**Simple:** A tape of speech with no pauses: first you find where each sentence starts, then what it means.
+
+### UDP game protocol
+**Meaning:** The custom format many games send over UDP, which gives no delivery or ordering guarantees. Games add their own sequence numbers, acknowledgments, reliable channels and often compact bit-packed fields. Analysts identify these layers before the game data makes sense.
+**Usage:** "The first field is a sequence number, then an ack bitfield, then the payload."
+**Related:** custom TCP protocol, field (protocol field), packet
+**Plain:** The quick messaging games use, where some messages may get lost and the game handles that itself. UDP is the basic fast way of sending data.
+**Simple:** Numbered postcards: some arrive late or never, so each carries a number and a note of which ones got through.
+
+### Scapy
+**Meaning:** A Python library and interactive tool for reading, building and sending packets layer by layer. Reversers describe an unknown protocol as a custom layer, check it against captures and then craft test messages to confirm what each field does.
+**Usage:** "Define the header as a Scapy layer and run it over the whole pcap."
+**Related:** boofuzz, packet, Python
+**Plain:** A programming tool for taking network messages apart and making your own.
+**Simple:** A construction set for messages: snap pieces together, send the result and see how the other side reacts.
+
+### boofuzz
+**Meaning:** A Python framework for fuzzing network protocols. You describe message structure and sequence, and it sends many mutated variants while monitoring for crashes. It turns a reverse-engineered specification into a stress test of how well software handles bad input, to be run only against systems you may test.
+**Usage:** "Model the login message in boofuzz and let it hammer the test device overnight."
+**Related:** Scapy, vulnerability research, protocol specification writing
+**Plain:** A tool that sends a program lots of slightly broken messages to see whether any of them crashes it.
+**Simple:** Testing a vending machine with bent coins and odd sizes to find which one jams it.
+
+### protocol specification writing
+**Meaning:** Documenting a recovered protocol so others can implement it without seeing your notes or the original code: message layout, byte order, sequences, errors and open questions. Each statement should be backed by captures or tests, and guesses marked as such.
+**Usage:** "Write the spec with example bytes for every message, not just field names."
+**Related:** open client implementation (compatible client), interoperability, writeup
+**Plain:** Writing down the rules of a program-to-program conversation clearly enough for someone else to follow them.
+**Simple:** Turning your notes on an unwritten card game into a rule sheet that strangers can play from.
+
+### open client implementation (compatible client)
+**Meaning:** Independent software that speaks a recovered protocol so users aren't tied to the original program. Projects often separate the people who analyze from those who write code, and must respect terms of service, trademarks and law.
+**Usage:** "Build the client from our spec only, nobody who read the disassembly writes that code."
+**Related:** protocol specification writing, interoperability, server emulation
+**Plain:** A home-grown program that can talk to a service just like the official one.
+**Simple:** A universal remote made by someone else that works your TV because they learned its signals.
+
+### server emulation
+**Meaning:** Rebuilding a server that is closed or unavailable by observing what the client sends and expects, then answering accordingly. Captures made while the real server still ran are very valuable. It is used for preservation and testing, within legal limits.
+**Usage:** "Capture everything before the shutdown, we'll need it for the server emulator."
+**Related:** client and server roles, request and response matching, protocol specification writing
+**Plain:** Writing a stand-in for a company's computer so that a program which depended on it can work again.
+**Simple:** An actor learns all the replies a missing shopkeeper gave, so regular customers can carry on as before.
+
+### serial protocol sniffing
+**Meaning:** Recording data sent over wires between chips or devices, such as UART, I2C or SPI, with a logic analyzer or adapter tapped onto the lines. It reveals boot messages, sensor commands and memory contents. Voltage levels and speed settings must match.
+**Usage:** "Clip onto the TX pin and find the baud rate, there's probably a boot log."
+**Related:** XOR checksum, HID report descriptor, logic analyzer
+**Plain:** Listening in on the wires inside a gadget to see what its parts say to each other.
+**Simple:** Holding a glass to the wall between two rooms, once you know how fast they talk.
+
+### infrared remote decoding
+**Meaning:** Capturing the light pulses of a remote control with a receiver and translating their timing into bits, addresses and commands. Many remotes follow known schemes such as NEC or RC5. Decoded signals can then be replayed by your own hardware.
+**Usage:** "The pulse lengths look like NEC, so the command byte should be easy to pick out."
+**Related:** serial protocol sniffing, GNU Radio, field (protocol field)
+**Plain:** Working out what each button on a remote sends as flashes of invisible light.
+**Simple:** Noting the long and short flashes of a flashlight signal until you know which pattern means "louder".
+
+### NFC and RFID analysis (Proxmark)
+**Meaning:** Studying contactless cards and tags with readers such as the Proxmark: identifying the chip type, reading memory, logging exchanges with a reader and checking how data is protected. Do this only on cards and systems you own or may test.
+**Usage:** "Identify the tag type with the Proxmark first, that decides what can be read."
+**Related:** serial protocol sniffing, encryption versus encoding, AES
+**Plain:** Examining tap-to-use cards and tags to see what they store. NFC and RFID are the radio technologies behind tapping a card.
+**Simple:** A special magnifying glass for tap cards: it shows what your gym card actually says when held near the door.
+
+### Zigbee and Thread sniffing
+**Meaning:** Recording the radio traffic of smart home devices that use Zigbee or Thread, both based on IEEE 802.15.4, with a suitable USB radio and a packet analyzer. Traffic is encrypted, so decoding contents requires the keys of your own network.
+**Usage:** "Put the sniffer on the right channel and capture while the bulb joins."
+**Related:** packet, MQTT traffic, session key
+**Plain:** Listening to the radio messages between smart lamps, switches and sensors at home.
+**Simple:** A scanner tuned to the right channel hears the devices chatter, but needs your network key to understand the words.
+
+### OBD-II and UDS (car diagnostics)
+**Meaning:** OBD-II is the standard diagnostic port and set of basic requests in cars, and UDS is a richer service protocol used by control units. Reversers log tool traffic to map request codes to functions. Writing to vehicle systems can be dangerous.
+**Usage:** "Log what the dealer tool sends, then match the identifiers to the values on screen."
+**Related:** request and response matching, serial protocol sniffing, field (protocol field)
+**Plain:** The standard ways a testing device asks a car's computers what is going on.
+**Simple:** A doctor's questions for a car: "what's your temperature?", "any complaints stored?", each with a numbered code.
+
+### HID report descriptor
+**Meaning:** A compact table a USB or Bluetooth input device supplies to describe its data: which bits are buttons, axes or vendor-specific values. Reversers decode it, then capture reports to learn undocumented features such as lighting or macro commands.
+**Usage:** "The descriptor lists a vendor-defined report, that's probably how the lights are set."
+**Related:** serial protocol sniffing, field (protocol field), kernel driver
+**Plain:** A self-description that a keyboard, mouse or gamepad gives the computer so it can understand its signals. HID means human interface device.
+**Simple:** A legend on a map: it tells you that the first mark means a button and the next two mean stick position.
+
+### GNU Radio
+**Meaning:** An open source toolkit for building radio receivers and transmitters in software from processing blocks, used with software-defined radio hardware. Reversers use it to find a signal, demodulate it and recover the bits of unknown wireless devices. Transmitting is legally regulated.
+**Usage:** "Record the key fob signal, then build a demodulation chain in GNU Radio offline."
+**Related:** infrared remote decoding, Zigbee and Thread sniffing, field (protocol field)
+**Plain:** A free program that turns a computer and a small receiver into a flexible radio for studying signals.
+**Simple:** A radio built from software blocks: swap one block and it understands a different kind of transmission.

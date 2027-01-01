@@ -850,3 +850,304 @@ Terminology of the relational model: structure, keys, constraints, normalization
 **Related:** object storage, TOAST, presigned URL, backup
 **Plain:** Saving whole files inside the database, which quickly makes it heavy.
 **Simple:** Keeping your bicycle in the filing cabinet instead of a note saying where it stands.
+
+### candidate key
+**Meaning:** A column or minimal set of columns whose values uniquely identify each row, with nothing removable. A table can have several, such as an ID and an email. One becomes the primary key, and the others are usually enforced as unique.
+**Usage:** "Email is a candidate key too, so put a unique constraint on it."
+**Related:** primary key, super key, unique constraint, natural key
+**Plain:** Any detail or smallest combination of details that could serve as a record's unique identifier.
+**Simple:** A car can be told apart by its plate or by its chassis number. Either could be the official one.
+
+### super key
+**Meaning:** Any set of columns that uniquely identifies rows, even if some of them are unnecessary. A candidate key is a super key from which no column can be removed without losing uniqueness.
+**Usage:** "ID plus name is a super key, but the name adds nothing, ID alone is enough."
+**Related:** candidate key, primary key, functional dependency, normalization
+**Plain:** A combination of details that singles out one record, possibly with more detail than needed.
+**Simple:** A seat number already identifies your seat. Seat number plus your hat color still does, with a useless extra.
+
+### lookup table (code table)
+**Meaning:** A small, rarely changing table of allowed values, such as countries or order statuses, referenced by foreign keys. It keeps spellings consistent and lets labels or extra attributes change in one place.
+**Usage:** "Make status a lookup table so we can add new ones without altering the column type."
+**Related:** foreign key, enum type, reference data, referential integrity
+**Plain:** A short official list of permitted choices that other records point to.
+**Simple:** A paint shop's color chart: orders name a number from the chart instead of describing the shade.
+
+### parent and child table
+**Meaning:** The two sides of a foreign key relationship. The parent holds the referenced key, such as customers, and the child holds rows pointing to it, such as orders. Deleting or changing a parent is restricted or cascaded according to the constraint.
+**Usage:** "Insert into the parent table first, or the child rows fail the foreign key check."
+**Related:** foreign key, referential integrity, cascading delete, one-to-many relationship
+**Plain:** One table holds the main records, and another holds records that belong to them.
+**Simple:** A folder for each patient and visit notes inside it. A note needs a folder to go into.
+
+### orphaned row
+**Meaning:** A child row that refers to a parent that no longer exists, usually because there was no foreign key, checks were disabled or data was imported carelessly. Such rows distort counts and vanish from inner joins.
+**Usage:** "The totals don't match because there are orphaned rows in order_items."
+**Related:** referential integrity, foreign key, left join, data quality check
+**Plain:** A record that belongs to something which has been deleted.
+**Simple:** A luggage tag pointing to a passenger who is on no list.
+
+### self-referencing foreign key (parent_id)
+**Meaning:** A foreign key pointing to the primary key of the same table, often called parent_id, used for hierarchies such as categories, comment threads or managers. Recursive queries walk the tree, and cycles need to be prevented separately.
+**Usage:** "Categories have a parent_id, so fetch the whole branch with a recursive CTE."
+**Related:** recursive CTE, adjacency list, tree structure, foreign key
+**Plain:** A record points to another record in the same list as its parent.
+**Simple:** A staff list where each line names the boss, who is also on the list.
+
+### optional vs mandatory relationship (nullable foreign key)
+**Meaning:** Whether a row must be linked to another. A NOT NULL foreign key makes the parent mandatory, while a nullable one allows rows without it. Optional links usually need outer joins so unlinked rows aren't lost.
+**Usage:** "assigned_to stays nullable, a ticket can exist before anyone picks it up."
+**Related:** foreign key, NOT NULL constraint, left join, cardinality
+**Plain:** Some records must belong to another record, others may stand on their own.
+**Simple:** Every ticket needs a show, but a ticket may exist without a reserved seat.
+
+### entity
+**Meaning:** A distinct thing the data model records, such as a customer, order or product, with its own identity and attributes. In a relational design an entity type usually becomes a table and each occurrence a row.
+**Usage:** "Is an address its own entity here, or just columns on the customer?"
+**Related:** attribute, entity-relationship diagram, primary key, relationship
+**Plain:** Something the system needs to keep information about.
+**Simple:** In a school's records, each pupil, class and teacher is something that gets its own card.
+
+### weak entity (identifying relationship)
+**Meaning:** An entity that can't be identified by its own attributes and depends on an owner, such as line number 2 of a particular order. Its primary key includes the owner's key, and it is normally deleted with the owner.
+**Usage:** "Order lines are a weak entity, key them by order_id and line number."
+**Related:** composite key, foreign key, cascading delete, entity-relationship diagram
+**Plain:** A record that only makes sense as part of another one.
+**Simple:** Room 12 means nothing until you know which hotel.
+
+### crow's foot notation
+**Meaning:** A style of entity-relationship diagram where symbols at the ends of lines show how many rows can take part: a bar for one, a circle for zero and a three-pronged foot for many.
+**Usage:** "The crow's foot is on the orders side, so one customer has many orders."
+**Related:** entity-relationship diagram, cardinality, one-to-many relationship, data modeling
+**Plain:** A drawing convention that shows at a glance whether something links to one or many others.
+**Simple:** The line between parent and children splits into three little toes on the children's end.
+
+### conceptual, logical and physical data model
+**Meaning:** Three levels of design. The conceptual model names the main things and their relationships, the logical model adds attributes and keys without tying to a product, and the physical model defines actual tables, types, indexes and storage choices.
+**Usage:** "We're still on the conceptual model, don't argue about column types yet."
+**Related:** data modeling, entity-relationship diagram, schema, normalization
+**Plain:** Planning goes from a rough idea, to a detailed structure, to what is really built in a chosen database.
+**Simple:** A house starts as a sketch of rooms, becomes a measured plan, then a construction drawing with materials.
+
+### data redundancy
+**Meaning:** Storing the same fact in more than one place, such as a customer's address on every order row. Copies can disagree after partial updates. Some redundancy is deliberate for speed or history and then needs a way to stay correct.
+**Usage:** "That redundancy is intentional, the invoice must keep the address as it was."
+**Related:** normalization, denormalization, update anomaly, single source of truth
+**Plain:** The same piece of information is saved several times and the copies might not match.
+**Simple:** A birthday written in three calendars. Correct one and forget two, and now you have two dates.
+
+### update anomaly (insert anomaly, delete anomaly)
+**Meaning:** Problems from badly structured redundant tables. Updating a fact in only some rows leaves contradictions, some facts can't be inserted without unrelated ones, and deleting a row can erase the only record of something else. Normalization addresses them.
+**Usage:** "Deleting the last order wipes the product's price, classic delete anomaly."
+**Related:** normalization, data redundancy, functional dependency, third normal form
+**Plain:** Mixing different facts in one table causes mistakes when adding, changing or removing records.
+**Simple:** If a club's meeting room is only noted on member cards, removing the last member loses where the club meets.
+
+### data integrity
+**Meaning:** The property that stored data is accurate, consistent and complete according to its rules. The database enforces it with types, constraints, keys and transactions, which is safer than relying on every application to check.
+**Usage:** "Enforce it with a constraint, application checks alone won't protect data integrity."
+**Related:** constraint, referential integrity, transaction, data quality check
+**Plain:** The information can be trusted because rules stop wrong or contradictory entries.
+**Simple:** A form that refuses a birth date in the future or a booking for a room that doesn't exist.
+
+### OLTP (online transaction processing)
+**Meaning:** The workload of running an application: many short reads and writes touching few rows, such as placing an order, with many concurrent users and a need for transactions and low latency. Row stores with indexes suit it.
+**Usage:** "This is our OLTP database, send the heavy analytics somewhere else."
+**Related:** OLAP, transaction, row store, latency
+**Plain:** The everyday quick lookups and changes an app makes while people use it.
+**Simple:** A cashier ringing up one customer after another, each sale small and fast.
+
+### OLAP (online analytical processing)
+**Meaning:** The workload of analyzing data: queries that scan and summarize very many rows across dimensions such as time, region or product. Columnar storage, precomputed summaries and parallel execution suit it.
+**Usage:** "That's an OLAP query, scanning two years of sales has no place on the checkout database."
+**Related:** OLTP, data warehouse, columnar storage, aggregation
+**Plain:** Crunching large amounts of history to answer questions about trends and totals.
+**Simple:** The manager going through all of last year's receipts to see what sold best each month.
+
+### VARCHAR vs TEXT
+**Meaning:** VARCHAR(n) stores variable-length strings up to a declared limit, while TEXT holds long strings without one you declare. Behavior differs: in PostgreSQL they perform alike, whereas MySQL and SQL Server treat large text types differently for storage or indexing.
+**Usage:** "In Postgres VARCHAR vs TEXT isn't about speed, add a length check only if the rule is real."
+**Related:** CHAR, character set, CHECK constraint, data type
+**Plain:** Two ways to store words: one with a maximum length, one for open-ended writing.
+**Simple:** A form box for twenty letters compared with a blank page for comments.
+
+### CHAR (fixed-length string)
+**Meaning:** A string type with a declared length in which shorter values are padded with spaces, with comparison and retrieval rules for those spaces differing between databases. It suits codes that always have the same size, such as two-letter country codes.
+**Usage:** "Use CHAR(2) for the country code, but don't use CHAR for names."
+**Related:** VARCHAR, collation, lookup table, data type
+**Plain:** A text field of a set width, filled up with blanks if the entry is shorter.
+**Simple:** A form with a fixed number of little boxes, where unused boxes stay empty but are still there.
+
+### DECIMAL vs FLOAT (storing money)
+**Meaning:** DECIMAL (or NUMERIC) stores decimal numbers exactly to a chosen precision. FLOAT stores binary approximations, so values like 0.1 carry tiny errors that add up. Money belongs in DECIMAL or in whole minor units such as cents.
+**Usage:** "The totals are off by a cent because prices are stored as FLOAT."
+**Related:** NUMERIC, rounding error, floating point, data type
+**Plain:** One number type keeps decimal amounts exactly, the other only very nearly, which is bad for money.
+**Simple:** Writing down 0.10 exactly, versus measuring it with a ruler that is always off by a hair.
+
+### BIGINT vs INT
+**Meaning:** INT is usually a 32-bit whole number, reaching about 2.1 billion when signed. BIGINT is 64-bit and far larger, at twice the space. Fast-growing keys should start as BIGINT, since changing the type later on a big table is disruptive.
+**Usage:** "The events ID is an INT and we're at 1.9 billion, plan the BIGINT migration now."
+**Related:** integer overflow, primary key, sequence, changing a column type
+**Plain:** Two sizes of whole number. The smaller one can run out when there are billions of records.
+**Simple:** A car's mileage counter with too few digits rolls over. A longer one lasts practically forever.
+
+### BOOLEAN (BIT, TINYINT)
+**Meaning:** A true-or-false column type. PostgreSQL has a real BOOLEAN, SQL Server uses BIT, and MySQL treats BOOLEAN as TINYINT(1), which also accepts other numbers. A nullable one has a third state, unknown.
+**Usage:** "Make is_verified NOT NULL with a default, a NULL boolean causes confusing filters."
+**Related:** NULL, three-valued logic, CHECK constraint, default value
+**Plain:** A field for yes or no, stored a bit differently depending on the database.
+**Simple:** A light switch is on or off, unless nobody has recorded which, and that is the third case.
+
+### DATE, TIME and TIMESTAMP
+**Meaning:** DATE holds a calendar day, TIME a clock time and TIMESTAMP both together. Time zone behavior differs by database: PostgreSQL's timestamptz stores an exact moment and shows it in the session's zone, while plain timestamp carries no zone.
+**Usage:** "Use DATE for birthdays and timestamptz for when the order was placed."
+**Related:** timestamptz, UTC storage, interval, data type
+**Plain:** Separate field types for a day on the calendar, a time on the clock, or a precise moment.
+**Simple:** A birthday is just a day, the lunch bell is just a time, a rocket launch needs both and a place.
+
+### UTC storage (store times in UTC)
+**Meaning:** Saving event moments in Coordinated Universal Time and converting to the user's zone only for display, which avoids ambiguity from daylight saving. Future local appointments should also keep the named time zone, since zone rules can change.
+**Usage:** "Store it in UTC and convert in the frontend, otherwise sorting breaks around the clock change."
+**Related:** timestamptz, time zone, daylight saving time, ISO 8601
+**Plain:** UTC is a worldwide reference time. Saving in it and converting later keeps moments from getting mixed up.
+**Simple:** An airline schedules by one shared clock and prints local times on your ticket.
+
+### array column
+**Meaning:** A column holding an ordered list of values of one type in a single row, supported by PostgreSQL among others. It is handy for small lists such as tags, but elements can't have foreign keys, and querying them needs special operators and indexes.
+**Usage:** "An array column is fine for tags, but use a join table if we need to reference them."
+**Related:** junction table, normalization, GIN index, JSON column
+**Plain:** One field that holds a short list instead of a single value.
+**Simple:** One line on a contact card listing several nicknames.
+
+### BYTEA and VARBINARY (binary column)
+**Meaning:** Column types for raw bytes, such as hashes, encrypted values or small files: BYTEA in PostgreSQL, VARBINARY in MySQL and SQL Server, plus BLOB types in MySQL. No character encoding applies, and large files often belong in object storage instead.
+**Usage:** "Store the SHA-256 as BYTEA, not as a hex string."
+**Related:** BLOB, object storage, character encoding, column-level encryption
+**Plain:** A field for raw computer data that isn't meant to be read as text.
+**Simple:** A sealed parcel is stored exactly as handed in, without anyone trying to read it.
+
+### UUIDv4 vs sequential ID
+**Meaning:** A UUIDv4 is random and can be created anywhere, but spreads inserts across the index and takes more space. Sequential IDs are compact and local but reveal volume and are easy to guess. Time-ordered UUIDv7 is a common middle way.
+**Usage:** "Random or not, check permissions, an unguessable ID isn't access control."
+**Related:** UUID, UUIDv7, index locality, public ID vs internal ID
+**Plain:** A choice between random long identifiers and simple counting numbers, each with tradeoffs.
+**Simple:** Raffle tickets numbered in order tell you how many were sold. Random codes don't, but are harder to file.
+
+### sequence gaps
+**Meaning:** Missing numbers in an auto-generated ID series, caused by rolled back transactions, failed inserts, cached values or restarts. Sequences promise uniqueness, not continuity. Documents that legally need unbroken numbering require a separate, serialized mechanism.
+**Usage:** "ID 41 never existed, that's just a sequence gap from a rollback."
+**Related:** sequence, auto-increment, rollback, surrogate key
+**Plain:** Skipped numbers in automatic IDs are normal and don't mean data was lost.
+**Simple:** Someone takes a ticket at the counter and leaves. Their number is never served or reissued.
+
+### public ID vs internal ID (slug, hashid)
+**Meaning:** Using a separate identifier in URLs and APIs, such as a random token or readable slug, while joins use the compact internal key. It hides record counts. Reversible encodings such as hashids only obscure, and permissions must still be checked.
+**Usage:** "Expose the public ID in the URL and keep the bigint inside the database."
+**Related:** surrogate key, slug, UUID, IDOR
+**Plain:** Outsiders see one label for a record, while the system uses its own number behind the scenes.
+**Simple:** A coat check hands you a token and keeps its own rack number to itself.
+
+### naming convention (snake_case tables, plural tables)
+**Meaning:** An agreed pattern for database names, such as snake_case, singular or plural tables and consistent names for keys and indexes. Lowercase names without spaces avoid quoting problems. Consistency matters more than which style is chosen.
+**Usage:** "Our naming convention is plural tables and customer_id for the foreign key, stick to it."
+**Related:** schema, identifier quoting, linter, database as code
+**Plain:** Shared rules for naming tables and fields, so everyone can guess the names correctly.
+**Simple:** Labeling every storage box the same way, so nobody has to open three to find the cables.
+
+### nullable column
+**Meaning:** A column that is allowed to hold NULL, meaning no value. Queries must handle it separately, because comparisons with NULL are neither true nor false and aggregates such as COUNT(column) skip it.
+**Usage:** "Shipped_at is a nullable column, so that filter silently drops every order that hasn't shipped."
+**Related:** NULL, NOT NULL constraint, three-valued logic, COALESCE
+**Plain:** A field in a table that may be left empty. Whoever searches the data has to think about the empty ones too.
+**Simple:** On a sign-up form the middle name box can stay blank, so a search for certain middle names never finds people who left it empty.
+
+### magic value (sentinel value)
+**Meaning:** An ordinary-looking value such as -1, 0 or 9999-12-31 stored to mean something special like "unknown" or "never". The database treats it as real data, so it can distort sums, averages and range filters.
+**Usage:** "Someone stored -1 for unknown age, and now the average age looks far too low."
+**Related:** NULL, check constraint, data cleaning, nullable column
+**Plain:** A made-up value that secretly means something else. People and reports that don't know the secret count it as a normal value.
+**Simple:** A guest list writes age 999 for "didn't say", and suddenly the average party guest is a hundred years old.
+
+### status column (state column)
+**Meaning:** A column that records where a row stands in a process, such as pending, paid or shipped. Code filters on it to find work, and constraints can restrict it to the allowed values.
+**Usage:** "Add a check constraint on the status column so nobody can write 'shiped' with a typo."
+**Related:** enum type, check constraint, partial index, state machine
+**Plain:** A field that says how far along a record is, for example whether an order is still waiting or already sent.
+**Simple:** The tracking line on a parcel reads ordered, packed, on the way or delivered, and only one applies at a time.
+
+### wide table vs narrow table
+**Meaning:** A wide table has many columns per row, while a narrow one has few columns and often many more rows. Wide tables avoid joins for reporting, and narrow ones are easier to change and cheaper to update in row stores.
+**Usage:** "Instead of sixty sensor columns, make it a narrow table with sensor, time and value."
+**Related:** normalization, denormalization, column store, entity-attribute-value
+**Plain:** Data can be laid out sideways with lots of fields per entry, or downwards as many short entries.
+**Simple:** A school can keep one long row per pupil with every subject, or a short line for each single grade.
+
+### god table
+**Meaning:** A table that has grown to hold many unrelated concerns, with dozens or hundreds of columns, most of them empty for any given row. Nearly every feature touches it, which causes lock contention, risky migrations and unclear ownership.
+**Usage:** "The users table is a god table now, billing settings and login tokens and newsletter flags all in one."
+**Related:** normalization, wide table, god object, technical debt
+**Plain:** One giant table where everything got dumped. It becomes hard to understand and risky to change.
+**Simple:** A single kitchen drawer holds cutlery, batteries, old receipts and keys, so every search means digging through all of it.
+
+### event table (append-only log table)
+**Meaning:** A table that gets a new row for each thing that happens and is rarely updated. Current state is derived from the rows, and the table usually grows fast, so it is often partitioned by time.
+**Usage:** "Don't overwrite the balance, insert a row into the event table and sum it up."
+**Related:** event sourcing, partitioning, ledger, materialized view
+**Plain:** A table that keeps a running diary of what happened instead of only the latest result.
+**Simple:** A bank statement lists every payment in and out, and the balance follows from adding them up.
+
+### history table (audit table, shadow copy)
+**Meaning:** A table that stores earlier versions of rows from another table, usually filled by triggers or by temporal table features. It answers who changed what, and what a record looked like at a past time.
+**Usage:** "Check the history table to see who lowered that price on Friday."
+**Related:** temporal table, trigger, audit log, slowly changing dimension
+**Plain:** A second table that keeps the old versions of records, so past values aren't lost when something changes.
+**Simple:** A wiki page lets you open yesterday's version and see which line someone changed.
+
+### user-defined type (composite type)
+**Meaning:** A data type you create in the database, such as a composite type that groups several fields like amount and currency. Columns, variables and function parameters can then use it as one unit.
+**Usage:** "We made a composite type for addresses, but querying single fields got awkward, so we split it again."
+**Related:** domain type, enum type, data type, check constraint
+**Plain:** A new kind of field you define yourself, often bundling several small pieces that belong together.
+**Simple:** A "price" that always carries both the number and the currency, so nobody can store one without a place for the other.
+
+### event scheduler (database job)
+**Meaning:** A facility that runs SQL or procedures at set times from inside the database, such as MySQL's Event Scheduler, SQL Server Agent jobs or the pg_cron extension. Common uses are purging old rows and refreshing summaries.
+**Usage:** "A nightly database job deletes expired sessions, so check it if the table keeps growing."
+**Related:** cron, stored procedure, materialized view, data retention
+**Plain:** A timer inside the database that carries out chores by itself, for example every night.
+**Simple:** A sprinkler set for 3 a.m. waters the garden whether or not anyone is awake.
+
+### declarative language
+**Meaning:** A language where you state which result you want and leave the steps to the system. In SQL the query optimizer picks indexes, join order and algorithms, so the same query can run differently as data changes.
+**Usage:** "SQL is declarative, so you don't tell it to use a loop, you describe the rows you want."
+**Related:** SQL, query optimizer, execution plan, relational algebra
+**Plain:** You say what you want to get, not how to get it. The database works out the method.
+**Simple:** You tell a taxi driver the address, and the driver decides which streets to take.
+
+### set vs bag semantics
+**Meaning:** Set semantics allows each row only once, while bag (multiset) semantics keeps duplicates. SQL tables and queries follow bag semantics by default, and DISTINCT or UNION (without ALL) removes the repeats.
+**Usage:** "SQL uses bag semantics, so the join gave you that customer twice until you add DISTINCT or fix the join."
+**Related:** DISTINCT, UNION ALL, relational algebra, primary key
+**Plain:** The question is whether the same line may show up more than once. SQL normally allows it.
+**Simple:** A stamp album keeps one of each design, while a coin jar happily holds many identical coins.
+
+### primary key vs unique key
+**Meaning:** A primary key is the table's one chosen row identifier and cannot be NULL. A table can have several unique constraints, which also forbid duplicates but usually allow NULLs. Foreign keys may point to either.
+**Usage:** "Keep the numeric ID as primary key and put a unique key on email."
+**Related:** candidate key, foreign key, unique constraint, surrogate key
+**Plain:** One field is the official ID of each record. Other fields can also be marked "no two alike".
+**Simple:** A pupil has one official student number, and their school email address must also belong to nobody else.
+
+### SQLite type affinity (flexible typing)
+**Meaning:** In ordinary SQLite tables a column's declared type is only a preference, called affinity. SQLite tries to convert values to it but may store text in an integer column. Tables declared STRICT reject mismatched types.
+**Usage:** "SQLite let 'abc' into the age column, that's type affinity, so make the table STRICT."
+**Related:** STRICT table, data type, check constraint, type coercion
+**Plain:** SQLite is relaxed about what goes into a field. A number field may still accept a word unless you ask for strict rules.
+**Simple:** A box labeled "spoons" that takes a fork anyway, unless you fit a lid with a spoon-shaped slot.
+
+### row-level security (RLS)
+**Meaning:** Policies stored in the database that decide which rows each role or session may read or change. The database applies them to every query, so a forgotten WHERE in application code doesn't expose other users' rows.
+**Usage:** "With row-level security on, a tenant can't see another tenant's invoices even if our query forgets the filter."
+**Related:** multitenancy, role, policy, least privilege
+**Plain:** The database itself checks who is asking and only shows the lines that person is allowed to see.
+**Simple:** In an apartment building your key opens your own mailbox only, even though all the boxes hang side by side.

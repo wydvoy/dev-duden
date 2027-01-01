@@ -498,3 +498,171 @@ Terms for fundamental system design patterns, constraints and trade-offs.
 **Related:** sequence diagram, finite state machine, diagrams as code, pseudocode
 **Plain:** A drawing of steps and yes-or-no questions connected by arrows.
 **Simple:** A quiz in a magazine: answer, follow the arrow, end at your result.
+
+### system
+**Meaning:** A set of parts that work together toward a purpose, with a boundary separating it from its surroundings. In software that can mean programs, data, hardware and the people operating them, so saying where the boundary lies matters in design talks.
+**Usage:** "Is the payment provider part of our system or something we just talk to?"
+**Related:** software architecture, integration (third-party integration), architecture diagram, distributed system
+**Plain:** A group of things that work as a whole, such as the screen, server and database behind an online shop.
+**Simple:** A bicycle: wheels, chain and brakes do little apart, but connected they get you somewhere. The road is outside it.
+
+### software architecture
+**Meaning:** The high-level structure of a software system and the decisions that are expensive to change later: how it is split into parts, how they communicate, where data lives and which qualities such as speed or security come first.
+**Usage:** "Switching the database is an architecture decision, so write it down with the reasons."
+**Related:** layered architecture (n-tier), architecture diagram, extensibility, system
+**Plain:** The overall plan of how a program is put together, especially the choices that are hard to undo.
+**Simple:** Where a house has its walls, stairs and water pipes. Repainting is easy, moving the staircase isn't.
+
+### layered architecture (n-tier)
+**Meaning:** A structure that splits an application into layers such as user interface, business logic and data access, where each layer uses only the one below. N-tier often refers to running such layers as separately deployed parts.
+**Usage:** "The button handler shouldn't run SQL, that breaks our layers."
+**Related:** business logic (domain logic), separation of concerns, software architecture, middleware
+**Plain:** Organizing a program in levels, one for the screen, one for the rules and one for storage, each with its own job.
+**Simple:** At a bank counter the teller talks to you, the back office checks the rules and only the vault holds the money.
+
+### peer-to-peer (P2P)
+**Meaning:** A design where participants connect to each other directly and each both provides and consumes resources, without a central server carrying the work. Discovering peers, getting through home routers and trusting strangers are the usual difficulties.
+**Usage:** "Calls between two users go peer-to-peer, and we only run a server to introduce them."
+**Related:** client-server, NAT traversal, distributed system
+**Plain:** Computers sharing directly with one another instead of everything passing through one central machine.
+**Simple:** Neighbors lending tools to each other directly rather than all borrowing from one rental shop.
+
+### event-driven architecture (EDA)
+**Meaning:** A design where services announce that something happened, such as an order being placed, and other services react on their own, usually through a message broker. Producers and consumers stay loosely coupled, but following the overall flow and handling duplicates takes care.
+**Usage:** "In our event-driven setup, adding the loyalty points service meant subscribing to OrderPaid and changing nothing else."
+**Related:** publish-subscribe (pub/sub), message queue, eventual consistency window (replication lag), outbox pattern
+**Plain:** Parts of a system shout out what just happened, and whoever cares reacts, without anyone giving direct orders.
+**Simple:** A doorbell rings once. The dog barks, you get up and the camera records, and the button knows none of them.
+
+### publish-subscribe (pub/sub)
+**Meaning:** A messaging pattern where publishers send messages to a named topic and every subscriber of that topic receives them. Publishers don't know who listens, so new receivers can be added without touching the sender.
+**Usage:** "Publish price changes to a topic and let search and the mailer each subscribe."
+**Related:** event-driven architecture (EDA), message broker, message queue, observer pattern
+**Plain:** One side posts news under a subject, and everyone who signed up for that subject gets it.
+**Simple:** Following a weather alert for your town: the service sends one warning and all followers receive it.
+
+### request-response pattern
+**Meaning:** The basic interaction where one side sends a request and waits for a matching reply from the other, as in HTTP. It is simple to reason about, but the caller depends on the other side being up and answering in reasonable time.
+**Usage:** "Don't do the video export as request-response, the connection will time out long before it finishes."
+**Related:** HTTP, timeout, synchronous vs asynchronous, publish-subscribe (pub/sub)
+**Plain:** One program asks a question and the other sends back an answer.
+**Simple:** Asking at a ticket window: you say what you want and stand there until the clerk replies.
+
+### state machine (finite state machine, FSM)
+**Meaning:** A model with a fixed set of states and defined transitions between them, triggered by events. It is in exactly one state at a time, which rules out impossible combinations that piles of true and false flags allow.
+**Usage:** "Make the order a state machine, so it can't go from canceled back to shipped."
+**Related:** transition, event-driven architecture (EDA), statechart
+**Plain:** A list of the situations something can be in and which moves from one to the next are allowed.
+**Simple:** A traffic light is green, yellow or red, and it changes only in a set order, never all at once.
+
+### plugin architecture (extension system)
+**Meaning:** A design where a core program defines extension points and loads separate modules that add features through them. Others can extend it without changing the core, but the plugin interface then has to stay stable, and untrusted plugins are a security risk.
+**Usage:** "Make exporters plugins, so a new file format doesn't mean a new release of the editor."
+**Related:** extensibility, interface, dependency injection
+**Plain:** A program built so that add-ons can be slotted in to give it new abilities.
+**Simple:** A power drill takes many attachments. The motor stays the same while you swap what goes on the front.
+
+### backend for frontend (BFF)
+**Meaning:** A separate server layer for each kind of client, such as web and mobile, that gathers data from internal services and shapes it for that client's needs. It keeps clients simple but adds more code and services to maintain.
+**Usage:** "The mobile BFF combines three calls into one, so the start screen loads with a single request."
+**Related:** API gateway, microservices, middleware
+**Plain:** A small helper server made for one kind of app, which collects and trims the data that app needs. BFF stands for backend for frontend.
+**Simple:** A personal shopper for each customer type, fetching from many aisles and bringing back just what that person needs.
+
+### business logic (domain logic)
+**Meaning:** The code that expresses the rules of the subject itself, such as how discounts combine or when a booking may be canceled, as opposed to screens, storage and networking. Keeping it separate makes it easier to test and change.
+**Usage:** "The tax rounding rule is business logic, move it out of the controller."
+**Related:** layered architecture (n-tier), domain model, domain-driven design
+**Plain:** The part of a program that knows the actual rules of the business, such as who gets free shipping.
+**Simple:** In a library app, "no new loans with unpaid fines" is a business rule. The color of the button isn't.
+
+### glue code
+**Meaning:** Code that connects components which were not designed to fit each other, converting formats, names or calls between them without adding features of its own. It is often small and quick to write, and easily becomes neglected and fragile.
+**Usage:** "It's just glue code that turns their CSV into our event format, but it breaks whenever a column moves."
+**Related:** adapter pattern, middleware, integration (third-party integration), script
+**Plain:** The bits of code that stick two pieces of software together.
+**Simple:** A travel plug adapter: it does nothing on its own, but without it the charger doesn't fit the wall.
+
+### middleware
+**Meaning:** Software that sits between other software: in web frameworks, functions every request passes through for logging or login checks, and in larger systems, services such as message brokers that connect applications. Order often matters in a request chain.
+**Usage:** "The auth middleware runs after the route that leaks data, so move it to the top."
+**Related:** request-response pattern, message broker, interceptor
+**Plain:** A layer in the middle that handles shared chores before a request reaches the code that answers it.
+**Simple:** Airport security: everyone passes through it on the way to any gate, whatever flight they take.
+
+### integration (third-party integration)
+**Meaning:** Connecting your product to another system, often from an outside provider, through its API, webhooks or file exchange so data or actions flow between them. Most of the work is in authentication, error handling and coping when the other side changes or fails.
+**Usage:** "The calendar integration broke because the provider changed the token lifetime."
+**Related:** API, webhook, glue code, fallback
+**Plain:** Hooking two products together so they can work with each other, like a shop connected to a payment service.
+**Simple:** Your fitness watch sending your runs into a health app, so you don't type them in twice.
+
+### pull vs push model
+**Meaning:** In a pull model the consumer asks for data when it wants it. In a push model the producer sends it as soon as it changes. Pull lets the receiver control its pace, push reduces delay and wasted requests.
+**Usage:** "Metrics are pulled every few seconds, but outage alerts have to be pushed."
+**Related:** polling (long polling), publish-subscribe (pub/sub), webhook, backpressure
+**Plain:** Either you go and check for news, or the news gets sent to you when it happens.
+**Simple:** Walking to the mailbox to look, versus the courier ringing your bell.
+
+### polling (long polling)
+**Meaning:** Asking a server at intervals whether anything has changed. Long polling keeps each request open until there is news or a timeout, then the client asks again, which cuts delay and empty replies compared with frequent short requests.
+**Usage:** "Polling every second from thousands of tabs is hammering the API, switch to long polling or server-sent events."
+**Related:** pull vs push model, WebSocket, server-sent events, webhook
+**Plain:** A program repeatedly asking "anything new yet?" until there is.
+**Simple:** A child in the back seat asking "are we there?" is polling. Long polling is asking once and waiting quietly for the answer.
+
+### leader election
+**Meaning:** A process by which machines in a group agree on one of them to coordinate work, such as accepting writes or running a scheduled job, and choose another if it fails. Majority-based algorithms such as Raft help prevent two leaders after a network split.
+**Usage:** "Only the elected leader sends the nightly invoices, otherwise every instance would send them."
+**Related:** consensus algorithm, Raft, distributed lock, split brain
+**Plain:** A group of computers picking one to be in charge, and picking a new one if it stops responding.
+**Simple:** A hiking group agrees who reads the map. If that person twists an ankle, the others choose someone else.
+
+### eventual consistency window (replication lag)
+**Meaning:** The stretch of time after a write during which some copies of the data still show the old value. It is usually short but grows under load or network trouble, so users may not see their own change right away if reads go to a replica.
+**Usage:** "Read the profile from the primary right after saving, or replication lag will show the old name."
+**Related:** eventual consistency, replica, strong consistency
+**Plain:** The short delay before every copy of the data catches up with a change.
+**Simple:** You change the opening hours on the shop door, but the flyers already handed out still show the old ones for a while.
+
+### distributed lock
+**Meaning:** A lock held in a shared service so that processes on different machines don't do the same exclusive work at once. Locks usually expire to survive crashes, which means a slow holder can lose it, so critical writes need an extra check such as fencing tokens.
+**Usage:** "Take a distributed lock before running the migration, so two deploys can't run it together."
+**Related:** mutex, leader election, fencing token, lease
+**Plain:** A "busy, please wait" sign that several computers can all see, so only one does a certain job at a time.
+**Simple:** One sign-up sheet for the only meeting room, shared by every department, where a booking runs out after an hour.
+
+### saga pattern (compensating action)
+**Meaning:** A way to run a business process across several services as a series of local transactions. If a later step fails, compensating actions such as a refund or releasing a reservation undo the earlier ones, since no single database rollback covers them all.
+**Usage:** "If the seat booking fails, the saga triggers a refund as the compensating action."
+**Related:** distributed transaction, event-driven architecture (EDA), idempotency, outbox pattern
+**Plain:** A long task done in steps, where each step has a matching way to take it back if something later goes wrong.
+**Simple:** You book a flight, then a hotel. No hotel is free, so you cancel the flight.
+
+### outbox pattern
+**Meaning:** Writing a business change and the event describing it into the same database transaction, with the event going to an outbox table. A separate process then publishes it to the message broker, so events aren't lost, though consumers may receive one twice.
+**Usage:** "The order saved but the email event vanished, so we need an outbox."
+**Related:** transaction, event-driven architecture (EDA), message broker, idempotency
+**Plain:** Saving the change and the note about the change together, and sending the note afterwards, so it can't get forgotten.
+**Simple:** You file a form and drop the letter in your out tray at the same moment. The mail round picks it up later.
+
+### architecture diagram
+**Meaning:** A drawing of a system's main parts and how they connect, such as services, databases, queues and external providers. It is useful when it sticks to one level of detail, labels what the arrows mean and is kept up to date.
+**Usage:** "What does that arrow on the architecture diagram mean, a request or data flowing back?"
+**Related:** software architecture, data flow diagram, C4 model
+**Plain:** A picture showing the pieces of a software system and which ones talk to each other.
+**Simple:** A subway map: it leaves out most of the city and shows what connects to what.
+
+### data flow diagram
+**Meaning:** A diagram that traces how data enters a system, which processes transform it, where it is stored and where it leaves. It helps spot missing steps, and privacy and threat reviews use it to see where sensitive data crosses trust boundaries.
+**Usage:** "Draw the data flow diagram first, so we know every place the email address ends up."
+**Related:** architecture diagram, threat modeling, trust boundary
+**Plain:** A map of the journey information takes through a system.
+**Simple:** Following a parcel from sender to sorting center to van to doorstep, with every stop marked.
+
+### extensibility
+**Meaning:** How easily new behavior can be added to software without rewriting or breaking what exists. Clear interfaces and extension points help, while building flexibility nobody needs yet only adds complexity.
+**Usage:** "We don't need that much extensibility for two payment methods, add the interface when a third shows up."
+**Related:** plugin architecture (extension system), interface, maintainability, YAGNI
+**Plain:** How well a program can grow new features later without everything having to be torn apart.
+**Simple:** A shelf system with spare holes lets you add a board in a minute. A solid one means building a new shelf.

@@ -445,3 +445,66 @@
 **Related:** LOD (level-of-detail), heightmap terrain (heightfield), terrain splatmap (texture splatting), virtual texturing
 **Plain:** A way to draw huge landscapes with lots of detail near the viewer and less further away, using rings of grids that follow the camera.
 **Simple:** Rings of ever-bigger floor tiles around your feet: fine tiles close by, big slabs far away.
+
+### water surface (water plane)
+**Meaning:** The mesh that represents a lake, river or sea in a level, from a flat plane to a finely divided grid that can ripple. It carries the water material and often has matching volumes for swimming, buoyancy and underwater effects.
+**Usage:** "The water plane ends before the shore, you can see a gap from the cliff."
+**Related:** water shader, buoyancy, trigger volume, waterfall effect
+**Plain:** It is the sheet placed in a game world where the water is. It can be flat and calm or move with waves.
+**Simple:** A blue tablecloth laid across a model landscape shows where the lake is, and shaking it makes waves.
+
+### waterfall effect
+**Meaning:** A combination of a mesh with downward scrolling water and foam textures, plus particles for spray and mist and a splash at the base. Sound and wet rocks around it help sell the effect without any fluid simulation.
+**Usage:** "The waterfall looks like a sliding poster, add mist at the bottom and two scroll speeds."
+**Related:** UV scrolling, particle system, foam, flow map
+**Plain:** Games fake a waterfall with a moving picture of water, a cloud of spray at the bottom and a roaring sound.
+**Simple:** A spinning striped pole seems to flow downward. A moving water pattern on a curved sheet works much the same way.
+
+### tree rendering (tree LOD and billboards)
+**Meaning:** Drawing many trees efficiently. Near trees use full trunks, branches and alpha-tested leaf cards, farther ones use simpler meshes, and the most distant become billboards or impostors, which are flat images that stand in for the model.
+**Usage:** "The billboard swap pops badly, crossfade the tree LODs."
+**Related:** level of detail, impostor, alpha clipping, GPU instancing
+**Plain:** Trees close to you are shown in detail, while faraway ones are simple flat pictures. That lets a game show whole forests.
+**Simple:** A painted backdrop of a forest looks fine from the audience, but the tree next to the actor needs real branches.
+
+### ivy and vine generator
+**Meaning:** A tool that grows climbing plants over walls and props by following rules such as stick to surfaces, reach upward, branch at intervals and hang under gravity. It outputs a mesh and leaves that artists can tune and regenerate.
+**Usage:** "Regenerate the ivy after moving the arch, it's floating in the air now."
+**Related:** procedural generation, spline, foliage, mesh scattering
+**Plain:** It is a helper that draws creeping plants onto buildings by itself, following simple growth rules.
+**Simple:** Real ivy starts at the ground and feels its way up a wall, splitting as it goes. The tool imitates that.
+
+### footprints in snow (snow deformation)
+**Meaning:** Letting characters and wheels leave tracks by writing their positions into a texture, which the snow shader reads to push vertices or parallax down and adjust the normals. Tracks can fade over time as snow refills them.
+**Usage:** "The snow deformation texture only follows the player, so enemy tracks vanish out of range."
+**Related:** render texture, tessellation, vertex displacement, decal
+**Plain:** The game remembers where you stepped and pushes the snow down there, so you can see the trail behind you.
+**Simple:** Press your hand into soft dough and the shape stays until it slowly smooths out.
+
+### sand and dune shader
+**Meaning:** A desert surface shader that layers wind ripples from normal maps, view-dependent glitter from tiny bright grains and softened lighting on slopes. It often blends textures by slope so steep dune faces look different from flat areas.
+**Usage:** "Tone down the sparkle in the sand shader, it shimmers like TV static at distance."
+**Related:** detail normal map, glint, slope blending, noise
+**Plain:** It makes a desert look convincing, with small wave lines in the sand and grains that sparkle as you move.
+**Simple:** On a sunny beach a few grains flash as you walk, and the wind leaves rows of little ridges.
+
+### ice shader (frozen surface)
+**Meaning:** A shader for ice that combines sharp reflections with fake depth: cracks and bubbles shifted by parallax to look below the surface, blurred or distorted view of what lies behind, and frost that roughens patches.
+**Usage:** "Offset the crack layer with parallax in the ice shader so it looks thick."
+**Related:** parallax mapping, refraction, roughness, subsurface scattering
+**Plain:** It makes a surface look frozen: glossy, cloudy in places and with cracks that seem to be deep inside.
+**Simple:** Looking into a frosty ice cube you see lines trapped inside that shift as you tilt it.
+
+### lava shader
+**Meaning:** A shader that shows molten rock by scrolling and distorting noise to move dark crust over bright cracks, using emission so the hot parts glow and bloom. Flow maps can steer the movement around obstacles.
+**Usage:** "Raise the emission on the cracks only, the whole lava lake is blowing out."
+**Related:** emission, flow map, bloom, noise texture
+**Plain:** It makes a surface look like slowly flowing hot rock, with glowing seams between darker lumps.
+**Simple:** A pot of thick tomato sauce moves slowly, with a skin on top that cracks to show the hot part underneath.
+
+### wet-to-dry transition (drying surfaces)
+**Meaning:** Gradually returning surfaces to normal after rain by driving a wetness value down over time. Wet areas are darker and glossier, and noise or height masks let raised spots dry first while puddles linger in dips.
+**Usage:** "Drying happens all at once, use the height map so puddles disappear last."
+**Related:** wetness shader, roughness, height map, weather system
+**Plain:** After the rain stops, the ground slowly turns from dark and shiny back to its usual look, with puddles lasting longest.
+**Simple:** A washed patio dries at the edges and bumps first, while water sits in the low spots for a while.

@@ -1504,3 +1504,213 @@
 **Related:** boundary element method, convolution, Poisson equation
 **Plain:** If you know the effect of one single point, you can add up many such effects to get the whole picture.
 **Simple:** Know the ripple of one raindrop on a pond, and you can add up the pattern of a whole shower.
+
+### time integration (time marching)
+**Meaning:** Advancing the solution of a time-dependent problem one step after another, computing each new state from earlier ones. The choice between explicit and implicit schemes and the step size decides accuracy, stability and run time.
+**Usage:** "The spatial part is fine, it's the time integration that blows up after a few hundred steps."
+**Related:** time step, explicit and implicit methods, Runge-Kutta method, stability region
+**Plain:** Calculating how something changes by moving forward in small time steps, each one built on the previous.
+**Simple:** Like a flipbook: you draw each page from the one before, and together they show the movement.
+
+### stability region
+**Meaning:** The set of values of step size times eigenvalue for which a time stepping method keeps errors from growing on the linear test equation. If any mode of the problem falls outside it, the numerical solution blows up.
+**Usage:** "The fast chemistry modes are way outside RK4's stability region, so either shrink the step or go implicit."
+**Related:** stiff equations, amplification factor, explicit and implicit methods, CFL condition
+**Plain:** The range of step sizes where a step-by-step calculation stays sensible. Go beyond it and the numbers shoot off to nonsense.
+**Simple:** Pushing a swing with gentle, well-sized pushes works. Push far too hard each time and it goes wildly out of control.
+
+### amplification factor
+**Meaning:** The number by which one step of a numerical scheme multiplies an error or a wave component. A magnitude above 1 means that component grows every step, and below 1 means it is damped. Von Neumann analysis computes it for each wavelength.
+**Usage:** "The amplification factor goes above one for the shortest waves, that's where the checkerboard noise comes from."
+**Related:** von Neumann stability analysis, stability region, numerical diffusion, phase error
+**Plain:** A number telling whether small mistakes in a step-by-step calculation grow or fade over time.
+**Simple:** Like interest on a debt: at 1.1 per step a tiny error keeps growing, at 0.9 it slowly disappears.
+
+### phase error
+**Meaning:** The difference between the speed or timing of waves in a numerical solution and in the exact one. Often different wavelengths travel at different wrong speeds, so a sharp pulse spreads into trailing or leading wiggles even when its energy is kept.
+**Usage:** "The amplitude looks right, but after ten periods the phase error puts the peak half a wavelength behind."
+**Related:** numerical dispersion, amplification factor, numerical diffusion
+**Plain:** In a simulation, waves can move slightly too fast or too slow, so over time they arrive in the wrong place.
+**Simple:** A clock that runs a little slow: fine after an hour, badly off after a month.
+
+### grid convergence index (GCI)
+**Meaning:** A standardized estimate of the discretization error of a result, based on Richardson extrapolation from solutions on systematically refined meshes, with a safety factor. Reports and journals in computational fluid dynamics often ask for it.
+**Usage:** "The reviewers want a GCI for the drag, so we need a third mesh."
+**Related:** mesh convergence study, Richardson extrapolation, order of accuracy, verification and validation
+**Plain:** A percentage that says how much a simulation result might still change because the calculation grid is not infinitely fine.
+**Simple:** Measuring a coastline with a shorter and shorter ruler, then stating how far the last value is likely from the true one.
+
+### central difference
+**Meaning:** A finite difference that estimates a derivative from the values on both sides of a point, (f(x+h) - f(x-h)) / 2h. It is second-order accurate, but applied to flow-dominated problems it can produce oscillations.
+**Usage:** "Use a central difference for the diffusion term and upwinding for the convection."
+**Related:** forward and backward difference, upwind scheme, finite difference method
+**Plain:** Estimating how fast something changes at a point by comparing the values just before and just after it.
+**Simple:** To judge a hill's steepness where you stand, compare the height one step ahead with the height one step behind.
+
+### forward and backward difference
+**Meaning:** One-sided finite differences that estimate a derivative using the point itself and one neighbor, ahead or behind. They are only first-order accurate, but they work at domain edges and form the basis of upwind and Euler schemes.
+**Usage:** "At the boundary there's no left neighbor, so switch to a forward difference."
+**Related:** central difference, Euler method, upwind scheme
+**Plain:** Estimating a rate of change by looking only one step ahead, or only one step back.
+**Simple:** Guessing your speed from where you are now and where you were a second ago.
+
+### staggered grid (MAC grid)
+**Meaning:** A grid arrangement where pressure sits at cell centers and each velocity component sits on the matching cell faces. This couples neighboring values tightly and prevents the checkerboard pressure patterns that can appear when everything is stored at the same points.
+**Usage:** "We use a staggered grid, so u lives on the x faces and you need to interpolate it for plotting."
+**Related:** collocated grid, pressure-velocity coupling, control volume
+**Plain:** A way of laying out a simulation grid where pressure and flow speed are stored at slightly shifted spots, which avoids false patterns in the results.
+**Simple:** Rooms have thermometers in the middle and flow meters in the doorways, right where the air actually passes.
+
+### collocated grid
+**Meaning:** A grid arrangement that stores all unknowns, such as velocity and pressure, at the same points or cell centers. It is simple to use on complex meshes, but needs an extra interpolation such as Rhie-Chow to avoid checkerboard pressure fields.
+**Usage:** "On unstructured meshes nearly everyone uses a collocated grid with Rhie-Chow interpolation."
+**Related:** staggered grid (MAC grid), pressure-velocity coupling, finite volume method
+**Plain:** A simulation layout where every quantity is recorded at the same spot in each cell. Easy to manage, but it needs a fix against false patterns.
+**Simple:** One weather station per town that measures everything in one place.
+
+### control volume
+**Meaning:** A region, usually one mesh cell, over which a conservation law is balanced: the change inside equals what flows in minus what flows out plus any sources. The finite volume method builds its equations this way.
+**Usage:** "Sum the fluxes over each control volume and mass is conserved by construction."
+**Related:** finite volume method, numerical flux, conservation law
+**Plain:** An imaginary box in the simulation where you keep track of everything entering, leaving and being produced inside.
+**Simple:** Like a bank account: the balance changes only by deposits, withdrawals and interest.
+
+### numerical flux
+**Meaning:** The approximation of how much of a quantity crosses the face between two neighboring cells, computed from their values. Both cells use the same number with opposite sign, which keeps the scheme conservative, and its formula controls accuracy and stability.
+**Usage:** "Swap the central flux for a Rusanov flux and the oscillations at the shock calm down."
+**Related:** control volume, Riemann solver, upwind scheme, finite volume method
+**Plain:** The calculated amount of something, such as mass or heat, moving from one simulation cell into the next.
+**Simple:** When one person hands coins to another, the same amount leaves one pocket and enters the other, so no coin vanishes.
+
+### inflow and outflow boundary
+**Meaning:** The parts of a flow domain where fluid enters and leaves. At an inflow, values such as velocity and temperature are usually prescribed, while at an outflow they are largely left to the solution, often with a fixed pressure. Poor placement distorts results.
+**Usage:** "Move the outflow boundary further downstream, the recirculation is hitting it."
+**Related:** boundary condition, absorbing boundary condition, no-slip condition
+**Plain:** The entrance and exit of the simulated region. You tell the program what comes in and let it work out what goes out.
+**Simple:** Simulating a stretch of river: you set how much water arrives upstream and let it leave freely downstream.
+
+### no-slip condition
+**Meaning:** A boundary condition stating that fluid touching a solid wall moves with the wall, so its velocity relative to the wall is zero. It creates boundary layers, which the mesh near the wall has to resolve or model.
+**Usage:** "Walls are no-slip, so we need thin cells there or a wall function."
+**Related:** boundary layer, slip condition, wall function, viscosity
+**Plain:** The rule that a liquid or gas right at a surface sticks to it and does not slide.
+**Simple:** Dust stays on a fan blade even while it spins, because the air right at the surface moves along with the blade.
+
+### symmetry boundary condition
+**Meaning:** A condition on a mirror plane that allows no flow or displacement across it and no shear along it, so only half or a quarter of a symmetric problem needs computing. It is wrong if the true solution is not symmetric.
+**Usage:** "Cut the model in half with a symmetry boundary, that saves us half the cells."
+**Related:** boundary condition, periodic boundary condition, computational domain
+**Plain:** If both halves of an object behave like mirror images, you simulate one half and reflect the result.
+**Simple:** Folding paper and cutting one half of a heart gives you the whole heart when you open it.
+
+### absorbing boundary condition
+**Meaning:** A condition or damping layer at the edge of a truncated domain that lets waves leave without reflecting back. It stands in for open space in acoustic, seismic and electromagnetic simulations. Perfectly matched layers are a widely used variant.
+**Usage:** "Those ripples are reflections off the edge, add an absorbing boundary."
+**Related:** perfectly matched layer, computational domain, boundary condition, wave equation
+**Plain:** An edge treatment that makes waves disappear at the border of a simulation, as if the space continued forever.
+**Simple:** A soft foam wall in a recording studio swallows sound, so no echo comes back.
+
+### test function
+**Meaning:** In a weak formulation, a function that the equation's residual is multiplied by and integrated against, requiring the result to be zero. In the Galerkin method the test functions are the same as the basis functions.
+**Usage:** "Multiply by a test function, integrate by parts, and the second derivative turns into two first derivatives."
+**Related:** weak form, Galerkin method, basis function, residual
+**Plain:** A helper function used to check, region by region, that an approximate answer satisfies the equation on average.
+**Simple:** A teacher cannot check every second of homework time, so they ask a set of spot questions and require each to come out right.
+
+### assembly (FEM assembly)
+**Meaning:** The stage of a finite element program that computes a small matrix and vector for each element and adds them into the global system, using the map from local to global unknowns. With threads it needs coloring or atomics to avoid conflicts.
+**Usage:** "Assembly takes longer than the solve here, let's thread it with element coloring."
+**Related:** stiffness matrix, element, degrees of freedom, mesh coloring
+**Plain:** Building the one big set of equations by adding up the small contributions from every little piece of the model.
+**Simple:** Combining each table's bill into the day's total, where dishes shared between tables must be added to the same line.
+
+### Gauss points (integration points)
+**Meaning:** The specific locations inside a finite element where the integrand is evaluated and weighted to approximate an integral. Material state such as stress or plastic strain is stored there, which is why results are often extrapolated to nodes for plotting.
+**Usage:** "The peak stress at the Gauss points is lower than what the smoothed nodal plot shows."
+**Related:** Gaussian quadrature, reduced integration, reference element (isoparametric mapping)
+**Plain:** Carefully chosen sample spots inside each small piece of a model. The computer measures there and adds up the values.
+**Simple:** Tasting soup at a few well-chosen spots to judge the whole pot.
+
+### reduced integration
+**Meaning:** Evaluating element integrals with fewer Gauss points than needed for full accuracy. It saves time and can cure locking, but may allow zero-energy hourglass deformations that have to be stabilized.
+**Usage:** "Reduced integration fixed the locking, now watch the hourglass energy."
+**Related:** Gauss points (integration points), locking (shear locking), hourglassing
+**Plain:** Taking fewer samples inside each piece of the model. It is faster and less stiff, but some wrong wobbly shapes can go unnoticed.
+**Simple:** Checking a fence only at its middle post saves time, but you may miss that both ends are leaning opposite ways.
+
+### locking (shear locking)
+**Meaning:** A finite element defect where an element cannot represent a deformation properly and behaves far too stiffly, for example linear elements in bending or nearly incompressible materials. Remedies include higher-order elements, reduced or selective integration and mixed formulations.
+**Usage:** "The beam barely deflects with one linear element through the thickness. Classic shear locking."
+**Related:** reduced integration, linear elements, mixed formulation, mesh refinement
+**Plain:** A simulation error where a part seems much stiffer than it really is, because the building pieces cannot bend the right way.
+**Simple:** A chain made of long straight rods cannot follow a curve, so it resists where a rope would bend easily.
+
+### reference element (isoparametric mapping)
+**Meaning:** A standard triangle, square or cube on which basis functions and quadrature rules are defined once. Each real element is obtained by a mapping from it, and in isoparametric elements the geometry uses the same basis functions as the solution.
+**Usage:** "A negative Jacobian means the mapping from the reference element folded over, check that node order."
+**Related:** basis function, Jacobian, Gauss points (integration points), finite element method
+**Plain:** One ideal template shape that the program stretches and bends to fit every piece of the real object.
+**Simple:** A single dress pattern, adjusted to fit each person.
+
+### penalty method
+**Meaning:** A way to impose a constraint by adding a large cost for violating it, instead of enforcing it exactly. It is easy to implement, but too small a factor lets the constraint slip and too large a factor makes the system ill-conditioned.
+**Usage:** "We handle contact with a penalty method, so a tiny bit of penetration is expected."
+**Related:** Lagrange multiplier, constraint, condition number, contact analysis
+**Plain:** Instead of forbidding something outright, the calculation charges a heavy price for it, so it hardly happens.
+**Simple:** A large parking fine does not physically stop you, but it makes breaking the rule very unattractive.
+
+### pseudospectral method
+**Meaning:** A spectral method that computes derivatives in Fourier or polynomial space but forms nonlinear products on a grid in physical space, switching with fast transforms. It is very accurate for smooth problems and needs care against aliasing.
+**Usage:** "The turbulence code is pseudospectral, so most of the run time is FFTs."
+**Related:** spectral method, fast Fourier transform, dealiasing, Gibbs phenomenon
+**Plain:** A highly accurate method that keeps switching between two views of the data, doing each operation in the view where it is easiest.
+**Simple:** Doing sums in a spreadsheet and drawing in a paint program, moving the data back and forth for each job.
+
+### Gibbs phenomenon
+**Meaning:** Oscillations that appear near a jump when a function is approximated by a truncated Fourier or other spectral series. Adding more terms narrows the ripples but the overshoot, about 9 percent of the jump, does not shrink.
+**Usage:** "That ringing at the interface is Gibbs, more modes won't remove it, you need a filter."
+**Related:** spectral method, Fourier series, filtering, ringing
+**Plain:** When smooth waves are added up to imitate a sharp step, little overshooting ripples appear right at the step.
+**Simple:** Trying to draw a sharp corner with only smooth curves: the line wobbles just before and after the corner.
+
+### predictor-corrector method
+**Meaning:** A time stepping scheme that first makes a cheap estimate of the next state, usually with an explicit formula, and then improves it with another formula that uses that estimate. The gap between both also indicates the error.
+**Usage:** "Heun is the simplest predictor-corrector: an Euler guess, then average the slopes."
+**Related:** time integration (time marching), Adams methods, Heun method, adaptive time stepping
+**Plain:** First make a quick guess of what happens next, then use that guess to calculate a better answer.
+**Simple:** You aim a throw roughly, then adjust your arm once you see where that aim would land.
+
+### quadrature error (integration error)
+**Meaning:** The difference between an exact integral and the weighted sum of function values used to approximate it. It depends on the rule, the number of points and how smooth the integrand is, and jumps or singularities make it shrink slowly.
+**Usage:** "Double the points and see if the quadrature error actually drops, that kink may be spoiling the order."
+**Related:** adaptive quadrature (quad), Gaussian quadrature, order of accuracy
+**Plain:** The mistake made when an area under a curve is estimated from only a handful of points.
+**Simple:** Estimating a lake's area by measuring its width at five places misses the small bays in between.
+
+### adaptive quadrature (quad)
+**Meaning:** Numerical integration that estimates its own error and subdivides only the intervals where the function is hard to integrate. SciPy's integrate.quad is a common example and returns both the value and an error estimate.
+**Usage:** "Give quad the location of the spike in the points argument, or it may step right over it."
+**Related:** quadrature error (integration error), tolerance, Gaussian quadrature
+**Plain:** An area calculation that looks more closely where the curve changes sharply and less where it is calm.
+**Simple:** Painting a wall with a roller on the open parts and a small brush around the window frames.
+
+### Newton-Cotes formulas
+**Meaning:** Integration rules that fit a polynomial through equally spaced points and integrate it. The trapezoidal and Simpson rules are the familiar low-order cases. High-order versions get negative weights and become unreliable, so they are applied piecewise instead.
+**Usage:** "The data comes at fixed intervals, so a Newton-Cotes rule like Simpson is the natural choice."
+**Related:** trapezoidal rule, Simpson's rule, Gaussian quadrature, Lagrange interpolation
+**Plain:** A family of recipes for finding the area under a curve from measurements taken at equal distances.
+**Simple:** Measuring a field's width every ten meters and adding up the strips between the measurements.
+
+### Lagrange interpolation
+**Meaning:** A way to write the single polynomial that passes through a set of points, as a sum of basis polynomials that are each 1 at one point and 0 at the others. With many equally spaced points it can oscillate wildly near the ends.
+**Usage:** "The finite element shape functions are just Lagrange polynomials on the nodes."
+**Related:** basis function, Runge phenomenon, Chebyshev nodes, spline interpolation
+**Plain:** A formula for a smooth curve that goes exactly through every one of your data points.
+**Simple:** Bending one flexible strip so it touches every nail on a board. With many nails it starts to swing wildly between them.
+
+### Poisson solver with FFT (fast Poisson solver)
+**Meaning:** A direct solver for the Poisson equation on regular grids. It applies a Fourier, sine or cosine transform matching the boundary conditions, divides each mode by its eigenvalue and transforms back, which is much faster than iterating.
+**Usage:** "The box is periodic, so drop conjugate gradient and use an FFT Poisson solver for the pressure."
+**Related:** Poisson equation, fast Fourier transform, pressure projection, multigrid
+**Plain:** A very fast shortcut for a common physics equation, which works when the calculation grid is a simple regular box.
+**Simple:** Sorting mixed coins into piles first, then each pile needs only one easy sum.

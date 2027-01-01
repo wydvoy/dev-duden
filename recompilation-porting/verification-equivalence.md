@@ -421,3 +421,185 @@ Terms for proving the port matches the original: determinism, replay, regression
 **Related:** tool-assisted speedrun (TAS), trace comparison, determinism (deterministic lockstep), characterization testing
 **Plain:** Playing back a recording of exact button presses on a rebuilt game to see whether everything happens exactly as it did in the original.
 **Simple:** Like replaying a chess game move by move on a new board to confirm it ends in the same position.
+
+### regression
+**Meaning:** Something that used to work and stopped working after a change. In ports and recompilers, a fix for one game or platform easily breaks another, so builds are compared against known good results.
+**Usage:** "The new blend path fixed the water but caused a regression in the menu shadows."
+**Related:** regression test, bisection (git bisect), nightly build
+**Plain:** A step backwards: a new change accidentally breaks something that was fine before.
+**Simple:** Tightening one shelf and finding that the cupboard door next to it no longer closes.
+
+### regression test
+**Meaning:** An automated check that reruns known scenarios and compares results with earlier good ones. Ports and emulators often replay recorded inputs and compare screenshots, audio or memory hashes to spot unintended changes.
+**Usage:** "Add a replay of that level to the regression tests so it can't silently break again."
+**Related:** regression, memory comparison (RAM diff), SSIM and PSNR
+**Plain:** A check that runs again after every change to make sure old things still work.
+**Simple:** Playing the same short tune after every piano repair to hear whether any key went wrong.
+
+### original hardware testing
+**Meaning:** Running the same test or scenario on the real console or computer to learn how it truly behaves. It settles questions that emulators and documentation leave open, such as timing, rounding and undefined behavior.
+**Usage:** "The emulators disagree, so someone needs to run the test on original hardware."
+**Related:** devkit (development kit), single-step tests (SingleStepTests), software preservation (game preservation)
+**Plain:** Checking on the actual old machine, because it is the final judge of what correct means.
+**Simple:** Instead of trusting descriptions of grandma's soup, you taste the one she actually cooks.
+
+### desync
+**Meaning:** A drift where two runs that should be identical stop agreeing, as when a recorded input replay or a networked game diverges. In ports it often reveals differences in floating-point math, random numbers, timing or initialization.
+**Usage:** "The demo playback walks into a wall after ten seconds, we have a desync."
+**Related:** rollback netcode, tolerance (epsilon), memory comparison (RAM diff)
+**Plain:** Two copies that should stay in step slowly drift apart until they show different things.
+**Simple:** Two people follow the same walking directions, but one takes slightly longer steps and turns at the wrong corner.
+
+### glitch
+**Meaning:** A visible or audible error or odd behavior. A port team has to decide whether each one comes from the port or existed in the original, where players may value it and expect it to stay.
+**Usage:** "That wall clip is an original glitch, speedrunners will complain if we fix it."
+**Related:** regression, original hardware testing, speed versus original (slowdown preservation)
+**Plain:** Something strange that happens by mistake, like a character passing through a wall. Some old ones are loved by players.
+**Simple:** A creaky step in an old house: some want it repaired, others would miss it.
+
+### crash log
+**Meaning:** A record written when a program crashes, typically with the error type, register values, call stack and loaded modules. In ports and recompilations it is matched against symbols to find which original function failed.
+**Usage:** "Attach the crash log, the call stack will tell us which recompiled function blew up."
+**Related:** issue report (bug report template), AddressSanitizer on old code (ASan), assert strings
+**Plain:** A note the program leaves behind when it dies, showing where it was and what it was doing.
+**Simple:** A trail of footprints that shows which rooms someone passed through before the vase broke.
+
+### bisection (git bisect)
+**Meaning:** Finding the change that introduced a bug by testing a version halfway between a good one and a bad one, then repeating on the half that still contains it. Git automates the search with git bisect.
+**Usage:** "It worked last month, so let's bisect and find the commit that broke audio."
+**Related:** regression, nightly build, regression test
+**Plain:** Narrowing down when something broke by repeatedly checking the middle of the history.
+**Simple:** Finding a wrong page in a thick stack by splitting it in half again and again.
+
+### matching check (make compare)
+**Meaning:** A build step in decompilation repositories that compares the built binary with the original, usually by checksum. It fails on any byte difference, so contributors and automated checks know immediately when matching is lost.
+**Usage:** "Run make compare before you push, your struct change shifted some data."
+**Related:** byte matching (byte-identical matching), region and revision differences (version differences), diff
+**Plain:** An automatic test that tells whether the newly built program is an exact copy of the original.
+**Simple:** Holding a traced drawing against the window over the original to see that every line overlaps.
+
+### diff
+**Meaning:** A display of the differences between two versions of text, assembly or data. In matching work, tools show target and compiled instructions side by side and highlight mismatched registers, order or offsets.
+**Usage:** "Look at the diff, only the stack offsets differ now."
+**Related:** matching check (make compare), memory comparison (RAM diff), permuter score
+**Plain:** A view that marks exactly what is different between two things.
+**Simple:** A spot-the-difference puzzle where the computer circles every change for you.
+
+### memory comparison (RAM diff)
+**Meaning:** Comparing snapshots of memory from the original and a port or emulator at the same point of execution. The first address that differs points to the function or data where behavior began to diverge.
+**Usage:** "A RAM diff after frame 300 shows the enemy timer is already off by one."
+**Related:** desync, diff, original hardware testing
+**Plain:** Looking at what both versions have stored in memory at the same moment to find where they stop agreeing.
+**Simple:** Two cooks pause at the same step and compare bowls to see where the recipes went apart.
+
+### tolerance (epsilon)
+**Meaning:** The small difference that a comparison accepts as equal, used because floating-point math, filtering and rounding vary across hardware. Too wide a tolerance hides real bugs, and too narrow a one fails correct builds.
+**Usage:** "Allow a tiny tolerance on the positions, the ARM build rounds slightly differently."
+**Related:** SSIM and PSNR, regression test, desync
+**Plain:** How far off a result may be and still count as right.
+**Simple:** A parcel listed as one kilogram still passes if the scale shows a gram more.
+
+### SSIM and PSNR
+**Meaning:** Two numeric measures of image similarity. PSNR is based on average pixel error, while SSIM compares structure, brightness and contrast in local areas. Rendering tests use them to flag screenshots that differ noticeably from a reference.
+**Usage:** "The SSIM score fell on the water scene, go look at the screenshot."
+**Related:** regression test, tolerance (epsilon), software renderer
+**Plain:** Scores that tell how alike two pictures are, so a computer can check many screenshots.
+**Simple:** One judge counts every changed dot, another asks whether the shapes still look the same.
+
+### fuzzing of translated code
+**Meaning:** Generating random instructions and starting states, running them on both a reference processor or emulator and the translated code, and comparing registers and memory. It uncovers edge cases in recompilers that real programs rarely hit.
+**Usage:** "Fuzzing the translator found a wrong carry flag on one shift instruction."
+**Related:** single-step tests (SingleStepTests), original hardware testing, tolerance (epsilon)
+**Plain:** Feeding lots of random tiny programs to both the original and the copy and checking that they agree.
+**Simple:** Typing thousands of random sums into two calculators to find one where the answers differ.
+
+### single-step tests (SingleStepTests)
+**Meaning:** Test data giving processor registers and memory before and after executing one instruction, in many random cases per opcode. Emulator and recompiler authors run their core against sets such as the public SingleStepTests collections.
+**Usage:** "All opcodes pass the single-step tests except the decimal adjust."
+**Related:** fuzzing of translated code, Blargg and Mooneye test ROMs, Game Boy CPU (SM83, LR35902)
+**Plain:** A big list of examples showing what each single processor instruction should do, used to check an imitation.
+**Simple:** Flashcards with a question and correct answer for every move, checked one card at a time.
+
+### Blargg and Mooneye test ROMs
+**Meaning:** Well-known test programs for Game Boy emulators, checking processor instructions, timing and hardware behavior. An emulator runs them like games and reads the pass or fail result from the screen or output.
+**Usage:** "We pass the Blargg CPU tests, but some Mooneye timing tests still fail."
+**Related:** single-step tests (SingleStepTests), Game Boy and Game Boy Color, original hardware testing
+**Plain:** Small programs that examine whether a Game Boy imitation behaves like the real thing. A ROM is a program file for the console.
+**Simple:** An eye chart for emulators: each line is harder, and you see where reading fails.
+
+### playtesting a port (full playthrough)
+**Meaning:** Playing a ported game from start to finish, including side content and unusual actions, to catch crashes, softlocks and visual or audio faults that automated checks miss. Testers record versions, settings and save files.
+**Usage:** "Nobody has done a full playthrough on the new build, the late game is untested."
+**Related:** playable state (in-game status), softlock, issue report (bug report template)
+**Plain:** People play the whole moved game to find problems that only show up along the way.
+**Simple:** Before selling a rebuilt bicycle, you ride the whole route, not just around the yard.
+
+### AddressSanitizer on old code (ASan)
+**Meaning:** A compiler tool that detects invalid memory access such as out-of-bounds reads and use after free while the program runs. On ported code it often exposes bugs that were harmless on the original console's fixed memory layout.
+**Usage:** "ASan found an array overrun that the console version had been surviving for years."
+**Related:** crash log, porting (port), decompilation project (decomp project)
+**Plain:** A checking mode that stops the program the moment it touches memory it shouldn't.
+**Simple:** An alarm on every wrong drawer, revealing that someone has quietly been using the neighbor's for years.
+
+### audio crackling (buffer underrun)
+**Meaning:** Pops and gaps heard when the audio device runs out of samples because the port or emulator didn't produce them in time. Causes include a too small buffer, slow frames, power saving or poor sync.
+**Usage:** "The crackling only happens during loading, the audio thread is starving."
+**Related:** audio buffer size, audio synchronization (sync to audio), frame drop
+**Plain:** The sound breaks up because the computer didn't prepare the next bit soon enough.
+**Simple:** A conveyor belt that runs empty for a moment because the packer fell behind.
+
+### frame drop
+**Meaning:** A frame that isn't shown on time because preparing it took longer than its time slot, so the previous image stays longer. In ports the cause may be shader compiling, readbacks or slow translation.
+**Usage:** "We get a frame drop every time the menu opens, probably the framebuffer readback."
+**Related:** 1 percent lows, shader stutter, vsync and refresh rate
+**Plain:** A picture arrives late, so motion on screen hitches for a moment.
+**Simple:** A dancer misses one beat and holds the pose a little too long.
+
+### 1 percent lows
+**Meaning:** A performance figure describing the slowest one percent of frames, calculated in slightly different ways by different tools. It reveals stutter in a port that a good average frame rate can hide.
+**Usage:** "The average looks fine, but the 1 percent lows are awful while shaders compile."
+**Related:** frame drop, shader stutter, shader cache
+**Plain:** A number showing how bad the worst moments are, not just how fast the game is on average.
+**Simple:** A commute that is usually quick but sometimes badly jammed: the average hides the days you arrive late.
+
+### speed versus original (slowdown preservation)
+**Meaning:** The choice of whether a port keeps the lag the original showed in busy scenes. Removing it makes play smoother but can raise the difficulty or break timing players learned, so some ports offer both.
+**Usage:** "Without the original slowdown that boss is much harder, make preservation an option."
+**Related:** frame rate dependent logic (physics tied to frame rate), glitch, original hardware testing
+**Plain:** Old games slowed down when too much was happening. A faster machine removes that, which changes how the game feels.
+**Simple:** A song that musicians always played slower at the hard part feels different when played at full speed.
+
+### softlock
+**Meaning:** A state where the program keeps running but the player can no longer make progress, for example stuck behind a door that never opens. Ports can introduce them through timing changes, and originals may contain their own.
+**Usage:** "The cutscene trigger never fires at high frame rates, so it's a softlock."
+**Related:** crash log, glitch, busy loop on hardware (polling loop), playtesting a port (full playthrough)
+**Plain:** The game hasn't crashed, but you are stuck for good and must reload.
+**Simple:** Locked in a garden with the gate jammed: nothing is broken around you, yet you can't leave.
+
+### save corruption
+**Meaning:** Damaged or unreadable progress data. In ports it often comes from different byte order, structure padding or type sizes, from format changes between versions or from writing being interrupted.
+**Usage:** "Saves from the old build load as garbage, the struct layout changed and corrupted them."
+**Related:** portability, regression, region and revision differences (version differences)
+**Plain:** Your stored progress gets scrambled and can't be read correctly.
+**Simple:** A form read with the columns shifted, so your name lands in the age box.
+
+### issue report (bug report template)
+**Meaning:** A written description of a problem for the port's maintainers. A template asks for the build version, system, graphics hardware, game release, steps to reproduce, expected result and logs, which saves rounds of questions.
+**Usage:** "Please fill in the template, we can't do anything with just 'it crashes'."
+**Related:** crash log, nightly build, playtesting a port (full playthrough)
+**Plain:** A form for telling developers what went wrong, on which device and how to make it happen again.
+**Simple:** Telling a mechanic when the noise starts and at what speed, instead of just "the car sounds odd".
+
+### nightly build
+**Meaning:** An automatically produced version built from the latest code, typically once a day. Emulator and port projects let testers use these to find new problems early and to narrow down when a regression appeared.
+**Usage:** "Yesterday's nightly build works, today's doesn't, so the break is in that range."
+**Related:** regression, bisection (git bisect), issue report (bug report template)
+**Plain:** A fresh test version made automatically every day. It has the newest changes and may be less stable.
+**Simple:** The bakery's daily trial loaf: tasted early, so a bad change to the recipe is noticed at once.
+
+### equivalence proof (formal equivalence checking)
+**Meaning:** A mathematical demonstration that two pieces of code, such as original machine code and its translation, behave the same for all inputs. Tools based on solvers can do this for small functions, while loops and hardware access make it much harder.
+**Usage:** "The solver proved the translated routine equivalent, so we don't need to fuzz that one."
+**Related:** fuzzing of translated code, non-matching code (unmatched function), byte matching (byte-identical matching)
+**Plain:** Instead of trying examples, a tool shows by logic that two versions can never give different results.
+**Simple:** Testing shows a few sums agree. A proof shows that adding in either order agrees for every pair of numbers.

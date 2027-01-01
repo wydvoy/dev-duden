@@ -671,3 +671,367 @@
 **Related:** rate limiting, exponential backoff, Batch API
 **Plain:** The AI service limits how much text you can send each minute.
 **Simple:** A lift with a weight limit: three people with pianos fill it faster than ten without.
+
+### latency budget (p95 latency)
+**Meaning:** The total response time a feature may take, divided among steps such as retrieval, reranking, model generation and post-processing. It is often stated as p95, the time within which 95 percent of requests finish.
+**Usage:** "Retrieval eats half the latency budget, so the model has to start streaming within a second."
+**Related:** time to first token (TTFT), throughput, streaming
+**Plain:** The maximum waiting time you allow, split among all the steps. P95 means 95 out of 100 requests are at least that fast.
+**Simple:** You have 30 minutes to get to school: 5 to dress, 10 to eat, 15 to travel. If breakfast runs long, something else must shrink.
+
+### inter-token latency (ITL)
+**Meaning:** The time between one generated token and the next while a response streams. It determines how fast text appears after the first token and rises when a server handles too many requests or long prompts interrupt generation.
+**Usage:** "TTFT is fine, but inter-token latency spikes whenever someone pastes a huge document."
+**Related:** time to first token (TTFT), chunked prefill, continuous batching, goodput
+**Plain:** The pause between one bit of the answer and the next. Short, even pauses make the text flow smoothly.
+**Simple:** Watching someone type a reply: you notice when they stall between words, even if they started quickly.
+
+### goodput
+**Meaning:** The rate of requests or tokens that a model server delivers while still meeting its latency targets. A server can have high raw throughput and low goodput if most responses arrive too slowly to be useful.
+**Usage:** "Bigger batches raised tokens per second but goodput went down."
+**Related:** throughput, latency budget (p95 latency), continuous batching
+**Plain:** How much useful work gets done, counting only the answers that arrived quickly enough.
+**Simple:** A pizza shop bakes 100 pizzas, but only the 70 delivered while still hot count.
+
+### concurrency (concurrent requests)
+**Meaning:** The number of generations a model server is processing at the same time. Raising it improves GPU use up to a point, after which KV cache memory runs short and each user sees slower tokens.
+**Usage:** "Cap concurrency at 32, beyond that the cache fills up and everyone slows down."
+**Related:** continuous batching, KV cache eviction (preemption), request queue, goodput
+**Plain:** How many questions the AI is answering at once. More at once is efficient, until they start slowing each other down.
+**Simple:** A chess player facing ten opponents moves from board to board. At a hundred boards, everyone waits a very long time.
+
+### request queue
+**Meaning:** The waiting line for requests that a model server can't start yet because its batch slots or memory are full. Its length and waiting time are a main signal for adding replicas.
+**Usage:** "The queue keeps growing after lunch, scale up another replica."
+**Related:** concurrency (concurrent requests), autoscaling, throttling, timeout
+**Plain:** Requests that arrive while the AI is busy wait in line until there is room.
+**Simple:** Callers on hold: they are answered in turn as soon as someone becomes free.
+
+### load balancing for LLMs (cache-aware routing)
+**Meaning:** Distributing requests across model replicas using signals such as queue length, cache usage and which replica already holds the prompt's prefix. Sending a request to the replica with the cached prefix skips repeated work.
+**Usage:** "Plain round robin ruins our cache hits, switch to prefix-aware routing."
+**Related:** prompt caching, KV cache, request queue, cache hit rate (prompt cache)
+**Plain:** Deciding which copy of the AI gets each request, preferring one that has already read the start of it.
+**Simple:** You send a returning customer to the clerk who still has their file open, unless that clerk is swamped.
+
+### model endpoint
+**Meaning:** A network address where applications send inputs and get model predictions back, usually over HTTP or gRPC. It hides which hardware, replicas and sometimes which model version answer the call.
+**Usage:** "Point the staging app at the new endpoint and compare the answers."
+**Related:** inference server, API key, autoscaling, regional endpoint
+**Plain:** The web address a program uses to ask an AI model for an answer.
+**Simple:** Like a phone number for the model: you call it, say what you need and get a reply, without knowing who sits where.
+
+### KServe and Ray Serve
+**Meaning:** Two open-source systems for serving models at scale. KServe runs on Kubernetes and defines model services as cluster resources, while Ray Serve is a Python library on Ray for composing models and business logic into one service.
+**Usage:** "We use Ray Serve to chain the reranker and the LLM behind one endpoint."
+**Related:** Kubernetes, model endpoint, autoscaling, vLLM
+**Plain:** Software that helps a team run AI models for many users and add more copies when traffic grows.
+**Simple:** Like a staffing manager for models: when more customers arrive, more copies are put to work, and when it's quiet, fewer.
+
+### NVIDIA Triton Inference Server (Dynamo)
+**Meaning:** NVIDIA's open-source server for hosting models from several frameworks with batching and versioning, now also called Dynamo-Triton. NVIDIA Dynamo is a related framework for distributing large language model inference across many GPUs.
+**Usage:** "The vision models stay on Triton, and the LLM traffic moves to Dynamo."
+**Related:** TensorRT, vLLM, model endpoint, dynamic batching
+**Plain:** NVIDIA software that keeps AI models running and answering requests on graphics chips.
+**Simple:** One front desk for many specialists: requests for images or text arrive there and are passed to the right model.
+
+### llama-server (local OpenAI-style server)
+**Meaning:** The HTTP server included with llama.cpp. It loads a GGUF model and offers an OpenAI-compatible API and a simple web chat, so existing client code can talk to a model on your own machine.
+**Usage:** "Start llama-server with the GGUF and change the base URL in your client."
+**Related:** llama.cpp, GGUF, Ollama, model endpoint
+**Plain:** A program that runs an AI model on your own computer and lets other apps send it questions.
+**Simple:** Your laptop acts like a small private version of an online AI service, and your app just changes the address it calls.
+
+### Modelfile
+**Meaning:** A text file that tells Ollama how to build a custom model: the base model or GGUF file, the system prompt, the chat template and parameters such as temperature or context length.
+**Usage:** "Put the system prompt in the Modelfile so everyone on the team gets the same behavior."
+**Related:** Ollama, GGUF, system prompt, chat template
+**Plain:** A short recipe file that says which model to use and how it should behave.
+**Simple:** Like a saved coffee order: base drink, extra shot, no sugar. Anyone can make the same cup from it.
+
+### quantization level names (Q4_K_M, Q8_0)
+**Meaning:** Labels on GGUF files that describe how weights are compressed. Q and a number give the rough bits per weight, K marks the k-quant method, and S, M or L mark smaller to larger mixes. Q8_0 is an older, simple eight-bit format.
+**Usage:** "Grab the Q4_K_M, it fits in 8 GB and the quality loss is small."
+**Related:** GGUF, quantization, bits per weight, llama.cpp
+**Plain:** Codes in the file name that tell you how strongly a model was shrunk. Higher numbers mean bigger files and better quality.
+**Simple:** Like photo quality settings on a camera: a smaller file saves space but loses some fine detail.
+
+### bits per weight
+**Meaning:** The average number of bits used to store each parameter of a quantized model, including extra scaling data. Multiplying it by the parameter count and dividing by eight gives the approximate weight size in bytes.
+**Usage:** "At about 5 bits per weight, the 30B model takes under 20 GB before the KV cache."
+**Related:** quantization, quantization level names (Q4_K_M, Q8_0), VRAM
+**Plain:** How much storage each of the model's numbers takes on average. Fewer bits means a smaller model.
+**Simple:** Writing prices rounded to whole dollars takes less room than writing every cent, and a long list shrinks a lot.
+
+### NF4 and bitsandbytes
+**Meaning:** NF4 is a four-bit format whose levels are spaced to suit normally distributed weights, introduced with QLoRA. bitsandbytes is a library that provides it and other low-bit loading and optimizers for PyTorch.
+**Usage:** "Load the base model in NF4 with bitsandbytes and train the LoRA on one card."
+**Related:** QLoRA, quantization, LoRA, VRAM
+**Plain:** A compact way of storing a model's numbers, and a tool that applies it, so big models fit on smaller graphics cards.
+**Simple:** A ruler with marks packed closely where most measurements fall and spread out at the rare extremes.
+
+### FP8
+**Meaning:** Eight-bit floating-point formats, mainly E4M3 and E5M2, that trade precision or range for memory and speed. Recent accelerators compute with them natively, both for inference and, with scaling, in training.
+**Usage:** "Serve the FP8 weights, throughput goes up and the evals barely move."
+**Related:** quantization, mixed precision training, BF16, tensor cores
+**Plain:** A very short way of writing decimal numbers that newer AI chips can calculate with quickly.
+**Simple:** Keeping only a couple of leading digits of each number: less exact, but much faster to write and add.
+
+### EXL2 and EXL3 (ExLlama)
+**Meaning:** Quantized model formats of the ExLlama projects, which target fast inference on consumer NVIDIA GPUs. EXL2 belongs to ExLlamaV2 and EXL3 to ExLlamaV3, and both allow fractional average bit rates to fit a given amount of VRAM.
+**Usage:** "There's an EXL3 quant at 4 bits per weight that fits your card with room for context."
+**Related:** quantization, bits per weight, GGUF, GPTQ
+**Plain:** File formats that shrink AI models so they run quickly on home graphics cards.
+**Simple:** Packing a suitcase to exactly the airline's limit: you pick the compression so the model just fits your card.
+
+### SmoothQuant
+**Meaning:** A post-training quantization method that moves part of the difficulty from activation outliers into the weights through a per-channel rescaling that leaves results mathematically equivalent before rounding. Both can then be stored in eight bits with less accuracy loss.
+**Usage:** "Naive INT8 broke the model, SmoothQuant got it back close to baseline."
+**Related:** quantization, activation (activation tensor, intermediate output), calibration
+**Plain:** A trick that evens out a few unusually large numbers so a model can be compressed without losing much quality.
+**Simple:** Two people carry bags and one is far too heavy. Moving some weight into the other bag lets both manage, and the total stays the same.
+
+### dynamic vs static quantization
+**Meaning:** Two ways to set the scale for quantized activations. Dynamic quantization measures value ranges while the model runs, and static quantization fixes them beforehand from a calibration dataset, which is faster but depends on representative data.
+**Usage:** "Static is quicker, but redo calibration with real customer inputs first."
+**Related:** quantization, calibration, activation (activation tensor, intermediate output), ONNX Runtime
+**Plain:** To shrink numbers you need to know how big they can get. You either check during use or decide in advance from examples.
+**Simple:** Adjusting a scale before each weighing, or setting it once after weighing a few typical parcels.
+
+### CPU offloading (layer offload)
+**Meaning:** Keeping some of a model's layers or data in system RAM and running them on the CPU when they don't fit in VRAM. It makes larger models usable but much slower, depending on how much leaves the GPU.
+**Usage:** "Only 25 layers fit on the GPU, the rest run on the CPU, so expect it to crawl."
+**Related:** VRAM, llama.cpp, quantization, unified memory
+**Plain:** When the graphics card is too small, part of the model is moved to the computer's ordinary memory and processor. It still works, just slower.
+**Simple:** Your desk is full, so some folders stay in the cellar. You can still use them, but each trip down takes time.
+
+### unified memory
+**Meaning:** A design where CPU and GPU share one pool of physical memory, as on Apple silicon and some other chips. The GPU can use much of that pool, so a laptop can load models too big for a typical graphics card.
+**Usage:** "With 64 GB of unified memory, the 30B quant runs on my laptop."
+**Related:** VRAM, CPU offloading (layer offload), quantization
+**Plain:** The processor and the graphics chip share the same memory, so more of it is available for AI models.
+**Simple:** One big shared table instead of two small ones: a large map fits, and both people can read it without copying.
+
+### out of memory during inference
+**Meaning:** A failure when GPU memory can't hold the weights plus the KV cache and temporary tensors, often after long contexts or many simultaneous requests. Fixes include lower concurrency, shorter context limits, quantization or more GPUs.
+**Usage:** "We got an OOM at peak time because one user sent a giant document."
+**Related:** KV cache, concurrency (concurrent requests), context window, VRAM
+**Plain:** The graphics card runs out of room while answering, so a request fails or the whole program stops.
+**Simple:** A desk covered with everyone's papers: one more thick binder arrives and there is nowhere to put it.
+
+### KV cache eviction (preemption)
+**Meaning:** When a server runs short of cache memory, it removes a running request's key-value cache, either swapping it to system memory or discarding it, and resumes or recomputes it later. It avoids crashes but adds delay.
+**Usage:** "Frequent preemptions in the logs mean we're admitting too many long requests."
+**Related:** KV cache, concurrency (concurrent requests), continuous batching, request queue
+**Plain:** When space runs out, the AI pauses one request, throws away or moves its notes, and catches up on it later.
+**Simple:** A student with a small desk puts one half-done exercise aside and later has to reread it before continuing.
+
+### chunked prefill
+**Meaning:** Processing a long prompt in smaller pieces and mixing those pieces with other requests' token generation in the same batches. This keeps one large prompt from stalling everyone else's streaming output.
+**Usage:** "Turn on chunked prefill, the stutter comes from those long uploads."
+**Related:** inter-token latency (ITL), continuous batching, prefill
+**Plain:** The AI reads a very long request bit by bit, so other people's answers keep flowing meanwhile.
+**Simple:** A cashier scans a huge cart in batches and serves a few quick customers in between.
+
+### cache hit rate (prompt cache)
+**Meaning:** The share of input tokens that were reused from a prompt cache instead of processed again. A higher rate lowers cost and time to first token, and it depends on keeping the start of prompts identical.
+**Usage:** "Moving the timestamp below the instructions took our cache hit rate from near zero to most of the prompt."
+**Related:** prompt caching, load balancing for LLMs (cache-aware routing), time to first token (TTFT)
+**Plain:** How much of your request the AI had already read before and could reuse.
+**Simple:** If every letter you send starts with the same two pages, the reader only has to study them once, as long as not a word changes.
+
+### n-gram speculation (prompt lookup decoding)
+**Meaning:** A form of speculative decoding that proposes the next tokens by finding the recent text earlier in the prompt or output and copying what followed. The model verifies them in one pass. It helps when answers repeat input, as in code editing.
+**Usage:** "For rewriting files, prompt lookup gives a nice speedup without a draft model."
+**Related:** speculative decoding, Medusa and EAGLE, throughput
+**Plain:** The AI guesses the next words by copying from text it has already seen, then quickly checks whether the guess is right.
+**Simple:** While retyping a document with small fixes, you paste the next sentence from the original and only check it.
+
+### Medusa and EAGLE
+**Meaning:** Speculative decoding methods that add a small trained predictor on top of the model instead of using a separate draft model. Medusa uses extra heads that each guess a later token, and EAGLE predicts ahead from the model's internal features.
+**Usage:** "There's an EAGLE head for this model, try it before training a draft model."
+**Related:** speculative decoding, n-gram speculation (prompt lookup decoding), model head (classification head)
+**Plain:** Two add-ons that let an AI guess several words ahead and then check them at once, which makes answers arrive faster.
+**Simple:** An assistant drafts the next few words, and the boss approves them at a glance instead of writing each one.
+
+### typical sampling (locally typical sampling)
+**Meaning:** A decoding method that keeps the tokens whose surprise is closest to the average surprise the model expects at that step, then samples from them. It can drop a very predictable token as well as very unlikely ones, unlike top-p.
+**Usage:** "Try typical sampling for the stories, top-p keeps giving us the same flat phrases."
+**Related:** temperature, top-p (nucleus) sampling, min-p sampling, repetition penalty
+**Plain:** A rule for how the AI picks its next word: it skips words that are far too odd and sometimes also ones that are too obvious.
+**Simple:** Telling a story to friends, you avoid both the detail everyone already guessed and the one that makes no sense.
+
+### LLM nondeterminism (different answers at temperature zero)
+**Meaning:** Even when always picking the most likely token, a served model can return different text for the same prompt. Floating-point addition depends on order, and batch composition and hardware can change that order enough to flip a close choice.
+**Usage:** "Don't assert on the exact string, temperature zero still varies on that API."
+**Related:** temperature, seed, evals, continuous batching
+**Plain:** Asking an AI the same question twice can give slightly different answers, even with randomness turned down, because of tiny rounding differences.
+**Simple:** Two nearly tied runners: a tiny gust decides who wins, and the rest of the race story follows from that.
+
+### token healing
+**Meaning:** A technique for prompts that end in the middle of a natural token. The last partial token is removed and generation is constrained to start with that text, so the model can pick the token boundary it learned.
+**Usage:** "Completions break after a trailing space, token healing fixes that."
+**Related:** tokenizer, token, constrained decoding
+**Plain:** The AI reads words in fixed pieces. If your text stops halfway through a piece, this steps back and lets the AI finish it properly.
+**Simple:** Your sentence stops at "unbeliev", so you erase that fragment and let the writer write the whole word starting that way.
+
+### detokenization (incremental detokenization)
+**Meaning:** Turning generated token IDs back into text. While streaming, a server must hold back pieces that don't yet form complete characters, such as part of an emoji, and check for stop strings spanning several tokens.
+**Usage:** "The broken symbols in the stream are a detokenization bug with multibyte characters."
+**Related:** tokenizer, token ID, streaming, end-of-sequence token (EOS)
+**Plain:** The AI produces numbers, and this step turns them back into letters you can read.
+**Simple:** Decoding a secret message as it arrives: some symbols only make sense once the next one has come in.
+
+### GPU passthrough to containers (NVIDIA Container Toolkit)
+**Meaning:** Making a host's GPUs usable inside containers. With the NVIDIA Container Toolkit, the runtime adds the device files and driver libraries, while the CUDA libraries the application needs come from the image.
+**Usage:** "The container can't see the card, install the container toolkit and run it with the gpus flag."
+**Related:** Docker, CUDA, driver, Kubernetes
+**Plain:** Letting a packaged app, called a container, use the computer's graphics card.
+**Simple:** The container is a sealed room, and this adds a hatch so the program inside can reach the powerful machine next door.
+
+### multi-instance GPU (MIG)
+**Meaning:** An NVIDIA feature on certain data center GPUs that splits one card into separate instances, each with its own share of compute and memory. Workloads on different instances are isolated from each other.
+**Usage:** "Give each small model its own MIG slice so one can't starve the others."
+**Related:** GPU sharing (time slicing), VRAM, Kubernetes, model endpoint
+**Plain:** One big graphics chip is divided into several smaller ones that work independently.
+**Simple:** Splitting a large office into rooms with walls, so each team has its own space and can't disturb the next.
+
+### GPU sharing (time slicing)
+**Meaning:** Letting several processes or containers use one GPU by taking turns. It is easy to set up and raises utilization, but gives no memory isolation and one busy workload can slow the others.
+**Usage:** "Time slicing is fine for dev notebooks, not for the production model."
+**Related:** multi-instance GPU (MIG), GPU passthrough to containers (NVIDIA Container Toolkit), VRAM
+**Plain:** Several programs share one graphics card by using it one after another very quickly.
+**Simple:** Children taking turns on one game console: everyone gets to play, but all their saved games share the same storage.
+
+### scale to zero
+**Meaning:** Shutting down all model replicas when no requests arrive, so idle GPUs cost nothing. The next request must wait while a machine starts and the weights load, which can take from seconds to minutes.
+**Usage:** "Scale the internal tool to zero at night, but keep one replica for the public API."
+**Related:** cold start, autoscaling, serverless inference (serverless GPU), warmup request
+**Plain:** When nobody is using the model, it is switched off to save money. The first person afterwards has to wait.
+**Simple:** Turning off the oven between orders saves energy, but the next pizza waits until it heats up again.
+
+### serverless inference (serverless GPU)
+**Meaning:** Running models where the provider manages the servers and scaling, and you pay by tokens, requests or compute time used. It suits irregular traffic, with possible cold starts for your own models and less control over hardware.
+**Usage:** "Use serverless for the prototype and move to dedicated GPUs if traffic gets steady."
+**Related:** scale to zero, model endpoint, provisioned throughput (reserved capacity), cold start
+**Plain:** Someone else runs the machines for the AI model, and you pay only for what you use.
+**Simple:** Taking a taxi instead of owning a car: you pay per ride and never think about parking or repairs.
+
+### provisioned throughput (reserved capacity)
+**Meaning:** Model capacity bought in advance from a provider for a period, giving a set amount of throughput with more predictable performance. You pay for it whether or not it is used.
+**Usage:** "We hit rate limits every Monday, price out provisioned throughput."
+**Related:** priority tier (service tier), throttling, serverless inference (serverless GPU)
+**Plain:** Paying ahead so a certain amount of AI capacity is always kept for you.
+**Simple:** Renting a parking spot for the month: it's there every morning, and you pay even on days you stay home.
+
+### priority tier (service tier)
+**Meaning:** An option some model providers offer to choose how a request is scheduled. Higher tiers cost more for faster or more dependable processing, and cheaper tiers accept slower or less certain completion.
+**Usage:** "Send user chat on the priority tier and the nightly summaries on the cheap one."
+**Related:** provisioned throughput (reserved capacity), batch API, latency budget (p95 latency)
+**Plain:** You can pay more to have your requests handled sooner, or pay less and wait.
+**Simple:** Express versus standard shipping: the same parcel, but one jumps the queue for a higher price.
+
+### regional endpoint
+**Meaning:** A model API address whose requests are processed in a chosen geographic region. It is used for data residency requirements or lower network delay, and model choice and price can differ by region.
+**Usage:** "Use the EU endpoint for this customer, their contract says data stays in Europe."
+**Related:** model endpoint, data residency, sovereign cloud (digital sovereignty)
+**Plain:** A version of an AI service that handles your data in a particular part of the world.
+**Simple:** Posting your letter at a branch in your own country because the contents aren't allowed to travel abroad.
+
+### WebGPU inference (in-browser models, Transformers.js)
+**Meaning:** Running a model on the user's device inside the web browser, using WebGPU to reach the graphics chip. Libraries such as Transformers.js handle loading and execution. Data stays local, but the weights must be downloaded first.
+**Usage:** "Run the embedding model in the browser with Transformers.js, so the text never leaves the laptop."
+**Related:** ONNX Runtime, quantization, on-device inference
+**Plain:** An AI model that runs inside your web page on your own computer instead of on a company's server.
+**Simple:** Like a calculator built into the page: it downloads once and then works using your device's own power.
+
+### OpenVINO
+**Meaning:** Intel's open-source toolkit for converting, compressing and running models efficiently on Intel CPUs, integrated and discrete GPUs and NPUs.
+**Usage:** "Export the detector to OpenVINO and see if the CPU boxes can keep up."
+**Related:** ONNX Runtime, TensorRT, quantization
+**Plain:** A free Intel tool that makes AI models run faster on Intel chips.
+**Simple:** Like tuning a recipe for your particular oven: the dish is the same, but it bakes faster.
+
+### ONNX Runtime
+**Meaning:** A cross-platform engine from Microsoft that runs models in the ONNX format, with execution providers that hand work to CPUs, GPUs and other accelerators. It lets a model trained in one framework run elsewhere.
+**Usage:** "We train in PyTorch, export to ONNX and serve with ONNX Runtime in the C# app."
+**Related:** ONNX, OpenVINO, TensorRT, quantization
+**Plain:** Software that runs AI models saved in a common format on many kinds of computers and phones.
+**Simple:** A media player for models: save in the common format once, and it plays on many different devices.
+
+### XLA
+**Meaning:** Accelerated Linear Algebra, an open-source compiler that turns the math of TensorFlow, JAX and PyTorch programs into optimized code for CPUs, GPUs and TPUs. It compiles for specific tensor shapes, so changing shapes can trigger recompilation.
+**Usage:** "Pad the batches to fixed sizes, otherwise XLA recompiles on every request."
+**Related:** JAX, TPU, operator fusion (kernel fusion), warmup request
+**Plain:** A tool that translates AI calculations into fast instructions for a particular chip.
+**Simple:** Instead of reading a recipe line by line, you rewrite it once into an efficient plan for your kitchen.
+
+### operator fusion (kernel fusion)
+**Meaning:** Combining several model operations, such as a multiplication, addition and activation function, into one GPU kernel. Intermediate results then don't have to be written to and read back from memory, which saves time.
+**Usage:** "The compiled model is faster mostly because of fusion in the attention block."
+**Related:** XLA, TensorRT, activation (activation tensor, intermediate output), kernel
+**Plain:** Doing several calculation steps in one go, so less time is spent moving numbers back and forth.
+**Simple:** Washing, peeling and chopping a carrot while you hold it, instead of putting it back in the fridge after each step.
+
+### warmup request
+**Meaning:** A dummy call sent after a model starts so that weights are loaded, kernels compiled and memory allocated before real traffic arrives. Without it, the first users see unusually slow responses.
+**Usage:** "Add a warmup request to the startup script and don't mark the pod ready until it returns."
+**Related:** cold start, XLA, scale to zero, model endpoint
+**Plain:** A practice question sent to the model right after it starts, so the first real user doesn't wait extra long.
+**Simple:** Running the tap until the water is warm before someone gets into the shower.
+
+### post-processing
+**Meaning:** The code that turns raw model output into something an application can use, such as parsing JSON, removing overlapping detection boxes, applying thresholds or filtering unsafe text.
+**Usage:** "The model is fine, our post-processing drops boxes with a threshold that's too high."
+**Related:** non-maximum suppression, decision threshold, structured output, guardrails
+**Plain:** The cleanup done on the AI's raw answer before people or programs use it.
+**Simple:** After a photo is taken, you crop it and straighten it before putting it in a frame.
+
+### graceful degradation
+**Meaning:** Designing an AI feature so that when the model is slow, unavailable or returns unusable output, the application still does something useful, such as using a smaller model, a cached answer, keyword search or a clear message.
+**Usage:** "If the recommender times out, show the best sellers instead of an empty row."
+**Related:** timeout, fallback model, exponential backoff, guardrails
+**Plain:** When the smart part breaks, the app falls back to something simpler instead of failing completely.
+**Simple:** When an escalator stops, you can still walk up it like ordinary stairs.
+
+### timeout
+**Meaning:** The longest an application waits for a model call before giving up. Generation time grows with output length and reasoning, so limits are often set separately for the first token, gaps in the stream and the whole request.
+**Usage:** "The 30 second timeout kills our long reports, stream them and time out on silence instead."
+**Related:** streaming, time to first token (TTFT), long-running generation (background mode), exponential backoff
+**Plain:** A time limit: if the AI hasn't answered by then, the app stops waiting.
+**Simple:** You hang up if nobody answers after many rings, but not while the other person is still talking.
+
+### exponential backoff
+**Meaning:** Retrying a failed model call after waits that grow each time, usually with some randomness added. It is used for rate limit and overload errors so that many clients don't hit the service again at once.
+**Usage:** "Wrap the embedding job in backoff with jitter, we keep getting 429s."
+**Related:** throttling, rate limit, timeout, request queue
+**Plain:** If the service says it's too busy, you try again after a short wait, then a longer one, then longer still.
+**Simple:** Redialing a busy number after one minute, then two, then four, instead of calling nonstop.
+
+### throttling
+**Meaning:** Deliberately slowing or rejecting requests when a caller exceeds limits on requests or tokens, or when model capacity is tight. Providers commonly signal it with HTTP status 429.
+**Usage:** "The batch job is getting throttled, lower the parallelism or ask for a higher limit."
+**Related:** rate limit, exponential backoff, request queue, priority tier (service tier)
+**Plain:** The service holds you back when you ask for too much at once, so others still get their turn.
+**Simple:** A ticket counter that serves each person only a few tickets at a time during a rush.
+
+### load testing (LLM benchmark tool)
+**Meaning:** Sending simulated traffic to a model server to measure time to first token, token speed, throughput and errors at different concurrency levels. Realistic prompt and answer lengths matter, since they change results strongly.
+**Usage:** "Load test with our real prompt lengths, the short synthetic ones make it look great."
+**Related:** time to first token (TTFT), concurrency (concurrent requests), goodput, inter-token latency (ITL)
+**Plain:** Pretending many people are using the AI at once to see how slow it gets before real users do.
+**Simple:** Before opening a new bridge, you drive heavy trucks over it and watch how it holds.
+
+### activation (activation tensor, intermediate output)
+**Meaning:** The values a layer produces for a particular input and passes on during a model run. Their memory grows with batch size and input size, and they are stored during training for the backward pass.
+**Usage:** "The weights fit, but the activations blow up memory at batch size 16."
+**Related:** layer, activation function, gradient checkpointing, out of memory during inference
+**Plain:** The in-between results a model calculates on the way from your question to its answer.
+**Simple:** The scratch work in a long sum: not the formula and not the final answer, but the numbers written down along the way.
+
+### long-running generation (background mode)
+**Meaning:** Model tasks that take minutes, such as deep research or video generation, handled asynchronously. The request returns a job ID at once, and the client polls or receives a webhook when the result is ready.
+**Usage:** "Run the report in background mode, the browser connection won't survive that long."
+**Related:** timeout, webhook, batch API, streaming
+**Plain:** For slow jobs, the AI gives you a ticket number right away and you collect the result later.
+**Simple:** Dropping off a suit at the cleaners: you get a slip and come back instead of waiting at the counter.

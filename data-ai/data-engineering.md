@@ -1000,3 +1000,738 @@
 **Related:** cardinality, bloom filter, aggregate function, Redis data structures
 **Plain:** A trick for estimating how many different visitors there were without keeping a full list.
 **Simple:** If someone reports ten heads in a row, you can guess they have been flipping coins for a long time.
+
+### data ingestion connector (source and sink connector)
+**Meaning:** A prebuilt component that moves data between a platform and an external system: a source connector reads from something like a database or API, and a sink connector writes to a destination. It handles authentication, incremental progress and retries, so teams configure instead of code.
+**Usage:** "There's already a Postgres source connector, don't write a custom script."
+**Related:** Kafka Connect, change data capture, ETL
+**Plain:** A ready-made plug that brings data in from one system or sends it out to another.
+**Simple:** Like a travel adapter: you don't rewire your charger, you pick the adapter that fits that country's socket.
+
+### Kafka Connect
+**Meaning:** Apache Kafka's framework for running source and sink connectors that copy data between Kafka and external systems. Connectors are configured with JSON or properties files, and a distributed cluster of workers shares their tasks and recovers from failures.
+**Usage:** "Deploy the S3 sink through Kafka Connect and let the workers balance the tasks."
+**Related:** data ingestion connector, change data capture, broker, Debezium
+**Plain:** A part of Kafka, a system for passing streams of data, that moves data in and out without custom programs.
+**Simple:** A team of movers that keeps carrying boxes from the database to storage, and another mover steps in if one drops out.
+
+### Kafka Streams (ksqlDB)
+**Meaning:** Kafka Streams is a Java library for filtering, joining and aggregating Kafka data inside your own application, with local state backed up to Kafka. ksqlDB, from Confluent, lets you express similar stream processing as SQL statements.
+**Usage:** "A small Kafka Streams app can do that windowed count, no need for a Flink cluster."
+**Related:** stream processing, Apache Flink, consumer lag
+**Plain:** Tools for working on data while it flows through Kafka, such as keeping a running total of orders.
+**Simple:** Like a cashier updating the day's total with every sale, not adding up all the receipts at night.
+
+### producer and consumer
+**Meaning:** In event streaming, a producer is a program that writes records to a topic and a consumer is one that reads them at its own pace. Neither needs to know the other, and consumers in one group share a topic's partitions.
+**Usage:** "The producer is fine, it's the consumer that can't keep up."
+**Related:** broker, consumer lag, partition key, consumer group
+**Plain:** One program sends messages into a stream and another picks them up, without the two talking directly.
+**Simple:** A baker keeps putting bread on a shelf, and customers take loaves whenever they're ready.
+
+### broker (Kafka broker)
+**Meaning:** A Kafka server that stores topic partitions on disk and serves produce and fetch requests. A cluster spreads partitions and their replicas across several brokers, so another replica can take over as leader when one fails.
+**Usage:** "One broker's disk is nearly full, check the retention settings and rebalance partitions."
+**Related:** producer and consumer, partition, replication
+**Plain:** A server in the middle that receives messages, keeps them safely and hands them to whoever reads them.
+**Simple:** Several drop-off lockers hold parcels, each with copies elsewhere, so one broken locker doesn't lose anything.
+
+### partition key (message key)
+**Meaning:** A value attached to a streamed record that decides its partition, usually by hashing. Records with the same key land in the same partition and keep their order. A key with very uneven traffic overloads one partition.
+**Usage:** "Key the events by customer ID so each customer's updates arrive in order."
+**Related:** partition, data skew, producer and consumer, log compaction
+**Plain:** A label on each message that sends all messages with the same label down the same lane, keeping their order.
+**Simple:** At airport check-in, everyone in one family goes to the same desk, so their bags are handled together in turn.
+
+### consumer lag
+**Meaning:** The number of records between the latest one in a partition and the position a consumer group has committed. Growing lag means consumers process slower than producers write, risking stale results or data expiring before it is read.
+**Usage:** "Consumer lag has been climbing since the deploy, add instances or fix the slow handler."
+**Related:** producer and consumer, backpressure, offset, retention
+**Plain:** How far behind a reading program is compared with the newest messages arriving.
+**Simple:** Your unread email count: if mail arrives faster than you read it, the pile keeps growing.
+
+### consumer rebalance
+**Meaning:** The reassignment of partitions among members of a consumer group when a member joins, leaves or stops responding, or partitions change. Processing can pause during it, and offsets committed too late may cause records to be processed again.
+**Usage:** "Every deploy triggers a consumer rebalance and a lag spike."
+**Related:** consumer group, producer and consumer, offset commit
+**Plain:** When the team of readers changes, the work is divided up again among whoever is there.
+**Simple:** One waiter goes home, so the others split that waiter's tables and pause briefly to agree who takes which.
+
+### log compaction (compacted topic)
+**Meaning:** A Kafka cleanup policy that keeps at least the latest record for each key and eventually discards older ones, instead of deleting by age alone. It suits topics that represent current state. A null value marks a key for deletion.
+**Usage:** "Make the customer profile topic compacted so a new service can rebuild current state from it."
+**Related:** partition key, retention, change data capture, tombstone record
+**Plain:** The stream keeps the newest version of each item and throws away outdated ones after a while.
+**Simple:** An address book where only each friend's latest address is kept and old ones are crossed out.
+
+### Redpanda and Pulsar (Kafka alternatives)
+**Meaning:** Two other event streaming platforms. Redpanda is a Kafka API compatible broker written in C++ that runs without a JVM. Apache Pulsar separates serving brokers from storage in Apache BookKeeper and has its own protocol.
+**Usage:** "Our clients already speak Kafka, so Redpanda is easier to trial than Pulsar."
+**Related:** broker, Kafka, event streaming
+**Plain:** Other systems for passing streams of data around, which teams compare with the popular one called Kafka.
+**Simple:** Like different delivery companies: both move parcels, but one accepts your existing shipping labels and the other has its own.
+
+### Kinesis and Pub/Sub (cloud streaming services)
+**Meaning:** Managed messaging services: Amazon Kinesis Data Streams on AWS and Pub/Sub on Google Cloud. The provider runs the servers. Kinesis is organized into shards, while Pub/Sub uses topics and subscriptions, and their ordering and retention rules differ.
+**Usage:** "We're all on AWS, so just use Kinesis instead of running Kafka ourselves."
+**Related:** event streaming, producer and consumer, managed service
+**Plain:** Services you rent from Amazon or Google to move streams of messages without running the machinery yourself.
+**Simple:** Renting a mailbox service instead of building and staffing your own mail room.
+
+### event
+**Meaning:** An immutable record that something happened, such as an order placed, with a time, identifiers and details. In data pipelines it is the basic unit on streams, and corrections are sent as new events instead of editing old ones.
+**Usage:** "Don't update the event, emit a new order-corrected one."
+**Related:** event schema, event-driven pipeline, producer and consumer
+**Plain:** A small note saying that something happened, and when.
+**Simple:** Each line in a bank statement records one thing that occurred. A mistake is fixed with a new line, not an eraser.
+
+### event schema (event payload)
+**Meaning:** The agreed names, types and meaning of the fields in an event, while the payload is the data actually carried. Teams often register schemas and enforce compatibility rules, so producers can't break downstream consumers by renaming or removing fields.
+**Usage:** "Someone renamed a field without updating the event schema and three consumers broke."
+**Related:** schema registry, schema evolution, data contract, Protobuf
+**Plain:** The agreed layout of a message, so the sender and the readers understand it the same way.
+**Simple:** A form with fixed boxes: if someone swaps the "name" and "date" boxes, everyone reading it gets confused.
+
+### out-of-order events
+**Meaning:** Records that reach a system in a different order from when they occurred, due to network delays, retries, offline devices or multiple partitions. Stream jobs handle them by using event time, watermarks and rules for late data.
+**Usage:** "Phones upload offline clicks hours later, so expect out-of-order events."
+**Related:** watermark, event time, windowing
+**Plain:** Messages don't always arrive in the order things happened.
+**Simple:** A holiday postcard sent on Monday can arrive after a letter you wrote on Friday.
+
+### watermark (stream watermark)
+**Meaning:** A marker in stream processing stating that events older than a certain event time are no longer expected. It lets the engine close time windows and discard state. Events arriving behind it count as late and may be dropped or handled separately.
+**Usage:** "Allow ten more minutes in the watermark, too many mobile events are arriving late."
+**Related:** event time, windowing, out-of-order events, Apache Flink
+**Plain:** The system's guess that it has now seen everything up to a certain time, so it can finish that count.
+**Simple:** A teacher collects homework and closes Monday's pile after a grace period. Anything later goes in the late tray.
+
+### checkpointing in streaming (Spark checkpoint, Flink savepoint)
+**Meaning:** Periodically saving a stream job's read positions and state to durable storage so it can resume after failure. Flink checkpoints are automatic recovery points, while savepoints are deliberately triggered ones used for upgrades. Spark Structured Streaming uses a checkpoint directory.
+**Usage:** "Take a Flink savepoint before deploying, then restart the job from it."
+**Related:** state store, exactly-once processing, consumer lag
+**Plain:** The running program regularly notes where it was, so after a crash it continues from there instead of starting over.
+**Simple:** Like saving your game before a hard level, and restarting from that save when you fail.
+
+### backpressure
+**Meaning:** The mechanism by which a slow stage in a data pipeline makes earlier stages slow down or buffer, instead of being flooded. Sustained backpressure shows up as rising lag and points to the bottleneck, often a slow sink.
+**Usage:** "Flink shows backpressure all the way to the source, the database sink is the choke point."
+**Related:** consumer lag, sink, bottleneck
+**Plain:** When one step can't keep up, the steps before it have to slow down and wait.
+**Simple:** On an assembly line, if the packer is slow, boxes pile up and the people before must pause.
+
+### lambda vs kappa architecture
+**Meaning:** Two designs for combining historical and fresh data. Lambda runs a batch path for complete results and a streaming path for recent ones, then merges them. Kappa keeps one streaming path and reprocesses history by replaying the log.
+**Usage:** "Maintaining the logic twice is the pain of lambda, that's why we're going kappa."
+**Related:** batch processing, stream processing, backfill
+**Plain:** Two ways to handle data: run a slow complete job alongside a fast live one, or do everything with the live one.
+**Simple:** Keeping both a live scoreboard and an official tally after the game, versus one scoreboard you can recompute from the replay.
+
+### append-only table
+**Meaning:** A table that only receives new rows and is never updated or deleted in normal operation, such as a log of events. It keeps full history and makes incremental processing simple, but readers must pick the latest version of each record.
+**Usage:** "The raw layer is append-only, dedupe to the latest row in the staging model."
+**Related:** upsert load, incremental model, slowly changing dimension
+**Plain:** A table you only add to, so nothing old gets overwritten.
+**Simple:** A ship's logbook: new entries go at the bottom, and earlier ones stay as written.
+
+### upsert load (MERGE into warehouse)
+**Meaning:** Loading data so that rows with a matching key are updated and new keys are inserted, often with a SQL MERGE statement. The key must be unique in the incoming batch, or the merge fails or produces duplicates depending on the system.
+**Usage:** "The MERGE failed because the batch had two rows for the same order ID."
+**Related:** incremental model, deduplication in pipelines, idempotency
+**Plain:** "Upsert" means update if it's already there, insert if it isn't.
+**Simple:** Updating a phone's contacts: change the number for someone you know, add a new entry for a new person.
+
+### deduplication in pipelines (dedup key)
+**Meaning:** Removing repeated records created by retries, at-least-once delivery or source bugs, by choosing a key that identifies the same real event and keeping one copy. In streams the system can only remember keys for a limited time.
+**Usage:** "Dedupe on event ID, not on timestamp, retries can change that."
+**Related:** idempotency, upsert load, exactly-once processing
+**Plain:** Throwing out copies of the same record so nothing gets counted twice.
+**Simple:** A guest list checked by email address, so someone who signed up twice only gets one seat.
+
+### staging, intermediate and mart models (dbt layers)
+**Meaning:** A common way to organize a dbt project: staging models lightly clean and rename one source table each, intermediate models combine and transform them, and mart models are the business-ready tables that analysts and dashboards query.
+**Usage:** "Do the renaming in staging so the marts never reference raw column names."
+**Related:** dbt model, data mart, medallion architecture
+**Plain:** Data is tidied in steps: first cleaned, then combined, then served in a ready-to-use form.
+**Simple:** Vegetables are washed, then chopped and mixed, and finally plated. Diners only see the plate.
+
+### dbt model
+**Meaning:** Usually a SQL file containing one SELECT statement that dbt turns into a view or table in the warehouse. Models reference each other with ref(), from which dbt works out build order and lineage. Python models exist on some platforms.
+**Usage:** "Use ref() in the dbt model instead of hardcoding the schema name."
+**Related:** materialization, dbt macro, data lineage
+**Plain:** A saved question to the database that dbt, a data transformation tool, turns into a table others can use.
+**Simple:** Write down how to make "monthly sales" once, and the tool builds that table whenever you run it.
+
+### materialization (dbt view, table, incremental)
+**Meaning:** The dbt setting that decides how a model is built: a view stores only the query, a table is rebuilt fully each run, an incremental model adds or updates new rows, and ephemeral models are inlined into others.
+**Usage:** "That view takes ages to query, change its materialization to table."
+**Related:** dbt model, incremental model, view
+**Plain:** It decides whether a result is worked out fresh each time or stored ready-made.
+**Simple:** Cooking a dish to order, preparing a full batch each morning, or just topping up the pot with new portions.
+
+### incremental model
+**Meaning:** A dbt model that, after its first build, processes only new or changed rows, usually filtered inside an is_incremental() block, and appends or merges them. It saves time and cost, but late data and logic changes may require a full refresh.
+**Usage:** "We changed the calculation, so run the incremental model with --full-refresh."
+**Related:** materialization, upsert load, backfill
+**Plain:** Instead of rebuilding a whole table every time, only the new pieces are added.
+**Simple:** You add today's receipts to the running total instead of adding up the whole year again.
+
+### dbt seed and snapshot
+**Meaning:** A seed is a small CSV file in the project that dbt loads into the warehouse, handy for lookup tables. A snapshot records how rows in a mutable source change over time, as type 2 slowly changing dimensions.
+**Usage:** "Put the country codes in a seed and snapshot the subscriptions table so we keep plan history."
+**Related:** slowly changing dimension, dbt model, data warehouse
+**Plain:** A seed is a small list you keep with the code. A snapshot saves older versions of data that would otherwise be overwritten.
+**Simple:** A seed is a printed price list in the binder. A snapshot is a dated photo of the shelf each time something changes.
+
+### dbt macro (Jinja in SQL)
+**Meaning:** A reusable piece of templated SQL written with Jinja, called from models much like a function. It removes repetition and handles differences between environments or databases, but heavy use makes the compiled SQL hard to follow.
+**Usage:** "Turn that currency conversion into a macro, it's copied in six models."
+**Related:** dbt model, SQL, templating
+**Plain:** A shortcut that writes the same bit of database code for you wherever you need it.
+**Simple:** Like a text shortcut on your phone that expands "omw" into a full sentence, here it expands into database code.
+
+### dbt source freshness
+**Meaning:** A dbt check that compares the newest value of a loaded-at timestamp or table metadata with the current time, and warns or fails when a source is older than configured limits. It catches stalled ingestion before stale numbers reach reports.
+**Usage:** "Source freshness failed on the orders table, the loader hasn't written since midnight."
+**Related:** data freshness, data downtime, alerting, dbt model
+**Plain:** An automatic check that the incoming data is recent enough.
+**Simple:** Checking the date on the milk before using it, so you don't find out after pouring.
+
+### dbt Core vs dbt platform (dbt OSS, dbt Cloud)
+**Meaning:** dbt Core is the open-source command-line tool you run and schedule yourself, called dbt OSS since version 2. The dbt platform, formerly dbt Cloud, is the hosted service that adds a web editor, job scheduling, documentation hosting and team access controls.
+**Usage:** "With dbt Core we trigger runs from Airflow, on the dbt platform we could use its built-in scheduler."
+**Related:** dbt model, orchestration, command-line interface
+**Plain:** One is a free program you run on your own machines. The other is an online service that runs it for you, with extra features for teams.
+**Simple:** Baking at home with your own oven, versus using a bakery kitchen that has the ovens, timers and staff schedule ready.
+
+### task dependency (upstream, downstream)
+**Meaning:** The rule that one pipeline step must succeed before another starts. Upstream tasks or tables feed the current one, downstream ones rely on it, so a failure upstream blocks or corrupts everything downstream.
+**Usage:** "Before changing that column, check what's downstream of it."
+**Related:** DAG, data lineage, orchestration
+**Plain:** Some steps have to finish before others can begin. Upstream means what comes before, downstream what comes after.
+**Simple:** You can't frost a cake before it's baked, and a burnt cake ruins the frosting step too.
+
+### schedule (cron schedule)
+**Meaning:** The rule for when a pipeline runs, often a cron expression of minute, hour, day of month, month and weekday, such as 0 2 * * * for daily at 02:00. The time zone matters, especially around daylight saving changes.
+**Usage:** "The cron schedule is in UTC, so the report runs an hour later than you think."
+**Related:** cron, orchestration, event-driven pipeline
+**Plain:** A timetable telling a job when to run, written in a compact code.
+**Simple:** Like a repeating alarm: every weekday at seven, whether or not there's anything new to do.
+
+### event-driven pipeline
+**Meaning:** A pipeline that starts when something happens, such as a file landing in storage or a message arriving, instead of at a fixed time. It reduces waiting and empty runs, but needs handling for duplicate triggers, bursts and missing events.
+**Usage:** "Trigger the load when the file lands, not at 3 a.m. hoping it's there."
+**Related:** event, schedule, orchestration, idempotency
+**Plain:** The work begins as soon as new data shows up, not at a set time.
+**Simple:** A doorbell instead of checking the front step every hour.
+
+### catchup (Airflow catchup)
+**Meaning:** An Airflow DAG setting that makes the scheduler create runs for every past schedule interval since the start date that has no run yet. It is off by default in Airflow 3, and was on by default before.
+**Usage:** "I unpaused the DAG with catchup on and got months of runs at once."
+**Related:** backfill, logical date, DAG
+**Plain:** The scheduler can go back and run all the times it missed.
+**Simple:** After a holiday, you either read every unread newspaper from the pile or only today's.
+
+### logical date (execution date, data interval)
+**Meaning:** The timestamp identifying which period an Airflow DAG run represents, separate from when it actually starts. With data interval schedules a daily run for Monday starts after Monday ends. Execution date is the older name.
+**Usage:** "Filter by the data interval, not by now(), so reruns process the same day."
+**Related:** catchup, backfill, idempotency, schedule
+**Plain:** The date a run is about, which can differ from the day it actually runs.
+**Simple:** March's phone bill is printed in April, but it's still March's bill.
+
+### Airflow operator
+**Meaning:** A reusable template for one kind of work, such as running a SQL query, a Bash command, a Python function or a container. Instantiating an operator in a DAG creates a task. Provider packages add operators for external services.
+**Usage:** "There's a provider operator for that warehouse, no need to wrap it in Python."
+**Related:** DAG, task, sensor, XCom
+**Plain:** A ready-made kind of step you can drop into an automated workflow by filling in its details.
+**Simple:** Like a preset on a washing machine: pick "wool", set a couple of options and the steps are handled.
+
+### XCom
+**Meaning:** Short for cross-communication, Airflow's way for tasks to pass small values, such as a file path or row count, through its metadata database or a custom storage backend. Large datasets should go to storage, with only a reference passed.
+**Usage:** "Push the S3 path to XCom, not the whole dataframe."
+**Related:** Airflow operator, DAG, task dependency
+**Plain:** A small note one step in a workflow leaves for a later step.
+**Simple:** A sticky note saying "the box is on shelf 3", rather than carrying the box around to show people.
+
+### Airflow executor (Celery, Kubernetes)
+**Meaning:** The component that determines how and where Airflow runs task instances. The local executor uses the scheduler's machine, the Celery executor sends work to a pool of long-running workers, and the Kubernetes executor starts a pod for each task.
+**Usage:** "The Kubernetes executor isolates each task, but pod startup adds delay to tiny jobs."
+**Related:** Airflow operator, worker, orchestration
+**Plain:** It decides which computers actually do the work that the workflow tool schedules.
+**Simple:** A dispatcher can do jobs personally, hand them to a standing crew, or hire a fresh helper for every single job.
+
+### zombie task (task stuck in queued)
+**Meaning:** In Airflow, a task instance marked running whose process has died, for example from running out of memory. The scheduler detects missing heartbeats and fails or retries it. A task stuck in queued is a related but different problem: no worker picked it up.
+**Usage:** "That zombie task was an OOM kill, check the worker's memory limit."
+**Related:** Airflow executor, retry, heartbeat, alerting
+**Plain:** A job that the system believes is still working, although it has actually died.
+**Simple:** A colleague's status still says "busy" although they went home sick hours ago, until someone notices they stopped replying.
+
+### Prefect
+**Meaning:** A Python workflow orchestration tool where ordinary functions become flows and tasks through decorators. It provides scheduling, retries, logging and a dashboard, with an open-source server or a hosted cloud service.
+**Usage:** "Add the flow decorator and the script gets retries and run history in Prefect."
+**Related:** orchestration, retry, DAG, Dagster
+**Plain:** A tool that runs your Python jobs on time, retries them when they fail and shows what happened.
+**Simple:** Like giving your script a personal assistant who starts it, notes the result and tries again if it trips.
+
+### software-defined asset (data asset)
+**Meaning:** A declaration in code of a table, file or model that should exist, together with the function that produces it and what it depends on. Popularized by Dagster, it lets orchestration and lineage center on data products instead of tasks.
+**Usage:** "Define the report as an asset, so we can see when it's stale and rebuild just that."
+**Related:** data lineage, orchestration, Dagster, DAG
+**Plain:** Instead of listing jobs to run, you describe the data you want and how it is made from other data.
+**Simple:** A recipe card titled "tomato sauce" listing its ingredients, rather than a to-do list saying "chop, then stir".
+
+### alerting
+**Meaning:** Notifying the right people when a data pipeline fails, data arrives late or a quality check breaks. Good alerts say what is affected and what to do, and too many noisy ones lead people to ignore them all.
+**Usage:** "Send alerting for the finance tables to the pager, everything else to the channel."
+**Related:** on-call for data, dbt source freshness, data observability
+**Plain:** The system sends a message when something goes wrong with the data, so someone can fix it.
+**Simple:** A smoke alarm is useful. One that goes off every time you make toast soon gets unplugged.
+
+### on-call for data
+**Meaning:** A rotation that makes one person responsible for responding to data pipeline and quality incidents, including outside working hours where needed. It works best with clear severity levels, runbooks and alerts limited to problems worth interrupting someone for.
+**Usage:** "I'm on call for data this week, so the failed revenue load is mine."
+**Related:** alerting, runbook, data downtime, incident
+**Plain:** Team members take turns being the one who gets called when the data breaks.
+**Simple:** Like neighbors taking turns holding the spare key, so there's always one person to phone if something goes wrong.
+
+### data downtime
+**Meaning:** Periods when data is missing, late, partial or wrong, even if every system is technically running. Teams measure it by time to detect and time to resolve, and reduce it with freshness, volume and quality checks.
+**Usage:** "The servers were up all week, but we had two days of data downtime on the sales tables."
+**Related:** data observability, dbt source freshness, alerting
+**Plain:** Times when the data can't be trusted or isn't there, even though the computers seem fine.
+**Simple:** A station clock that is lit and ticking but shows the wrong time is still useless.
+
+### restatement (data correction)
+**Meaning:** Republishing previously reported figures after fixing a logic bug, late data or a source error, usually through a backfill. Teams announce what changed, by how much and why, so people don't lose trust when old numbers move.
+**Usage:** "We're restating last quarter's active users after removing the bot traffic."
+**Related:** backfill, data downtime, single source of truth
+**Plain:** Correcting numbers that were already shared and saying openly that they changed.
+**Simple:** A newspaper prints a correction when yesterday's figure was wrong, instead of quietly changing it.
+
+### null rate
+**Meaning:** The share of rows where a column has no value. It is tracked over time as a quality check, since a sudden rise often means a broken form, changed API or failed join. Some nulls are legitimate.
+**Usage:** "The null rate on country jumped right after the signup form changed."
+**Related:** data profiling, data observability, volume check
+**Plain:** The percentage of empty boxes in a column of data.
+**Simple:** If suddenly half the delivery forms arrive without a ZIP code, something is wrong with the form.
+
+### volume check (row count check)
+**Meaning:** A test that alerts when a load or table has far more or fewer rows than expected, judged by fixed limits or past patterns. It catches dropped files, duplicated loads and broken filters, though not wrong values.
+**Usage:** "The volume check fired: today's file has a tenth of the usual rows."
+**Related:** null rate, data observability, alerting
+**Plain:** Counting the records that arrived and raising a flag if the number looks odd.
+**Simple:** A baker expecting 100 eggs notices at once when the delivery holds only 12.
+
+### data profiling
+**Meaning:** Scanning a dataset to summarize column types, ranges, distinct values, null rates, duplicates and odd patterns. Data teams do it before building a pipeline or trusting a new source, and the results suggest which quality tests to add.
+**Usage:** "Profile the vendor file first, I bet that date column has three formats."
+**Related:** null rate, data cleaning, schema inference
+**Plain:** Taking a first close look at a set of data to learn what's in it and what looks strange.
+**Simple:** Before cooking with a box of market vegetables, you tip it out to see what's there and what's gone bad.
+
+### data type mismatch (cast error)
+**Meaning:** A failure or silent corruption when a value doesn't fit the target column type, such as text in a number column or an unexpected date format. Safe casts turn bad values into nulls, which should then be counted.
+**Usage:** "The load died on a cast error because someone typed 'N/A' into the amount field."
+**Related:** schema inference, data profiling, schema evolution
+**Plain:** The data is the wrong kind for where it should go, like words where a number is expected.
+**Simple:** A form box for age that receives "about thirty" can't be added up with the other ages.
+
+### schema inference (inferred schema)
+**Meaning:** Letting a tool guess column names and types by sampling the data, common with CSV and JSON files. Samples can mislead: IDs lose leading zeros or a rare decimal breaks an integer column, so production pipelines usually declare the schema.
+**Usage:** "Schema inference read the ZIP codes as integers and dropped the leading zeros."
+**Related:** data type mismatch, schema evolution, data profiling
+**Plain:** The software guesses what kind of information each column holds by peeking at some rows.
+**Simple:** Seeing ten whole numbers, you assume the column is only whole numbers, until row eleven says 2.5.
+
+### serialization
+**Meaning:** Encoding records into bytes for files, network transfer or streams, and decoding them again. In data work the format, such as JSON, Avro, Protobuf or Parquet, affects size, speed and how safely the schema can change.
+**Usage:** "Switch the topic from JSON to Avro, serialization is eating half the CPU and storage."
+**Related:** Protobuf, Avro, schema registry, Parquet
+**Plain:** Turning data into a plain sequence of bytes, the basic units computers store, so it can be saved or sent, then rebuilt later.
+**Simple:** Flat-packing a wardrobe for shipping, with instructions that let the receiver put it back together.
+
+### Protobuf for events (Protocol Buffers)
+**Meaning:** Using Google's Protocol Buffers to encode event messages from a .proto schema into compact binary with typed fields. Fields are identified by number, so new ones can be added safely, while removed numbers should be reserved and never reused.
+**Usage:** "Reserve field 4 in the Protobuf schema, old events on the topic still use it."
+**Related:** serialization, event schema, schema registry, Avro
+**Plain:** A compact way to pack messages, where sender and receiver share a description of what's inside.
+**Simple:** Instead of writing "name:" and "age:" on every card, both sides agree that box 1 is name and box 2 is age.
+
+### row group (Parquet row group)
+**Meaning:** A horizontal block of rows inside a Parquet file, stored column by column with statistics such as minimum and maximum. Query engines can skip whole row groups that can't match a filter and read others in parallel.
+**Usage:** "Thousands of tiny row groups are why this Parquet scan is so slow."
+**Related:** Parquet, predicate pushdown, columnar storage, compression ratio
+**Plain:** A big data file is cut into chunks, each with a short label saying what range of values it holds.
+**Simple:** Archive boxes labeled "invoices January to March" let you open only the box you need.
+
+### Snappy, ZSTD and gzip
+**Meaning:** Common compression codecs for data files and streams. Snappy is very fast with a modest ratio, gzip compresses harder but uses more CPU, and ZSTD offers adjustable levels that often give a good balance of both.
+**Usage:** "Write new Parquet files with ZSTD, we're paying more for storage than for CPU."
+**Related:** compression ratio, Parquet, serialization
+**Plain:** Three ways of shrinking files, trading speed against how small the result gets.
+**Simple:** Packing a suitcase quickly and loosely, or spending longer rolling everything tight to fit more in.
+
+### compression ratio
+**Meaning:** Original size divided by compressed size. Columnar formats often reach high ratios because similar values sit together and can be encoded compactly, which cuts storage cost and the bytes a query reads.
+**Usage:** "Sorting by customer before writing doubled the compression ratio."
+**Related:** columnar storage, Snappy, ZSTD and gzip, Parquet
+**Plain:** How many times smaller the data becomes after squeezing it.
+**Simple:** Writing "red, 500 times" takes far less room than writing "red" 500 times.
+
+### predicate pushdown
+**Meaning:** Moving a filter as close to the data as possible, into the source database, file reader or storage layer, so fewer rows are read and transferred. Wrapping a column in a function or cast can prevent it.
+**Usage:** "The cast on the date column blocks predicate pushdown, so Spark reads every file."
+**Related:** row group, partition pruning, query optimizer
+**Plain:** The filtering happens where the data is stored, so only what's needed gets sent.
+**Simple:** Asking the shop to bring only size 42 from the back, not the whole stockroom for you to sort through.
+
+### Spark executor and driver
+**Meaning:** In Apache Spark, the driver runs the application's main program, plans the work and schedules tasks, while executors are processes on worker nodes that run those tasks and hold cached data. Collecting a large result can overwhelm the driver.
+**Usage:** "Don't call collect on that, the driver will run out of memory."
+**Related:** Spark job, stage and task, Spark partition, executor out of memory
+**Plain:** One process plans and hands out the work, and several others do it.
+**Simple:** A head chef calls out orders and the line cooks prepare them. Piling every finished dish on the chef's desk is a mistake.
+
+### Spark partition (repartition, coalesce)
+**Meaning:** A chunk of a distributed dataset processed by one task. repartition does a full shuffle to raise or lower the count and balance data, while coalesce merges partitions to reduce it, usually without a shuffle.
+**Usage:** "Coalesce before writing so we don't produce thousands of tiny files."
+**Related:** shuffle, data skew, Spark job, stage and task
+**Plain:** A big dataset is split into pieces so many workers can handle it at once.
+**Simple:** Splitting a stack of exam papers among graders: too few stacks leaves people idle, too many wastes time handing them out.
+
+### Spark job, stage and task
+**Meaning:** Spark's units of work: an action triggers a job, the job is split into stages at shuffle boundaries, and each stage runs one task per partition. The Spark UI shows them, which is where slow or skewed steps are found.
+**Usage:** "Stage three has one task running for an hour, that's your skew."
+**Related:** shuffle, Spark partition, transformation vs action
+**Plain:** A large request is broken into phases, and each phase into many small pieces done side by side.
+**Simple:** Moving house is the job, packing then driving are stages, and each box packed is one task.
+
+### RDD (resilient distributed dataset)
+**Meaning:** Spark's original low-level abstraction: an immutable collection partitioned across machines that can rebuild lost parts from its lineage. Most code now uses DataFrames or Spark SQL, which the optimizer can speed up, and reserves RDDs for fine-grained control.
+**Usage:** "Rewrite the RDD code with DataFrames so the optimizer can actually help."
+**Related:** Spark partition, DataFrame, Spark SQL
+**Plain:** An RDD, short for resilient distributed dataset, is data spread over many computers that can be recreated if one fails.
+**Simple:** If one page of a copied binder is lost, you can remake it because you noted how every page was produced.
+
+### Spark SQL (Catalyst optimizer)
+**Meaning:** Spark's module for structured data, queried with SQL or DataFrames. Both go through the Catalyst optimizer, which rewrites the query plan, for example by pushing down filters and choosing join strategies, before execution.
+**Usage:** "Run explain on the Spark SQL query and check whether Catalyst chose a broadcast join."
+**Related:** query plan, predicate pushdown, broadcast join, RDD
+**Plain:** A way to question huge datasets with a database language, while a built-in planner finds an efficient way to do it.
+**Simple:** You give a destination, and the navigation app picks the route.
+
+### transformation vs action
+**Meaning:** In Spark, transformations such as select, filter or join only describe a new dataset and are evaluated lazily. Actions such as count, collect or write trigger execution of the whole plan. Each extra action may recompute it unless data is cached.
+**Usage:** "That count is an action, you're running the entire pipeline twice."
+**Related:** lazy evaluation, Spark job, stage and task, caching
+**Plain:** Some instructions only add to the plan. Others say "now actually do it".
+**Simple:** Writing a shopping list changes nothing at home. Going shopping is when things happen.
+
+### data skew (salting)
+**Meaning:** Uneven distribution where a few keys hold most rows, so one task or partition runs far longer than the rest. Salting adds a random suffix to hot keys to spread them. Aggregations then combine the partial results, and joins copy the matching rows for each suffix.
+**Usage:** "One customer has half the rows, salt the join key."
+**Related:** Spark partition, shuffle, partition key, broadcast join
+**Plain:** One worker gets nearly all the work while the others sit done, so everyone waits.
+**Simple:** One supermarket checkout has a queue around the store while five stand empty. Splitting that queue fixes it.
+
+### executor out of memory (ExecutorLostFailure)
+**Meaning:** A Spark worker process dying because tasks or overhead need more memory than allowed, reported as an out-of-memory error or ExecutorLostFailure. The latter has other causes too. Common fixes are more partitions, handling skew or changing memory settings.
+**Usage:** "ExecutorLostFailure on the join again, check for skew before just adding memory."
+**Related:** data skew, Spark partition, Spark executor and driver
+**Plain:** One of the computers doing the work ran out of room and quit.
+**Simple:** Trying to carry too many plates at once, a waiter drops them all. Smaller loads work better than a stronger waiter.
+
+### adaptive query execution (AQE)
+**Meaning:** A Spark SQL feature that re-optimizes a query while it runs, using the real sizes measured after each shuffle. It can merge tiny partitions, split skewed ones in joins and switch to a broadcast join when one side turns out small.
+**Usage:** "Check that AQE is on before you hand-tune the shuffle partitions, it may already fix that skewed join."
+**Related:** shuffle, data skew, broadcast join, Spark UI
+**Plain:** Spark, a tool for processing huge amounts of data, changes its plan halfway through once it sees how big the data really is.
+**Simple:** A driver starts with one route, sees a traffic jam ahead and picks another road instead of sticking to the old plan.
+
+### Spark UI
+**Meaning:** The web page Spark serves for an application, showing its jobs, stages, tasks, shuffle sizes, memory use and query plans. Data engineers open it to find why a job is slow, for example one task taking far longer than the rest.
+**Usage:** "Open the Spark UI and look at the longest stage, I bet one task is doing almost all the work."
+**Related:** stage, shuffle, data skew, executor
+**Plain:** A web page that shows what a big data job is doing and where it spends its time.
+**Simple:** Like a parcel tracking page for your job: you see every step it went through and where it sat waiting.
+
+### Databricks
+**Meaning:** A commercial cloud data platform built around Apache Spark by its original creators. It combines managed compute, notebooks, scheduled jobs, SQL warehouses, governance and machine learning tools on top of tables kept in cloud storage, an approach known as a lakehouse.
+**Usage:** "The nightly pipeline runs as a Databricks job and writes Delta tables that the analysts query with SQL."
+**Related:** Apache Spark, lakehouse, Delta Lake, Unity Catalog
+**Plain:** A paid online service where companies store, prepare and analyze very large amounts of data and build AI models with it.
+**Simple:** Like renting a fully equipped workshop instead of buying every machine and setting it up yourself.
+
+### Snowflake virtual warehouse (warehouse size)
+**Meaning:** A named compute cluster in Snowflake that runs queries and data loads, separate from storage. You pick its size, can suspend it when idle and resume it on demand. It is billed in credits while running, and larger sizes use more credits per hour.
+**Usage:** "Set auto-suspend on that warehouse, it sat idle all weekend and kept burning credits."
+**Related:** compute and storage separation, credits, auto-suspend, workload isolation
+**Plain:** A rented group of computers that does the work of answering data questions. You pay while it is switched on, and a bigger one costs more.
+**Simple:** Like a rented van: pick a small or large one, pay while you have it, and hand it back when you're done.
+
+### BigQuery slots and bytes scanned
+**Meaning:** A slot is a unit of compute that BigQuery uses to run query work, and bytes scanned is how much column data a query reads. On-demand pricing charges by data read, while capacity pricing charges for slots.
+**Usage:** "Select only the columns you need and filter on the partition date, otherwise the bytes scanned go through the roof."
+**Related:** partitioning, clustering, columnar storage, query cost
+**Plain:** BigQuery, Google's service for querying huge tables, charges either for how much data a question reads or for how much computing power you reserve.
+**Simple:** A taxi can charge by distance, or you can hire a car and driver for the day. The two pricing models differ like that.
+
+### Redshift distribution key (sort key)
+**Meaning:** In Amazon Redshift, the distribution key decides which node slice stores each row, and the sort key decides the order rows are kept on disk. Good choices avoid moving data between nodes during joins and let queries skip blocks.
+**Usage:** "Make customer_id the distribution key on both tables, then the join doesn't have to shuffle rows across nodes."
+**Related:** data skew, collocated join, zone map, columnar storage
+**Plain:** Two settings that decide which computer in a group holds each row and in what order, so that searching and combining tables is faster.
+**Simple:** Files for one client all go in the same cabinet, sorted by date, so nobody walks between rooms to put a case together.
+
+### Microsoft Fabric (Synapse)
+**Meaning:** Microsoft's software-as-a-service analytics platform that brings data integration, engineering, warehousing, real-time analytics and Power BI reporting together over a shared storage layer called OneLake. It is Microsoft's newer direction after Azure Synapse Analytics, which many teams still run.
+**Usage:** "New reporting work goes into Fabric, and we'll move the old Synapse pipelines over one by one."
+**Related:** OneLake, Power BI, lakehouse, data warehouse
+**Plain:** One online service from Microsoft for collecting company data, cleaning it and turning it into charts. Synapse is the earlier product for similar work.
+**Simple:** Instead of separate tools that pass files around, everything works from one shared cupboard, like apps on one phone using the same photo album.
+
+### AWS Glue and Athena
+**Meaning:** Two serverless AWS services often used together on data in S3. Glue runs ETL jobs and keeps a data catalog of table definitions, and Athena runs SQL directly over the files using that catalog, typically charging by data scanned.
+**Usage:** "Glue converts the raw JSON to Parquet every night, so the Athena queries scan far less."
+**Related:** data catalog, Parquet, partition pruning, external table
+**Plain:** Two Amazon cloud tools: one cleans up and lists your data files, the other lets you ask questions about them without setting up a database.
+**Simple:** One person labels and sorts the boxes in a storeroom, and another finds answers by looking into them, with nothing moved to a new building.
+
+### Hive (Hive metastore)
+**Meaning:** Apache Hive is an SQL layer over data in Hadoop and similar storage. Its metastore, which records table names, columns, partitions and file locations, is still used as a catalog by engines such as Spark and Trino.
+**Usage:** "We don't run Hive queries anymore, but Spark still looks every table up in the Hive metastore."
+**Related:** Hadoop, data catalog, Trino, partitioning
+**Plain:** An older tool for asking questions about huge files. Its list of which table lives where is still widely used by newer tools.
+**Simple:** The old shop closed its counter, but everyone still uses its address book to find where things are.
+
+### Iceberg REST catalog (Polaris, Nessie)
+**Meaning:** A standard HTTP interface from Apache Iceberg for finding tables and committing changes to them, so different engines can share the same tables safely. Apache Polaris and Project Nessie are open-source catalogs that implement it, and Nessie adds Git-like branches.
+**Usage:** "Point both Spark and Trino at the REST catalog so they agree on what the current table version is."
+**Related:** Apache Iceberg, open table format, data catalog, snapshot
+**Plain:** A shared service that keeps track of data tables, so several different programs can read and change them without confusing each other.
+**Simple:** A shared booking calendar: everyone checks the same one before changing anything, so two people don't overwrite each other.
+
+### manifest file (table metadata)
+**Meaning:** In table formats such as Apache Iceberg, a metadata file listing data files with their partition values and column statistics like minimum and maximum. Query engines read manifests to skip files that cannot match a filter, without listing storage folders.
+**Usage:** "Planning takes forever because we have thousands of tiny manifests, run the rewrite to compact them."
+**Related:** open table format, file pruning, snapshot, compaction
+**Plain:** A list inside a data table that says which files belong to it and what kind of values each one holds.
+**Simple:** Labels on storage boxes saying "receipts, March to May" let you skip every box that can't hold the June receipt.
+
+### external table
+**Meaning:** A table defined in a database or warehouse over files it does not manage, such as Parquet in object storage. Queries read the files where they are, and dropping the table normally removes only the definition, not the data.
+**Usage:** "Create an external table on the landing folder so we can check the files before loading them properly."
+**Related:** managed table, schema-on-read, data lake, Parquet
+**Plain:** A table that only points at files stored elsewhere. You can search them, but the database does not own them.
+**Simple:** A playlist points to songs in your folder. Deleting the playlist leaves the songs where they are.
+
+### materialized view
+**Meaning:** A query result stored as data and refreshed on a schedule or incrementally as source tables change. Warehouses use them so that dashboards read ready-made totals instead of scanning huge fact tables each time, at the price of storage and refresh compute.
+**Usage:** "The sales dashboard recalculates a year of orders on every load, let's put a materialized view under it."
+**Related:** view, aggregate table, incremental refresh, query cost
+**Plain:** An answer to a data question that is calculated ahead of time and saved, then updated now and then, so it shows up fast.
+**Simple:** A scoreboard shows the current total, so nobody has to add up every goal again each time someone asks.
+
+### secure data sharing (data sharing)
+**Meaning:** Giving another account or organization governed, usually read-only access to live tables without exporting copies. Platforms such as Snowflake and Databricks support it, and the provider can change what is shared or revoke access at any time.
+**Usage:** "Skip the nightly CSV export and set up a data share, then the partner always sees current numbers."
+**Related:** data marketplace, access control, Delta Sharing, data contract
+**Plain:** Letting another company look at your data where it is, instead of sending them copies of it.
+**Simple:** Sharing an online document with view access instead of emailing a new attachment after every change.
+
+### data marketplace
+**Meaning:** A catalog where data providers publish datasets or data products, free or paid, and consumers find and subscribe to them. Cloud warehouses often build this in, so a subscribed dataset appears as tables you can query without building an ingestion pipeline.
+**Usage:** "We got the weather history from the data marketplace and joined it to our store sales the same afternoon."
+**Related:** secure data sharing, data product, data enrichment
+**Plain:** An online shop for sets of data, where you can get things like weather or map information from other organizations.
+**Simple:** Like an app store, but you pick a table of holidays or ZIP codes instead of an app.
+
+### workload isolation
+**Meaning:** Running different kinds of work, such as loading jobs, ad hoc analysis and dashboards, on separate compute pools or queues so one cannot starve the others. In warehouses with separate storage, they can all still read the same data.
+**Usage:** "Move the backfill to its own cluster, it's making the finance dashboard time out."
+**Related:** resource queue, virtual warehouse, concurrency, noisy neighbor
+**Plain:** Giving different jobs their own computing power, so one heavy job does not slow everyone else down.
+**Simple:** A separate lane for trucks keeps slow, heavy loads from holding up the cars.
+
+### warehouse cost monitoring (FinOps for data)
+**Meaning:** Tracking what queries, pipelines and teams spend in a data platform, using usage logs, tags and budgets. Typical findings are idle compute, full table scans, oversized clusters and tables nobody reads that are still rebuilt every night.
+**Usage:** "Tag the queries by team, then we can see whose dashboard is behind most of the bill."
+**Related:** query tagging, auto-suspend, resource monitor, unit economics
+**Plain:** Keeping an eye on what storing and analyzing data costs, and finding money that is wasted. FinOps means managing cloud spending together.
+**Simple:** Reading the household electricity bill room by room and finding the heater that runs in an empty room.
+
+### surrogate key in warehouse (hash key)
+**Meaning:** An artificial identifier the warehouse generates for a dimension row, independent of source system IDs, and stores in fact tables for joins. It can be a sequence number or a hash of business columns, and it lets one entity have several historical versions.
+**Usage:** "Use a hash of source system and customer number as the key, so the two CRMs can't collide."
+**Related:** natural key, dimension table, fact table, slowly changing dimension
+**Plain:** An ID made up by the data system itself to connect tables, instead of relying on numbers from other programs.
+**Simple:** A cloakroom hands you its own ticket number. It doesn't care what name is sewn into your coat.
+
+### degenerate dimension
+**Meaning:** A dimension value stored directly in the fact table with no dimension table of its own, typically an order, invoice or ticket number. It is used to group the lines that belong together or to trace a row back to the source system.
+**Usage:** "Keep the order number as a degenerate dimension on the fact, there's nothing else to put in a separate table."
+**Related:** fact table, dimension table, star schema, grain
+**Plain:** A reference number kept right in the main table of events, because there is nothing more to say about it elsewhere.
+**Simple:** A receipt number printed on every line of items. It ties them together but needs no list of its own.
+
+### junk dimension
+**Meaning:** A small dimension table that combines several unrelated low-cardinality flags and codes, such as gift wrap yes or no and payment type. The fact table then holds one key instead of many loose columns.
+**Usage:** "Put those five yes-or-no columns into a junk dimension, the fact table is getting wide."
+**Related:** dimension table, fact table, star schema, cardinality
+**Plain:** One small lookup table that gathers leftover yes-or-no details so they don't clutter the main table.
+**Simple:** One drawer for batteries, string and spare keys, each combination given a number, instead of a separate shelf for every little thing.
+
+### factless fact table
+**Meaning:** A fact table with no numeric measures, only keys, that records that something happened or applies, such as a student attending a class or a product being on promotion. Analysis counts rows or looks for combinations that are missing.
+**Usage:** "Attendance is a factless fact table, one row per student per session, and we just count."
+**Related:** fact table, measure, star schema, grain
+**Plain:** A table that only notes who was involved in what and when, without any amounts.
+**Simple:** A sign-in sheet has no prices or totals, yet counting its lines tells you how many people came.
+
+### late-arriving dimension
+**Meaning:** A case where a fact record reaches the warehouse before the dimension row it refers to, such as a sale for a customer not yet loaded. A common fix is to insert a placeholder dimension row and fill in the details when they arrive.
+**Usage:** "Orders beat the customer sync again, so create inferred rows and update them on the next load."
+**Related:** surrogate key, slowly changing dimension, late-arriving data, referential integrity
+**Plain:** News about an event arrives before the information about who or what was involved.
+**Simple:** A parcel arrives for a new tenant before their name is on the mailbox. You label a temporary slot and write the name later.
+
+### accumulating snapshot fact
+**Meaning:** A fact table with one row per process instance, such as an order, with a date column for each milestone like ordered, shipped and delivered. The same row is updated as the process moves on, which makes the time between steps easy to measure.
+**Usage:** "With an accumulating snapshot, days from order to delivery is just one date minus the other."
+**Related:** fact table, periodic snapshot table, grain, lead time
+**Plain:** A table with one line per case that gets filled in step by step as the case moves forward.
+**Simple:** A repair ticket on a clipboard: received, fixed and picked up are each stamped on the same sheet.
+
+### periodic snapshot table
+**Meaning:** A fact table that records the state of things at regular intervals, such as every account balance or stock level at the end of each day. It keeps history for values that would otherwise be overwritten, and those values cannot simply be summed over time.
+**Usage:** "We can't chart last month's stock levels because nobody kept a daily snapshot table."
+**Related:** accumulating snapshot fact, semi-additive measure, fact table, slowly changing dimension
+**Plain:** A table that saves how things stood at set times, so you can look back and compare.
+**Simple:** Photographing a child's height marks every birthday. Each picture is a state, and adding the heights together means nothing.
+
+### Kimball vs Inmon
+**Meaning:** Two classic approaches to data warehouse design. Kimball builds dimensional star schemas per business process, joined by shared dimensions. Inmon first builds a normalized enterprise-wide warehouse and derives data marts from it.
+**Usage:** "We're mostly Kimball here, star schemas straight from staging, with no normalized layer in between."
+**Related:** star schema, data mart, conformed dimension, normalization
+**Plain:** Two well-known ways of organizing a company's data store, named after their authors. One starts with reports for each area, the other with one complete central model.
+**Simple:** Build a town one useful house at a time with matching pipes, or lay out the whole utility network first and then add houses.
+
+### activity schema (event-based model)
+**Meaning:** A modeling approach that puts customer actions into a single time-ordered table with columns for the customer, timestamp, activity name and a few features. Questions are answered by relating activities in time, such as the first order after a visit.
+**Usage:** "With the activity stream table, finding who signed up and then churned is one self-join."
+**Related:** event table, star schema, funnel analysis, sessionization
+**Plain:** One long list of everything customers did, in order of time, used to answer most questions about their behavior.
+**Simple:** A diary with one line per thing that happened, so you can easily look up what came before and after.
+
+### landing bucket (drop zone)
+**Meaning:** A storage location where files from outside systems arrive first, before validation and loading. Keeping the originals unchanged there allows reprocessing, and access rules usually let senders write only their own area.
+**Usage:** "The vendor uploads to the landing bucket, and an event triggers the load once the file is complete."
+**Related:** raw layer, object storage, event trigger, SFTP file drop
+**Plain:** A folder where incoming files wait before they are checked and moved into the data system.
+**Simple:** The loading dock of a warehouse: deliveries are set down and inspected there before they go on the shelves.
+
+### SFTP file drop
+**Meaning:** A delivery method where a partner places files, often nightly CSV exports, on a server over SFTP, the SSH file transfer protocol. The pipeline must handle late, missing, duplicate or half-uploaded files, for example by waiting for a marker file.
+**Usage:** "The bank file hasn't landed on the SFTP server yet, so the reconciliation job is waiting."
+**Related:** landing bucket, CSV, batch processing, idempotent load
+**Plain:** A partner sends data as files to a shared server over a secure connection, usually on a schedule.
+**Simple:** Like a partner leaving a parcel in a locked box every night, and you collecting it in the morning and checking it's all there.
+
+### API extraction (REST source)
+**Meaning:** Pulling data for a pipeline from a service's HTTP API, page by page, usually only records changed since the last run. The job has to respect rate limits, retry failures and store a cursor so it can resume.
+**Usage:** "The CRM sync keeps getting 429s, add backoff and only fetch what changed since the saved cursor."
+**Related:** pagination, rate limit, incremental load, exponential backoff
+**Plain:** Fetching data from another company's service by asking for it in small portions. An API is the doorway programs use to talk to each other.
+**Simple:** Borrowing a long series where you may take only a few books per visit, and you note where you stopped.
+
+### webhook ingestion
+**Meaning:** Receiving events that a source pushes to your HTTP endpoint and writing the raw payload to durable storage or a queue before any processing. Senders can retry, so duplicates are expected, and signatures should be verified.
+**Usage:** "Just acknowledge the webhook and drop the payload on the queue, parse it later."
+**Related:** message queue, idempotency, signature verification, API extraction
+**Plain:** Another service sends you a message the moment something happens, and your system saves it safely before doing anything with it.
+**Simple:** When the mail comes, you first put every letter in a tray. Reading and answering them can wait without anything getting lost.
+
+### Singer and dlt (Python ingestion libraries)
+**Meaning:** Two open-source ways to script data loading. Singer is a specification where "taps" emit JSON records that "targets" load. dlt, short for data load tool, is a Python library that infers schemas and handles incremental loading from within your own code.
+**Usage:** "There's no ready connector for that API, so I wrote a small dlt pipeline in Python."
+**Related:** ELT, connector, incremental load, API extraction
+**Plain:** Free building blocks that help programmers copy data from one place into a database without writing everything from scratch.
+**Simple:** Like hose fittings that share a standard: connect a source on one end and a destination on the other.
+
+### dev schema (dbt target)
+**Meaning:** A separate schema where each developer builds their own copies of models while working, so production tables are untouched. In dbt, the target in the connection profile decides which database and schema a run writes to.
+**Usage:** "Run it against your dev target first and compare the row counts with prod."
+**Related:** dbt, data CI/CD, environment, ref function
+**Plain:** A private practice area in the database where you can build and break tables without affecting what others use.
+**Simple:** A draft copy of a shared spreadsheet that you experiment in before changing the one everyone reads.
+
+### data CI/CD (slim CI)
+**Meaning:** Automatically building and testing changed data transformations on each pull request, then deploying them after merge. Slim CI, a term from dbt, builds only modified models and what depends on them, reusing production results for the rest.
+**Usage:** "Slim CI only rebuilt the few models downstream of my change, so the check finished in minutes."
+**Related:** continuous integration, data tests, lineage, dev schema
+**Plain:** Automatic checks that run whenever someone changes how data is calculated, before the change goes live. CI/CD means test and release steps that run by themselves.
+**Simple:** After changing one recipe step, you retaste only the dishes that use it, not the whole menu.
+
+### write-audit-publish (WAP)
+**Meaning:** A loading pattern where new data is first written to a hidden branch or staging table, checked with quality tests, and only then made visible to readers, ideally in one atomic step. Bad batches never reach dashboards.
+**Usage:** "With write-audit-publish, yesterday's broken file would have stopped in staging instead of showing zero revenue."
+**Related:** data quality checks, staging table, blue-green table swap, table branching
+**Plain:** New data is kept out of sight, checked, and shown to users only if it passes.
+**Simple:** A newspaper page is proofread before printing. Readers never see the draft with the typo.
+
+### blue-green table swap
+**Meaning:** Building a complete new version of a table or schema beside the live one, testing it, then switching names or pointers so queries move to the new version at once. The old copy can be kept for a quick rollback.
+**Usage:** "Rebuild into the green schema and swap when the tests pass, so nobody reads a half-loaded table."
+**Related:** atomic swap, rollback, write-audit-publish, blue-green deployment
+**Plain:** A new copy of the data is prepared next to the current one, then they trade places in an instant.
+**Simple:** Set up the new shop display behind a curtain, then swap it with the old one, which stays in the back just in case.
+
+### multi-tenancy in data platforms
+**Meaning:** Serving several customers or teams from one data platform while keeping their data, permissions, costs and performance apart. Isolation can be by separate accounts, databases or schemas, or by a tenant ID column with row-level security.
+**Usage:** "Every table carries a tenant ID and the row access policy filters on it, so customers only see their own rows."
+**Related:** row-level security, workload isolation, access control, noisy neighbor
+**Plain:** Many customers share the same data system, but each one can only see and use their own part.
+**Simple:** An apartment building shares pipes and a roof, while every apartment has its own lock.
+
+### data deletion propagation
+**Meaning:** Making sure a deletion in a source, such as a user asking for their data to be erased, reaches every downstream copy: raw files, warehouse tables, derived tables, feature stores, exports and eventually backups. Lineage shows where to look.
+**Usage:** "We deleted the account in the app, but the email is still in three marts, so the deletion didn't propagate."
+**Related:** data lineage, right to erasure, change data capture, retention policy
+**Plain:** When a person's information has to be removed, it must be removed from all the places it was copied to, not just the first one.
+**Simple:** Canceling a club membership means crossing the name off the main list and off every printed copy handed to staff.
+
+### online vs offline feature store
+**Meaning:** The two sides of a feature store. The offline store keeps historical feature values for building training sets, while the online store holds the latest values for fast lookup during live prediction. Computing both from the same definitions reduces training-serving skew.
+**Usage:** "The model trained fine from the offline store, but the online value was stale and predictions drifted."
+**Related:** feature store, training-serving skew, point-in-time join, inference
+**Plain:** One store keeps the whole history to teach a model. The other keeps only current facts, ready instantly when the model makes a decision.
+**Simple:** A bank keeps years of statements in the archive, while the cash machine only needs your balance right now.
+
+### geospatial data (GeoParquet, H3)
+**Meaning:** Data tied to locations, such as points, routes and areas. GeoParquet is a convention for storing geometries in Parquet files, and H3 is a hierarchical grid of mostly hexagonal cells, used to group and join data by area.
+**Usage:** "Convert the coordinates to H3 cells and group by cell, that's much cheaper than testing every polygon."
+**Related:** spatial index, spatial join, PostGIS, Parquet
+**Plain:** Information about places on Earth. There are shared file formats for it and ways to cut the map into small cells for counting.
+**Simple:** Lay a honeycomb over a city map and count the bike rentals in each six-sided cell.
+
+### NiFi
+**Meaning:** Apache NiFi is an open-source tool for moving and transforming data between systems, built by connecting processors in a visual web interface. It queues data between steps, applies back-pressure and records the provenance of each item.
+**Usage:** "NiFi picks up the files from the plant servers, adds the site ID and pushes them to Kafka."
+**Related:** data pipeline, back-pressure, data provenance, Apache Kafka
+**Plain:** A program where you draw how data should travel from one system to another by connecting boxes on a screen.
+**Simple:** Like a parcel sorting line with conveyor belts: each station does one thing, and belts hold parcels when a station is busy.
+
+### Apache Beam (Dataflow)
+**Meaning:** An open-source programming model for defining data pipelines that handle both batch and streaming data with the same concepts. The code runs on a chosen runner, such as Google Cloud Dataflow, Apache Flink or Spark.
+**Usage:** "We wrote it in Beam, so the backfill and the live stream share the same transforms and run on Dataflow."
+**Related:** stream processing, windowing, watermark, Apache Flink
+**Plain:** A way to describe data processing once and use it both for stored data and for data that keeps arriving. Different engines can carry it out.
+**Simple:** One recipe works whether you cook a whole crate at once or each vegetable as it is delivered, in different kitchens.
+
+### Arrow Flight
+**Meaning:** A protocol from Apache Arrow, built on gRPC, for sending large amounts of columnar data between services. Data travels in Arrow's in-memory format, which avoids converting it row by row, and a transfer can be split into parallel streams.
+**Usage:** "Fetching results over Arrow Flight instead of the row-based driver cut most of our export time."
+**Related:** Apache Arrow, gRPC, columnar format, serialization
+**Plain:** A fast way for programs to send big tables to each other without repacking the data on the way.
+**Simple:** Moving a full, sorted bookshelf in one piece instead of packing every book in a box and shelving them again.

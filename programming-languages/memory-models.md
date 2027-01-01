@@ -522,3 +522,339 @@
 **Related:** memory safety, Rust, ownership, use-after-free
 **Plain:** A programming language that prevents a whole group of dangerous mistakes in how programs use memory.
 **Simple:** A kitchen knife with a finger guard: you can still cook badly, but you won't lose a finger.
+
+### stack vs heap
+**Meaning:** The stack holds data of active function calls and is freed automatically when each call returns. The heap holds data that can outlive a call, managed by you or a garbage collector, and is more flexible but slower to allocate.
+**Usage:** "That array is too big for the stack, put it on the heap."
+**Related:** stack frame (activation record), heap allocation (dynamic memory), stack overflow, garbage collection
+**Plain:** Two kinds of program memory: a tidy one that cleans itself up after each task, and a roomy one for things that must stay longer.
+**Simple:** A stack of trays you take from the top, versus a storage room where you put things anywhere and must remember them.
+
+### stack frame (activation record)
+**Meaning:** The block on the call stack belonging to one function call, holding its parameters, locals, saved registers and return address. It is created on entry and discarded on return, and debuggers show one per level.
+**Usage:** "Go up one stack frame in the debugger and check what the caller passed."
+**Related:** call stack, local variable, stack trace, calling convention
+**Plain:** The workspace set aside for one running function, including where to go back when it's done.
+**Simple:** A bookmark with notes for each task you paused, piled up with the latest on top.
+
+### stack overflow
+**Meaning:** A failure that happens when the call stack runs out of space, usually from recursion that is too deep or never ends, or very large local arrays. Some languages raise an error, C programs typically crash.
+**Usage:** "Stack overflow again, the recursive getter is calling itself."
+**Related:** recursion, base case, stack frame (activation record), tail call optimization
+**Plain:** The program piled up too many unfinished tasks and ran out of room for them.
+**Simple:** A stack of plates that keeps growing until it hits the ceiling.
+
+### heap allocation (dynamic memory)
+**Meaning:** Requesting memory at run time, for sizes or lifetimes not known when compiling. It is freed by hand, by an owning object or by a garbage collector, and frequent small allocations can cost noticeable time.
+**Usage:** "There's a heap allocation on every frame in that loop, reuse the buffer."
+**Related:** stack vs heap, malloc and free, garbage collection, memory pool (object pool)
+**Plain:** The program asks for extra space while running and keeps it as long as it needs it.
+**Simple:** Renting a storage unit once you know how much stuff you have, and handing it back later.
+
+### malloc and free
+**Meaning:** The C standard library functions for heap memory. malloc returns a pointer to an uninitialized block or NULL if it fails, and free gives it back. Each successful allocation should be freed exactly once.
+**Usage:** "Check what malloc returns, and make sure every path reaches the free."
+**Related:** heap allocation (dynamic memory), memory leak, double free, dangling pointer
+**Plain:** In the C language, one command borrows a piece of memory and the other returns it.
+**Simple:** Borrowing a library book: you must return it, and you can't return the same copy twice.
+
+### memory leak
+**Meaning:** Memory that a program no longer needs but never releases. In C it is an allocation without free, and in garbage-collected languages an object still referenced by a forgotten list, cache or listener.
+**Usage:** "Memory climbs all night, something keeps adding to that cache and never removes it."
+**Related:** heap dump, reference cycle (circular reference, retain cycle), weak reference, garbage collection
+**Plain:** The program holds on to memory it is done with, so it slowly needs more and more.
+**Simple:** Never throwing out old newspapers until there is no room left to sit.
+
+### double free
+**Meaning:** Releasing the same heap block twice, which is undefined behavior in C and C++. It can corrupt the allocator and cause crashes far away or security holes. Clear ownership and smart pointers prevent it, and memory checkers detect it.
+**Usage:** "Both objects think they own the buffer, that's your double free."
+**Related:** malloc and free, dangling pointer, ownership, AddressSanitizer
+**Plain:** A program gives back the same piece of memory twice, which confuses its bookkeeping.
+**Simple:** Checking out of a hotel room twice: the second time you may be evicting the next guest.
+
+### buffer overflow (out-of-bounds write)
+**Meaning:** Writing beyond the end of an array or buffer, overwriting neighboring memory. It causes crashes and serious vulnerabilities in C and C++, and is prevented by bounds checks, safer library functions or memory-safe languages.
+**Usage:** "The name field is copied without a length check, that's a buffer overflow waiting to happen."
+**Related:** bounds checking, memory safety, AddressSanitizer, segmentation fault (segfault, access violation)
+**Plain:** More data is put into a space than fits, and the extra spills over whatever is next to it.
+**Simple:** Writing past the edge of your box on a form and covering up the answer in the next box.
+
+### bounds checking
+**Meaning:** A run-time test that an index lies within an array before it is used. Java, Python and Rust do it by default and raise an error or panic, while plain C does not check.
+**Usage:** "Thanks to bounds checking we got a clear exception instead of silently reading garbage."
+**Related:** buffer overflow (out-of-bounds write), index (subscript), memory safety, off-by-one error (fencepost error)
+**Plain:** The program makes sure a position really exists before reading or writing there.
+**Simple:** An elevator that refuses to go to floor 12 in a building with ten floors.
+
+### null pointer dereference
+**Meaning:** Trying to read or write through a pointer or reference that points to nothing. Java throws NullPointerException, while in C and C++ it is undefined behavior that usually crashes. Checks and non-nullable types prevent it.
+**Usage:** "The lookup can return null, you're dereferencing it without checking."
+**Related:** null safety, optional type, segmentation fault (segfault, access violation), pointer
+**Plain:** The program tries to use something that isn't there and usually stops.
+**Simple:** Following a signpost with no address on it and trying to knock on the door anyway.
+
+### segmentation fault (segfault, access violation)
+**Meaning:** A crash raised when a program touches memory it isn't allowed to access, called a segmentation fault on Unix-like systems and an access violation on Windows. Bad pointers and out-of-bounds indexes are typical causes.
+**Usage:** "It segfaults on exit, run it under a debugger and get the backtrace."
+**Related:** null pointer dereference, wild pointer, buffer overflow (out-of-bounds write), core dump
+**Plain:** The operating system stops a program that tried to reach into memory that isn't its to use.
+**Simple:** Trying to open a door in a building where your key card has no access: security steps in at once.
+
+### wild pointer
+**Meaning:** A pointer that was never given a valid address, so it holds whatever value happened to be there. Using it reads or corrupts random memory. Initializing pointers, to NULL if nothing else, makes mistakes visible.
+**Usage:** "That pointer is only set in one branch, otherwise it's wild."
+**Related:** dangling pointer, uninitialized variable, null pointer dereference, segmentation fault (segfault, access violation)
+**Plain:** A pointer that points somewhere random because nobody ever told it where to point.
+**Simple:** A scrap of paper with leftover digits that someone dials as if it were a friend's number.
+
+### garbage collector pause (stop-the-world)
+**Meaning:** A period where a garbage collector halts application threads to do its work safely. Modern collectors shorten pauses by working concurrently, but latency-sensitive programs still measure and tune them.
+**Usage:** "Those latency spikes line up with the collector's stop-the-world pauses."
+**Related:** garbage collection, generational garbage collection, latency, allocation-free code (zero allocation)
+**Plain:** The program briefly freezes while it cleans up memory it no longer uses.
+**Simple:** A shop that closes the doors for a moment so staff can clear the aisles.
+
+### mark and sweep
+**Meaning:** A garbage collection method that first marks every object reachable from the roots, then reclaims everything unmarked. It handles reference cycles, and variants compact memory or run alongside the program.
+**Usage:** "Cycles don't matter here, mark and sweep collects them if nothing reaches them."
+**Related:** GC root, reachability, generational garbage collection, memory fragmentation
+**Plain:** The cleaner first tags everything still in use, then throws away all that has no tag.
+**Simple:** Clearing an office fridge: stick a dot on food someone claims, then throw out whatever has no dot.
+
+### generational garbage collection
+**Meaning:** A collection strategy based on the observation that most objects die young. New objects are collected often and cheaply, and survivors are promoted to an older area that is collected less frequently.
+**Usage:** "These objects live just long enough to get promoted, which makes collections expensive."
+**Related:** mark and sweep, garbage collector pause (stop-the-world), young generation, object lifetime
+**Plain:** Memory cleanup that checks recently created things often, because they usually become useless quickly.
+**Simple:** You empty the kitchen trash daily but sort through the attic only once in a while.
+
+### GC root
+**Meaning:** A reference the garbage collector treats as a starting point, such as local variables on active stacks, global or static fields and native handles. Anything reachable from a root is kept alive.
+**Usage:** "The heap dump shows a static map as the GC root holding all those sessions."
+**Related:** reachability, mark and sweep, heap dump, memory leak
+**Plain:** The things a program surely still uses, from which the cleaner starts looking for what else must be kept.
+**Simple:** The hooks in the ceiling: whatever hangs from them, directly or through other items, doesn't fall.
+
+### reachability
+**Meaning:** Whether an object can be reached from a GC root by following references. Garbage collectors keep reachable objects even if the program will never use them again, which explains most leaks in managed languages.
+**Usage:** "It isn't collected because it's still reachable through the event listener."
+**Related:** GC root, strong reference, weak reference, mark and sweep
+**Plain:** An object is kept as long as there is some path of links leading to it.
+**Simple:** A balloon stays as long as a string connects it, however many knots away, to someone's hand.
+
+### tracing vs reference counting
+**Meaning:** Two basic ways to find dead objects. Tracing follows references from the roots and frees what it never visits. Reference counting frees an object when its count drops to zero, immediately but missing cycles without extra help.
+**Usage:** "Swift uses reference counting, so watch for cycles that a tracing collector would handle."
+**Related:** mark and sweep, reference cycle (circular reference, retain cycle), garbage collection, reachability
+**Plain:** One method looks for everything still in use, the other keeps a tally of how many things point to each item.
+**Simple:** Either inspect the house for things still used, or have each book count its borrowers and leave when none remain.
+
+### reference cycle (circular reference, retain cycle)
+**Meaning:** Objects that refer to each other, directly or in a ring, so under pure reference counting their counts never reach zero. A weak reference breaks the cycle, and some runtimes have an extra cycle collector.
+**Usage:** "The closure captures self strongly, that's a retain cycle."
+**Related:** weak reference, strong reference, tracing vs reference counting, memory leak
+**Plain:** Two things keep holding on to each other, so neither is ever cleaned up.
+**Simple:** Two people each waiting to leave until the other has left, so both stay all night.
+
+### weak reference
+**Meaning:** A reference that doesn't keep its target alive. Once no strong references remain, the object can be freed and the weak reference becomes empty or detects this, which suits caches, observers and parent links.
+**Usage:** "Make the back-pointer to the parent a weak reference."
+**Related:** strong reference, reference cycle (circular reference, retain cycle), garbage collection, observer pattern
+**Plain:** A link that lets you find something as long as it exists, without being a reason to keep it.
+**Simple:** Having a shop's address doesn't stop the shop from closing down.
+
+### strong reference
+**Meaning:** The normal kind of reference, which keeps the object it points to alive. As long as a chain of strong references leads from the program to an object, it won't be reclaimed.
+**Usage:** "The registry holds a strong reference, so closing the window frees nothing."
+**Related:** weak reference, reachability, reference cycle (circular reference, retain cycle), GC root
+**Plain:** A link that says "I still need this", so the thing stays in memory.
+**Simple:** Holding a dog's leash: while you hold it, the dog can't wander off.
+
+### finalizer
+**Meaning:** A method a garbage collector may call some time before reclaiming an object. When or whether it runs isn't reliably guaranteed, so files and connections should be closed explicitly instead.
+**Usage:** "Don't rely on the finalizer to close the socket, use a with block."
+**Related:** destructor, deterministic destruction, garbage collection, try-with-resources
+**Plain:** A last-minute cleanup step that may happen when an object is thrown away, though nobody can say when.
+**Simple:** Hoping the cleaner will switch off your lamp: maybe tonight, maybe never.
+
+### destructor
+**Meaning:** Code that runs when an object's lifetime ends, used to release memory, files or locks it owns. In C++ it runs automatically when an object leaves scope or is deleted, and Rust offers the Drop trait for this.
+**Usage:** "The destructor unlocks the mutex, so an early return can't leave it locked."
+**Related:** RAII, deterministic destruction, finalizer, constructor
+**Plain:** Cleanup instructions an object carries with it, run at the moment it goes away.
+**Simple:** A rental car return: handing it back automatically includes giving up the keys and closing the account.
+
+### deterministic destruction
+**Meaning:** Cleanup that happens at a predictable point, such as the end of a scope or the moment the last reference disappears, rather than whenever a collector runs. C++ and Rust rely on it to manage resources.
+**Usage:** "With deterministic destruction the file is flushed and closed right at the closing brace."
+**Related:** RAII, destructor, finalizer, reference counting
+**Plain:** You know exactly when the program tidies up something it used.
+**Simple:** A light that switches off the moment you leave the room, not sometime later when a guard walks by.
+
+### memory pool (object pool)
+**Meaning:** A set of blocks or objects created up front and handed out and returned instead of allocated and freed each time. This reduces allocation cost and fragmentation, but returned objects must be reset.
+**Usage:** "Take the buffers from a pool, we're allocating thousands per second."
+**Related:** custom allocator, memory fragmentation, allocation-free code (zero allocation), arena allocation (region-based memory, bump allocator)
+**Plain:** The program prepares a stock of reusable items instead of making and discarding them constantly.
+**Simple:** A bowling alley lends out shoes and takes them back, rather than making a new pair per visitor.
+
+### arena allocation (region-based memory, bump allocator)
+**Meaning:** Allocating many objects from one large region, often by just advancing a pointer, and freeing them all together. It is very fast and suits data with a shared lifetime, such as everything belonging to one request.
+**Usage:** "Put the whole parse tree in an arena and drop it in one go."
+**Related:** custom allocator, memory pool (object pool), heap allocation (dynamic memory), object lifetime
+**Plain:** Memory is taken in one big chunk, filled piece by piece and thrown away all at once.
+**Simple:** Doodle on one big pad during a meeting, then recycle the whole pad instead of erasing each sketch.
+
+### custom allocator
+**Meaning:** Code that replaces or supplements the default memory allocator to gain speed, reduce fragmentation, track usage or place data in particular memory. It pays off only when measurements show the default is a problem.
+**Usage:** "We added a custom allocator that tags allocations so we can see who owns what."
+**Related:** arena allocation (region-based memory, bump allocator), memory pool (object pool), memory fragmentation, profiling
+**Plain:** A program's own system for handing out memory, tuned to how it actually uses it.
+**Simple:** A busy workshop sets up its own tool counter instead of queueing at the general warehouse.
+
+### memory fragmentation
+**Meaning:** Free memory scattered in small gaps between live blocks, so a large request can fail or memory use stays high although enough is free in total. Compacting collectors, pools and arenas reduce it.
+**Usage:** "The process has free heap but can't get one big block, it's fragmented."
+**Related:** memory pool (object pool), arena allocation (region-based memory, bump allocator), heap allocation (dynamic memory), compaction
+**Plain:** The unused memory is split into many small holes that big things don't fit into.
+**Simple:** A parking lot with ten half-spaces free: plenty of room in total, but no bus can park.
+
+### memory alignment
+**Meaning:** Placing data at addresses that are multiples of a required boundary, often its size. Processors access aligned data efficiently, and some fault on misaligned access, so compilers arrange it and low-level code must respect it.
+**Usage:** "You can't just cast that byte pointer to an int, the alignment may be wrong."
+**Related:** padding (struct padding), cache locality (data locality), strict aliasing rule, cache line
+**Plain:** Data is placed at neat positions in memory so the processor can grab it efficiently.
+**Simple:** Cars parked inside the painted bays are easy to reach. One straddling two bays causes extra trouble.
+
+### padding (struct padding)
+**Meaning:** Unused bytes a compiler inserts between or after struct fields so each is properly aligned. Reordering fields can shrink a struct, and padding makes raw byte comparison or writing structs to files risky.
+**Usage:** "Put the two bools next to each other, padding is wasting space in every record."
+**Related:** memory alignment, struct, fixed-width integer types (int32_t, u8), serialization
+**Plain:** Empty filler the computer adds inside a record so each piece starts at a convenient spot.
+**Simple:** Crumpled paper in a parcel: it holds nothing useful but keeps items where they should sit.
+
+### cache locality (data locality)
+**Meaning:** Arranging data used together close in memory and visiting it in order, so the processor's cache serves more accesses. A contiguous array often beats a linked structure for this reason.
+**Usage:** "Loop over rows, not columns, the cache locality is much better."
+**Related:** CPU cache, data-oriented design, array, memory alignment
+**Plain:** Keeping related data side by side so the computer can fetch it quickly.
+**Simple:** Keep flour, sugar and eggs on one shelf and baking takes far fewer trips to the cellar.
+
+### volatile
+**Meaning:** A type qualifier or keyword about values that may change unexpectedly, with different meanings per language. In C and C++ it forces real reads and writes but does not synchronize threads, while Java's volatile also guarantees visibility between threads.
+**Usage:** "Volatile won't fix that race in C, you need an atomic."
+**Related:** memory model, atomic operation, compiler optimization, race condition
+**Plain:** A mark telling the computer not to rely on a remembered copy of a value but to look again each time.
+**Simple:** Checking the departure board every time instead of trusting what you read ten minutes ago.
+
+### memory model
+**Meaning:** The rules of a language about what values a thread may observe when several threads read and write memory, and which synchronization orders those events. Without proper synchronization, results can look impossible.
+**Usage:** "Under the memory model, the other thread isn't guaranteed to see that flag without a lock or atomic."
+**Related:** instruction reordering, atomic operation, happens-before, data race
+**Plain:** The agreement about when a change made by one part of a running program becomes visible to another.
+**Simple:** Office rules on when a note counts as delivered: dropping it on your own desk doesn't inform anyone.
+
+### instruction reordering
+**Meaning:** Compilers and processors executing memory operations in a different order than written, to run faster. A single thread can't tell, but other threads can, unless atomics, locks or memory barriers restrict it.
+**Usage:** "The ready flag got set before the data because of reordering, use release and acquire."
+**Related:** memory model, memory barrier, atomic operation, race condition
+**Plain:** The computer may do steps in another order than you wrote them when it thinks the result is the same.
+**Simple:** A cook starts the water before chopping although the recipe lists chopping first, and a helper watching gets confused.
+
+### aliasing
+**Meaning:** Two or more names, references or pointers referring to the same memory, so a change through one appears through the others. It causes surprise mutations and limits what a compiler can safely optimize.
+**Usage:** "It's aliasing, both rows of the grid are the same list object."
+**Related:** reference, strict aliasing rule, shallow copy, ownership
+**Plain:** One piece of data is reachable under two names, so changing it via one changes it for both.
+**Simple:** "Mom" and "Dr. Lee" can be the same person: give one a haircut and the other has it too.
+
+### strict aliasing rule
+**Meaning:** A C and C++ rule that an object may only be accessed through certain compatible types, with character types as a general exception. Compilers optimize on that assumption, so reinterpreting memory through other pointer types is undefined behavior.
+**Usage:** "That pointer cast breaks strict aliasing, copy the bytes with memcpy instead."
+**Related:** aliasing, undefined behavior, type punning, compiler optimization
+**Plain:** In C and C++ you may not read the same data as if it were a different kind of thing, apart from a few allowed cases.
+**Simple:** A jar labeled sugar is assumed to hold sugar. Secretly using it for salt spoils what others cook.
+
+### ABA problem
+**Meaning:** In lock-free code, a compare-and-swap succeeds because a value looks unchanged, although it went from A to B and back to A in between. Version counters or safe memory reclamation schemes prevent it.
+**Usage:** "The lock-free stack has an ABA problem, add a version tag to the head pointer."
+**Related:** compare-and-swap, lock-free programming, atomic operation, hazard pointer
+**Plain:** A program checks that nothing changed, but something did change and was changed back, so the check is fooled.
+**Simple:** Your parking spot shows the same car model as before, but it left and another one arrived.
+
+### escape analysis
+**Meaning:** A compiler analysis that checks whether an object can be used outside the function or thread that created it. If not, it may be placed on the stack or removed, which saves heap allocation.
+**Usage:** "Returning the pointer makes it escape, so Go allocates it on the heap."
+**Related:** stack vs heap, compiler optimization, heap allocation (dynamic memory), just-in-time compilation
+**Plain:** The compiler works out whether a piece of data ever leaves its task, and if not, keeps it in cheaper memory.
+**Simple:** A note you'll never show anyone can go on your palm. One you pass on needs real paper.
+
+### static storage duration
+**Meaning:** The lifetime of data that exists from program start to end, such as C globals and static locals. Without an explicit initializer such objects start as zero in C and C++.
+**Usage:** "The counter is a static local, so it keeps its value between calls."
+**Related:** global variable, local variable, stack vs heap, object lifetime
+**Plain:** Some data stays around for as long as the program runs.
+**Simple:** The sign bolted above a shop door stays from opening to closing down, unlike daily price tags.
+
+### memory-mapped file
+**Meaning:** A file mapped into a process's address space so it can be read and written like normal memory, with the operating system loading pages on demand. Languages expose it through mmap or similar APIs.
+**Usage:** "Memory-map the index file instead of reading all of it at startup."
+**Related:** virtual memory, mmap, page fault, file I/O
+**Plain:** A file on disk is made to look like it is already in memory, and parts are fetched only when touched.
+**Simple:** A huge wall map where you only unfold the section you're looking at.
+
+### memory footprint
+**Meaning:** The amount of memory a program, object or data structure takes up. It includes overhead such as object headers, padding and unused capacity, and differs widely between languages for the same data.
+**Usage:** "Switching from boxed objects to a plain array cut the memory footprint a lot."
+**Related:** profiling, heap dump, padding (struct padding), memory leak
+**Plain:** How much of the computer's working memory something needs.
+**Simple:** The floor space a piece of furniture takes, including the gap needed to open its doors.
+
+### heap dump
+**Meaning:** A snapshot of the objects in a program's heap with their sizes and references, written to a file. Analysis tools show what takes the space and what keeps it alive.
+**Usage:** "Take a heap dump before the restart, and treat it as sensitive since it holds real data."
+**Related:** memory leak, GC root, profiling, core dump
+**Plain:** A saved picture of everything a program is holding in memory at one moment, used to find waste.
+**Simple:** Photographing every shelf of an overfull garage to work out later what is eating the space.
+
+### allocation-free code (zero allocation)
+**Meaning:** Code, usually a hot path, written so it makes no heap allocations while running, by reusing buffers and using stack values. It avoids allocator cost and garbage collector pauses.
+**Usage:** "Keep the audio callback allocation-free, one pause there is audible."
+**Related:** memory pool (object pool), garbage collector pause (stop-the-world), hot path, profiling
+**Plain:** A busy part of a program written so it never asks for new memory while working.
+**Simple:** A barista who washes and reuses the same few cups during the rush instead of unpacking new ones.
+
+### copy-on-write (COW)
+**Meaning:** Letting several holders share one copy of data until one of them changes it, and only then making a private copy. Swift's standard collections use it, as do some string and array implementations.
+**Usage:** "Passing the array is cheap thanks to copy-on-write, the copy only happens if you modify it."
+**Related:** value semantics, immutability, reference counting, shallow copy
+**Plain:** Copies are postponed until someone actually wants to change something.
+**Simple:** Colleagues read one shared printout, and a personal photocopy is made only when someone wants to scribble on it.
+
+### fat pointer
+**Meaning:** A pointer stored together with extra data, such as a length for a Rust slice or a method table for a trait object. It is larger than a plain pointer and enables bounds checks or dynamic dispatch.
+**Usage:** "A slice is a fat pointer, so you don't have to pass the length separately."
+**Related:** slice, vtable, dynamic dispatch, bounds checking
+**Plain:** A memory address that carries a bit of extra information about what it points to.
+**Simple:** A luggage tag showing not just where the bags are but also how many there are.
+
+### opaque pointer (handle)
+**Meaning:** A pointer or ID that callers pass around without knowing what lies behind it, as with FILE* used only through library functions. It lets a library change internals without breaking users.
+**Usage:** "Expose an opaque handle in the C API and keep the struct private."
+**Related:** encapsulation, information hiding, ABI, pointer
+**Plain:** A token that stands for something inside a library. You can hand it back, but you aren't meant to look inside.
+**Simple:** A cloakroom ticket: you present it to get service without ever seeing how the back room is organized.
+
+### address
+**Meaning:** A number identifying a location in a program's memory, usually of one byte. A pointer stores an address, and on modern systems it is a virtual address the operating system translates.
+**Usage:** "Print the address of both objects to see whether they're really the same one."
+**Related:** pointer, pointer arithmetic, virtual memory, reference
+**Plain:** Every spot in a computer's memory has a number, and programs use it to find data again.
+**Simple:** House numbers on a very long street: the number tells you where to go, not what's inside.
+
+### void pointer (void*)
+**Meaning:** A C and C++ pointer with no element type, able to hold the address of any object. It must be converted to a concrete pointer type before the data can be used, and the compiler can't check the choice.
+**Usage:** "The callback gets a void pointer, cast it back to the type you registered."
+**Related:** pointer, type casting, generics, opaque pointer (handle)
+**Plain:** A pointer that says where something is but not what it is. You have to remember that yourself.
+**Simple:** An unlabeled box in storage: you know where it sits, but must already know what you put in it.
